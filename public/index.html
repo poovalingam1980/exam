@@ -563,6 +563,7 @@
       <span class="pill-badge" id="activeRoleBadge" style="background:rgba(16,185,129,0.28); border-color:rgba(16,185,129,0.5);">🔐 உள்நுழைக</span>
       <button class="btn btn-ghost btn-sm" id="btnSwitchRoleTop" onclick="openRoleModal()">🔄 Role மாற்று</button>
       <button class="btn btn-ghost btn-sm" id="qbOpenBtn" style="display:none;" onclick="openQbModal()">➕ வினா வங்கி</button>
+      <button class="btn btn-ghost btn-sm" id="btnExamFs" onclick="toggleExamFullscreen()">⛶ முழுத்திரை</button>
       <button class="btn btn-ghost btn-sm" id="langToggleBtn" onclick="toggleLang()">🌐 English / தமிழ்</button>
       <a class="btn btn-ghost btn-sm" href="https://cg.ceosvg.in/" style="text-decoration:none;">🏠 cg.ceosvg.in</a>
       <button class="btn btn-ghost btn-sm" id="topLogoutBtn" onclick="logoutExamPortal()" style="background:rgba(239,68,68,0.28); border-color:rgba(248,113,113,0.6);">🚪 வெளியேறு</button>
@@ -571,7 +572,7 @@
 </header>
 
 <main class="container">
-  <div id="systemHealthBar" id="sysHealthStrip" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; background:#fff; border:1px solid var(--border); border-radius:10px; padding:8px 14px; margin-bottom:12px; font-size:0.78rem; font-weight:700;">
+  <div id="systemHealthBar" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; background:#fff; border:1px solid var(--border); border-radius:10px; padding:8px 14px; margin-bottom:12px; font-size:0.78rem; font-weight:700;">
     <span id="healthBadges">🔄 இணைப்பு நிலை சரிபார்க்கப்படுகிறது (R2 • D1 • Gemini)...</span>
     <button class="btn btn-outline btn-sm" onclick="checkSystemHealth()">🔄 நிலை புதுப்பி</button>
   </div>
@@ -654,7 +655,7 @@
         <div style="font-size:0.84rem;font-weight:800;color:#92400e;">📝 தேர்வு எண்: #01 • 10-ஆம் வகுப்பு கணிதம் (84 மதிப்பெண்கள்)</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button type="button" class="btn btn-outline btn-sm" style="background:#fff;border-color:#d97706;color:#92400e;font-weight:800;" onclick="pauseStudentExam()">⏸️ தேர்வை இடைநிறுத்து (Pause)</button>
-          <button type="button" class="btn btn-outline btn-sm" style="background:#fff;" onclick="window.location.href='https://cg.ceosvg.in/student-dashboard.html'">← மாணவர் முகப்புக்குத் திரும்பு</button>
+          <button type="button" class="btn btn-outline btn-sm" style="background:#fff;" onclick="returnToStudentDash()">← மாணவர் முகப்புக்குத் திரும்பு</button>
         </div>
       </div>
       <div class="card-header">
@@ -1568,6 +1569,10 @@ async function submitStudentAttempt() {
     }
   } catch (e) {}
   showToast('📤 விடைத்தாள்கள் R2 & D1-இல் சேமிக்கப்பட்டன! Live Gemini Vision மதிப்பீடு தொடங்குகிறது...');
+  if (isEmbeddedInCg()) {
+    const fsB = document.getElementById('btnExamFs');
+    if (fsB) fsB.style.display = 'none';
+  }
   if (activeUserRole === 'STUDENT') {
     examTimerRunning = false;
     try { localStorage.removeItem(getPauseStorageKey('SVG_10_MATH_PILOT_01')); } catch(e){}
@@ -2179,8 +2184,64 @@ function applyRolePermissions() {
   }
 }
 
+function isEmbeddedInCg() {
+  try { return window.self !== window.top; } catch (e) { return true; }
+}
+
+function toggleExamFullscreen() {
+  try {
+    if (document.fullscreenElement || document.webkitFullscreenElement) {
+      if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+      else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+    } else {
+      const el = document.documentElement;
+      if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+      else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+    }
+  } catch (e) {}
+}
+
+function getPauseStorageKey(examId) {
+  const emis = (activeUserEmis || (document.getElementById('stuEmis') && document.getElementById('stuEmis').value) || 'stu').trim();
+  return 'edesc_paused_' + (examId || 'SVG_10_MATH_PILOT_01') + '_' + emis;
+}
+
+function pauseStudentExam() {
+  examTimerRunning = false;
+  try {
+    localStorage.setItem(getPauseStorageKey('SVG_10_MATH_PILOT_01'), JSON.stringify({
+      remSecs: typeof remSecs === 'number' ? remSecs : 9000,
+      mcqAns: typeof mcqAns === 'object' ? mcqAns : {},
+      pausedAt: new Date().toISOString()
+    }));
+  } catch (e) {}
+  showToast('⏸️ தேர்வு இடைநிறுத்தப்பட்டது. மீண்டும் தொடரலாம்.');
+  if (isEmbeddedInCg()) {
+    try { window.parent.postMessage({ type: 'EDESC_EMBED_ACTION', action: 'pause', remSecs: remSecs }, '*'); } catch (e) {}
+    return;
+  }
+  window.location.replace('https://cg.ceosvg.in/student-dashboard.html');
+}
+
+function returnToStudentDash() {
+  if (isEmbeddedInCg()) {
+    try { window.parent.postMessage({ type: 'EDESC_EMBED_ACTION', action: 'back' }, '*'); } catch (e) {}
+    return;
+  }
+  window.location.href = 'https://cg.ceosvg.in/student-dashboard.html';
+}
+
 function clearExamSessionAndReturn(targetUrl) {
   ['edesc_role','edesc_user_name','edesc_token','edesc_school_udise','edesc_emis','edesc_block_name'].forEach(k => localStorage.removeItem(k));
+  if (isEmbeddedInCg()) {
+    const act = (targetUrl && targetUrl.includes('student-dashboard')) ? 'submitted' : 'logout';
+    try { window.parent.postMessage({ type: 'EDESC_EMBED_ACTION', action: act }, '*'); } catch (e) {}
+    return;
+  }
+  if (window.opener && !window.opener.closed && (!targetUrl || targetUrl === 'https://cg.ceosvg.in/')) {
+    try { window.opener.focus(); } catch (e) {}
+    window.close();
+  }
   window.location.replace(targetUrl || 'https://cg.ceosvg.in/');
 }
 
