@@ -505,7 +505,7 @@ async function handleEdescApi(request, env, path) {
     } catch (e) {}
     return jsonResponse({
       ok: true,
-      version: "v1.07-live",
+      version: "v1.08-live",
       r2_connected: Boolean(env.EDESC_R2),
       d1_connected: Boolean(env.DB),
       gemini_configured: Boolean(env.GEMINI_API_KEY),
@@ -674,8 +674,38 @@ async function handleEdescApi(request, env, path) {
     const maxMarks = Number(body.max_marks || 2);
     const rubric = Array.isArray(body.rubric) ? body.rubric : [];
     const dataUrl = String(body.image_data_url || "");
+    let mimeType = "";
+    let b64Data = "";
     const m = dataUrl.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/);
-    if (!m) return jsonResponse({ ok: false, error: "Valid base64 image_data_url required." }, 400);
+    if (m) {
+      mimeType = m[1];
+      b64Data = m[2];
+    } else {
+      let r2Key = String(body.r2_key || "").trim();
+      if (!r2Key && dataUrl.includes("key=")) {
+        try {
+          const uObj = new URL(dataUrl, "https://exam.ceosvg.in");
+          r2Key = (uObj.searchParams.get("key") || "").trim();
+        } catch (e) {}
+      }
+      if (r2Key && r2Key.startsWith("edesc/") && !r2Key.includes("..") && env.EDESC_R2) {
+        const obj = await env.EDESC_R2.get(r2Key);
+        if (obj) {
+          const buf = await obj.arrayBuffer();
+          const bytes = new Uint8Array(buf);
+          let bin = "";
+          const chunk = 0x8000;
+          for (let i = 0; i < bytes.length; i += chunk) {
+            bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+          }
+          b64Data = btoa(bin);
+          mimeType = (obj.httpMetadata && obj.httpMetadata.contentType) || "image/webp";
+        }
+      }
+    }
+    if (!mimeType || !b64Data) {
+      return jsonResponse({ ok: false, error: "Valid base64 image_data_url or stored R2 script required." }, 400);
+    }
 
     const prompt = [
       "You are an experienced Tamil Nadu State Board Class 10 Mathematics examiner.",
@@ -694,7 +724,7 @@ async function handleEdescApi(request, env, path) {
       contents: [{
         parts: [
           { text: prompt },
-          { inline_data: { mime_type: m[1], data: m[2] } }
+          { inline_data: { mime_type: mimeType, data: b64Data } }
         ]
       }],
       generationConfig: {

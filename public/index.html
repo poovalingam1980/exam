@@ -721,6 +721,8 @@
         <h2 class="card-title" data-ta="🤖 Gemini Vision AI — படிநிலை மதிப்பீட்டு மையம் (Step-Mark Engine)" data-en="🤖 Gemini Vision AI — Step-Mark Evaluation Engine">🤖 Gemini Vision AI — படிநிலை மதிப்பீட்டு மையம் (Step-Mark Engine)</h2>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           
+          <select id="aiD1AttemptSelect" class="input-sm" onchange="loadAttemptFromD1(this.value)" style="max-width:260px;"><option value="">📂 மாணவர் விடைத்தாள் தேர்ந்தெடு...</option></select>
+          <button class="btn btn-outline btn-sm" onclick="refreshD1Attempts(true)">🔄 D1 புதுப்பி</button>
           <button class="btn btn-primary btn-sm" onclick="runAiEvaluation(true)" data-ta="🤖 Gemini Vision AI மதிப்பீட்டை இயக்கு" data-en="🤖 Run Live Gemini Vision AI Evaluation">🤖 Gemini Vision AI மதிப்பீட்டை இயக்கு</button>
         </div>
       </div>
@@ -1629,7 +1631,8 @@ async function runAiEvaluation(tryLiveApi, targetQIds = null) {
             question_text: currentLang === 'ta' ? qObj.ta : qObj.en,
             max_marks: qObj.marks,
             rubric: qObj.rubric || [],
-            image_data_url: imgUrl
+            image_data_url: imgUrl,
+            r2_key: (state.uploads[qId] && state.uploads[qId][0] && state.uploads[qId][0].r2Key) || ''
           })
         });
         clearTimeout(_tId);
@@ -1734,9 +1737,23 @@ function renderAiPanel() {
   const listEl = document.getElementById('aiEvalList');
   const mcqTotal = PILOT_QUESTIONS.filter(q => q.type === 'MCQ').reduce((acc, q) => acc + (state.mcq[q.id] === q.ans ? q.marks : 0), 0);
   const evalKeys = Object.keys(state.aiEvals);
+  const upKeys = Object.keys(state.uploads).filter(k => (state.uploads[k] || []).length > 0);
   if (evalKeys.length === 0) {
     kpiEl.innerHTML = '';
-    listEl.innerHTML = `<div class="notice-box">முதலில் மாணவர் தேர்வைச் சமர்ப்பிக்கவும் அல்லது மேலே உள்ள <strong>"⚡ மாதிரி AI மதிப்பீட்டை இயக்கு"</strong> பொத்தானை அழுத்தவும்.</div>`;
+    if (upKeys.length > 0) {
+      listEl.innerHTML = `<div class="notice-box notice-amber" style="margin-bottom:12px;">📂 மாணவர் சமர்ப்பித்த <strong>${upKeys.length} விடைத்தாள்(கள்)</strong> D1/R2-இலிருந்து ஏற்றப்பட்டுள்ளன. AI திருத்தத்தை இயக்க மேலே உள்ள <strong>"🤖 Gemini Vision AI மதிப்பீட்டை இயக்கு"</strong> பொத்தானை அழுத்தவும் (அல்லது 3-வது தாவலில் நேரடியாகப் பார்வையிட்டு மதிப்பெண் இடலாம்).</div>` +
+        `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;">` +
+        upKeys.map(qId => {
+          const q = PILOT_QUESTIONS.find(x => x.id === qId) || { qNo: qId, marks: '' };
+          const pg = state.uploads[qId][0];
+          return `<div class="q-card" style="margin:0;padding:12px;">
+            <div style="font-weight:800;color:#1e3a8a;margin-bottom:6px;">Q.${q.qNo} (${q.marks}m) — சமர்ப்பிக்கப்பட்ட விடைத்தாள்</div>
+            <a href="${pg.dataUrl}" target="_blank"><img src="${pg.dataUrl}" style="width:100%;max-height:200px;object-fit:contain;border:1px solid #cbd5e1;border-radius:8px;background:#fff;"/></a>
+          </div>`;
+        }).join('') + `</div>`;
+    } else {
+      listEl.innerHTML = `<div class="notice-box">தற்போது பதிவேற்றப்பட்ட மாணவர் விடைத்தாள்கள் இல்லை. மேலே உள்ள <strong>"🔄 D1 புதுப்பி"</strong> பொத்தானை அழுத்தி சமர்ப்பித்த மாணவர் விடைத்தாளைத் தேர்ந்தெடுக்கவும்.</div>`;
+    }
     return;
   }
   const aiDesc = evalKeys.reduce((a, k) => a + state.aiEvals[k].suggested, 0);
@@ -1775,16 +1792,26 @@ function renderAiPanel() {
 
 // ==================== 3. TEACHER VERIFICATION WORKBENCH ====================
 function initTeacherPanel(skipRefresh = false) {
-  if (!skipRefresh) refreshD1Attempts();
-  if (Object.keys(state.aiEvals).length === 0) runAiEvaluation(false);
+  if (!skipRefresh) refreshD1Attempts(Object.keys(state.uploads).length === 0 && Object.keys(state.aiEvals).length === 0);
+  const allQIds = Array.from(new Set([...Object.keys(state.uploads), ...Object.keys(state.aiEvals)]));
   const sel = document.getElementById('teacherQSelect');
-  sel.innerHTML = Object.keys(state.aiEvals).map(qId => {
-    const q = PILOT_QUESTIONS.find(x => x.id === qId);
-    const flagTxt = state.aiEvals[qId].flag ? ' ⚠️ [PRIORITY]' : '';
-    return `<option value="${qId}">Q.${q.qNo} (${q.marks}m) — AI: ${state.aiEvals[qId].suggested}/${q.marks}${flagTxt}</option>`;
+  if (!allQIds.length) {
+    sel.innerHTML = '<option value="">— விடைத்தாள் எதுவும் ஏற்றப்படவில்லை —</option>';
+    const cw = document.getElementById('sheetCanvasWrap');
+    if (cw) cw.innerHTML = '<div style="color:#94a3b8;padding:24px;text-align:center;">மேலே உள்ள பட்டியலில் மாணவர் விடைத்தாளைத் தேர்ந்தெடுக்கவும்.</div>';
+    const tb = document.getElementById('teacherVerifyBox');
+    if (tb) tb.innerHTML = '<div class="notice-box">மாணவர் சமர்ப்பித்த விடைத்தாள் பட்டியலிலிருந்து தேர்ந்தெடுக்கப்பட்டவுடன் இங்கு தோன்றும்.</div>';
+    renderAuditLogs();
+    return;
+  }
+  sel.innerHTML = allQIds.map(qId => {
+    const q = PILOT_QUESTIONS.find(x => x.id === qId) || { qNo: qId, marks: 2 };
+    const ev = state.aiEvals[qId];
+    const flagTxt = (ev && ev.flag) ? ' ⚠️ [PRIORITY]' : '';
+    const aiTxt = ev ? `AI: ${ev.suggested}/${q.marks}` : '📄 AI காத்திருக்கிறது';
+    return `<option value="${qId}">Q.${q.qNo} (${q.marks}m) — ${aiTxt}${flagTxt}</option>`;
   }).join('');
-  // Default select flagged question first!
-  const flaggedQ = Object.keys(state.aiEvals).find(k => state.aiEvals[k].flag);
+  const flaggedQ = allQIds.find(k => state.aiEvals[k] && state.aiEvals[k].flag);
   if (flaggedQ) sel.value = flaggedQ;
   renderTeacherQuestion();
   renderAuditLogs();
@@ -1794,8 +1821,11 @@ function renderTeacherQuestion() {
   const sel = document.getElementById('teacherQSelect');
   if (!sel || !sel.value) return;
   const qId = sel.value;
-  const q = PILOT_QUESTIONS.find(x => x.id === qId);
-  const ev = state.aiEvals[qId];
+  const q = PILOT_QUESTIONS.find(x => x.id === qId) || { qNo: qId, marks: 2, ta: qId, en: qId };
+  const ev = state.aiEvals[qId] || null;
+  if (!state.teacher[qId]) {
+    state.teacher[qId] = { finalMarks: ev ? ev.suggested : 0, reason: '', remark: ev ? ev.fbTa : '', approved: false };
+  }
   const tr = state.teacher[qId];
   const pages = state.uploads[qId] || [];
   viewerRotation = 0; viewerZoom = 1;
@@ -1803,7 +1833,7 @@ function renderTeacherQuestion() {
   const canvasWrap = document.getElementById('sheetCanvasWrap');
   if (pages.length > 0) {
     canvasWrap.innerHTML = `<img id="activeSheetImg" src="${pages[0].dataUrl}" alt="${qId}" />`;
-    document.getElementById('viewerCompressionInfo').textContent = `WebP ${pages[0].compKb} KB (Original ${pages[0].origKb} KB) • PII Stripped`;
+    document.getElementById('viewerCompressionInfo').textContent = `WebP ${pages[0].compKb} KB • மாணவர் விடைத்தாள் (View-Only)`;
   } else {
     canvasWrap.innerHTML = `<div style="color:#94a3b8;">விடைத்தாள் படம் இல்லை</div>`;
   }
@@ -1813,8 +1843,7 @@ function renderTeacherQuestion() {
     <div class="q-card" style="margin-bottom:0;">
       <div style="font-weight:700; font-size:0.9rem; margin-bottom:8px;">${currentLang === 'ta' ? q.ta : q.en}</div>
       <div style="font-size:0.82rem; margin-bottom:10px; padding:8px; background:var(--surface-2); border-radius:8px;">
-        <strong>AI பரிந்துரை:</strong> ${ev.suggested} / ${ev.max} (Confidence: ${Math.round(ev.conf*100)}%)
-        ${ev.flag ? `<div style="color:var(--danger); margin-top:4px;">⚠️ ${ev.flagReason}</div>` : ''}
+        ${ev ? `<strong>AI பரிந்துரை:</strong> ${ev.suggested} / ${ev.max} (Confidence: ${Math.round(ev.conf*100)}%)${ev.flag ? `<div style="color:var(--danger); margin-top:4px;">⚠️ ${ev.flagReason}</div>` : ''}` : `<span>⏳ இந்த வினாவிற்கு AI மதிப்பீடு இன்னும் இயக்கப்படவில்லை.</span> <button type="button" class="btn btn-outline btn-sm" style="margin-left:6px;" onclick="runAiEvaluation(true, ['${qId}']).then(()=>renderTeacherQuestion())">🤖 AI மதிப்பீடு இயக்கு</button>`}
       </div>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">
         <div class="field">
@@ -1852,15 +1881,26 @@ function zoomViewer(delta) {
   if (img) img.style.transform = `rotate(${viewerRotation}deg) scale(${viewerZoom})`;
 }
 
-async function refreshD1Attempts() {
+async function refreshD1Attempts(autoLoadFirst = false) {
   try {
     const scopeQ = (activeUserRole === 'TEACHER' && activeUserSchoolUdise) ? ('?school_udise=' + encodeURIComponent(activeUserSchoolUdise)) : '';
-    const resp = await fetch('/api/edesc/attempts' + scopeQ);
-    const data = await resp.json();
-    const sel = document.getElementById('d1AttemptSelect');
-    if (!sel || !data.ok) return;
-    sel.innerHTML = `<option value="">— நடப்பு அமர்வு (${state.attemptId}) —</option>` +
-      (data.attempts || []).map(a => `<option value="${a.attempt_id}">${a.student_name || a.student_emis} • ${a.block_name || 'SVG'} • [${a.status}] (${a.attempt_id})</option>`).join('');
+    let resp = await fetch('/api/edesc/attempts' + scopeQ);
+    let data = await resp.json();
+    let list = (data && data.ok && Array.isArray(data.attempts)) ? data.attempts : [];
+    if (list.length === 0 && scopeQ) {
+      resp = await fetch('/api/edesc/attempts');
+      data = await resp.json();
+      list = (data && data.ok && Array.isArray(data.attempts)) ? data.attempts : [];
+    }
+    const optsHtml = (list.length ? '' : `<option value="">— சமர்ப்பித்த விடைத்தாள்கள் இல்லை —</option>`) +
+      list.map(a => `<option value="${a.attempt_id}">${a.student_name || a.student_emis} (${a.student_emis || ''}) • [${a.status}] • ${a.total_score || a.mcq_score || 0}/84</option>`).join('');
+    ['d1AttemptSelect', 'aiD1AttemptSelect'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.innerHTML = optsHtml;
+    });
+    if (autoLoadFirst && list.length > 0) {
+      await loadAttemptFromD1(list[0].attempt_id);
+    }
   } catch (e) {}
 }
 
@@ -1903,8 +1943,13 @@ async function loadAttemptFromD1(attemptId) {
     state.auditLogs = (data.audit_logs || []).map(l => ({
       time: l.created_at, actor: l.actor_id, action: l.action, detail: `${l.target_id} ${l.new_val_json || ''}`
     }));
+    ['d1AttemptSelect', 'aiD1AttemptSelect'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.value = attemptId;
+    });
+    renderAiPanel();
     initTeacherPanel(true);
-    showToast(`☁️ D1 & R2-இலிருந்து ${data.attempt.student_name || attemptId} விடைத்தாள் ஏற்றப்பட்டது!`);
+    showToast(`☁️ D1 & R2-இலிருந்து ${data.attempt.student_name || attemptId} (${(data.files || []).length} விடைத்தாள்கள்) ஏற்றப்பட்டது!`);
   } catch (e) {}
 }
 
@@ -1912,7 +1957,7 @@ async function saveTeacherMark(qId) {
   const newMark = parseFloat(document.getElementById('tFinalMarks').value);
   const reason = document.getElementById('tOverrideReason').value;
   const remark = document.getElementById('tRemark').value;
-  const oldMark = state.aiEvals[qId].suggested;
+  const oldMark = (state.aiEvals[qId] ? state.aiEvals[qId].suggested : 0);
   state.teacher[qId] = { finalMarks: newMark, reason, remark, approved: true };
 
   try {
@@ -2180,7 +2225,9 @@ function applyRolePermissions() {
     if (typeof loadStudentPortalDashboard === 'function') loadStudentPortalDashboard();
   } else if (activeUserRole === 'TEACHER' || activeUserRole === 'SCHOOL') {
     switchRole('teacher', tabs[2]);
-    if (typeof loadD1Attempts === 'function') loadD1Attempts();
+    refreshD1Attempts(true);
+  } else if (activeUserRole === 'CEO') {
+    refreshD1Attempts(true);
   }
 }
 
