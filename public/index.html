@@ -597,7 +597,66 @@
 
   <!-- ==================== 1. STUDENT EXAM PANEL ==================== -->
   <section id="panel-student" class="panel active">
+    <!-- v1.05: STUDENT DASHBOARD HOME (Exam Cards + Score/Percentage Table + Review) -->
+    <div id="studentDashView" style="display:none;">
+      <div class="card" style="background:linear-gradient(135deg,#eff6ff 0%,#f0fdfa 100%);border:1.5px solid #bfdbfe;margin-bottom:14px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+          <div>
+            <div style="font-size:1.15rem;font-weight:900;color:#0f172a;" id="sdStuName">👨‍🎓 மாணவர்</div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;">
+              <span class="tag tag-blue" id="sdStuClass">வகுப்பு: 10-ஆம் வகுப்பு</span>
+              <span class="tag tag-green" id="sdStuEmis">EMIS: —</span>
+              <span class="tag" id="sdStuSchool" style="background:#fff;border:1px solid #cbd5e1;color:#334155;">🏫 சிவகங்கை</span>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="loadStudentPortalDashboard()">🔄 நிலை புதுப்பி</button>
+            <a class="btn btn-primary btn-sm" href="https://cg.ceosvg.in/student-dashboard.html" style="text-decoration:none;">📊 முழு மாணவர் முகப்பு</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:14px;">
+        <div class="card-header">
+          <h2 class="card-title">📋 தேர்வுப் பெட்டிகள் — தொடர / எழுத தேர்வைத் தேர்ந்தெடுக்கவும்</h2>
+        </div>
+        <div id="sdExamCardsGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🏆 தேர்வு வாரியான மதிப்பெண்கள் &amp; சதவீதம் (Exam-wise Score &amp; %)</h2>
+        </div>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;font-size:0.84rem;">
+            <thead>
+              <tr style="background:#f8fafc;border-bottom:2px solid #e2e8f0;">
+                <th style="padding:9px;text-align:left;">தேர்வு எண்</th>
+                <th style="padding:9px;text-align:left;">பாடம் (Subject)</th>
+                <th style="padding:9px;text-align:left;">MCQ (/14)</th>
+                <th style="padding:9px;text-align:left;">விரிவுரை (/70)</th>
+                <th style="padding:9px;text-align:left;">மொத்தம் (/84)</th>
+                <th style="padding:9px;text-align:left;">சதவீதம் (%)</th>
+                <th style="padding:9px;text-align:left;">நிலை (Status)</th>
+                <th style="padding:9px;text-align:left;">Review</th>
+              </tr>
+            </thead>
+            <tbody id="sdScoreTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACTUAL EXAM ARENA (opens ONLY when student clicks an Exam Card) -->
+    <div id="studentExamArena">
     <div class="card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;background:#fef3c7;border:1px solid #fcd34d;border-radius:12px;margin-bottom:12px;">
+        <div style="font-size:0.84rem;font-weight:800;color:#92400e;">📝 தேர்வு எண்: #01 • 10-ஆம் வகுப்பு கணிதம் (84 மதிப்பெண்கள்)</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline btn-sm" style="background:#fff;border-color:#d97706;color:#92400e;font-weight:800;" onclick="pauseStudentExam()">⏸️ தேர்வை இடைநிறுத்து (Pause)</button>
+          <button type="button" class="btn btn-outline btn-sm" style="background:#fff;" onclick="backToStudentDash()">← தேர்வுப் பெட்டிகளுக்குத் திரும்பு</button>
+        </div>
+      </div>
       <div class="card-header">
         <h2 class="card-title" data-ta="10-ஆம் வகுப்பு கணிதம் — மின்-விரிவுரைத் தேர்வு (84 மதிப்பெண்கள்)" data-en="Class 10 Mathematics — E-Descriptive Exam (84 Marks)">10-ஆம் வகுப்பு கணிதம் — மின்-விரிவுரைத் தேர்வு (84 மதிப்பெண்கள்)</h2>
         <div>
@@ -651,6 +710,7 @@
         </div>
       </div>
     </div>
+    </div>
   </section>
 
   <!-- ==================== 2. GEMINI VISION AI PANEL ==================== -->
@@ -694,6 +754,7 @@
   <section id="panel-teacher" class="panel">
     <div class="card">
       <div class="card-header">
+        <div style="background:#eff6ff;border:1.5px solid #93c5fd;color:#1e3a8a;padding:9px 12px;border-radius:10px;font-size:0.8rem;font-weight:800;margin-bottom:12px;">🔒 பார்வை மட்டும் (View-Only Mode): மாணவர் சமர்ப்பித்த விடைத்தாள்களைப் பார்வையிட்டு மதிப்பெண் ஒப்புதல் மட்டுமே அளிக்க முடியும் — மாணவர் விடைகளை மாற்றியமைக்க இயலாது. ஒப்புதல் அளித்தவுடன் பள்ளி, CEO &amp; நிர்வாகி முகப்புகளில் உடனடியாகப் பிரதிபலிக்கும்.</div>
         <h2 class="card-title" data-ta="👩‍🏫 ஆசிரியர் சரிபார்ப்பு & கட்டாய ஒப்புதல் (Mandatory Teacher Verification)" data-en="👩‍🏫 Teacher Verification & Mandatory Approval Workbench">👩‍🏫 ஆசிரியர் சரிபார்ப்பு & கட்டாய ஒப்புதல் (Mandatory Teacher Verification)</h2>
         <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
           <span class="tag tag-amber" id="publishLockBadge">🔒 ஒப்புதல் நிலுவையில் (Pending Approval)</span>
@@ -1508,6 +1569,7 @@ async function submitStudentAttempt() {
   } catch (e) {}
   showToast('📤 விடைத்தாள்கள் R2 & D1-இல் சேமிக்கப்பட்டன! Live Gemini Vision மதிப்பீடு தொடங்குகிறது...');
   if (activeUserRole === 'STUDENT') {
+    examTimerRunning = false; try { localStorage.removeItem(getPauseStorageKey('SVG_10_MATH_PILOT_01')); } catch(e){}
     runAiEvaluation(true).catch(() => {});
     const m = document.getElementById('examDoneModal');
     const s = document.getElementById('examDoneSummary');
@@ -1976,10 +2038,11 @@ function exportAnalyticsCsv() {
   showToast('📥 CSV பகுப்பாய்வு அறிக்கை பதிவிறக்கம் செய்யப்பட்டது!');
 }
 
-// Countdown Timer (150 mins)
+// Countdown Timer (150 mins — ticks ONLY while exam is active & not paused)
 let remSecs = 150 * 60;
+let examTimerRunning = false;
 setInterval(() => {
-  if (remSecs > 0) remSecs--;
+  if (examTimerRunning && remSecs > 0) remSecs--;
   const h = String(Math.floor(remSecs / 3600)).padStart(2, '0');
   const m = String(Math.floor((remSecs % 3600) / 60)).padStart(2, '0');
   const s = String(remSecs % 60).padStart(2, '0');
@@ -2075,12 +2138,22 @@ function applyRolePermissions() {
   tabs.forEach((t, idx) => {
     let locked = !activeUserRole;
     if (activeUserRole === 'STUDENT' && idx > 0) locked = true;
-    if ((activeUserRole === 'TEACHER' || activeUserRole === 'SCHOOL') && idx === 3) locked = true;
+    if ((activeUserRole === 'TEACHER' || activeUserRole === 'SCHOOL') && (idx === 0 || idx === 3)) locked = true;
+    t.style.display = ((activeUserRole === 'TEACHER' || activeUserRole === 'SCHOOL') && idx === 0) ? 'none' : '';
     t.style.opacity = locked ? '0.4' : '1';
     t.style.pointerEvents = locked ? 'none' : 'auto';
   });
-  if (activeUserRole === 'STUDENT') switchRole('student', tabs[0]);
-  else if (activeUserRole === 'TEACHER' || activeUserRole === 'SCHOOL') switchRole('teacher', tabs[2]);
+  if (activeUserRole === 'STUDENT') {
+    switchRole('student', tabs[0]);
+    const dv = document.getElementById('studentDashView');
+    const ea = document.getElementById('studentExamArena');
+    if (dv) dv.style.display = 'block';
+    if (ea) ea.style.display = 'none';
+    examTimerRunning = false;
+    if (typeof loadStudentPortalDashboard === 'function') loadStudentPortalDashboard();
+  } else if (activeUserRole === 'TEACHER' || activeUserRole === 'SCHOOL') {
+    switchRole('teacher', tabs[2]);
+  }
 }
 
 function clearExamSessionAndReturn(targetUrl) {
@@ -2172,7 +2245,7 @@ async function submitRoleLogin() {
     activeUserBlock = d.block_name || '';
     localStorage.setItem('edesc_school_udise', activeUserSchoolUdise);
     localStorage.setItem('edesc_emis', activeUserEmis);
-    localStorage.setItem('edesc_block_name', activeUserBlock);
+    localStorage.setItem('edesc_block_name', activeUserBlock); if (d.class_group) localStorage.setItem('edesc_class_group', d.class_group);
     if (d.school_udise && document.getElementById('stuUdise')) document.getElementById('stuUdise').value = d.school_udise;
     if (d.block_name && document.getElementById('stuBlock')) document.getElementById('stuBlock').value = d.block_name;
     if (d.role === 'STUDENT') {
@@ -2246,7 +2319,7 @@ checkSystemHealth();
         localStorage.setItem('edesc_token', d.token || '');
         localStorage.setItem('edesc_school_udise', activeUserSchoolUdise);
         localStorage.setItem('edesc_emis', activeUserEmis);
-        localStorage.setItem('edesc_block_name', activeUserBlock);
+        localStorage.setItem('edesc_block_name', activeUserBlock); if (d.class_group) localStorage.setItem('edesc_class_group', d.class_group);
         if (d.school_udise && document.getElementById('stuUdise')) document.getElementById('stuUdise').value = d.school_udise;
         if (d.block_name && document.getElementById('stuBlock')) document.getElementById('stuBlock').value = d.block_name;
         if (d.role === 'STUDENT') {

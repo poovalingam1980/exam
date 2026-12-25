@@ -361,7 +361,8 @@ async function handleExamSsoExchange(request, env) {
     udise: data.school_udise,
     school_name: data.school_name,
     block_name: data.block_name,
-    subject: data.subject
+    subject: data.subject,
+    class_group: data.class_group || ""
   }, secret);
   return jsonResponse({
     ok: true,
@@ -373,6 +374,7 @@ async function handleExamSsoExchange(request, env) {
     school_name: data.school_name,
     block_name: data.block_name,
     subject: data.subject,
+    class_group: data.class_group || "",
     token: freshToken
   });
 }
@@ -503,7 +505,7 @@ async function handleEdescApi(request, env, path) {
     } catch (e) {}
     return jsonResponse({
       ok: true,
-      version: "v1.04-live",
+      version: "v1.05-live",
       r2_connected: Boolean(env.EDESC_R2),
       d1_connected: Boolean(env.DB),
       gemini_configured: Boolean(env.GEMINI_API_KEY),
@@ -857,6 +859,57 @@ async function handleEdescApi(request, env, path) {
     const stmt = env.DB.prepare(sql);
     const res = binds.length ? await stmt.bind(...binds).all() : await stmt.all();
     return jsonResponse({ ok: true, attempts: res.results || [] });
+  }
+
+  // 6b) GET /api/edesc/student-portal?emis=... — Student Dashboard: profile, active exams, own attempts with percentage
+  if (path === "/api/edesc/student-portal" && request.method === "GET") {
+    const emis = String(url.searchParams.get("emis") || "").trim();
+    const examsRes = await env.DB.prepare(
+      `SELECT exam_id, title_ta, title_en, class_level, subject_code, total_marks, duration_min, status FROM edesc_exams WHERE status = 'ACTIVE' ORDER BY created_at ASC`
+    ).all().catch(() => ({ results: [] }));
+    let stuProfile = null;
+    let attempts = [];
+    if (emis) {
+      stuProfile = await env.DB.prepare(
+        `SELECT s.id, COALESCE(NULLIF(s.emis_id,''), s.mobile) AS emis_id, s.name, s.class_group,
+                s.school_udise, COALESCE(sc.school_name_en, s.school_name, '') AS school_name,
+                COALESCE(sc.block_name, s.block_name, '') AS block_name
+         FROM students s LEFT JOIN schools sc ON sc.udise = s.school_udise
+         WHERE s.emis_id = ? OR s.mobile = ? LIMIT 1`
+      ).bind(emis, emis).first().catch(() => null);
+      const attRes = await env.DB.prepare(
+        `SELECT attempt_id, exam_id, student_emis, student_name, school_udise, block_name,
+                mcq_score, descriptive_ai_score, descriptive_final_score, total_score,
+                status, verified_by, submitted_at, verified_at
+         FROM edesc_attempts WHERE student_emis = ?
+         ORDER BY COALESCE(submitted_at, started_at) DESC LIMIT 50`
+      ).bind(emis).all().catch(() => ({ results: [] }));
+      attempts = (attRes.results || []).map(a => ({
+        ...a,
+        percentage: Math.round((Number(a.total_score || a.mcq_score || 0) / 84) * 1000) / 10
+      }));
+    }
+    return jsonResponse({ ok: true, student: stuProfile, exams: examsRes.results || [], attempts });
+  }
+
+  // 6c) GET /api/edesc/student-review?attempt_id=... — Read-only Post-Finalization Review (ONLY when PUBLISHED)
+  if (path === "/api/edesc/student-review" && request.method === "GET") {
+    const attemptId = String(url.searchParams.get("attempt_id") || "").trim();
+    if (!attemptId) return jsonResponse({ ok: false, error: "attempt_id required." }, 400);
+    const attempt = await env.DB.prepare(`SELECT * FROM edesc_attempts WHERE attempt_id = ?`).bind(attemptId).first();
+    if (!attempt) return jsonResponse({ ok: false, error: "தேர்வுப் பதிவு கிடைக்கவில்லை." }, 404);
+    if (attempt.status !== "PUBLISHED") {
+      return jsonResponse({ ok: false, error: "ஆசிரியர் மதிப்பீட்டை இறுதி செய்து வெளியிட்ட பின்னரே வினா-விடை Review திறக்கும்." }, 403);
+    }
+    const responses = (await env.DB.prepare(`SELECT question_id, selected_option, is_mcq_correct, mcq_marks FROM edesc_responses WHERE attempt_id = ? ORDER BY question_id`).bind(attemptId).all()).results || [];
+    const files = (await env.DB.prepare(`SELECT file_id, question_id, page_order, r2_key FROM edesc_answer_files WHERE attempt_id = ? ORDER BY question_id, page_order`).bind(attemptId).all()).results || [];
+    const evals = (await env.DB.prepare(`SELECT question_id, ai_suggested_marks, max_marks, step_breakdown_json, feedback_ta FROM edesc_ai_evaluations WHERE attempt_id = ? ORDER BY question_id`).bind(attemptId).all()).results || [];
+    const approvals = (await env.DB.prepare(`SELECT question_id, final_marks, teacher_remarks, teacher_name, approved_at FROM edesc_teacher_approvals WHERE attempt_id = ? ORDER BY question_id`).bind(attemptId).all()).results || [];
+    return jsonResponse({
+      ok: true,
+      attempt: { ...attempt, percentage: Math.round((Number(attempt.total_score || 0) / 84) * 1000) / 10 },
+      responses, files, evals, approvals
+    });
   }
 
   // 7) GET /api/edesc/attempt-detail?attempt_id=... — Full R2 files + AI evals + Teacher approvals + Audit logs
