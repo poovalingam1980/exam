@@ -561,7 +561,7 @@
     <div class="top-actions">
       <span class="pill-badge" id="timerBadge">⏱ 02:30:00</span>
       <span class="pill-badge" id="activeRoleBadge" style="background:rgba(16,185,129,0.28); border-color:rgba(16,185,129,0.5);">🔐 உள்நுழைக</span>
-      <button class="btn btn-ghost btn-sm" onclick="openRoleModal()">🔄 Role மாற்று</button>
+      <button class="btn btn-ghost btn-sm" id="btnSwitchRoleTop" onclick="openRoleModal()">🔄 Role மாற்று</button>
       <button class="btn btn-ghost btn-sm" id="qbOpenBtn" style="display:none;" onclick="openQbModal()">➕ வினா வங்கி</button>
       <button class="btn btn-ghost btn-sm" id="langToggleBtn" onclick="toggleLang()">🌐 English / தமிழ்</button>
       <a class="btn btn-ghost btn-sm" href="https://cg.ceosvg.in/" style="text-decoration:none;">🏠 cg.ceosvg.in</a>
@@ -571,12 +571,12 @@
 </header>
 
 <main class="container">
-  <div id="sysHealthStrip" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; background:#fff; border:1px solid var(--border); border-radius:10px; padding:8px 14px; margin-bottom:12px; font-size:0.78rem; font-weight:700;">
+  <div id="systemHealthBar" id="sysHealthStrip" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; background:#fff; border:1px solid var(--border); border-radius:10px; padding:8px 14px; margin-bottom:12px; font-size:0.78rem; font-weight:700;">
     <span id="healthBadges">🔄 இணைப்பு நிலை சரிபார்க்கப்படுகிறது (R2 • D1 • Gemini)...</span>
     <button class="btn btn-outline btn-sm" onclick="checkSystemHealth()">🔄 நிலை புதுப்பி</button>
   </div>
   <!-- Role Switcher -->
-  <div class="role-tabs">
+  <div class="role-tabs" id="roleTabsBar">
     <button class="role-tab active" onclick="switchRole('student', this)">
       <div class="rt-title" data-ta="👨‍🎓 1. மாணவர் தேர்வுத் தளம்" data-en="👨‍🎓 1. Student Exam Portal">👨‍🎓 1. மாணவர் தேர்வுத் தளம்</div>
       <div class="rt-sub" data-ta="84 மதிப்பெண் • MCQ + விடைத்தாள் பதிவேற்றம்" data-en="84 Marks • MCQ + Compressed Script Upload">84 மதிப்பெண் • MCQ + விடைத்தாள் பதிவேற்றம்</div>
@@ -654,7 +654,7 @@
         <div style="font-size:0.84rem;font-weight:800;color:#92400e;">📝 தேர்வு எண்: #01 • 10-ஆம் வகுப்பு கணிதம் (84 மதிப்பெண்கள்)</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button type="button" class="btn btn-outline btn-sm" style="background:#fff;border-color:#d97706;color:#92400e;font-weight:800;" onclick="pauseStudentExam()">⏸️ தேர்வை இடைநிறுத்து (Pause)</button>
-          <button type="button" class="btn btn-outline btn-sm" style="background:#fff;" onclick="backToStudentDash()">← தேர்வுப் பெட்டிகளுக்குத் திரும்பு</button>
+          <button type="button" class="btn btn-outline btn-sm" style="background:#fff;" onclick="window.location.href='https://cg.ceosvg.in/student-dashboard.html'">← மாணவர் முகப்புக்குத் திரும்பு</button>
         </div>
       </div>
       <div class="card-header">
@@ -754,7 +754,7 @@
   <section id="panel-teacher" class="panel">
     <div class="card">
       <div class="card-header">
-        <div style="background:#eff6ff;border:1.5px solid #93c5fd;color:#1e3a8a;padding:9px 12px;border-radius:10px;font-size:0.8rem;font-weight:800;margin-bottom:12px;">🔒 பார்வை மட்டும் (View-Only Mode): மாணவர் சமர்ப்பித்த விடைத்தாள்களைப் பார்வையிட்டு மதிப்பெண் ஒப்புதல் மட்டுமே அளிக்க முடியும் — மாணவர் விடைகளை மாற்றியமைக்க இயலாது. ஒப்புதல் அளித்தவுடன் பள்ளி, CEO &amp; நிர்வாகி முகப்புகளில் உடனடியாகப் பிரதிபலிக்கும்.</div>
+        <div style="background:#eff6ff;border:1.5px solid #93c5fd;color:#1e3a8a;padding:9px 12px;border-radius:10px;font-size:0.8rem;font-weight:800;margin-bottom:12px;">🔒 ஆசிரியர் சரிபார்ப்பு (View-Only Mode): கீழுள்ள பட்டியலில் மாணவர் சமர்ப்பித்த AI திருத்திய விடைத்தாள்களைத் தேர்ந்தெடுக்கவும் → 1) விடைத்தாளைப் பார்வையிடவும் (மாற்ற இயலாது) → 2) AI படிநிலை மதிப்பெண்ணைச் சரிபார்க்கவும் → 3) ✅ சரிபார்த்து முடிவை வெளியிடு (Publish) கிளிக் செய்தவுடன் பள்ளி, CEO &amp; நிர்வாகி முகப்புகளில் உடனடியாகப் பிரதிபலிக்கும்.</div>
         <h2 class="card-title" data-ta="👩‍🏫 ஆசிரியர் சரிபார்ப்பு & கட்டாய ஒப்புதல் (Mandatory Teacher Verification)" data-en="👩‍🏫 Teacher Verification & Mandatory Approval Workbench">👩‍🏫 ஆசிரியர் சரிபார்ப்பு & கட்டாய ஒப்புதல் (Mandatory Teacher Verification)</h2>
         <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
           <span class="tag tag-amber" id="publishLockBadge">🔒 ஒப்புதல் நிலுவையில் (Pending Approval)</span>
@@ -1569,12 +1569,14 @@ async function submitStudentAttempt() {
   } catch (e) {}
   showToast('📤 விடைத்தாள்கள் R2 & D1-இல் சேமிக்கப்பட்டன! Live Gemini Vision மதிப்பீடு தொடங்குகிறது...');
   if (activeUserRole === 'STUDENT') {
-    examTimerRunning = false; try { localStorage.removeItem(getPauseStorageKey('SVG_10_MATH_PILOT_01')); } catch(e){}
-    runAiEvaluation(true).catch(() => {});
+    examTimerRunning = false;
+    try { localStorage.removeItem(getPauseStorageKey('SVG_10_MATH_PILOT_01')); } catch(e){}
     const m = document.getElementById('examDoneModal');
     const s = document.getElementById('examDoneSummary');
-    if (s) s.textContent = `ஒரு மதிப்பெண் (MCQ): ${mcqScore} / 14 பதிவாகியுள்ளது. உங்கள் விரிவான விடைத்தாள்கள் AI மற்றும் ஆசிரியர் சரிபார்ப்புக்கு அனுப்பப்பட்டுள்ளன.`;
+    if (s) s.textContent = '🤖 உங்கள் விடைத்தாள்கள் AI மூலம் திருத்தப்பட்டு ஆசிரியருக்கு அனுப்பப்படுகின்றன... தயவுசெய்து சிறிது நேரம் காத்திருக்கவும்.';
     if (m) m.style.display = 'flex';
+    try { await runAiEvaluation(true); } catch (e) {}
+    if (s) s.textContent = `✅ தேர்வு வெற்றிகரமாகச் சமர்ப்பிக்கப்பட்டு AI திருத்தத்துடன் உங்கள் ஆசிரியருக்கு அனுப்பப்பட்டுவிட்டது! ஒரு மதிப்பெண் (MCQ): ${mcqScore} / 14. ஆசிரியர் ஒப்புதல் அளித்தவுடன் இறுதி மதிப்பெண் & Review உங்கள் மாணவர் முகப்பில் தோன்றும்.`;
     return;
   }
   switchRole('ai', document.querySelectorAll('.role-tab')[1]);
@@ -2143,16 +2145,37 @@ function applyRolePermissions() {
     t.style.opacity = locked ? '0.4' : '1';
     t.style.pointerEvents = locked ? 'none' : 'auto';
   });
-  if (activeUserRole === 'STUDENT') {
+  const isStu = activeUserRole === 'STUDENT';
+  const hb = document.getElementById('systemHealthBar');
+  const rtb = document.getElementById('roleTabsBar');
+  const srBtn = document.getElementById('btnSwitchRoleTop');
+  if (hb) hb.style.display = isStu ? 'none' : '';
+  if (rtb) rtb.style.display = isStu ? 'none' : '';
+  if (srBtn) srBtn.style.display = isStu ? 'none' : '';
+
+  if (isStu) {
     switchRole('student', tabs[0]);
     const dv = document.getElementById('studentDashView');
     const ea = document.getElementById('studentExamArena');
-    if (dv) dv.style.display = 'block';
-    if (ea) ea.style.display = 'none';
-    examTimerRunning = false;
+    if (dv) dv.style.display = 'none';
+    if (ea) ea.style.display = 'block';
+    // Auto-resume paused exam if saved
+    try {
+      const saved = JSON.parse(localStorage.getItem(getPauseStorageKey('SVG_10_MATH_PILOT_01')) || 'null');
+      if (saved && saved.remSecs) {
+        remSecs = Number(saved.remSecs);
+        if (saved.attemptId) state.attemptId = saved.attemptId;
+        if (saved.mcq) state.mcq = saved.mcq;
+        if (saved.uploads) state.uploads = saved.uploads;
+        renderQuestions();
+      }
+    } catch (e) {}
+    examTimerRunning = true;
+    // Fetch real student profile silently to fill Name/UDISE/Block if missing
     if (typeof loadStudentPortalDashboard === 'function') loadStudentPortalDashboard();
   } else if (activeUserRole === 'TEACHER' || activeUserRole === 'SCHOOL') {
     switchRole('teacher', tabs[2]);
+    if (typeof loadD1Attempts === 'function') loadD1Attempts();
   }
 }
 
