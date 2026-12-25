@@ -490,7 +490,7 @@ async function handleEdescApi(request, env, path) {
     } catch (e) {}
     return jsonResponse({
       ok: true,
-      version: "v5.06",
+      version: "v1.02-live",
       r2_connected: Boolean(env.EDESC_R2),
       d1_connected: Boolean(env.DB),
       gemini_configured: Boolean(env.GEMINI_API_KEY),
@@ -586,8 +586,22 @@ async function handleEdescApi(request, env, path) {
     }
     const examId = String(body.exam_id || "SVG_10_MATH_PILOT_01").trim();
     const attemptId = String(body.attempt_id || ("ATT_" + Date.now().toString(36).toUpperCase() + "_" + Math.random().toString(36).slice(2, 6).toUpperCase())).trim();
-    const emis = String(body.student_emis || "").trim() || ("ANON_" + Date.now());
+    const emis = String(body.student_emis || "").trim();
     const name = String(body.student_name || "").trim();
+    if (!emis) return jsonResponse({ ok: false, error: "மாணவர் EMIS எண் அவசியம். முதலில் உள்நுழையவும்." }, 400);
+
+    // Production Single-Attempt Lock: prevent duplicate submissions for the same exam_id + student_emis
+    const existingSubmitted = await env.DB.prepare(
+      `SELECT attempt_id, status FROM edesc_attempts WHERE exam_id = ? AND student_emis = ? AND status IN ('SUBMITTED', 'AI_EVALUATED', 'TEACHER_VERIFIED', 'PUBLISHED') LIMIT 1`
+    ).bind(examId, emis).first().catch(() => null);
+    if (existingSubmitted && existingSubmitted.attempt_id) {
+      return jsonResponse({
+        ok: false,
+        already_submitted: true,
+        attempt_id: existingSubmitted.attempt_id,
+        error: "இந்தத் தேர்வை நீங்கள் ஏற்கனவே சமர்ப்பித்துவிட்டீர்கள். ஒரு மாணவர் ஒருமுறை மட்டுமே சமர்ப்பிக்க முடியும்."
+      }, 409);
+    }
     const udise = String(body.school_udise || "").trim();
     const block = String(body.block_name || "").trim();
     const mcqScore = Number(body.mcq_score || 0);
@@ -963,10 +977,7 @@ async function handleEdescApi(request, env, path) {
           token
         });
       }
-      const name = String(body.student_name || "").trim();
-      if (!name) return jsonResponse({ ok: false, error: "இந்த EMIS எண் பள்ளியில் பதிவு செய்யப்படவில்லை. பள்ளி உள்நுழைவில் மாணவரைச் சேர்க்கவும் அல்லது பெயரையும் உள்ளிடவும்." }, 404);
-      const token = await createSessionToken({ role: "STUDENT", emis, name, udise: String(body.school_udise || ""), block: String(body.block_name || "") }, secret);
-      return jsonResponse({ ok: true, role: "STUDENT", verified_from_d1: false, display_name: name, emis, school_udise: String(body.school_udise || ""), block_name: String(body.block_name || ""), token });
+      return jsonResponse({ ok: false, error: "இந்த EMIS எண் பள்ளியில் பதிவு செய்யப்படவில்லை. முதலில் உங்கள் பள்ளி உள்நுழைவில் மாணவரைப் பதிவு செய்யவும்." }, 404);
     }
 
     if (role === "SCHOOL") {
@@ -1032,21 +1043,25 @@ async function handleEdescApi(request, env, path) {
         }
       }
 
-      const expectedPin = env.EDESC_TEACHER_PIN || "SVG2026";
       const adminKey = env.ADMIN_KEY || "";
-      if (pin !== expectedPin && (!adminKey || pin !== adminKey)) {
-        return jsonResponse({ ok: false, error: "தவறான ஆசிரியர் மொபைல் / PIN. பள்ளி உள்நுழைவில் உருவாக்கிய மொபைல் & 4-இலக்க PIN உள்ளிடவும்." }, 401);
+      if (adminKey && safeEqual(pin, adminKey)) {
+        const tName = String(body.teacher_name || "District Evaluator").trim();
+        const token = await createSessionToken({ role: "TEACHER", name: tName, udise: String(body.school_udise || "") }, secret);
+        return jsonResponse({ ok: true, role: "TEACHER", verified_from_d1: true, display_name: tName, school_udise: String(body.school_udise || ""), token });
       }
-      const tName = String(body.teacher_name || "Class 10 Maths Teacher").trim();
-      const token = await createSessionToken({ role: "TEACHER", name: tName, udise: String(body.school_udise || "") }, secret);
-      return jsonResponse({ ok: true, role: "TEACHER", verified_from_d1: false, display_name: tName, school_udise: String(body.school_udise || ""), token });
+      return jsonResponse({ ok: false, error: "தவறான ஆசிரியர் EMIS ID / மொபைல் அல்லது கடவுச்சொல். portal.ceosvg.in கடவுச்சொல் (WA4@YOB) அல்லது பள்ளியில் உருவாக்கிய 4-இலக்க PIN உள்ளிடவும்." }, 401);
     }
 
     if (role === "CEO") {
       const pass = String(body.passcode || "").trim();
       const adminKey = env.ADMIN_KEY || "";
-      const ceoPass = env.CEO_PASSWORD || "CEOSVG2026";
-      if (!pass || (pass !== ceoPass && (!adminKey || pass !== adminKey))) {
+      const ceoPass = env.CEO_PASSWORD || "";
+      if (!adminKey && !ceoPass) {
+        return jsonResponse({ ok: false, error: "Cloudflare exam-ceosvg அமைப்பில் ADMIN_KEY Secret சேர்க்கப்படவில்லை." }, 503);
+      }
+      const okAdmin = adminKey && safeEqual(pass, adminKey);
+      const okCeo = ceoPass && safeEqual(pass, ceoPass);
+      if (!pass || (!okAdmin && !okCeo)) {
         return jsonResponse({ ok: false, error: "தவறான CEO / அலுவலர் கடவுச்சொல்." }, 401);
       }
       const token = await createSessionToken({ role: "CEO", name: "CEO / District Officer, Sivagangai" }, secret);

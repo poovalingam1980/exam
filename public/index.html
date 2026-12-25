@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sivagangai E-Descriptive • Class 10 Mathematics Pilot | cg.ceosvg.in</title>
+  <title>Sivagangai E-Descriptive • Class 10 Mathematics | exam.ceosvg.in</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -541,7 +541,7 @@
       <h1>
         <span>📝</span>
         <span data-ta="சிவகங்கை மின்-விரிவுரைத் தேர்வு (E-Descriptive)" data-en="Sivagangai E-Descriptive Assessment">சிவகங்கை மின்-விரிவுரைத் தேர்வு (E-Descriptive)</span>
-        <span class="pill-badge">PHASE 1 PILOT • CLASS 10 MATHS</span>
+        <span class="pill-badge">LIVE • CLASS 10 MATHS</span>
       </h1>
       <div class="sub" data-ta="முதன்மைக் கல்வி அலுவலகம், சிவகங்கை மாவட்டம் • THINK • WRITE • ASSESS • IMPROVE" data-en="Chief Educational Office, Sivagangai District • THINK • WRITE • ASSESS • IMPROVE">
         முதன்மைக் கல்வி அலுவலகம், சிவகங்கை மாவட்டம் • THINK • WRITE • ASSESS • IMPROVE
@@ -587,7 +587,7 @@
   <section id="panel-student" class="panel active">
     <div class="card">
       <div class="card-header">
-        <h2 class="card-title" data-ta="10-ஆம் வகுப்பு கணிதம் — முன்னோட்டத் தேர்வு (84 மதிப்பெண்கள்)" data-en="Class 10 Mathematics — Pilot Exam Blueprint (84 Marks)">10-ஆம் வகுப்பு கணிதம் — முன்னோட்டத் தேர்வு (84 மதிப்பெண்கள்)</h2>
+        <h2 class="card-title" data-ta="10-ஆம் வகுப்பு கணிதம் — மின்-விரிவுரைத் தேர்வு (84 மதிப்பெண்கள்)" data-en="Class 10 Mathematics — E-Descriptive Exam (84 Marks)">10-ஆம் வகுப்பு கணிதம் — மின்-விரிவுரைத் தேர்வு (84 மதிப்பெண்கள்)</h2>
         <div>
           <span class="tag tag-blue">Sec A: 14×1 = 14</span>
           <span class="tag tag-green">Sec B: 10×2 = 20</span>
@@ -598,15 +598,15 @@
       <div class="student-form-row">
         <div class="field">
           <label data-ta="மாணவர் EMIS எண்" data-en="Student EMIS ID">மாணவர் EMIS எண்</label>
-          <input id="stuEmis" class="input-sm" value="20263323010042" />
+          <input id="stuEmis" class="input-sm" value="" placeholder="மாணவர் EMIS எண்" readonly />
         </div>
         <div class="field">
           <label data-ta="மாணவர் பெயர்" data-en="Student Name">மாணவர் பெயர்</label>
-          <input id="stuName" class="input-sm" value="கார்த்திக் முருகன் (Karthik M)" />
+          <input id="stuName" class="input-sm" value="" placeholder="மாணவர் பெயர்" readonly />
         </div>
         <div class="field">
           <label data-ta="பள்ளி UDISE" data-en="School UDISE">பள்ளி UDISE</label>
-          <input id="stuUdise" class="input-sm" value="33230101402" />
+          <input id="stuUdise" class="input-sm" value="" placeholder="பள்ளி UDISE" readonly />
         </div>
         <div class="field">
           <label data-ta="வட்டாரம் (Block)" data-en="Block">வட்டாரம் (Block)</label>
@@ -634,7 +634,7 @@
       <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
         <div id="attemptSummaryText" style="font-size:0.86rem; font-weight:700; color:var(--muted);"></div>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <button class="btn btn-outline" onclick="loadSampleDemoAttempt()" data-ta="✨ மாதிரி விடைகளை நிரப்பு (Demo)" data-en="✨ Fill Demo Responses">✨ மாதிரி விடைகளை நிரப்பு (Demo)</button>
+          
           <button class="btn btn-primary" onclick="submitStudentAttempt()" data-ta="📤 தேர்வைச் சமர்ப்பி & AI திருத்தத்திற்கு அனுப்பு" data-en="📤 Submit Exam & Queue AI Evaluation">📤 தேர்வைச் சமர்ப்பி & AI திருத்தத்திற்கு அனுப்பு</button>
         </div>
       </div>
@@ -647,8 +647,8 @@
       <div class="card-header">
         <h2 class="card-title" data-ta="🤖 Gemini Vision AI — படிநிலை மதிப்பீட்டு மையம் (Step-Mark Engine)" data-en="🤖 Gemini Vision AI — Step-Mark Evaluation Engine">🤖 Gemini Vision AI — படிநிலை மதிப்பீட்டு மையம் (Step-Mark Engine)</h2>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn btn-accent btn-sm" onclick="runAiEvaluation(false)" data-ta="⚡ மாதிரி AI மதிப்பீட்டை இயக்கு (Demo)" data-en="⚡ Run Demo AI Evaluation">⚡ மாதிரி AI மதிப்பீட்டை இயக்கு (Demo)</button>
-          <button class="btn btn-primary btn-sm" onclick="runAiEvaluation(true)" data-ta="🌐 Live Worker Gemini API சோதனை" data-en="🌐 Test Live Worker Gemini API">🌐 Live Worker Gemini API சோதனை</button>
+          
+          <button class="btn btn-primary btn-sm" onclick="runAiEvaluation(true)" data-ta="🤖 Gemini Vision AI மதிப்பீட்டை இயக்கு" data-en="🤖 Run Live Gemini Vision AI Evaluation">🤖 Gemini Vision AI மதிப்பீட்டை இயக்கு</button>
         </div>
       </div>
 
@@ -754,7 +754,7 @@
 
       <div class="kpi-grid">
         <div class="kpi">
-          <div class="k-label" data-ta="முன்னோட்டப் பள்ளிகள்" data-en="Pilot Schools">முன்னோட்டப் பள்ளிகள்</div>
+          <div class="k-label" data-ta="பங்கேற்ற பள்ளிகள்" data-en="Participating Schools">பங்கேற்ற பள்ளிகள்</div>
           <div class="k-val">5</div>
           <div class="k-sub">Phase 1 Class 10 Maths</div>
         </div>
@@ -818,7 +818,7 @@
       <div id="roleFormFields"></div>
       <div id="roleLoginErr" style="color:var(--danger); font-size:0.8rem; font-weight:700; margin-top:8px;"></div>
       <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
-        <button class="btn btn-primary" onclick="submitRoleLogin()">🔓 உள்நுழை (Login)</button>
+        <button class="btn btn-outline btn-sm" onclick="logoutExamPortal()" style="margin-right:auto;">🚪 வெளியேறு</button><button class="btn btn-primary" onclick="submitRoleLogin()">🔓 உள்நுழை (Login)</button>
       </div>
     </div>
   </div>
@@ -1450,7 +1450,7 @@ function loadSampleDemoAttempt() {
 
 async function submitStudentAttempt() {
   if (Object.keys(state.uploads).length === 0) {
-    loadSampleDemoAttempt();
+    showToast('⚠️ முதலில் விடைகளைத் தேர்ந்தெடுக்கவும் அல்லது விடைத்தாள் படத்தைப் பதிவேற்றவும்.'); return;
   }
   const mcqKey = {};
   let mcqScore = 0;
@@ -1490,7 +1490,7 @@ async function submitStudentAttempt() {
 
 // ==================== 2. GEMINI VISION AI EVALUATION ====================
 async function runAiEvaluation(tryLiveApi, targetQIds = null) {
-  if (Object.keys(state.uploads).length === 0) loadSampleDemoAttempt();
+  if (Object.keys(state.uploads).length === 0) { showToast('⚠️ மதிப்பீடு செய்ய பதிவேற்றிய விடைத்தாள் படங்கள் இல்லை.'); return; }
 
   if (tryLiveApi) {
     hideAiBanner();
@@ -1983,9 +1983,11 @@ async function checkSystemHealth() {
 
 
 // ==================== v5.04: 34-QUESTION LOADER, D1 QUESTION BANK & RBAC ====================
-let activeUserRole = localStorage.getItem('edesc_role') || 'CEO';
-let activeUserName = localStorage.getItem('edesc_user_name') || 'Pilot Preview (CEO)';
+let activeUserRole = localStorage.getItem('edesc_token') ? (localStorage.getItem('edesc_role') || '') : '';
+let activeUserName = localStorage.getItem('edesc_token') ? (localStorage.getItem('edesc_user_name') || '') : 'உள்நுழையவும்';
 let activeUserSchoolUdise = localStorage.getItem('edesc_school_udise') || '';
+let activeUserEmis = localStorage.getItem('edesc_emis') || '';
+let activeUserBlock = localStorage.getItem('edesc_block_name') || '';
 let _selectedLoginRole = 'STUDENT';
 
 async function loadFull34QuestionsAndD1() {
@@ -2028,17 +2030,34 @@ function applyRolePermissions() {
   const badge = document.getElementById('activeRoleBadge');
   const qbBtn = document.getElementById('qbOpenBtn');
   const tabs = document.querySelectorAll('.role-tab');
-  const icon = activeUserRole === 'STUDENT' ? '👨‍🎓' : (activeUserRole === 'TEACHER' ? '👩‍🏫' : '🏛️');
-  if (badge) badge.textContent = `${icon} ${activeUserRole}: ${activeUserName}`;
-  if (qbBtn) qbBtn.style.display = (activeUserRole === 'TEACHER' || activeUserRole === 'CEO') ? 'inline-flex' : 'none';
+  const icon = activeUserRole === 'STUDENT' ? '👨‍🎓' : (activeUserRole === 'TEACHER' ? '👩‍🏫' : (activeUserRole === 'SCHOOL' ? '🏫' : (activeUserRole === 'CEO' ? '🏛️' : '🔒')));
+  if (badge) badge.textContent = activeUserRole ? `${icon} ${activeUserRole}: ${activeUserName}` : '🔒 உள்நுழைவு அவசியம்';
+  if (qbBtn) qbBtn.style.display = (activeUserRole === 'TEACHER' || activeUserRole === 'SCHOOL' || activeUserRole === 'CEO') ? 'inline-flex' : 'none';
+
+  if (activeUserSchoolUdise && document.getElementById('stuUdise')) document.getElementById('stuUdise').value = activeUserSchoolUdise;
+  if (activeUserBlock && document.getElementById('stuBlock')) document.getElementById('stuBlock').value = activeUserBlock;
+  if (activeUserRole === 'STUDENT') {
+    if (activeUserEmis && document.getElementById('stuEmis')) document.getElementById('stuEmis').value = activeUserEmis;
+    if (activeUserName && document.getElementById('stuName')) document.getElementById('stuName').value = activeUserName;
+  }
 
   tabs.forEach((t, idx) => {
-    let locked = false;
+    let locked = !activeUserRole;
     if (activeUserRole === 'STUDENT' && idx > 0) locked = true;
-    if (activeUserRole === 'TEACHER' && idx === 3) locked = true;
-    t.style.opacity = locked ? '0.45' : '1';
+    if ((activeUserRole === 'TEACHER' || activeUserRole === 'SCHOOL') && idx === 3) locked = true;
+    t.style.opacity = locked ? '0.4' : '1';
+    t.style.pointerEvents = locked ? 'none' : 'auto';
   });
   if (activeUserRole === 'STUDENT') switchRole('student', tabs[0]);
+  else if (activeUserRole === 'TEACHER' || activeUserRole === 'SCHOOL') switchRole('teacher', tabs[2]);
+}
+
+function logoutExamPortal() {
+  ['edesc_role','edesc_user_name','edesc_token','edesc_school_udise','edesc_emis','edesc_block_name'].forEach(k => localStorage.removeItem(k));
+  activeUserRole = ''; activeUserName = 'உள்நுழையவும்'; activeUserSchoolUdise = ''; activeUserEmis = ''; activeUserBlock = '';
+  applyRolePermissions();
+  openRoleModal();
+  showToast('👋 பாதுகாப்பாக வெளியேறிவிட்டீர்கள்.');
 }
 
 function openRoleModal() {
@@ -2046,6 +2065,10 @@ function openRoleModal() {
   selectLoginRole(_selectedLoginRole);
 }
 function closeRoleModal() {
+  if (!localStorage.getItem('edesc_token')) {
+    showToast('🔒 தொடர முதலில் உள்நுழையவும்.');
+    return;
+  }
   document.getElementById('roleModal').classList.remove('open');
 }
 
@@ -2078,7 +2101,7 @@ function selectLoginRole(role) {
       <div style="font-size:0.75rem; color:var(--muted);">portal.ceosvg.in & cg.ceosvg.in பள்ளி உள்நுழைவு அதே கடவுச்சொல்லில் இயங்கும்.</div>`;
   } else {
     box.innerHTML = `
-      <div class="field" style="margin-bottom:8px;"><label>CEO / DEO / Admin கடவுச்சொல்</label><input id="rlCeoPass" type="password" class="input-sm" placeholder="Admin Key அல்லது CEOSVG2026" /></div>
+      <div class="field" style="margin-bottom:8px;"><label>CEO / DEO / Admin கடவுச்சொல்</label><input id="rlCeoPass" type="password" class="input-sm" placeholder="CEO / Admin கடவுச்சொல் (ADMIN_KEY)" /></div>
       <div style="font-size:0.75rem; color:var(--muted);">அனைத்து 4 தாவல்களும் & மாவட்டப் பகுப்பாய்வும் திறக்கும்.</div>`;
   }
 }
@@ -2113,12 +2136,16 @@ async function submitRoleLogin() {
     localStorage.setItem('edesc_user_name', activeUserName);
     localStorage.setItem('edesc_token', d.token || '');
     activeUserSchoolUdise = d.school_udise || '';
+    activeUserEmis = d.emis || payload.student_emis || '';
+    activeUserBlock = d.block_name || '';
     localStorage.setItem('edesc_school_udise', activeUserSchoolUdise);
+    localStorage.setItem('edesc_emis', activeUserEmis);
+    localStorage.setItem('edesc_block_name', activeUserBlock);
     if (d.school_udise && document.getElementById('stuUdise')) document.getElementById('stuUdise').value = d.school_udise;
     if (d.block_name && document.getElementById('stuBlock')) document.getElementById('stuBlock').value = d.block_name;
     if (d.role === 'STUDENT') {
-      document.getElementById('stuEmis').value = payload.student_emis;
-      document.getElementById('stuName').value = payload.student_name;
+      document.getElementById('stuEmis').value = activeUserEmis;
+      document.getElementById('stuName').value = d.display_name || '';
     }
     closeRoleModal();
     applyRolePermissions();
@@ -2180,10 +2207,14 @@ checkSystemHealth();
         activeUserRole = d.role;
         activeUserName = d.display_name || d.role;
         activeUserSchoolUdise = d.school_udise || '';
+        activeUserEmis = d.emis || '';
+        activeUserBlock = d.block_name || '';
         localStorage.setItem('edesc_role', activeUserRole);
         localStorage.setItem('edesc_user_name', activeUserName);
         localStorage.setItem('edesc_token', d.token || '');
         localStorage.setItem('edesc_school_udise', activeUserSchoolUdise);
+        localStorage.setItem('edesc_emis', activeUserEmis);
+        localStorage.setItem('edesc_block_name', activeUserBlock);
         if (d.school_udise && document.getElementById('stuUdise')) document.getElementById('stuUdise').value = d.school_udise;
         if (d.block_name && document.getElementById('stuBlock')) document.getElementById('stuBlock').value = d.block_name;
         if (d.role === 'STUDENT') {
@@ -2195,9 +2226,9 @@ checkSystemHealth();
         return;
       }
     }
-    // If opened directly on exam.ceosvg.in without an active session, prompt login (no standalone landing page)
-    if (window.location.hostname.toLowerCase() === 'exam.ceosvg.in' && !localStorage.getItem('edesc_token')) {
-      setTimeout(() => { if (typeof openRoleModal === 'function') openRoleModal(); }, 250);
+    // Strict Production Auth Gate: always require valid login if no active session
+    if (!localStorage.getItem('edesc_token')) {
+      setTimeout(() => { if (typeof openRoleModal === 'function') openRoleModal(); }, 180);
     }
   } catch (e) {}
 })();
