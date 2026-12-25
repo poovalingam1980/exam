@@ -1,6 +1,17 @@
 <!DOCTYPE html>
 <html lang="ta">
 <head>
+<script>
+(function(){
+  try {
+    var hasSso = new URLSearchParams(window.location.search).get('exam_sso');
+    var hasTok = localStorage.getItem('edesc_token');
+    if (!hasSso && !hasTok) {
+      window.location.replace('https://cg.ceosvg.in/');
+    }
+  } catch (e) {}
+})();
+</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sivagangai E-Descriptive • Class 10 Mathematics | exam.ceosvg.in</title>
@@ -1468,7 +1479,7 @@ async function submitStudentAttempt() {
   }
 
   try {
-    await fetch('/api/edesc/submit', {
+    const subResp = await fetch('/api/edesc/submit', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -1483,9 +1494,28 @@ async function submitStudentAttempt() {
         mcq_score: mcqScore
       })
     });
+    const subJson = await subResp.json().catch(() => ({}));
+    if (!subResp.ok && subJson && subJson.error) {
+      showToast('⚠️ ' + subJson.error);
+      if (subResp.status === 409 && activeUserRole === 'STUDENT') {
+        const m = document.getElementById('examDoneModal');
+        const s = document.getElementById('examDoneSummary');
+        if (s) s.textContent = subJson.error;
+        if (m) m.style.display = 'flex';
+      }
+      return;
+    }
   } catch (e) {}
-  switchRole('ai', document.querySelectorAll('.role-tab')[1]);
   showToast('📤 விடைத்தாள்கள் R2 & D1-இல் சேமிக்கப்பட்டன! Live Gemini Vision மதிப்பீடு தொடங்குகிறது...');
+  if (activeUserRole === 'STUDENT') {
+    runAiEvaluation(true).catch(() => {});
+    const m = document.getElementById('examDoneModal');
+    const s = document.getElementById('examDoneSummary');
+    if (s) s.textContent = `ஒரு மதிப்பெண் (MCQ): ${mcqScore} / 14 பதிவாகியுள்ளது. உங்கள் விரிவான விடைத்தாள்கள் AI மற்றும் ஆசிரியர் சரிபார்ப்புக்கு அனுப்பப்பட்டுள்ளன.`;
+    if (m) m.style.display = 'flex';
+    return;
+  }
+  switchRole('ai', document.querySelectorAll('.role-tab')[1]);
   await runAiEvaluation(true);
 }
 
@@ -2053,12 +2083,13 @@ function applyRolePermissions() {
   else if (activeUserRole === 'TEACHER' || activeUserRole === 'SCHOOL') switchRole('teacher', tabs[2]);
 }
 
-function logoutExamPortal() {
+function clearExamSessionAndReturn(targetUrl) {
   ['edesc_role','edesc_user_name','edesc_token','edesc_school_udise','edesc_emis','edesc_block_name'].forEach(k => localStorage.removeItem(k));
-  activeUserRole = ''; activeUserName = 'உள்நுழையவும்'; activeUserSchoolUdise = ''; activeUserEmis = ''; activeUserBlock = '';
-  applyRolePermissions();
-  openRoleModal();
-  showToast('👋 பாதுகாப்பாக வெளியேறிவிட்டீர்கள்.');
+  window.location.replace(targetUrl || 'https://cg.ceosvg.in/');
+}
+
+function logoutExamPortal() {
+  clearExamSessionAndReturn('https://cg.ceosvg.in/');
 }
 
 function openRoleModal() {
@@ -2067,7 +2098,7 @@ function openRoleModal() {
 }
 function closeRoleModal() {
   if (!localStorage.getItem('edesc_token')) {
-    showToast('🔒 தொடர முதலில் உள்நுழையவும்.');
+    window.location.replace('https://cg.ceosvg.in/');
     return;
   }
   document.getElementById('roleModal').classList.remove('open');
@@ -2227,12 +2258,25 @@ checkSystemHealth();
         return;
       }
     }
-    // Strict Production Auth Gate: always require valid login if no active session
+    // Direct-access & expired-SSO redirect straight back to cg.ceosvg.in
     if (!localStorage.getItem('edesc_token')) {
-      setTimeout(() => { if (typeof openRoleModal === 'function') openRoleModal(); }, 180);
+      window.location.replace('https://cg.ceosvg.in/');
     }
   } catch (e) {}
 })();
 </script>
+
+<!-- POST-EXAM COMPLETION MODAL (v1.04-live) -->
+<div id="examDoneModal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,0.72);z-index:9999;align-items:center;justify-content:center;padding:16px;">
+  <div style="background:#fff;border-radius:18px;max-width:460px;width:100%;padding:24px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,0.3);">
+    <div style="font-size:2.4rem;margin-bottom:6px;">✅</div>
+    <h3 style="margin:0 0 8px;color:#0f766e;font-size:1.15rem;">தேர்வு வெற்றிகரமாகச் சமர்ப்பிக்கப்பட்டது!</h3>
+    <p id="examDoneSummary" style="margin:0 0 16px;font-size:0.86rem;color:#334155;line-height:1.5;">உங்கள் விடைத்தாள்கள் பாதுகாப்பாகப் பதிவேற்றப்பட்டன. ஆசிரியர் சரிபார்த்தவுடன் இறுதி மதிப்பெண் உங்கள் மாணவர் முகப்பில் தோன்றும்.</p>
+    <div style="display:flex;flex-direction:column;gap:9px;">
+      <button type="button" class="btn btn-primary" style="width:100%;padding:11px;" onclick="clearExamSessionAndReturn('https://cg.ceosvg.in/student-dashboard.html')">👨‍🎓 எனது மாணவர் முகப்பு (Student Dashboard)</button>
+      <button type="button" class="btn btn-outline" style="width:100%;padding:10px;border-color:#dc2626;color:#dc2626;" onclick="logoutExamPortal()">🚪 வெளியேறு &amp; cg.ceosvg.in திரும்பு (Close &amp; Return)</button>
+    </div>
+  </div>
+</div>
 </body>
 </html>
