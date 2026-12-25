@@ -72,11 +72,21 @@ async function hashPin(pin, saltHex) {
   return bytesToHex(new Uint8Array(bits));
 }
 
-async function signHmac(message, secret) {
+function bytesToBase64Url(bytes) {
+  let bin = "";
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+}
+
+async function signHmacBytes(message, secret) {
   const enc = new TextEncoder();
   const key = await crypto.subtle.importKey("raw", enc.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
   const sig = await crypto.subtle.sign("HMAC", key, enc.encode(message));
-  return bytesToHex(new Uint8Array(sig));
+  return new Uint8Array(sig);
+}
+
+async function signHmac(message, secret) {
+  return bytesToBase64Url(await signHmacBytes(message, secret));
 }
 
 async function createSessionToken(payload, secret, ttlSeconds = 60 * 60 * 24 * 30) {
@@ -90,8 +100,10 @@ async function verifySessionToken(token, secret) {
   if (!token || typeof token !== "string" || !token.includes(".")) return null;
   const [encoded, sig] = token.split(".");
   if (!encoded || !sig) return null;
-  const expected = await signHmac(encoded, secret);
-  if (!safeEqual(sig, expected)) return null;
+  const rawBytes = await signHmacBytes(encoded, secret);
+  const expectedB64 = bytesToBase64Url(rawBytes);
+  const expectedHex = bytesToHex(rawBytes);
+  if (!safeEqual(sig, expectedB64) && !safeEqual(sig, expectedHex)) return null;
   try {
     const data = JSON.parse(base64UrlDecode(encoded));
     if (!data || !data.exp || data.exp < Math.floor(Date.now() / 1000)) return null;
@@ -337,7 +349,8 @@ async function handleExamSsoExchange(request, env) {
   try { body = await request.json(); } catch {}
   const raw = String(body.exam_sso || "").trim();
   const data = await verifySessionToken(raw, secret);
-  if (!data || data.type !== "exam_sso" || (data.exp && Date.now() > Number(data.exp))) {
+  const nowSec = Math.floor(Date.now() / 1000);
+  if (!data || data.type !== "exam_sso" || (data.exp && nowSec > Number(data.exp))) {
     return jsonResponse({ ok: false, error: "SSO இணைப்பு காலாவதியாகிவிட்டது. cg.ceosvg.in வழியே மீண்டும் உள்நுழையவும்." }, 401);
   }
   const freshToken = await createSessionToken({
@@ -490,7 +503,7 @@ async function handleEdescApi(request, env, path) {
     } catch (e) {}
     return jsonResponse({
       ok: true,
-      version: "v1.02-live",
+      version: "v1.03-live",
       r2_connected: Boolean(env.EDESC_R2),
       d1_connected: Boolean(env.DB),
       gemini_configured: Boolean(env.GEMINI_API_KEY),
