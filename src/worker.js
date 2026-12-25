@@ -364,6 +364,8 @@ async function handleExamSsoExchange(request, env) {
   });
 }
 
+let _edescSchemaReady = false;
+
 async function ensureEdescSchema(db) {
   if (_edescSchemaReady || !db) return;
   const stmts = [
