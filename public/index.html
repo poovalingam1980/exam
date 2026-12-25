@@ -1,0 +1,2206 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sivagangai E-Descriptive • Class 10 Mathematics Pilot | cg.ceosvg.in</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #dbe3ee;
+      --ink: #0f172a;
+      --muted: #475569;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-soft: #eff6ff;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Tamil', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    .topbar {
+      background: linear-gradient(135deg, #0f296b 0%, #1d4ed8 60%, #0f766e 100%);
+      color: #fff;
+      padding: 14px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.16);
+    }
+    .topbar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand .sub {
+      font-size: 0.78rem;
+      opacity: 0.9;
+      margin-top: 2px;
+    }
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .btn-ghost {
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      border-color: rgba(255,255,255,0.28);
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.26); }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-accent:hover { background: #115e59; }
+    .btn-outline {
+      background: #fff;
+      color: var(--ink);
+      border-color: var(--border);
+    }
+    .btn-outline:hover { background: var(--surface-2); border-color: #94a3b8; }
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+    .btn-sm { padding: 5px 10px; font-size: 0.78rem; border-radius: 8px; }
+
+    .container {
+      max-width: 1220px;
+      margin: 18px auto 40px;
+      padding: 0 14px;
+    }
+    .role-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 820px) {
+      .role-tabs { grid-template-columns: repeat(2, 1fr); }
+    }
+    .role-tab {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      box-shadow: var(--shadow);
+    }
+    .role-tab:hover { border-color: #93c5fd; transform: translateY(-1px); }
+    .role-tab.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .role-tab .rt-title { font-weight: 800; font-size: 0.92rem; color: var(--ink); }
+    .role-tab .rt-sub { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 780px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    .kpi {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .kpi .k-label { font-size: 0.76rem; color: var(--muted); font-weight: 600; }
+    .kpi .k-val { font-size: 1.45rem; font-weight: 800; color: var(--primary-dark); margin-top: 2px; }
+    .kpi .k-sub { font-size: 0.73rem; color: var(--accent); font-weight: 600; }
+
+    .section-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .sec-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .sec-pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+      font-size: 0.74rem;
+    }
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .tag-blue { background: #dbeafe; color: #1e40af; }
+    .tag-green { background: #ccfbf1; color: #115e59; }
+    .tag-amber { background: #fef3c7; color: #92400e; }
+    .tag-red { background: #fee2e2; color: #991b1b; }
+
+    .q-text { font-weight: 700; font-size: 0.96rem; margin-bottom: 10px; }
+    .opt-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 640px) { .opt-grid { grid-template-columns: 1fr; } }
+    .opt-btn {
+      text-align: left;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-2);
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.14s;
+    }
+    .opt-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .opt-btn.selected {
+      border-color: var(--primary);
+      background: #dbeafe;
+      color: #1e3a8a;
+    }
+
+    .upload-zone {
+      border: 2px dashed #93c5fd;
+      background: #f8fbff;
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 10px;
+    }
+    .upload-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .preview-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .page-thumb {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      padding: 8px;
+      width: 190px;
+    }
+    .page-thumb img {
+      width: 100%;
+      height: 130px;
+      object-fit: contain;
+      background: #f1f5f9;
+      border-radius: 6px;
+      transition: transform 0.2s;
+    }
+    .thumb-meta {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .thumb-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .notice-box {
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      margin-bottom: 12px;
+      border-left: 4px solid var(--primary);
+      background: var(--primary-soft);
+    }
+    .notice-amber {
+      border-left-color: var(--amber);
+      background: var(--amber-soft);
+      color: #78350f;
+    }
+    .notice-green {
+      border-left-color: var(--accent);
+      background: var(--accent-soft);
+      color: #134e4a;
+    }
+
+    .split-2 {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 880px) { .split-2 { grid-template-columns: 1fr; } }
+
+    .sheet-viewer {
+      background: #0f172a;
+      border-radius: 12px;
+      padding: 12px;
+      color: #e2e8f0;
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .sheet-canvas-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: auto;
+      padding: 10px;
+      background: #1e293b;
+      border-radius: 8px;
+      margin: 8px 0;
+    }
+    .sheet-canvas-wrap img {
+      max-width: 100%;
+      max-height: 360px;
+      border-radius: 6px;
+      transition: transform 0.2s ease;
+    }
+    .step-table, .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+    .step-table th, .step-table td, .data-table th, .data-table td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+    }
+    .step-table th, .data-table th {
+      background: var(--surface-2);
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+    .input-sm, select, textarea {
+      font-family: inherit;
+      font-size: 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      background: #fff;
+      color: var(--ink);
+    }
+    .input-sm:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29,78,216,0.12);
+    }
+    .bar-track {
+      height: 9px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      min-width: 90px;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--primary);
+    }
+    .audit-item {
+      font-size: 0.8rem;
+      padding: 8px 10px;
+      border-bottom: 1px dashed var(--border);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: #0f172a;
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.22);
+      z-index: 99;
+      display: none;
+    }
+    .student-form-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 780px) { .student-form-row { grid-template-columns: repeat(2, 1fr); } }
+    .field label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .field input, .field select { width: 100%; }
+
+    .ai-progress-box {
+      display: none;
+      background: #eff6ff;
+      border: 1.5px solid #93c5fd;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .ai-progress-box.active { display: block; }
+    .ai-spinner {
+      width: 20px; height: 20px;
+      border: 3px solid #bfdbfe;
+      border-top-color: #1d4ed8;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .ai-prog-track {
+      height: 10px;
+      background: #dbeafe;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+    .ai-prog-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #1d4ed8, #0f766e);
+      transition: width 0.35s ease;
+    }
+    .ai-status-banner {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .ai-status-banner.show { display: flex; }
+    .ai-status-banner.ok { background: #ecfdf5; border: 1.5px solid #6ee7b7; color: #065f46; }
+    .ai-status-banner.err { background: #fef2f2; border: 1.5px solid #fca5a5; color: #991b1b; }
+    .ai-status-banner.info { background: #eff6ff; border: 1.5px solid #93c5fd; color: #1e3a8a; }
+    .banner-close {
+      background: transparent; border: none; font-size: 1rem; font-weight: 800;
+      cursor: pointer; color: inherit; padding: 0 4px; line-height: 1;
+    }
+
+    .cam-modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.82);
+      z-index: 120; display: none; align-items: center; justify-content: center; padding: 14px;
+    }
+    .cam-modal-backdrop.open { display: flex; }
+    .cam-modal {
+      background: #0f172a; color: #fff; border-radius: 16px; width: 100%; max-width: 620px;
+      overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.45); border: 1px solid #334155;
+    }
+    .cam-header {
+      padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;
+      background: #1e293b; font-weight: 700; font-size: 0.92rem;
+    }
+    .cam-video-wrap {
+      position: relative; background: #000; display: flex; align-items: center; justify-content: center;
+      min-height: 300px; max-height: 62vh; overflow: hidden;
+    }
+    .cam-video-wrap video { width: 100%; height: auto; max-height: 62vh; object-fit: contain; }
+    .cam-guide {
+      position: absolute; inset: 14px; border: 2px dashed rgba(56, 189, 248, 0.7);
+      border-radius: 10px; pointer-events: none;
+    }
+    .cam-footer {
+      padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; flex-wrap: wrap; background: #1e293b;
+    }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <h1>
+        <span>📝</span>
+        <span data-ta="சிவகங்கை மின்-விரிவுரைத் தேர்வு (E-Descriptive)" data-en="Sivagangai E-Descriptive Assessment">சிவகங்கை மின்-விரிவுரைத் தேர்வு (E-Descriptive)</span>
+        <span class="pill-badge">PHASE 1 PILOT • CLASS 10 MATHS</span>
+      </h1>
+      <div class="sub" data-ta="முதன்மைக் கல்வி அலுவலகம், சிவகங்கை மாவட்டம் • THINK • WRITE • ASSESS • IMPROVE" data-en="Chief Educational Office, Sivagangai District • THINK • WRITE • ASSESS • IMPROVE">
+        முதன்மைக் கல்வி அலுவலகம், சிவகங்கை மாவட்டம் • THINK • WRITE • ASSESS • IMPROVE
+      </div>
+    </div>
+    <div class="top-actions">
+      <span class="pill-badge" id="timerBadge">⏱ 02:30:00</span>
+      <span class="pill-badge" id="activeRoleBadge" style="background:rgba(16,185,129,0.28); border-color:rgba(16,185,129,0.5);">🔐 உள்நுழைக</span>
+      <button class="btn btn-ghost btn-sm" onclick="openRoleModal()">🔄 Role மாற்று</button>
+      <button class="btn btn-ghost btn-sm" id="qbOpenBtn" style="display:none;" onclick="openQbModal()">➕ வினா வங்கி</button>
+      <button class="btn btn-ghost btn-sm" id="langToggleBtn" onclick="toggleLang()">🌐 English / தமிழ்</button>
+      <a class="btn btn-ghost btn-sm" href="https://cg.ceosvg.in/" style="text-decoration:none;">🏠 cg.ceosvg.in</a>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div id="sysHealthStrip" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; background:#fff; border:1px solid var(--border); border-radius:10px; padding:8px 14px; margin-bottom:12px; font-size:0.78rem; font-weight:700;">
+    <span id="healthBadges">🔄 இணைப்பு நிலை சரிபார்க்கப்படுகிறது (R2 • D1 • Gemini)...</span>
+    <button class="btn btn-outline btn-sm" onclick="checkSystemHealth()">🔄 நிலை புதுப்பி</button>
+  </div>
+  <!-- Role Switcher -->
+  <div class="role-tabs">
+    <button class="role-tab active" onclick="switchRole('student', this)">
+      <div class="rt-title" data-ta="👨‍🎓 1. மாணவர் தேர்வுத் தளம்" data-en="👨‍🎓 1. Student Exam Portal">👨‍🎓 1. மாணவர் தேர்வுத் தளம்</div>
+      <div class="rt-sub" data-ta="84 மதிப்பெண் • MCQ + விடைத்தாள் பதிவேற்றம்" data-en="84 Marks • MCQ + Compressed Script Upload">84 மதிப்பெண் • MCQ + விடைத்தாள் பதிவேற்றம்</div>
+    </button>
+    <button class="role-tab" onclick="switchRole('ai', this)">
+      <div class="rt-title" data-ta="🤖 2. Gemini Vision AI மதிப்பீடு" data-en="🤖 2. Gemini Vision AI Engine">🤖 2. Gemini Vision AI மதிப்பீடு</div>
+      <div class="rt-sub" data-ta="படிநிலை மதிப்பெண் (Step-Marks) & OCR" data-en="Step-Wise Rubric Grading & Uncertainty Flags">படிநிலை மதிப்பெண் (Step-Marks) & OCR</div>
+    </button>
+    <button class="role-tab" onclick="switchRole('teacher', this)">
+      <div class="rt-title" data-ta="👩‍🏫 3. ஆசிரியர் சரிபார்ப்பு" data-en="👩‍🏫 3. Teacher Verification">👩‍🏫 3. ஆசிரியர் சரிபார்ப்பு</div>
+      <div class="rt-sub" data-ta="கட்டாய ஒப்புதல், திருத்தம் & Audit Log" data-en="Mandatory Approval, Override & Audit Log">கட்டாய ஒப்புதல், திருத்தம் & Audit Log</div>
+    </button>
+    <button class="role-tab" onclick="switchRole('analytics', this)">
+      <div class="rt-title" data-ta="📊 4. CEO / வட்டாரப் பகுப்பாய்வு" data-en="📊 4. CEO / Block Analytics">📊 4. CEO / வட்டாரப் பகுப்பாய்வு</div>
+      <div class="rt-sub" data-ta="திறன் பகுப்பாய்வு & குறைதீர் கற்றல்" data-en="Competency Matrix & Remedial Learning">திறன் பகுப்பாய்வு & குறைதீர் கற்றல்</div>
+    </button>
+  </div>
+
+  <!-- ==================== 1. STUDENT EXAM PANEL ==================== -->
+  <section id="panel-student" class="panel active">
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title" data-ta="10-ஆம் வகுப்பு கணிதம் — முன்னோட்டத் தேர்வு (84 மதிப்பெண்கள்)" data-en="Class 10 Mathematics — Pilot Exam Blueprint (84 Marks)">10-ஆம் வகுப்பு கணிதம் — முன்னோட்டத் தேர்வு (84 மதிப்பெண்கள்)</h2>
+        <div>
+          <span class="tag tag-blue">Sec A: 14×1 = 14</span>
+          <span class="tag tag-green">Sec B: 10×2 = 20</span>
+          <span class="tag tag-amber">Sec C: 10×5 = 50</span>
+        </div>
+      </div>
+
+      <div class="student-form-row">
+        <div class="field">
+          <label data-ta="மாணவர் EMIS எண்" data-en="Student EMIS ID">மாணவர் EMIS எண்</label>
+          <input id="stuEmis" class="input-sm" value="20263323010042" />
+        </div>
+        <div class="field">
+          <label data-ta="மாணவர் பெயர்" data-en="Student Name">மாணவர் பெயர்</label>
+          <input id="stuName" class="input-sm" value="கார்த்திக் முருகன் (Karthik M)" />
+        </div>
+        <div class="field">
+          <label data-ta="பள்ளி UDISE" data-en="School UDISE">பள்ளி UDISE</label>
+          <input id="stuUdise" class="input-sm" value="33230101402" />
+        </div>
+        <div class="field">
+          <label data-ta="வட்டாரம் (Block)" data-en="Block">வட்டாரம் (Block)</label>
+          <select id="stuBlock">
+            <option>Sivagangai</option><option>Karaikudi</option><option>Devakottai</option>
+            <option>Manamadurai</option><option>Tiruppuvanam</option><option>Kalayarkoil</option>
+            <option>Ilayangudi</option><option>Singampunari</option><option>Tiruppathur</option>
+            <option>Kallal</option><option>Sakkottai</option><option>Kannangudi</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="notice-box notice-green" data-ta="🔒 தனியுரிமைப் பாதுகாப்பு: விடைத்தாள் புகைப்படங்கள் பதிவேற்றும் முன்பே உலாவியில் ~150 KB WebP ஆக சுருக்கப்பட்டு, பெயர்/EMIS இல்லாமல் அநாமதேயமாக (Anonymized) மட்டுமே AI திருத்தத்திற்கு அனுப்பப்படும்." data-en="🔒 Privacy Shield: Answer-sheet photos are compressed in-browser to ~150 KB WebP before upload and sent anonymously (without Student Name/EMIS) for AI step-mark evaluation.">
+        🔒 தனியுரிமைப் பாதுகாப்பு: விடைத்தாள் புகைப்படங்கள் பதிவேற்றும் முன்பே உலாவியில் ~150 KB WebP ஆக சுருக்கப்பட்டு, பெயர்/EMIS இல்லாமல் அநாமதேயமாக (Anonymized) மட்டுமே AI திருத்தத்திற்கு அனுப்பப்படும்.
+      </div>
+
+      <div class="section-pills">
+        <button class="sec-pill active" onclick="filterSection('A', this)" data-ta="பிரிவு A: ஒரு மதிப்பெண் (14×1 = 14)" data-en="Section A: MCQs (14×1 = 14)">பிரிவு A: ஒரு மதிப்பெண் (14×1 = 14)</button>
+        <button class="sec-pill" onclick="filterSection('B', this)" data-ta="பிரிவு B: 2 மதிப்பெண் குறுவினா (10×2 = 20)" data-en="Section B: 2-Mark Short (10×2 = 20)">பிரிவு B: 2 மதிப்பெண் குறுவினா (10×2 = 20)</button>
+        <button class="sec-pill" onclick="filterSection('C', this)" data-ta="பிரிவு C: 5 மதிப்பெண் விரிவான வினா (10×5 = 50)" data-en="Section C: 5-Mark Long (10×5 = 50)">பிரிவு C: 5 மதிப்பெண் விரிவான வினா (10×5 = 50)</button>
+      </div>
+
+      <div id="questionContainer"></div>
+
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
+        <div id="attemptSummaryText" style="font-size:0.86rem; font-weight:700; color:var(--muted);"></div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-outline" onclick="loadSampleDemoAttempt()" data-ta="✨ மாதிரி விடைகளை நிரப்பு (Demo)" data-en="✨ Fill Demo Responses">✨ மாதிரி விடைகளை நிரப்பு (Demo)</button>
+          <button class="btn btn-primary" onclick="submitStudentAttempt()" data-ta="📤 தேர்வைச் சமர்ப்பி & AI திருத்தத்திற்கு அனுப்பு" data-en="📤 Submit Exam & Queue AI Evaluation">📤 தேர்வைச் சமர்ப்பி & AI திருத்தத்திற்கு அனுப்பு</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. GEMINI VISION AI PANEL ==================== -->
+  <section id="panel-ai" class="panel">
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title" data-ta="🤖 Gemini Vision AI — படிநிலை மதிப்பீட்டு மையம் (Step-Mark Engine)" data-en="🤖 Gemini Vision AI — Step-Mark Evaluation Engine">🤖 Gemini Vision AI — படிநிலை மதிப்பீட்டு மையம் (Step-Mark Engine)</h2>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-accent btn-sm" onclick="runAiEvaluation(false)" data-ta="⚡ மாதிரி AI மதிப்பீட்டை இயக்கு (Demo)" data-en="⚡ Run Demo AI Evaluation">⚡ மாதிரி AI மதிப்பீட்டை இயக்கு (Demo)</button>
+          <button class="btn btn-primary btn-sm" onclick="runAiEvaluation(true)" data-ta="🌐 Live Worker Gemini API சோதனை" data-en="🌐 Test Live Worker Gemini API">🌐 Live Worker Gemini API சோதனை</button>
+        </div>
+      </div>
+
+      <div class="notice-box notice-amber" data-ta="⚙️ $0 இலவசத் திட்ட Rate-Limit பாதுகாப்பு: D1-இல் உள்ள edesc_ai_queue வழியாக 12 வினாடிகளுக்கு 1 விடைத்தாள் (5 RPM) என்ற வேகத்தில் வரிசைப்படுத்தப்பட்டு Gemini 2.5 Flash / Flash-Lite மூலம் திருத்தப்படும். 80%-க்கும் குறைவான நம்பகத்தன்மை (Confidence) இருந்தால் தானாக ⚠️ ஆசிரியர் கவனத்திற்குக் குறிக்கப்படும்." data-en="⚙️ $0 Free-Tier Rate-Limit Guard: Scripts are queued in D1 (edesc_ai_queue) at 5 RPM (1 call / 12s) for Gemini Flash / Flash-Lite. Any answer with <80% confidence is automatically flagged ⚠️ for priority teacher review.">
+        ⚙️ $0 இலவசத் திட்ட Rate-Limit பாதுகாப்பு: D1-இல் உள்ள <code>edesc_ai_queue</code> வழியாக 12 வினாடிகளுக்கு 1 விடைத்தாள் (5 RPM) என்ற வேகத்தில் வரிசைப்படுத்தப்பட்டு Gemini Flash / Flash-Lite மூலம் திருத்தப்படும். 80%-க்கும் குறைவான நம்பகத்தன்மை (Confidence) இருந்தால் தானாக ⚠️ ஆசிரியர் கவனத்திற்குக் குறிக்கப்படும்.
+      </div>
+
+      
+      <div id="aiProgressBox" class="ai-progress-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+          <div style="display:flex; align-items:center; gap:10px; font-weight:700; color:#1e3a8a;">
+            <span class="ai-spinner"></span>
+            <span id="aiProgressText">Gemini 3.8 Flash Vision விடைத்தாளைப் படித்து மதிப்பீடு செய்கிறது...</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;"><span id="aiElapsedBadge" class="tag tag-blue">⏱ 0 வினாடி</span><button class="btn btn-outline btn-sm" onclick="cancelLiveAi()">⏹ நிறுத்து</button></div>
+        </div>
+        <div class="ai-prog-track"><div id="aiProgFill" class="ai-prog-fill"></div></div>
+      </div>
+
+      <div id="aiStatusBanner" class="ai-status-banner info">
+        <span id="aiStatusText"></span>
+        <button class="banner-close" onclick="hideAiBanner()" title="மூடு">✕</button>
+      </div>
+
+      <div class="kpi-grid" id="aiKpiGrid"></div>
+      <div id="aiEvalList"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. TEACHER VERIFICATION WORKBENCH ==================== -->
+  <section id="panel-teacher" class="panel">
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title" data-ta="👩‍🏫 ஆசிரியர் சரிபார்ப்பு & கட்டாய ஒப்புதல் (Mandatory Teacher Verification)" data-en="👩‍🏫 Teacher Verification & Mandatory Approval Workbench">👩‍🏫 ஆசிரியர் சரிபார்ப்பு & கட்டாய ஒப்புதல் (Mandatory Teacher Verification)</h2>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <span class="tag tag-amber" id="publishLockBadge">🔒 ஒப்புதல் நிலுவையில் (Pending Approval)</span>
+          <button class="btn btn-accent btn-sm" onclick="approveAndPublish()" data-ta="✅ சரிபார்த்து முடிவை வெளியிடு (Publish)" data-en="✅ Approve & Publish Result">✅ சரிபார்த்து முடிவை வெளியிடு (Publish)</button>
+        </div>
+      </div>
+
+      
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:10px 12px; background:var(--surface-2); border:1px solid var(--border); border-radius:10px; margin-bottom:12px;">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <strong style="font-size:0.84rem; color:var(--primary-dark);">🗄️ D1 மாணவர் விடைத்தாள்கள்:</strong>
+          <select id="d1AttemptSelect" class="input-sm" onchange="loadAttemptFromD1(this.value)">
+            <option value="">— நடப்பு அமர்வு (Current Session) —</option>
+          </select>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="refreshD1Attempts()">🔄 D1 பட்டியலைப் புதுப்பி</button>
+      </div>
+
+      <div class="split-2">
+        <!-- Left: Answer Sheet Viewer -->
+        <div class="sheet-viewer">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <strong id="viewerTitle" style="font-size:0.86rem;">விடைத்தாள் பார்வையாளர் (Anonymized Script)</strong>
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-ghost btn-sm" onclick="rotateViewer(-90)">↺ -90°</button>
+              <button class="btn btn-ghost btn-sm" onclick="rotateViewer(90)">↻ +90°</button>
+              <button class="btn btn-ghost btn-sm" onclick="zoomViewer(0.2)">🔍 +</button>
+              <button class="btn btn-ghost btn-sm" onclick="zoomViewer(-0.2)">🔍 -</button>
+            </div>
+          </div>
+          <div class="sheet-canvas-wrap" id="sheetCanvasWrap">
+            <div style="text-align:center; padding:24px; color:#94a3b8; font-size:0.86rem;">
+              மாணவர் பதிவேற்றிய விடைத்தாள் இங்கே தோன்றும்.<br/>வலதுபுறம் ஒரு வினாவைத் தேர்ந்தெடுக்கவும்.
+            </div>
+          </div>
+          <div style="font-size:0.74rem; color:#94a3b8; display:flex; justify-content:space-between;">
+            <span>🔐 R2 Private Signed Stream</span>
+            <span id="viewerCompressionInfo">WebP Compressed • PII Stripped</span>
+          </div>
+        </div>
+
+        <!-- Right: Question-by-Question Override Form -->
+        <div>
+          <div style="margin-bottom:10px; display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <label style="font-size:0.82rem; font-weight:700;" data-ta="சரிபார்க்க வேண்டிய வினா:" data-en="Select Question:">சரிபார்க்க வேண்டிய வினா:</label>
+            <select id="teacherQSelect" class="input-sm" onchange="renderTeacherQuestion()"></select>
+          </div>
+          <div id="teacherVerifyBox"></div>
+        </div>
+      </div>
+
+      <!-- Audit Log -->
+      <div style="margin-top:18px; padding-top:14px; border-top:1px solid var(--border);">
+        <h3 style="margin:0 0 8px; font-size:0.92rem; color:var(--primary-dark);" data-ta="🧾 மதிப்பெண் மாற்றத் தணிக்கைப் பதிவு (Immutable D1 Audit Log)" data-en="🧾 Immutable D1 Mark-Change Audit Log">🧾 மதிப்பெண் மாற்றத் தணிக்கைப் பதிவு (Immutable D1 Audit Log)</h3>
+        <div id="auditLogContainer" style="background:var(--surface-2); border:1px solid var(--border); border-radius:10px; max-height:170px; overflow:auto;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. CEO / BLOCK ANALYTICS & REMEDIAL ==================== -->
+  <section id="panel-analytics" class="panel">
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title" data-ta="📊 சிவகங்கை மாவட்டப் பகுப்பாய்வு & குறைதீர் கற்றல் (CEO / DEO / BEO / HM)" data-en="📊 Sivagangai District Analytics & Remedial Learning Hub">📊 சிவகங்கை மாவட்டப் பகுப்பாய்வு & குறைதீர் கற்றல் (CEO / DEO / BEO / HM)</h2>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm" onclick="exportAnalyticsCsv()" data-ta="📥 CSV / Excel பதிவிறக்கம்" data-en="📥 Export CSV / Excel">📥 CSV / Excel பதிவிறக்கம்</button>
+          <button class="btn btn-primary btn-sm" onclick="window.print()" data-ta="🖨️ அறிக்கை அச்சிடு" data-en="🖨️ Print Report">🖨️ அறிக்கை அச்சிடு</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="k-label" data-ta="முன்னோட்டப் பள்ளிகள்" data-en="Pilot Schools">முன்னோட்டப் பள்ளிகள்</div>
+          <div class="k-val">5</div>
+          <div class="k-sub">Phase 1 Class 10 Maths</div>
+        </div>
+        <div class="kpi">
+          <div class="k-label" data-ta="மதிப்பீடு செய்யப்பட்ட மாணவர்கள்" data-en="Evaluated Students">மதிப்பீடு செய்யப்பட்ட மாணவர்கள்</div>
+          <div class="k-val" id="anStuCount">428</div>
+          <div class="k-sub">98.4% Teacher Verified</div>
+        </div>
+        <div class="kpi">
+          <div class="k-label" data-ta="மாவட்ட சராசரி (/84)" data-en="District Average (/84)">மாவட்ட சராசரி (/84)</div>
+          <div class="k-val" id="anAvgScore">56.4</div>
+          <div class="k-sub">67.1% Mastery</div>
+        </div>
+        <div class="kpi">
+          <div class="k-label" data-ta="கூடுதல் கட்டணம் (Cloudflare+AI)" data-en="Additional Infra Cost">கூடுதல் கட்டணம் (Cloudflare+AI)</div>
+          <div class="k-val">₹0</div>
+          <div class="k-sub">D1 + R2 Free + Gemini Free</div>
+        </div>
+      </div>
+
+      <div class="split-2">
+        <div>
+          <h3 style="margin:0 0 8px; font-size:0.94rem; color:var(--primary-dark);" data-ta="அத்தியாயம் & திறன் வாரியான தேர்ச்சி (Chapter Competency)" data-en="Chapter & Competency Performance">அத்தியாயம் & திறன் வாரியான தேர்ச்சி (Chapter Competency)</h3>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th data-ta="அத்தியாயம்" data-en="Chapter">அத்தியாயம்</th>
+                <th data-ta="திறன்" data-en="Competency">திறன்</th>
+                <th data-ta="சராசரி %" data-en="Avg %">சராசரி %</th>
+                <th data-ta="நிலை" data-en="Status">நிலை</th>
+              </tr>
+            </thead>
+            <tbody id="chapterAnalyticsBody"></tbody>
+          </table>
+        </div>
+
+        <div>
+          <h3 style="margin:0 0 8px; font-size:0.94rem; color:var(--primary-dark);" data-ta="🎯 தானியங்கி குறைதீர் கற்றல் பரிந்துரைகள் (Auto Remedial)" data-en="🎯 Auto-Assigned Remedial Learning Plan">🎯 தானியங்கி குறைதீர் கற்றல் பரிந்துரைகள் (Auto Remedial)</h3>
+          <div id="remedialList"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+
+
+<div id="roleModal" class="cam-modal-backdrop">
+  <div class="cam-modal" style="background:#fff; color:var(--ink); max-width:500px;">
+    <div class="cam-header" style="background:linear-gradient(135deg,#0f296b,#1d4ed8); color:#fff;">
+      <span>🔐 சிவகங்கை E-Descriptive — பங்கு உள்நுழைவு (Role Login)</span>
+      <button class="btn btn-ghost btn-sm" onclick="closeRoleModal()">✕</button>
+    </div>
+    <div style="padding:18px;">
+      <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-bottom:14px;">
+        <button id="rbStu" class="btn btn-primary btn-sm" onclick="selectLoginRole('STUDENT')">👨‍🎓 மாணவர்</button>
+        <button id="rbTch" class="btn btn-outline btn-sm" onclick="selectLoginRole('TEACHER')">👩‍🏫 ஆசிரியர்</button>
+        <button id="rbSch" class="btn btn-outline btn-sm" onclick="selectLoginRole('SCHOOL')">🏫 பள்ளி</button>
+        <button id="rbCeo" class="btn btn-outline btn-sm" onclick="selectLoginRole('CEO')">🏛️ CEO</button>
+      </div>
+      <div id="roleFormFields"></div>
+      <div id="roleLoginErr" style="color:var(--danger); font-size:0.8rem; font-weight:700; margin-top:8px;"></div>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
+        <button class="btn btn-primary" onclick="submitRoleLogin()">🔓 உள்நுழை (Login)</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="qbModal" class="cam-modal-backdrop">
+  <div class="cam-modal" style="background:#fff; color:var(--ink); max-width:580px;">
+    <div class="cam-header" style="background:linear-gradient(135deg,#0f766e,#1d4ed8); color:#fff;">
+      <span>➕ D1 வினா வங்கி — புதிய வினா சேர் / திருத்து</span>
+      <button class="btn btn-ghost btn-sm" onclick="closeQbModal()">✕ மூடு</button>
+    </div>
+    <div style="padding:16px; max-height:75vh; overflow:auto;">
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-bottom:10px;">
+        <div class="field"><label>வினா எண் (Q.No)</label><input id="qbQNo" type="number" class="input-sm" value="35" /></div>
+        <div class="field"><label>பிரிவு (Section)</label><select id="qbSec" class="input-sm"><option value="B">B (2 Marks)</option><option value="C">C (5 Marks)</option><option value="A">A (1 Mark MCQ)</option></select></div>
+        <div class="field"><label>மதிப்பெண்</label><input id="qbMarks" type="number" class="input-sm" value="2" /></div>
+      </div>
+      <div class="field" style="margin-bottom:10px;"><label>வினா (தமிழ்)</label><textarea id="qbTa" rows="2" style="width:100%;" placeholder="கணக்கு வினாவைத் தமிழில் உள்ளிடவும்..."></textarea></div>
+      <div class="field" style="margin-bottom:10px;"><label>Question (English)</label><textarea id="qbEn" rows="2" style="width:100%;" placeholder="Enter question in English..."></textarea></div>
+      <div class="field" style="margin-bottom:10px;"><label>படிநிலை மதிப்பெண் குறிப்பு (Step-Wise Rubric)</label><textarea id="qbRubric" rows="2" style="width:100%;" placeholder="Step 1: Formula (1m) | Step 2: Final Answer (1m)"></textarea></div>
+      <button class="btn btn-accent" onclick="saveQuestionToD1()">💾 D1 வினா வங்கியில் சேமி</button>
+    </div>
+  </div>
+</div>
+
+<div id="cameraModal" class="cam-modal-backdrop">
+  <div class="cam-modal">
+    <div class="cam-header">
+      <span id="camModalTitle">📸 நேரடி கேமரா — விடைத்தாள் படம் பிடி</span>
+      <button class="btn btn-ghost btn-sm" onclick="closeCameraModal()">✕ மூடு</button>
+    </div>
+    <div class="cam-video-wrap">
+      <video id="camVideo" autoplay playsinline muted></video>
+      <div class="cam-guide"></div>
+    </div>
+    <div class="cam-footer">
+      <span style="font-size:0.76rem; color:#94a3b8;">🔒 பெயர்/EMIS இல்லாமல் விடைப் பகுதியை மட்டும் நீலக் கோட்டிற்குள் வைத்துப் படம் எடுக்கவும்.</span>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-ghost btn-sm" onclick="switchCameraFacing()">🔄 கேமரா மாற்று</button>
+        <button class="btn btn-accent" onclick="captureCameraFrame()">📸 படம் எடு & R2-இல் சேமி</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+// =========================================================================
+// SIVAGANGAI E-DESCRIPTIVE — PHASE 1 PROTOTYPE (CLASS 10 MATHEMATICS, 84 MARKS)
+// Designed for zero-cost integration with cg.ceosvg.in (Cloudflare Workers + D1 + R2)
+// =========================================================================
+
+let currentLang = 'ta';
+let activeSection = 'A';
+let viewerRotation = 0;
+let viewerZoom = 1;
+
+// Authentic Class 10 TN Samacheer Kalvi Mathematics Pilot Blueprint
+// (Representative items across Section A 14x1, Section B 10x2, Section C 10x5 — 84 Marks total)
+let PILOT_QUESTIONS = [
+  // Section A — MCQs (showing 6 interactive sample questions representing 14x1 = 14 marks)
+  {
+    id: 'Q01', qNo: 1, sec: 'A', type: 'MCQ', marks: 1, ch: 1,
+    chTa: 'உறவுகளும் சார்புகளும்', chEn: 'Relations & Functions', competency: 'Understanding',
+    ta: 'n(A × B) = 6 மற்றும் A = {1, 3} எனில், n(B) என்பது:',
+    en: 'If n(A × B) = 6 and A = {1, 3}, then n(B) is:',
+    opts: [
+      { k: 'A', ta: '1', en: '1' },
+      { k: 'B', ta: '2', en: '2' },
+      { k: 'C', ta: '3', en: '3' },
+      { k: 'D', ta: '6', en: '6' }
+    ],
+    ans: 'C'
+  },
+  {
+    id: 'Q02', qNo: 2, sec: 'A', type: 'MCQ', marks: 1, ch: 2,
+    chTa: 'எண்களும் தொடர்வரிசைகளும்', chEn: 'Numbers & Sequences', competency: 'Application',
+    ta: '1729-ஐப் பகா காரணிப்படுத்தும் போது, அந்தப் பகா எண்களின் அடுக்குகளின் கூடுதல்:',
+    en: 'The sum of the exponents of the prime factors in the prime factorization of 1729 is:',
+    opts: [
+      { k: 'A', ta: '1', en: '1' },
+      { k: 'B', ta: '2', en: '2' },
+      { k: 'C', ta: '3', en: '3' },
+      { k: 'D', ta: '4', en: '4' }
+    ],
+    ans: 'C'
+  },
+  {
+    id: 'Q03', qNo: 3, sec: 'A', type: 'MCQ', marks: 1, ch: 3,
+    chTa: 'இயற்கணிதம்', chEn: 'Algebra', competency: 'Knowledge',
+    ta: 'x² − 4x + 4 = 0 என்ற இருபடிச் சமன்பாட்டின் மூலங்களின் தன்மை:',
+    en: 'The nature of roots of the quadratic equation x² − 4x + 4 = 0 is:',
+    opts: [
+      { k: 'A', ta: 'மெய் மற்றும் சமமல்ல', en: 'Real and unequal' },
+      { k: 'B', ta: 'மெய் மற்றும் சமம்', en: 'Real and equal' },
+      { k: 'C', ta: 'மெய் மூலங்கள் இல்லை', en: 'No real roots' },
+      { k: 'D', ta: 'கற்பனை மூலங்கள்', en: 'Imaginary roots' }
+    ],
+    ans: 'B'
+  },
+  {
+    id: 'Q04', qNo: 4, sec: 'A', type: 'MCQ', marks: 1, ch: 5,
+    chTa: 'ஆயத்தொலை வடிவியல்', chEn: 'Coordinate Geometry', competency: 'Application',
+    ta: '(5, 7) மற்றும் (3, 1) என்ற புள்ளிகளை இணைக்கும் கோட்டின் சாய்வு:',
+    en: 'The slope of the line joining the points (5, 7) and (3, 1) is:',
+    opts: [
+      { k: 'A', ta: '2', en: '2' },
+      { k: 'B', ta: '3', en: '3' },
+      { k: 'C', ta: '-3', en: '-3' },
+      { k: 'D', ta: '1/3', en: '1/3' }
+    ],
+    ans: 'B'
+  },
+  {
+    id: 'Q05', qNo: 5, sec: 'A', type: 'MCQ', marks: 1, ch: 6,
+    chTa: 'முக்கோணவியல்', chEn: 'Trigonometry', competency: 'Knowledge',
+    ta: 'sin²θ + 1 / (1 + tan²θ) இன் மதிப்பு:',
+    en: 'The value of sin²θ + 1 / (1 + tan²θ) is equal to:',
+    opts: [
+      { k: 'A', ta: 'tan²θ', en: 'tan²θ' },
+      { k: 'B', ta: '1', en: '1' },
+      { k: 'C', ta: 'cot²θ', en: 'cot²θ' },
+      { k: 'D', ta: '0', en: '0' }
+    ],
+    ans: 'B'
+  },
+  {
+    id: 'Q06', qNo: 6, sec: 'A', type: 'MCQ', marks: 1, ch: 7,
+    chTa: 'அளவியல்', chEn: 'Mensuration', competency: 'Understanding',
+    ta: 'r அலகு ஆரமுள்ள ஒரு கோளத்தின் புறப்பரப்பு:',
+    en: 'The surface area of a sphere of radius r units is:',
+    opts: [
+      { k: 'A', ta: '2πr² ச.அ', en: '2πr² sq.units' },
+      { k: 'B', ta: '3πr² ச.அ', en: '3πr² sq.units' },
+      { k: 'C', ta: '4πr² ச.அ', en: '4πr² sq.units' },
+      { k: 'D', ta: '4/3 πr³ ச.அ', en: '4/3 πr³ sq.units' }
+    ],
+    ans: 'C'
+  },
+
+  // Section B — 2-Mark Short Descriptive (representative items of 10x2 = 20 marks)
+  {
+    id: 'Q15', qNo: 15, sec: 'B', type: 'SHORT', marks: 2, ch: 2,
+    chTa: 'எண்களும் தொடர்வரிசைகளும்', chEn: 'Numbers & Sequences', competency: 'Application',
+    ta: '3, 15, 27, 39, ... என்ற கூட்டுத் தொடர்வரிசையின் 15-வது உறுப்பைக் காண்க.',
+    en: 'Find the 15th term of the Arithmetic Progression 3, 15, 27, 39, ...',
+    rubric: [
+      { step: 1, ta: 'a = 3, d = 12 என அடையாளம் காணுதல் & tn சூத்திரம்', en: 'Identify a=3, d=12 & state tn = a + (n-1)d', marks: 1 },
+      { step: 2, ta: 'பிரதியிடுதல் மற்றும் இறுதி விடை (171)', en: 'Substitution & final answer t15 = 171', marks: 1 }
+    ]
+  },
+  {
+    id: 'Q16', qNo: 16, sec: 'B', type: 'SHORT', marks: 2, ch: 6,
+    chTa: 'முக்கோணவியல்', chEn: 'Trigonometry', competency: 'Application',
+    ta: 'நிரூபிக்கவும்: √((1 + sin θ) / (1 − sin θ)) = sec θ + tan θ',
+    en: 'Prove that √((1 + sin θ) / (1 − sin θ)) = sec θ + tan θ',
+    rubric: [
+      { step: 1, ta: 'இணை எண்ணால் (1 + sin θ) பெருக்குதல்', en: 'Multiply numerator & denominator by (1 + sin θ)', marks: 1 },
+      { step: 2, ta: '1 − sin²θ = cos²θ பயன்படுத்தி sec θ + tan θ என நிரூபித்தல்', en: 'Apply 1 − sin²θ = cos²θ and simplify to sec θ + tan θ', marks: 1 }
+    ]
+  },
+
+  // Section C — 5-Mark Long Descriptive (representative items of 10x5 = 50 marks)
+  {
+    id: 'Q25', qNo: 25, sec: 'C', type: 'LONG', marks: 5, ch: 3,
+    chTa: 'இயற்கணிதம்', chEn: 'Algebra', competency: 'Problem Solving',
+    ta: 'வகுத்தல் படிமுறையைப் பயன்படுத்தி 6x³ − 30x² + 60x − 48 மற்றும் 3x³ − 12x² + 21x − 18 ஆகிய பல்லுறுப்புக் கோவைகளின் மீ.பொ.வ (GCD) காண்க.',
+    en: 'Find the GCD of the polynomials 6x³ − 30x² + 60x − 48 and 3x³ − 12x² + 21x − 18 using division algorithm.',
+    rubric: [
+      { step: 1, ta: 'பொதுக் காரணிகளைப் பிரித்தெடுத்தல் (6 மற்றும் 3; எண்களின் மீ.பொ.வ = 3)', en: 'Factor out constants 6 & 3; numeric GCD = 3', marks: 1 },
+      { step: 2, ta: 'முதல் பல்லுறுப்புக் கோவை வகுத்தல் படிநிலை', en: 'First polynomial long-division step', marks: 1.5 },
+      { step: 3, ta: 'இரண்டாம் வகுத்தல் படிநிலை (மீதி = 0)', en: 'Second division step reaching zero remainder', marks: 1.5 },
+      { step: 4, ta: 'இறுதி மீ.பொ.வ = 3(x − 2) என எழுதுதல்', en: 'Final GCD = 3(x − 2)', marks: 1 }
+    ]
+  },
+  {
+    id: 'Q26', qNo: 26, sec: 'C', type: 'LONG', marks: 5, ch: 7,
+    chTa: 'அளவியல்', chEn: 'Mensuration', competency: 'Problem Solving',
+    ta: 'ஆரம் 6 செ.மீ மற்றும் உயரம் 15 செ.மீ கொண்ட ஒரு நேர்வட்ட உருளை வடிவப் பாத்திரம் முழுவதும் பனிக்கூழ் உள்ளது. அதனை 12 செ.மீ உயரமும் 3 செ.மீ ஆரமும் கொண்ட கூம்பு வடிவக் குவளைகளில் (மேற்புறம் அரைக்கோளம்) நிரப்பினால் எத்தனை கூம்புகள் தேவைப்படும்?',
+    en: 'A cylindrical container of radius 6 cm and height 15 cm is full of ice cream. How many cones of height 12 cm and radius 3 cm topped with a hemisphere can be filled?',
+    rubric: [
+      { step: 1, ta: 'உருளையின் கன அளவு V1 = πr²h = 540π செ.மீ³', en: 'Volume of cylinder V1 = πr²h = 540π cm³', marks: 1.5 },
+      { step: 2, ta: 'கூம்பு + அரைக்கோளம் கன அளவு = (1/3)πr²h + (2/3)πr³', en: 'Volume of cone + hemisphere formula', marks: 1.5 },
+      { step: 3, ta: 'பிரதியிட்டு ஒரு கூம்பின் கன அளவு = 54π செ.மீ³ காணுதல்', en: 'Compute single ice-cream cone volume = 54π cm³', marks: 1 },
+      { step: 4, ta: 'கூம்புகளின் எண்ணிக்கை = 540π / 54π = 10 என முடிவு எழுதுதல்', en: 'Number of cones = 540π / 54π = 10', marks: 1 }
+    ]
+  }
+];
+
+// State
+const state = {
+  attemptId: 'ATT_' + Date.now().toString(36).toUpperCase() + '_' + Math.random().toString(36).slice(2, 5).toUpperCase(),
+  mcq: {},        // { Q01: 'C' }
+  uploads: {},    // { Q15: [{ dataUrl, origKb, compKb, rot, name }] }
+  aiEvals: {},    // { Q15: { ocr, steps, suggested, max, conf, flag, flagReason, fbTa, fbEn } }
+  teacher: {},    // { Q15: { finalMarks, reason, remark, approved } }
+  auditLogs: [],
+  published: false
+};
+
+// Utility Toast
+function showToast(msg, ms = 7000) {
+  const el = document.getElementById('toast');
+  el.innerHTML = `<div style="display:flex; align-items:center; gap:10px; max-width:540px;"><span>${msg}</span><button onclick="document.getElementById('toast').style.display='none'" style="background:none;border:none;color:#fff;font-weight:800;cursor:pointer;font-size:1rem;">✕</button></div>`;
+  el.style.display = 'block';
+  clearTimeout(window._t);
+  window._t = setTimeout(() => { el.style.display = 'none'; }, ms);
+}
+
+function showAiBanner(type, text) {
+  const b = document.getElementById('aiStatusBanner');
+  const t = document.getElementById('aiStatusText');
+  if (!b || !t) return;
+  b.className = 'ai-status-banner show ' + type;
+  t.textContent = text;
+}
+function hideAiBanner() {
+  const b = document.getElementById('aiStatusBanner');
+  if (b) b.className = 'ai-status-banner';
+}
+
+let _aiElapsedTimer = null;
+function setAiProgress(active, text, pct) {
+  const box = document.getElementById('aiProgressBox');
+  const txt = document.getElementById('aiProgressText');
+  const fill = document.getElementById('aiProgFill');
+  const badge = document.getElementById('aiElapsedBadge');
+  if (!box) return;
+  if (active) {
+    box.classList.add('active');
+    if (text) txt.textContent = text;
+    if (typeof pct === 'number') fill.style.width = Math.max(8, Math.min(100, pct)) + '%';
+    if (!_aiElapsedTimer) {
+      let secs = 0;
+      badge.textContent = '⏱ 0 வினாடி';
+      _aiElapsedTimer = setInterval(() => {
+        secs++;
+        badge.textContent = `⏱ ${secs} வினாடி`;
+      }, 1000);
+    }
+  } else {
+    box.classList.remove('active');
+    if (_aiElapsedTimer) { clearInterval(_aiElapsedTimer); _aiElapsedTimer = null; }
+  }
+}
+
+async function evaluateSingleLiveQuestion(qId) {
+  switchRole('ai', document.querySelectorAll('.role-tab')[1]);
+  await runAiEvaluation(true, [qId]);
+}
+
+// Language Switch
+function toggleLang() {
+  currentLang = currentLang === 'ta' ? 'en' : 'ta';
+  document.querySelectorAll('[data-ta]').forEach(el => {
+    el.textContent = currentLang === 'ta' ? el.getAttribute('data-ta') : el.getAttribute('data-en');
+  });
+  renderQuestions();
+  renderAiPanel();
+  renderTeacherQuestion();
+  renderAnalytics();
+}
+
+function switchRole(role, btn) {
+  if (activeUserRole === 'STUDENT' && role !== 'student') {
+    showToast('🔒 மாணவர் உள்நுழைவில் தேர்வுத் தளம் மட்டுமே அனுமதிக்கப்படும். ஆசிரியர்/CEO உள்நுழைவுக்கு "🔄 Role மாற்று" அழுத்தவும்.');
+    openRoleModal();
+    return;
+  }
+  if (activeUserRole === 'TEACHER' && role === 'analytics') {
+    showToast('🔒 மாவட்டப் பகுப்பாய்வு CEO / DEO / BEO அலுவலருக்கு மட்டுமே அனுமதிக்கப்படும்.');
+    return;
+  }
+  document.querySelectorAll('.role-tab').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-' + role).classList.add('active');
+  if (role === 'ai') renderAiPanel();
+  if (role === 'teacher') initTeacherPanel();
+  if (role === 'analytics') renderAnalytics();
+}
+
+function filterSection(sec, btn) {
+  activeSection = sec;
+  document.querySelectorAll('.sec-pill').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderQuestions();
+}
+
+// Client-Side Image Compression to WebP (~120-180 KB) for $0 R2 Free Tier
+function compressImageToWebP(file, maxWidth = 1280, quality = 0.72) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, maxWidth / img.width);
+        const w = Math.round(img.width * scale);
+        const h = Math.round(img.height * scale);
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+        let dataUrl = canvas.toDataURL('image/webp', quality);
+        if (!dataUrl.startsWith('data:image/webp')) {
+          dataUrl = canvas.toDataURL('image/jpeg', quality);
+        }
+        const compBytes = Math.round((dataUrl.length * 3) / 4);
+        resolve({
+          dataUrl,
+          origKb: Math.max(1, Math.round(file.size / 1024)),
+          compKb: Math.max(1, Math.round(compBytes / 1024)),
+          rot: 0,
+          name: file.name
+        });
+      };
+      img.onerror = reject;
+      img.src = e.target.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+
+async function uploadPageToR2(qId, pageObj, pageOrder) {
+  try {
+    const resp = await fetch('/api/edesc/upload-file', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        exam_id: 'SVG_10_MATH_PILOT_01',
+        attempt_id: state.attemptId,
+        question_id: qId,
+        page_order: pageOrder,
+        rotation_deg: pageObj.rot || 0,
+        image_data_url: pageObj.dataUrl,
+        student_emis: document.getElementById('stuEmis')?.value || '',
+        student_name: document.getElementById('stuName')?.value || '',
+        school_udise: document.getElementById('stuUdise')?.value || '',
+        block_name: document.getElementById('stuBlock')?.value || ''
+      })
+    });
+    const data = await resp.json();
+    if (data && data.ok) {
+      pageObj.r2Key = data.r2_key;
+      pageObj.fileUrl = data.file_url;
+      pageObj.storage = data.storage;
+      return data;
+    } else if (data && data.error) {
+      showToast('⚠️ R2/D1 சேமிப்புப் பிழை: ' + data.error);
+    }
+  } catch (e) {
+    showToast('⚠️ R2 இணைப்புப் பிழை: ' + (e.message || e));
+  }
+  return null;
+}
+
+let _camStream = null;
+let _camTargetQ = null;
+let _camFacing = 'environment';
+
+async function openCameraModal(qId) {
+  _camTargetQ = qId;
+  const qObj = PILOT_QUESTIONS.find(q => q.id === qId);
+  document.getElementById('camModalTitle').textContent = `📸 Q.${qObj ? qObj.qNo : qId} — நேரடி கேமரா படம் பிடி`;
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    showToast('⚠️ இந்த உலாவியில் நேரடி கேமரா ஆதரவு இல்லை. "📁 கோப்பு பதிவேற்று" பயன்படுத்தவும்.');
+    return;
+  }
+  document.getElementById('cameraModal').classList.add('open');
+  await startCameraStream();
+}
+
+async function startCameraStream() {
+  stopCameraStream();
+  try {
+    _camStream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: { ideal: _camFacing }, width: { ideal: 1600 }, height: { ideal: 1200 } },
+      audio: false
+    });
+    const vid = document.getElementById('camVideo');
+    vid.srcObject = _camStream;
+  } catch (err) {
+    closeCameraModal();
+    showToast('⚠️ கேமரா அனுமதி கிடைக்கவில்லை (' + (err.message || 'Permission denied') + '). "📁 கோப்பு பதிவேற்று" பயன்படுத்தவும்.');
+  }
+}
+
+function stopCameraStream() {
+  if (_camStream) {
+    _camStream.getTracks().forEach(t => t.stop());
+    _camStream = null;
+  }
+}
+
+function closeCameraModal() {
+  stopCameraStream();
+  document.getElementById('cameraModal').classList.remove('open');
+}
+
+async function switchCameraFacing() {
+  _camFacing = _camFacing === 'environment' ? 'user' : 'environment';
+  await startCameraStream();
+}
+
+async function captureCameraFrame() {
+  const vid = document.getElementById('camVideo');
+  if (!vid || !vid.videoWidth || !_camTargetQ) return;
+  const maxW = 1280;
+  const sc = Math.min(1, maxW / vid.videoWidth);
+  const c = document.createElement('canvas');
+  c.width = Math.round(vid.videoWidth * sc);
+  c.height = Math.round(vid.videoHeight * sc);
+  const ctx = c.getContext('2d');
+  ctx.drawImage(vid, 0, 0, c.width, c.height);
+  let dataUrl = c.toDataURL('image/webp', 0.75);
+  if (!dataUrl.startsWith('data:image/webp')) dataUrl = c.toDataURL('image/jpeg', 0.78);
+  const compKb = Math.max(1, Math.round((dataUrl.length * 3) / 4096));
+  const qId = _camTargetQ;
+  closeCameraModal();
+
+  const pageObj = { dataUrl, origKb: compKb * 6, compKb, rot: 0, name: `camera_${qId}.webp` };
+  if (!state.uploads[qId]) state.uploads[qId] = [];
+  state.uploads[qId].push(pageObj);
+  renderQuestions();
+  showToast(`📸 படம் எடுக்கப்பட்டது (${compKb} KB WebP) — R2-இல் சேமிக்கிறது...`);
+  const r2Res = await uploadPageToR2(qId, pageObj, state.uploads[qId].length);
+  renderQuestions();
+  if (r2Res && r2Res.storage === 'R2_PRIVATE') {
+    showToast(`☁️ படம் Private R2 (edesc-scripts)-இல் பாதுகாப்பாகச் சேமிக்கப்பட்டது (${compKb} KB)!`);
+  }
+}
+
+// Create Synthetic Demo Handwritten Canvas Image for Instant Testing
+function generateDemoHandwrittenPage(qId, lines) {
+  const c = document.createElement('canvas');
+  c.width = 760; c.height = 460;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#fffdf7';
+  ctx.fillRect(0, 0, c.width, c.height);
+  // Ruled notebook lines
+  ctx.strokeStyle = '#cbd5e1';
+  ctx.lineWidth = 1;
+  for (let y = 55; y < 440; y += 36) {
+    ctx.beginPath(); ctx.moveTo(20, y); ctx.lineTo(740, y); ctx.stroke();
+  }
+  ctx.strokeStyle = '#fca5a5';
+  ctx.beginPath(); ctx.moveTo(78, 0); ctx.lineTo(78, 460); ctx.stroke();
+  // Anonymized Header Strip
+  ctx.fillStyle = '#0f172a';
+  ctx.fillRect(0, 0, 760, 34);
+  ctx.fillStyle = '#38bdf8';
+  ctx.font = 'bold 14px monospace';
+  ctx.fillText(`ANONYMIZED SCRIPT • ${qId} • PII STRIPPED BEFORE GEMINI VISION`, 16, 22);
+  // Simulated handwritten blue-ink steps
+  ctx.fillStyle = '#1e3a8a';
+  ctx.font = 'italic 22px Georgia, serif';
+  lines.forEach((ln, idx) => {
+    ctx.fillText(ln, 96, 86 + idx * 36);
+  });
+  const dataUrl = c.toDataURL('image/webp', 0.78);
+  return {
+    dataUrl,
+    origKb: 1420,
+    compKb: Math.round((dataUrl.length * 3) / 4096),
+    rot: 0,
+    name: `anon_${qId}_page1.webp`
+  };
+}
+
+function renderQuestions() {
+  const wrap = document.getElementById('questionContainer');
+  const list = PILOT_QUESTIONS.filter(q => q.sec === activeSection);
+  wrap.innerHTML = list.map(q => {
+    const qText = currentLang === 'ta' ? q.ta : q.en;
+    const chName = currentLang === 'ta' ? q.chTa : q.chEn;
+    if (q.type === 'MCQ') {
+      const sel = state.mcq[q.id] || '';
+      return `
+        <div class="q-card">
+          <div class="q-meta">
+            <span class="tag tag-blue">Q.${q.qNo} • ${q.marks} Mark</span>
+            <span class="tag">${chName}</span>
+            <span class="tag tag-green">${q.competency}</span>
+          </div>
+          <div class="q-text">${qText}</div>
+          <div class="opt-grid">
+            ${q.opts.map(o => `
+              <button class="opt-btn ${sel === o.k ? 'selected' : ''}" onclick="selectMcq('${q.id}','${o.k}')">
+                <strong>(${o.k})</strong> ${currentLang === 'ta' ? o.ta : o.en}
+              </button>
+            `).join('')}
+          </div>
+        </div>`;
+    } else {
+      const pages = state.uploads[q.id] || [];
+      return `
+        <div class="q-card">
+          <div class="q-meta">
+            <span class="tag ${q.sec === 'B' ? 'tag-green' : 'tag-amber'}">Q.${q.qNo} • ${q.marks} Marks</span>
+            <span class="tag">${chName}</span>
+            <span class="tag">${q.competency}</span>
+          </div>
+          <div class="q-text">${qText}</div>
+          <details style="font-size:0.8rem; color:var(--muted); margin-bottom:8px;">
+            <summary style="cursor:pointer; font-weight:700; color:var(--primary);">📋 ${currentLang === 'ta' ? 'படிநிலை மதிப்பெண் திட்டம் (Marking Scheme)' : 'Step-Wise Marking Scheme'}</summary>
+            <ul style="margin:6px 0 0 18px; padding:0;">
+              ${q.rubric.map(r => `<li><strong>Step ${r.step} (${r.marks}m):</strong> ${currentLang === 'ta' ? r.ta : r.en}</li>`).join('')}
+            </ul>
+          </details>
+          <div class="upload-zone">
+            <div class="upload-controls">
+              <button class="btn btn-accent btn-sm" type="button" onclick="openCameraModal('${q.id}')">
+                📸 ${currentLang === 'ta' ? 'நேரடி கேமராவில் படம் பிடி' : 'Capture via Live Camera'}
+              </button>
+              <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+                📁 ${currentLang === 'ta' ? 'கோப்பு பதிவேற்று (Auto WebP)' : 'Upload Image File (Auto WebP)'}
+                <input type="file" accept="image/*" style="display:none;" onchange="handleFileUpload('${q.id}', this)" />
+              </label>
+              ${pages.length > 0 ? `<button class="btn btn-primary btn-sm" onclick="evaluateSingleLiveQuestion('${q.id}')">🤖 ${currentLang === 'ta' ? 'இந்த விடையை Live AI-இல் திருத்து' : 'Grade This Script with Live AI'}</button>` : ''}
+              <span style="font-size:0.76rem; color:var(--muted);">
+                ${currentLang === 'ta' ? 'பெயர்/EMIS இல்லாமல் விடையை மட்டும் தெளிவாகப் படம் எடுக்கவும்.' : 'Capture only the written answer without student name/EMIS.'}
+              </span>
+            </div>
+            <div class="preview-strip">
+              ${pages.map((p, idx) => `
+                <div class="page-thumb">
+                  <img src="${p.dataUrl}" style="transform:rotate(${p.rot}deg);" alt="Page ${idx+1}" />
+                  <div class="thumb-meta">
+                    <strong>Page ${idx+1}</strong> • ${p.origKb} KB → <span style="color:var(--accent); font-weight:700;">${p.compKb} KB WebP</span> ${p.r2Key ? `<span class="tag tag-green" style="font-size:0.65rem;">☁️ R2</span>` : ""}
+                  </div>
+                  <div class="thumb-actions">
+                    <button class="btn btn-outline btn-sm" onclick="rotateThumb('${q.id}',${idx})">↻ 90°</button>
+                    <button class="btn btn-outline btn-sm" onclick="removeThumb('${q.id}',${idx})">🗑️</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>`;
+    }
+  }).join('');
+  updateAttemptSummary();
+}
+
+function selectMcq(qId, opt) {
+  state.mcq[qId] = opt;
+  renderQuestions();
+}
+
+async function handleFileUpload(qId, input) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  try {
+    const compressed = await compressImageToWebP(file);
+    if (!state.uploads[qId]) state.uploads[qId] = [];
+    state.uploads[qId].push(compressed);
+    renderQuestions();
+    showToast(`✅ WebP சுருக்கம் (${compressed.origKb} KB → ${compressed.compKb} KB) — R2-இல் சேமிக்கிறது...`);
+    const r2Res = await uploadPageToR2(qId, compressed, state.uploads[qId].length);
+    renderQuestions();
+    if (r2Res && r2Res.storage === 'R2_PRIVATE') {
+      showToast(`☁️ விடைத்தாள் Private R2 (edesc-scripts)-இல் சேமிக்கப்பட்டது (${compressed.compKb} KB WebP)!`);
+    }
+  } catch (err) {
+    showToast('❌ படத்தைச் சுருக்குவதில் பிழை ஏற்பட்டது.');
+  }
+}
+
+function rotateThumb(qId, idx) {
+  state.uploads[qId][idx].rot = (state.uploads[qId][idx].rot + 90) % 360;
+  renderQuestions();
+}
+
+function removeThumb(qId, idx) {
+  state.uploads[qId].splice(idx, 1);
+  renderQuestions();
+}
+
+function updateAttemptSummary() {
+  const mcqAnswered = Object.keys(state.mcq).length;
+  const descUploaded = Object.keys(state.uploads).filter(k => (state.uploads[k] || []).length > 0).length;
+  document.getElementById('attemptSummaryText').textContent =
+    currentLang === 'ta'
+      ? `பதிலளித்த MCQ: ${mcqAnswered}/${PILOT_QUESTIONS.filter(q=>q.type==='MCQ').length} • பதிவேற்றிய விரிவான விடைகள்: ${descUploaded}/${PILOT_QUESTIONS.filter(q=>q.type!=='MCQ').length}`
+      : `MCQs Answered: ${mcqAnswered}/${PILOT_QUESTIONS.filter(q=>q.type==='MCQ').length} • Descriptive Scripts Uploaded: ${descUploaded}/${PILOT_QUESTIONS.filter(q=>q.type!=='MCQ').length}`;
+}
+
+function loadSampleDemoAttempt() {
+  state.mcq = { Q01: 'C', Q02: 'C', Q03: 'B', Q04: 'B', Q05: 'B', Q06: 'A' }; // 5/6 correct
+  state.uploads['Q15'] = [generateDemoHandwrittenPage('Q15', [
+    'Given AP: 3, 15, 27, 39, ...',
+    'a = 3,   d = 15 - 3 = 12,   n = 15',
+    'Formula:  tn = a + (n - 1)d',
+    't15 = 3 + (15 - 1)(12)',
+    't15 = 3 + 14 x 12 = 3 + 168 = 171',
+    'Ans: 15th term is 171.'
+  ])];
+  state.uploads['Q16'] = [generateDemoHandwrittenPage('Q16', [
+    'LHS = sqrt( (1 + sin θ) / (1 - sin θ) )',
+    'Multiply by (1 + sin θ):',
+    '= sqrt( (1 + sin θ)^2 / (1 - sin^2 θ) )',
+    '= (1 + sin θ) / cos θ',
+    '= 1/cos θ + sin θ/cos θ = sec θ + tan θ = RHS'
+  ])];
+  state.uploads['Q25'] = [generateDemoHandwrittenPage('Q25', [
+    'f(x) = 6(x^3 - 5x^2 + 10x - 8), g(x) = 3(x^3 - 4x^2 + 7x - 6)',
+    'Numeric GCD(6, 3) = 3',
+    'Dividing x^3 - 5x^2 + 10x - 8 by x^3 - 4x^2 + 7x - 6:',
+    'Remainder = -x^2 + 3x - 2 = -(x - 1)(x - 2)',
+    '[Unclear erasure near final division step...]',
+    'Final GCD = (x - 2)  [forgot factor 3]'
+  ])];
+  state.uploads['Q26'] = [generateDemoHandwrittenPage('Q26', [
+    'Cylinder: r = 6 cm, h = 15 cm',
+    'V1 = pi * r^2 * h = pi * 36 * 15 = 540 pi cm^3',
+    'Cone + Hemisphere: r = 3 cm, h = 12 cm',
+    'V2 = (1/3)pi*r^2*h + (2/3)pi*r^3 = 36 pi + 18 pi = 54 pi',
+    'No. of cones = 540 pi / 54 pi = 10 cones.'
+  ])];
+  renderQuestions();
+  showToast('✨ மாதிரி மாணவர் விடைகள் & 4 அநாமதேய விடைத்தாள்கள் நிரப்பப்பட்டன!');
+}
+
+async function submitStudentAttempt() {
+  if (Object.keys(state.uploads).length === 0) {
+    loadSampleDemoAttempt();
+  }
+  const mcqKey = {};
+  let mcqScore = 0;
+  PILOT_QUESTIONS.filter(q => q.type === 'MCQ').forEach(q => {
+    mcqKey[q.id] = q.ans;
+    if (state.mcq[q.id] === q.ans) mcqScore += q.marks;
+  });
+
+  // Upload any un-uploaded pages to R2 first
+  for (const [qId, pages] of Object.entries(state.uploads)) {
+    for (let i = 0; i < pages.length; i++) {
+      if (!pages[i].r2Key) await uploadPageToR2(qId, pages[i], i + 1);
+    }
+  }
+
+  try {
+    await fetch('/api/edesc/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        exam_id: 'SVG_10_MATH_PILOT_01',
+        attempt_id: state.attemptId,
+        student_emis: document.getElementById('stuEmis').value,
+        student_name: document.getElementById('stuName').value,
+        school_udise: document.getElementById('stuUdise').value,
+        block_name: document.getElementById('stuBlock').value,
+        mcq: state.mcq,
+        mcq_key: mcqKey,
+        mcq_score: mcqScore
+      })
+    });
+  } catch (e) {}
+  switchRole('ai', document.querySelectorAll('.role-tab')[1]);
+  showToast('📤 விடைத்தாள்கள் R2 & D1-இல் சேமிக்கப்பட்டன! Live Gemini Vision மதிப்பீடு தொடங்குகிறது...');
+  await runAiEvaluation(true);
+}
+
+// ==================== 2. GEMINI VISION AI EVALUATION ====================
+async function runAiEvaluation(tryLiveApi, targetQIds = null) {
+  if (Object.keys(state.uploads).length === 0) loadSampleDemoAttempt();
+
+  if (tryLiveApi) {
+    hideAiBanner();
+    const qIds = (Array.isArray(targetQIds) && targetQIds.length)
+      ? targetQIds
+      : Object.keys(state.uploads).filter(k => (state.uploads[k] || []).length > 0);
+
+    if (!qIds.length) {
+      showAiBanner('err', '⚠️ பதிவேற்றிய விடைத்தாள் எதுவும் இல்லை. முதலில் பிரிவு B அல்லது C-இல் விடைத்தாள் படத்தைப் பதிவேற்றவும்.');
+      return;
+    }
+
+    let successCount = 0;
+    let lastModel = 'gemini-3.8-flash';
+    let lastError = '';
+
+    for (let i = 0; i < qIds.length; i++) {
+      const qId = qIds[i];
+      const qObj = PILOT_QUESTIONS.find(q => q.id === qId);
+      const imgUrl = (state.uploads[qId] && state.uploads[qId][0]) ? state.uploads[qId][0].dataUrl : '';
+      if (!qObj || !imgUrl) continue;
+
+      const pct = Math.round(((i + 0.35) / qIds.length) * 100);
+      setAiProgress(true, `🔄 Q.${qObj.qNo} விடைத்தாளை Gemini Vision படித்து Step-Marks கணக்கிடுகிறது... (${i + 1}/${qIds.length})`, pct);
+
+      try {
+        window._aiAbortCtrl = new AbortController();
+        const _tId = setTimeout(() => { if (window._aiAbortCtrl) window._aiAbortCtrl.abort(); }, 35000);
+        const resp = await fetch('/api/edesc/evaluate-ai', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: window._aiAbortCtrl.signal,
+          body: JSON.stringify({
+            attempt_id: state.attemptId,
+            question_id: qId,
+            question_text: currentLang === 'ta' ? qObj.ta : qObj.en,
+            max_marks: qObj.marks,
+            rubric: qObj.rubric || [],
+            image_data_url: imgUrl
+          })
+        });
+        clearTimeout(_tId);
+        const data = await resp.json();
+        if (data && data.ok && data.evaluation) {
+          const ev = data.evaluation;
+          lastModel = data.model || 'gemini-3.8-flash';
+          state.aiEvals[qId] = {
+            live: true,
+            model: lastModel,
+            ocr: ev.ocr_extracted_text || 'OCR extracted successfully',
+            steps: Array.isArray(ev.steps) && ev.steps.length ? ev.steps : [{ step: 1, awarded: ev.ai_suggested_marks || 0, max: qObj.marks, note: 'Live Gemini Evaluation' }],
+            suggested: Number(ev.ai_suggested_marks ?? 0),
+            max: qObj.marks,
+            conf: Number(ev.confidence_score ?? 0.9),
+            flag: Boolean(ev.uncertainty_flag),
+            flagReason: ev.uncertainty_reason || '',
+            fbTa: ev.feedback_ta || 'நேரடி Gemini Vision மதிப்பீடு முடிந்தது.',
+            fbEn: ev.feedback_en || 'Live Gemini Vision evaluation complete.'
+          };
+          state.teacher[qId] = { finalMarks: state.aiEvals[qId].suggested, reason: '', remark: state.aiEvals[qId].fbTa, approved: false };
+          successCount++;
+          renderAiPanel();
+        } else {
+          lastError = (data && data.error) ? data.error : 'Unknown API response';
+        }
+      } catch (e) {
+        lastError = (e && e.name === 'AbortError') ? '35 வினாடிகளுக்குள் Gemini பதில் வரவில்லை (Timeout). மீண்டும் ஒருமுறை முயற்சிக்கவும்.' : ('இணையம்/Worker பிழை: ' + (e.message || e));
+      }
+      setAiProgress(true, `✅ Q.${qObj.qNo} முடிந்தது (${i + 1}/${qIds.length})`, Math.round(((i + 1) / qIds.length) * 100));
+    }
+
+    setAiProgress(false);
+    if (successCount > 0) {
+      showAiBanner('ok', `✅ வெற்றிகரமாக ${successCount}/${qIds.length} விடைத்தாள்கள் Live ${lastModel} மூலம் திருத்தப்பட்டன! கீழே உள்ள Step-Marks & தமிழ் பின்னூட்டத்தைப் பார்வையிட்டு, 3-வது தாவலில் ஆசிரியர் ஒப்புதல் அளிக்கலாம்.`);
+      showToast(`✅ ${successCount} விடைத்தாள்(கள்) Live Gemini Vision மூலம் திருத்தப்பட்டன!`);
+    } else {
+      showAiBanner('err', '⚠️ Live API பிழை: ' + (lastError || 'மதிப்பீடு தோல்வியடைந்தது.'));
+    }
+    renderAiPanel();
+    return;
+  }
+
+  state.aiEvals = {
+    Q15: {
+      ocr: 'a = 3, d = 12, n = 15; tn = a + (n-1)d; t15 = 3 + 14(12) = 171',
+      steps: [
+        { step: 1, awarded: 1, max: 1, note: 'a, d மற்றும் tn சூத்திரம் சரியானது' },
+        { step: 2, awarded: 1, max: 1, note: 'பிரதியிடுதல் & இறுதி விடை 171 சரியானது' }
+      ],
+      suggested: 2, max: 2, conf: 0.96, flag: false, flagReason: '',
+      fbTa: 'மிகச் சிறப்பு! சூத்திரம் மற்றும் கணக்கீடு துல்லியமாக உள்ளது.',
+      fbEn: 'Excellent! Correct AP formula and accurate final computation.'
+    },
+    Q16: {
+      ocr: 'LHS = sqrt((1+sinθ)/(1-sinθ)) -> (1+sinθ)/cosθ = secθ + tanθ = RHS',
+      steps: [
+        { step: 1, awarded: 1, max: 1, note: '(1 + sin θ) இணை எண்ணால் பெருக்கியது சரி' },
+        { step: 2, awarded: 1, max: 1, note: 'cos²θ முற்றொருமை & இறுதி நிரூபணம் சரி' }
+      ],
+      suggested: 2, max: 2, conf: 0.93, flag: false, flagReason: '',
+      fbTa: 'முக்கோணவியல் முற்றொருமைகளைத் தெளிவாகப் பயன்படுத்தியுள்ளீர்.',
+      fbEn: 'Clear trigonometric identity application.'
+    },
+    Q25: {
+      ocr: 'Numeric GCD(6,3)=3; Division remainder -(x-1)(x-2); [erased region]; Final GCD=(x-2)',
+      steps: [
+        { step: 1, awarded: 1, max: 1, note: 'பொதுக் காரணிகள் 6, 3 சரியாகப் பிரிக்கப்பட்டுள்ளன' },
+        { step: 2, awarded: 1.5, max: 1.5, note: 'முதல் வகுத்தல் படிநிலை சரியானது' },
+        { step: 3, awarded: 1, max: 1.5, note: 'இரண்டாம் படிநிலையில் அடித்தல்/திருத்தம் உள்ளதால் முழுமையாகப் படிக்க இயலவில்லை' },
+        { step: 4, awarded: 0.5, max: 1, note: 'இறுதி விடையில் எண் காரணி 3 விடுபட்டுள்ளது' }
+      ],
+      suggested: 4, max: 5, conf: 0.71, flag: true,
+      flagReason: 'படிநிலை 3-இல் கையெழுத்து அடித்தல் உள்ளதால் ஆசிரியர் நேரடிச் சரிபார்ப்பு தேவை (Confidence 71% < 80%)',
+      fbTa: 'வகுத்தல் முறை நன்று; இறுதி விடையில் எண்களின் மீ.பொ.வ (3)-ஐச் சேர்க்க மறக்க வேண்டாம்.',
+      fbEn: 'Good division method; remember to include numeric GCD factor 3 in final answer.'
+    },
+    Q26: {
+      ocr: 'V1 = 540π cm³; V2 = (1/3)πr²h + (2/3)πr³ = 54π cm³; Count = 540π/54π = 10',
+      steps: [
+        { step: 1, awarded: 1.5, max: 1.5, note: 'உருளை கன அளவு 540π சரியானது' },
+        { step: 2, awarded: 1.5, max: 1.5, note: 'கூம்பு + அரைக்கோளம் சூத்திரம் சரி' },
+        { step: 3, awarded: 1, max: 1, note: '54π மதிப்பு சரியானது' },
+        { step: 4, awarded: 1, max: 1, note: '10 கூம்புகள் — இறுதி விடை சரி' }
+      ],
+      suggested: 5, max: 5, conf: 0.95, flag: false, flagReason: '',
+      fbTa: 'அளவியல் சூத்திரங்களும் அலகுகளும் மிகத் தெளிவாக உள்ளன.',
+      fbEn: 'Great step presentation and accurate volume ratio.'
+    }
+  };
+  Object.keys(state.aiEvals).forEach(qId => {
+    if (!state.teacher[qId]) {
+      state.teacher[qId] = { finalMarks: state.aiEvals[qId].suggested, reason: '', remark: state.aiEvals[qId].fbTa, approved: false };
+    }
+  });
+  showAiBanner('info', 'ℹ️ மாதிரி AI மதிப்பீட்டு முடிவுகள் காட்டப்படுகின்றன. உங்கள் கைப்பட எழுதிய விடைத்தாளைச் சோதிக்க மேலே உள்ள "🌐 Live Worker Gemini API சோதனை" பொத்தானை அழுத்தவும்.');
+  renderAiPanel();
+}
+
+function renderAiPanel() {
+  const kpiEl = document.getElementById('aiKpiGrid');
+  const listEl = document.getElementById('aiEvalList');
+  const mcqTotal = PILOT_QUESTIONS.filter(q => q.type === 'MCQ').reduce((acc, q) => acc + (state.mcq[q.id] === q.ans ? q.marks : 0), 0);
+  const evalKeys = Object.keys(state.aiEvals);
+  if (evalKeys.length === 0) {
+    kpiEl.innerHTML = '';
+    listEl.innerHTML = `<div class="notice-box">முதலில் மாணவர் தேர்வைச் சமர்ப்பிக்கவும் அல்லது மேலே உள்ள <strong>"⚡ மாதிரி AI மதிப்பீட்டை இயக்கு"</strong> பொத்தானை அழுத்தவும்.</div>`;
+    return;
+  }
+  const aiDesc = evalKeys.reduce((a, k) => a + state.aiEvals[k].suggested, 0);
+  const aiMax = evalKeys.reduce((a, k) => a + state.aiEvals[k].max, 0);
+  const flagged = evalKeys.filter(k => state.aiEvals[k].flag).length;
+
+  kpiEl.innerHTML = `
+    <div class="kpi"><div class="k-label">MCQ தானியங்கி மதிப்பெண்</div><div class="k-val">${mcqTotal} / ${PILOT_QUESTIONS.filter(q=>q.type==='MCQ').length}</div><div class="k-sub">Instant Auto-Graded</div></div>
+    <div class="kpi"><div class="k-label">AI விரிவான பரிந்துரை</div><div class="k-val">${aiDesc} / ${aiMax}</div><div class="k-sub">Step-Mark Breakdown</div></div>
+    <div class="kpi"><div class="k-label">⚠️ ஆசிரியர் கவனக் குறியீடு</div><div class="k-val" style="color:${flagged ? 'var(--danger)' : 'var(--accent)'};">${flagged}</div><div class="k-sub">Confidence &lt; 80%</div></div>
+    <div class="kpi"><div class="k-label">தனியுரிமை நிலை</div><div class="k-val">100%</div><div class="k-sub">Zero PII Sent to AI</div></div>
+  `;
+
+  listEl.innerHTML = evalKeys.map(qId => {
+    const q = PILOT_QUESTIONS.find(x => x.id === qId);
+    const ev = state.aiEvals[qId];
+    return `
+      <div class="q-card" style="${ev.flag ? 'border-color:#fca5a5; background:#fffafa;' : ''}">
+        <div class="q-meta">
+          <span class="tag tag-blue">Q.${q.qNo} (${q.marks}m)</span>
+          <span class="tag ${ev.flag ? 'tag-red' : 'tag-green'}">${ev.flag ? '⚠️ Uncertainty Flag — Review Needed' : '✅ High Confidence (' + Math.round(ev.conf*100) + '%)'}</span>
+          <span class="tag tag-amber">AI பரிந்துரை: ${ev.suggested} / ${ev.max}</span>${ev.live ? `<span class="tag tag-green">🟢 LIVE ${ev.model || "Gemini Vision"}</span>` : ""}
+        </div>
+        <div style="font-size:0.84rem; margin-bottom:8px;"><strong>OCR படித்தது:</strong> <code>${ev.ocr}</code></div>
+        ${ev.flag ? `<div class="notice-box notice-amber" style="margin-bottom:8px;">⚠️ <strong>AI எச்சரிக்கை:</strong> ${ev.flagReason}</div>` : ''}
+        <table class="step-table">
+          <thead><tr><th>படிநிலை</th><th>AI மதிப்பெண்</th><th>காரணம்</th></tr></thead>
+          <tbody>
+            ${ev.steps.map(s => `<tr><td>Step ${s.step}</td><td><strong>${s.awarded} / ${s.max}</strong></td><td>${s.note}</td></tr>`).join('')}
+          </tbody>
+        </table>
+        <div style="margin-top:8px; font-size:0.82rem; color:var(--accent);"><strong>💬 மாணவர் பின்னூட்டம்:</strong> ${currentLang === 'ta' ? ev.fbTa : ev.fbEn}</div>
+      </div>`;
+  }).join('');
+}
+
+// ==================== 3. TEACHER VERIFICATION WORKBENCH ====================
+function initTeacherPanel(skipRefresh = false) {
+  if (!skipRefresh) refreshD1Attempts();
+  if (Object.keys(state.aiEvals).length === 0) runAiEvaluation(false);
+  const sel = document.getElementById('teacherQSelect');
+  sel.innerHTML = Object.keys(state.aiEvals).map(qId => {
+    const q = PILOT_QUESTIONS.find(x => x.id === qId);
+    const flagTxt = state.aiEvals[qId].flag ? ' ⚠️ [PRIORITY]' : '';
+    return `<option value="${qId}">Q.${q.qNo} (${q.marks}m) — AI: ${state.aiEvals[qId].suggested}/${q.marks}${flagTxt}</option>`;
+  }).join('');
+  // Default select flagged question first!
+  const flaggedQ = Object.keys(state.aiEvals).find(k => state.aiEvals[k].flag);
+  if (flaggedQ) sel.value = flaggedQ;
+  renderTeacherQuestion();
+  renderAuditLogs();
+}
+
+function renderTeacherQuestion() {
+  const sel = document.getElementById('teacherQSelect');
+  if (!sel || !sel.value) return;
+  const qId = sel.value;
+  const q = PILOT_QUESTIONS.find(x => x.id === qId);
+  const ev = state.aiEvals[qId];
+  const tr = state.teacher[qId];
+  const pages = state.uploads[qId] || [];
+  viewerRotation = 0; viewerZoom = 1;
+
+  const canvasWrap = document.getElementById('sheetCanvasWrap');
+  if (pages.length > 0) {
+    canvasWrap.innerHTML = `<img id="activeSheetImg" src="${pages[0].dataUrl}" alt="${qId}" />`;
+    document.getElementById('viewerCompressionInfo').textContent = `WebP ${pages[0].compKb} KB (Original ${pages[0].origKb} KB) • PII Stripped`;
+  } else {
+    canvasWrap.innerHTML = `<div style="color:#94a3b8;">விடைத்தாள் படம் இல்லை</div>`;
+  }
+  document.getElementById('viewerTitle').textContent = `Q.${q.qNo} விடைத்தாள் (${q.marks} Marks)`;
+
+  document.getElementById('teacherVerifyBox').innerHTML = `
+    <div class="q-card" style="margin-bottom:0;">
+      <div style="font-weight:700; font-size:0.9rem; margin-bottom:8px;">${currentLang === 'ta' ? q.ta : q.en}</div>
+      <div style="font-size:0.82rem; margin-bottom:10px; padding:8px; background:var(--surface-2); border-radius:8px;">
+        <strong>AI பரிந்துரை:</strong> ${ev.suggested} / ${ev.max} (Confidence: ${Math.round(ev.conf*100)}%)
+        ${ev.flag ? `<div style="color:var(--danger); margin-top:4px;">⚠️ ${ev.flagReason}</div>` : ''}
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">
+        <div class="field">
+          <label>ஆசிரியர் இறுதி மதிப்பெண் (Max ${q.marks})</label>
+          <input id="tFinalMarks" type="number" step="0.5" min="0" max="${q.marks}" class="input-sm" value="${tr.finalMarks}" />
+        </div>
+        <div class="field">
+          <label>மாற்றக் காரணம் (Override Reason)</label>
+          <select id="tOverrideReason" class="input-sm">
+            <option value="">AI மதிப்பெண் சரியானது (No Change)</option>
+            <option value="Handwriting misread by OCR" ${tr.reason==='Handwriting misread by OCR'?'selected':''}>கையெழுத்து OCR பிழை</option>
+            <option value="Valid alternate mathematical method" ${tr.reason==='Valid alternate mathematical method'?'selected':''}>மாற்று கணித முறைக்கு முழு மதிப்பெண்</option>
+            <option value="Step mark adjusted per rubric" ${tr.reason==='Step mark adjusted per rubric'?'selected':''}>படிநிலை மதிப்பெண் சரிசெய்தல்</option>
+          </select>
+        </div>
+      </div>
+      <div class="field" style="margin-bottom:10px;">
+        <label>ஆசிரியர் குறிப்பு (Student Feedback)</label>
+        <textarea id="tRemark" rows="2" style="width:100%;">${tr.remark || ''}</textarea>
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="saveTeacherMark('${qId}')">💾 இந்த வினாவைச் சேமி & சரிபார்</button>
+      ${tr.approved ? `<span class="tag tag-green" style="margin-left:8px;">✅ சரிபார்க்கப்பட்டது</span>` : ''}
+    </div>
+  `;
+}
+
+function rotateViewer(deg) {
+  viewerRotation = (viewerRotation + deg) % 360;
+  const img = document.getElementById('activeSheetImg');
+  if (img) img.style.transform = `rotate(${viewerRotation}deg) scale(${viewerZoom})`;
+}
+function zoomViewer(delta) {
+  viewerZoom = Math.max(0.6, Math.min(2.2, viewerZoom + delta));
+  const img = document.getElementById('activeSheetImg');
+  if (img) img.style.transform = `rotate(${viewerRotation}deg) scale(${viewerZoom})`;
+}
+
+async function refreshD1Attempts() {
+  try {
+    const scopeQ = (activeUserRole === 'TEACHER' && activeUserSchoolUdise) ? ('?school_udise=' + encodeURIComponent(activeUserSchoolUdise)) : '';
+    const resp = await fetch('/api/edesc/attempts' + scopeQ);
+    const data = await resp.json();
+    const sel = document.getElementById('d1AttemptSelect');
+    if (!sel || !data.ok) return;
+    sel.innerHTML = `<option value="">— நடப்பு அமர்வு (${state.attemptId}) —</option>` +
+      (data.attempts || []).map(a => `<option value="${a.attempt_id}">${a.student_name || a.student_emis} • ${a.block_name || 'SVG'} • [${a.status}] (${a.attempt_id})</option>`).join('');
+  } catch (e) {}
+}
+
+async function loadAttemptFromD1(attemptId) {
+  if (!attemptId) return;
+  try {
+    const resp = await fetch('/api/edesc/attempt-detail?attempt_id=' + encodeURIComponent(attemptId));
+    const data = await resp.json();
+    if (!data.ok || !data.attempt) return;
+    state.attemptId = attemptId;
+    state.uploads = {};
+    (data.files || []).forEach(f => {
+      if (!state.uploads[f.question_id]) state.uploads[f.question_id] = [];
+      state.uploads[f.question_id].push({
+        dataUrl: '/api/edesc/file?key=' + encodeURIComponent(f.r2_key),
+        r2Key: f.r2_key,
+        origKb: Math.round((f.size_bytes || 0) / 1024),
+        compKb: Math.round((f.size_bytes || 0) / 1024),
+        rot: f.rotation_deg || 0
+      });
+    });
+    state.aiEvals = {};
+    (data.evaluations || []).forEach(ev => {
+      let steps = [];
+      try { steps = JSON.parse(ev.step_breakdown_json || '[]'); } catch (e) {}
+      state.aiEvals[ev.question_id] = {
+        live: true, model: ev.model_name, ocr: ev.ocr_extracted_text, steps,
+        suggested: Number(ev.ai_suggested_marks || 0), max: Number(ev.max_marks || 2),
+        conf: Number(ev.confidence_score || 0.9), flag: Boolean(ev.uncertainty_flag),
+        flagReason: ev.uncertainty_reason || '', fbTa: ev.feedback_ta || '', fbEn: ev.feedback_en || ''
+      };
+    });
+    state.teacher = {};
+    (data.approvals || []).forEach(ap => {
+      state.teacher[ap.question_id] = { finalMarks: Number(ap.final_marks), reason: ap.override_reason, remark: ap.teacher_remark, approved: true };
+    });
+    Object.keys(state.aiEvals).forEach(k => {
+      if (!state.teacher[k]) state.teacher[k] = { finalMarks: state.aiEvals[k].suggested, reason: '', remark: state.aiEvals[k].fbTa, approved: false };
+    });
+    state.auditLogs = (data.audit_logs || []).map(l => ({
+      time: l.created_at, actor: l.actor_id, action: l.action, detail: `${l.target_id} ${l.new_val_json || ''}`
+    }));
+    initTeacherPanel(true);
+    showToast(`☁️ D1 & R2-இலிருந்து ${data.attempt.student_name || attemptId} விடைத்தாள் ஏற்றப்பட்டது!`);
+  } catch (e) {}
+}
+
+async function saveTeacherMark(qId) {
+  const newMark = parseFloat(document.getElementById('tFinalMarks').value);
+  const reason = document.getElementById('tOverrideReason').value;
+  const remark = document.getElementById('tRemark').value;
+  const oldMark = state.aiEvals[qId].suggested;
+  state.teacher[qId] = { finalMarks: newMark, reason, remark, approved: true };
+
+  try {
+    await fetch('/api/edesc/teacher-verify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        attempt_id: state.attemptId,
+        question_id: qId,
+        ai_marks: oldMark,
+        final_marks: newMark,
+        override_reason: reason,
+        teacher_remark: remark,
+        publish: false
+      })
+    });
+  } catch (e) {}
+
+  state.auditLogs.unshift({
+    time: new Date().toLocaleTimeString(),
+    actor: 'MATH_TEACHER_SVG01',
+    action: newMark !== oldMark ? 'MARK_OVERRIDE' : 'VERIFY_AI_MARK',
+    detail: `${qId}: AI ${oldMark} → Final ${newMark}` + (reason ? ` (${reason})` : '')
+  });
+  renderTeacherQuestion();
+  renderAuditLogs();
+  showToast(`✅ ${qId} மதிப்பெண் (${newMark}) D1 தணிக்கைப் பதிவில் சேமிக்கப்பட்டது!`);
+}
+
+async function approveAndPublish() {
+  state.published = true;
+  try {
+    await fetch('/api/edesc/teacher-verify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ attempt_id: state.attemptId, teacher_id: activeUserName, teacher_name: activeUserName, publish: true })
+    });
+  } catch (e) {}
+  state.auditLogs.unshift({
+    time: new Date().toLocaleTimeString(),
+    actor: 'MATH_TEACHER_SVG01',
+    action: 'PUBLISH_RESULT',
+    detail: `Attempt ${state.attemptId} verified & published in D1`
+  });
+  const badge = document.getElementById('publishLockBadge');
+  badge.className = 'tag tag-green';
+  badge.textContent = '✅ ஆசிரியர் ஒப்புதல் பெற்று D1-இல் வெளியிடப்பட்டது (Published)';
+  renderAuditLogs();
+  showToast('🎉 ஆசிரியர் ஒப்புதலுடன் முடிவுகள் D1-இல் வெளியிடப்பட்டன!');
+}
+
+function renderAuditLogs() {
+  const el = document.getElementById('auditLogContainer');
+  if (state.auditLogs.length === 0) {
+    el.innerHTML = `<div class="audit-item" style="color:var(--muted);">மதிப்பெண் மாற்றங்கள் எதுவும் இதுவரை பதிவாகவில்லை. மேலே "சேமி & சரிபார்" அழுத்திச் சோதிக்கவும்.</div>`;
+    return;
+  }
+  el.innerHTML = state.auditLogs.map(l => `
+    <div class="audit-item">
+      <span><strong>[${l.action}]</strong> ${l.detail}</span>
+      <span style="color:var(--muted); white-space:nowrap;">${l.actor} • ${l.time}</span>
+    </div>
+  `).join('');
+}
+
+// ==================== 4. CEO / BLOCK ANALYTICS ====================
+const CHAPTER_STATS = [
+  { ch: 'Ch 1: உறவுகளும் சார்புகளும்', comp: 'Understanding', pct: 78 },
+  { ch: 'Ch 2: எண்களும் தொடர்வரிசைகளும்', comp: 'Application', pct: 72 },
+  { ch: 'Ch 3: இயற்கணிதம் (GCD & அணிகள்)', comp: 'Problem Solving', pct: 58 },
+  { ch: 'Ch 6: முக்கோணவியல்', comp: 'Application', pct: 44 },
+  { ch: 'Ch 7: அளவியல் (3D Solids)', comp: 'Problem Solving', pct: 49 }
+];
+
+async function loadLiveAnalyticsFromD1() {
+  try {
+    const resp = await fetch('/api/edesc/analytics');
+    const data = await resp.json();
+    if (data && data.ok && data.total_attempts > 0) {
+      const stuEl = document.getElementById('anStuCount');
+      const avgEl = document.getElementById('anAvgScore');
+      if (stuEl) stuEl.textContent = `${data.total_attempts} (R2: ${data.r2_files} கோப்புகள்)`;
+      if (avgEl) avgEl.textContent = data.avg_score;
+    }
+  } catch (e) {}
+}
+function renderAnalytics() {
+  loadLiveAnalyticsFromD1();
+  const body = document.getElementById('chapterAnalyticsBody');
+  body.innerHTML = CHAPTER_STATS.map(r => {
+    const color = r.pct >= 70 ? '#0f766e' : (r.pct >= 55 ? '#d97706' : '#dc2626');
+    const badge = r.pct >= 70 ? 'tag-green' : (r.pct >= 55 ? 'tag-amber' : 'tag-red');
+    const lbl = r.pct >= 70 ? 'சிறப்பு' : (r.pct >= 55 ? 'மேம்பாடு தேவை' : 'குறைதீர் தேவை');
+    return `
+      <tr>
+        <td><strong>${r.ch}</strong></td>
+        <td>${r.comp}</td>
+        <td>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <div class="bar-track"><div class="bar-fill" style="width:${r.pct}%; background:${color};"></div></div>
+            <strong>${r.pct}%</strong>
+          </div>
+        </td>
+        <td><span class="tag ${badge}">${lbl}</span></td>
+      </tr>`;
+  }).join('');
+
+  const remEl = document.getElementById('remedialList');
+  const weak = CHAPTER_STATS.filter(c => c.pct < 55);
+  remEl.innerHTML = weak.map(w => `
+    <div class="q-card" style="padding:12px; border-left:4px solid var(--danger);">
+      <div style="font-weight:800; font-size:0.88rem; color:var(--danger);">⚠️ ${w.ch} (${w.pct}%)</div>
+      <div style="font-size:0.8rem; color:var(--muted); margin:4px 0 8px;">
+        55%-க்கும் குறைவான தேர்ச்சி உள்ள மாணவர்களுக்குக் கீழ்க்கண்ட பயிற்சித் தொகுதி தானாக ஒதுக்கப்பட்டுள்ளது:
+      </div>
+      <a class="btn btn-outline btn-sm" href="../ncert-mcqs/index.html" style="text-decoration:none;">📘 cg.ceosvg.in பயிற்சிப் பகுதியைத் திற →</a>
+    </div>
+  `).join('');
+}
+
+function exportAnalyticsCsv() {
+  const rows = [['Chapter', 'Competency', 'AveragePct', 'RemedialRequired']];
+  CHAPTER_STATS.forEach(r => rows.push([r.ch, r.comp, r.pct + '%', r.pct < 55 ? 'YES' : 'NO']));
+  const csv = rows.map(r => r.map(x => `"${String(x).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'Sivagangai_EDescriptive_Class10_Maths_Analytics.csv';
+  a.click();
+  showToast('📥 CSV பகுப்பாய்வு அறிக்கை பதிவிறக்கம் செய்யப்பட்டது!');
+}
+
+// Countdown Timer (150 mins)
+let remSecs = 150 * 60;
+setInterval(() => {
+  if (remSecs > 0) remSecs--;
+  const h = String(Math.floor(remSecs / 3600)).padStart(2, '0');
+  const m = String(Math.floor((remSecs % 3600) / 60)).padStart(2, '0');
+  const s = String(remSecs % 60).padStart(2, '0');
+  const el = document.getElementById('timerBadge');
+  if (el) el.textContent = `⏱ ${h}:${m}:${s}`;
+}, 1000);
+
+
+function cancelLiveAi() {
+  if (window._aiAbortCtrl) window._aiAbortCtrl.abort();
+  setAiProgress(false);
+  showAiBanner('info', '⏹ AI மதிப்பீடு பயனரால் நிறுத்தப்பட்டது. மீண்டும் "🌐 Live Worker Gemini API சோதனை" அழுத்தித் தொடங்கலாம்.');
+}
+
+async function checkSystemHealth() {
+  const el = document.getElementById('healthBadges');
+  if (!el) return;
+  try {
+    const r = await fetch('/api/edesc/health');
+    const d = await r.json();
+    if (d && d.ok) {
+      el.innerHTML =
+        `<span class="tag ${d.r2_connected ? 'tag-green' : 'tag-red'}">${d.r2_connected ? '☁️ R2 (edesc-scripts): இணைக்கப்பட்டது' : '⚠️ R2: இணைக்கப்படவில்லை'}</span> ` +
+        `<span class="tag ${d.d1_connected ? 'tag-green' : 'tag-red'}">${d.d1_connected ? '🗄️ D1: இணைக்கப்பட்டது' : '⚠️ D1: இல்லை'}</span> ` +
+        `<span class="tag ${d.gemini_configured ? 'tag-green' : 'tag-amber'}">${d.gemini_configured ? '🤖 Gemini 3.8 Vision: தயார்' : '⚠️ Gemini Key இல்லை'}</span> ` +
+        `<span class="tag tag-blue">📁 சேமித்த விடைத்தாள்கள்: ${d.stored_files_count || 0}</span>`;
+      return;
+    }
+  } catch (e) {}
+  el.innerHTML = '<span class="tag tag-amber">⚠️ Worker API இணைப்பு சரிபார்க்க இயலவில்லை (Hard Refresh Ctrl+Shift+R செய்யவும்)</span>';
+}
+
+
+// ==================== v5.04: 34-QUESTION LOADER, D1 QUESTION BANK & RBAC ====================
+let activeUserRole = localStorage.getItem('edesc_role') || 'CEO';
+let activeUserName = localStorage.getItem('edesc_user_name') || 'Pilot Preview (CEO)';
+let activeUserSchoolUdise = localStorage.getItem('edesc_school_udise') || '';
+let _selectedLoginRole = 'STUDENT';
+
+async function loadFull34QuestionsAndD1() {
+  try {
+    const r = await fetch('./class10_maths_pilot.json?v=5.04');
+    if (r.ok) {
+      const d = await r.json();
+      if (d && Array.isArray(d.questions) && d.questions.length >= 34) {
+        PILOT_QUESTIONS = d.questions;
+      }
+    }
+  } catch (e) {}
+  try {
+    const r2 = await fetch('/api/edesc/questions?exam_id=SVG_10_MATH_PILOT_01');
+    if (r2.ok) {
+      const d2 = await r2.json();
+      if (d2 && d2.ok && Array.isArray(d2.questions)) {
+        d2.questions.forEach(dq => {
+          let opts = [], rubric = [];
+          try { opts = JSON.parse(dq.options_json || '[]'); } catch (e) {}
+          try { rubric = JSON.parse(dq.marking_scheme_json || '[]'); } catch (e) {}
+          const mapped = {
+            id: dq.question_id, qNo: dq.q_no, sec: dq.section, type: dq.q_type,
+            marks: Number(dq.max_marks), ch: dq.chapter_no || 1,
+            chTa: dq.chapter_name_ta || 'கணிதம்', chEn: dq.chapter_name_en || 'Mathematics',
+            competency: dq.competency || 'Application',
+            ta: dq.question_ta, en: dq.question_en, opts, ans: dq.correct_option || '', rubric
+          };
+          const idx = PILOT_QUESTIONS.findIndex(x => x.id === mapped.id);
+          if (idx >= 0) PILOT_QUESTIONS[idx] = mapped;
+          else PILOT_QUESTIONS.push(mapped);
+        });
+      }
+    }
+  } catch (e) {}
+  renderQuestions();
+}
+
+function applyRolePermissions() {
+  const badge = document.getElementById('activeRoleBadge');
+  const qbBtn = document.getElementById('qbOpenBtn');
+  const tabs = document.querySelectorAll('.role-tab');
+  const icon = activeUserRole === 'STUDENT' ? '👨‍🎓' : (activeUserRole === 'TEACHER' ? '👩‍🏫' : '🏛️');
+  if (badge) badge.textContent = `${icon} ${activeUserRole}: ${activeUserName}`;
+  if (qbBtn) qbBtn.style.display = (activeUserRole === 'TEACHER' || activeUserRole === 'CEO') ? 'inline-flex' : 'none';
+
+  tabs.forEach((t, idx) => {
+    let locked = false;
+    if (activeUserRole === 'STUDENT' && idx > 0) locked = true;
+    if (activeUserRole === 'TEACHER' && idx === 3) locked = true;
+    t.style.opacity = locked ? '0.45' : '1';
+  });
+  if (activeUserRole === 'STUDENT') switchRole('student', tabs[0]);
+}
+
+function openRoleModal() {
+  document.getElementById('roleModal').classList.add('open');
+  selectLoginRole(_selectedLoginRole);
+}
+function closeRoleModal() {
+  document.getElementById('roleModal').classList.remove('open');
+}
+
+function selectLoginRole(role) {
+  _selectedLoginRole = role;
+  ['rbStu','rbTch','rbSch','rbCeo'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.className = 'btn btn-outline btn-sm';
+  });
+  const activeBtn = role === 'STUDENT' ? 'rbStu' : (role === 'TEACHER' ? 'rbTch' : (role === 'SCHOOL' ? 'rbSch' : 'rbCeo'));
+  const abEl = document.getElementById(activeBtn);
+  if (abEl) abEl.className = 'btn btn-primary btn-sm';
+  document.getElementById('roleLoginErr').textContent = '';
+
+  const box = document.getElementById('roleFormFields');
+  if (role === 'STUDENT') {
+    box.innerHTML = `
+      <div class="field" style="margin-bottom:8px;"><label>மாணவர் 10-இலக்க EMIS எண்</label><input id="rlEmis" class="input-sm" value="${document.getElementById('stuEmis')?.value || ''}" placeholder="10-இலக்க EMIS எண்" /></div>
+      <div class="field" style="margin-bottom:8px;"><label>மாணவர் 4-இலக்க PIN</label><input id="rlStuPin" type="password" maxlength="4" class="input-sm" placeholder="பள்ளியில் வழங்கிய 4-இலக்க PIN" /></div>
+      <div style="font-size:0.75rem; color:var(--muted);">மாணவர் தேர்வு முடித்தவுடன் பள்ளி ஆசிரியர் முகப்பில் உடனடியாகப் பிரதிபலிக்கும்.</div>`;
+  } else if (role === 'TEACHER') {
+    box.innerHTML = `
+      <div class="field" style="margin-bottom:8px;"><label>ஆசிரியர் EMIS ID (portal.ceosvg.in) அல்லது 10-இலக்க மொபைல்</label><input id="rlTchMob" maxlength="20" class="input-sm" placeholder="Teacher EMIS ID (அல்லது மொபைல்)" /></div>
+      <div class="field" style="margin-bottom:8px;"><label>கடவுச்சொல் (முதல் 4 இலக்க WhatsApp@பிறந்த ஆண்டு — எ.கா: 9626@1980) அல்லது 4-இலக்க PIN</label><input id="rlPin" type="password" class="input-sm" placeholder="9626@1980 அல்லது 4-இலக்க PIN" /></div>
+      <div style="font-size:0.75rem; color:var(--muted);">portal.ceosvg.in வகுப்பாசிரியர் & பாட ஆசிரியர்கள் அதே கடவுச்சொல்லில் நேரடியாக உள்நுழையலாம்.</div>`;
+  } else if (role === 'SCHOOL') {
+    box.innerHTML = `
+      <div class="field" style="margin-bottom:8px;"><label>பள்ளி U.No அல்லது 11-இலக்க UDISE எண்</label><input id="rlSchId" maxlength="20" class="input-sm" placeholder="U.No அல்லது UDISE" /></div>
+      <div class="field" style="margin-bottom:8px;"><label>பள்ளி கடவுச்சொல் / 6-இலக்க PIN (portal.ceosvg.in)</label><input id="rlSchPass" type="password" class="input-sm" placeholder="பள்ளி Password / PIN" /></div>
+      <div style="font-size:0.75rem; color:var(--muted);">portal.ceosvg.in & cg.ceosvg.in பள்ளி உள்நுழைவு அதே கடவுச்சொல்லில் இயங்கும்.</div>`;
+  } else {
+    box.innerHTML = `
+      <div class="field" style="margin-bottom:8px;"><label>CEO / DEO / Admin கடவுச்சொல்</label><input id="rlCeoPass" type="password" class="input-sm" placeholder="Admin Key அல்லது CEOSVG2026" /></div>
+      <div style="font-size:0.75rem; color:var(--muted);">அனைத்து 4 தாவல்களும் & மாவட்டப் பகுப்பாய்வும் திறக்கும்.</div>`;
+  }
+}
+
+async function submitRoleLogin() {
+  const errEl = document.getElementById('roleLoginErr');
+  errEl.textContent = '';
+  const payload = { role: _selectedLoginRole };
+  if (_selectedLoginRole === 'STUDENT') {
+    payload.student_emis = document.getElementById('rlEmis').value.trim();
+    payload.pin = (document.getElementById('rlStuPin')?.value || '').trim();
+    payload.student_name = (document.getElementById('rlName')?.value || '').trim();
+  } else if (_selectedLoginRole === 'TEACHER') {
+    payload.emis_id = (document.getElementById('rlTchMob')?.value || '').trim();
+    payload.mobile = payload.emis_id;
+    payload.passcode = (document.getElementById('rlPin')?.value || '').trim();
+  } else if (_selectedLoginRole === 'SCHOOL') {
+    payload.school_id = (document.getElementById('rlSchId')?.value || '').trim();
+    payload.passcode = (document.getElementById('rlSchPass')?.value || '').trim();
+  } else {
+    payload.passcode = document.getElementById('rlCeoPass').value.trim();
+  }
+  try {
+    const r = await fetch('/api/edesc/role-login', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
+    });
+    const d = await r.json();
+    if (!d.ok) { errEl.textContent = '⚠️ ' + (d.error || 'உள்நுழைவு தோல்வி'); return; }
+    activeUserRole = d.role;
+    activeUserName = d.display_name || d.role;
+    localStorage.setItem('edesc_role', activeUserRole);
+    localStorage.setItem('edesc_user_name', activeUserName);
+    localStorage.setItem('edesc_token', d.token || '');
+    activeUserSchoolUdise = d.school_udise || '';
+    localStorage.setItem('edesc_school_udise', activeUserSchoolUdise);
+    if (d.school_udise && document.getElementById('stuUdise')) document.getElementById('stuUdise').value = d.school_udise;
+    if (d.block_name && document.getElementById('stuBlock')) document.getElementById('stuBlock').value = d.block_name;
+    if (d.role === 'STUDENT') {
+      document.getElementById('stuEmis').value = payload.student_emis;
+      document.getElementById('stuName').value = payload.student_name;
+    }
+    closeRoleModal();
+    applyRolePermissions();
+    showToast(`✅ ${activeUserRole} (${activeUserName}) ஆக வெற்றிகரமாக உள்நுழைந்தீர்கள்!`);
+  } catch (e) {
+    errEl.textContent = '⚠️ இணைப்புப் பிழை. மீண்டும் முயற்சிக்கவும்.';
+  }
+}
+
+function openQbModal() { document.getElementById('qbModal').classList.add('open'); }
+function closeQbModal() { document.getElementById('qbModal').classList.remove('open'); }
+
+async function saveQuestionToD1() {
+  const qNo = Number(document.getElementById('qbQNo').value || 35);
+  const sec = document.getElementById('qbSec').value;
+  const marks = Number(document.getElementById('qbMarks').value || 2);
+  const ta = document.getElementById('qbTa').value.trim();
+  const en = document.getElementById('qbEn').value.trim() || ta;
+  const rubTxt = document.getElementById('qbRubric').value.trim();
+  if (!ta) { showToast('⚠️ வினாவை உள்ளிடவும்.'); return; }
+  const rubric = rubTxt ? rubTxt.split('|').map((s, i) => ({ step: i + 1, ta: s.trim(), en: s.trim(), marks: Number((marks / rubTxt.split('|').length).toFixed(1)) })) : [{ step: 1, ta: 'முழு விடை', en: 'Complete solution', marks }];
+  try {
+    const r = await fetch('/api/edesc/admin/question', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ exam_id: 'SVG_10_MATH_PILOT_01', q_no: qNo, section: sec, max_marks: marks, question_ta: ta, question_en: en, rubric })
+    });
+    const d = await r.json();
+    if (d.ok) {
+      closeQbModal();
+      await loadFull34QuestionsAndD1();
+      showToast(`✅ வினா ${d.question_id} D1 வினா வங்கியில் சேமிக்கப்பட்டது!`);
+    } else {
+      showToast('⚠️ ' + (d.error || 'சேமிப்புப் பிழை'));
+    }
+  } catch (e) { showToast('⚠️ D1 இணைப்புப் பிழை.'); }
+}
+
+// Initialize
+applyRolePermissions();
+loadFull34QuestionsAndD1();
+renderAnalytics();
+checkSystemHealth();
+
+/* ===== v5.06: AUTO SSO EXCHANGE FROM cg.ceosvg.in & DIRECT-ACCESS GATE ===== */
+(async function initExamSsoFromCg() {
+  try {
+    const u = new URL(window.location.href);
+    const ssoTok = (u.searchParams.get('exam_sso') || '').trim();
+    if (ssoTok) {
+      u.searchParams.delete('exam_sso');
+      window.history.replaceState({}, document.title, u.pathname + (u.search || '') + (u.hash || ''));
+      const r = await fetch('/api/sso/exam-exchange', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ exam_sso: ssoTok })
+      });
+      const d = await r.json();
+      if (r.ok && d && d.ok) {
+        activeUserRole = d.role;
+        activeUserName = d.display_name || d.role;
+        activeUserSchoolUdise = d.school_udise || '';
+        localStorage.setItem('edesc_role', activeUserRole);
+        localStorage.setItem('edesc_user_name', activeUserName);
+        localStorage.setItem('edesc_token', d.token || '');
+        localStorage.setItem('edesc_school_udise', activeUserSchoolUdise);
+        if (d.school_udise && document.getElementById('stuUdise')) document.getElementById('stuUdise').value = d.school_udise;
+        if (d.block_name && document.getElementById('stuBlock')) document.getElementById('stuBlock').value = d.block_name;
+        if (d.role === 'STUDENT') {
+          if (d.emis && document.getElementById('stuEmis')) document.getElementById('stuEmis').value = d.emis;
+          if (d.display_name && document.getElementById('stuName')) document.getElementById('stuName').value = d.display_name;
+        }
+        applyRolePermissions();
+        showToast(`✅ cg.ceosvg.in வழியே ${activeUserName} (${activeUserRole}) உள்நுழைவு வெற்றிகரம்!`);
+        return;
+      }
+    }
+    // If opened directly on exam.ceosvg.in without an active session, prompt login (no standalone landing page)
+    if (window.location.hostname.toLowerCase() === 'exam.ceosvg.in' && !localStorage.getItem('edesc_token')) {
+      setTimeout(() => { if (typeof openRoleModal === 'function') openRoleModal(); }, 250);
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

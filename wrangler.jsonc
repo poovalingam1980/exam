@@ -1,0 +1,30 @@
+{
+  "name": "exam-ceosvg",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/*"
+    ]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "cg_ceosvg_db",
+      "database_id": "7dd90698-80fb-45b3-a9b5-61e6b80e6d3b"
+    },
+    {
+      "binding": "PORTAL_DB",
+      "database_name": "ceosvg-portal-db",
+      "database_id": "d27825df-b986-4068-832d-05c7f0f152ea"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "EDESC_R2",
+      "bucket_name": "edesc-scripts"
+    }
+  ]
+}

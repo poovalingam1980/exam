@@ -1,0 +1,1112 @@
+// ============================================================================
+// SIVAGANGAI E-DESCRIPTIVE EXAM WORKER (exam.ceosvg.in — Standalone Repo v1.00)
+// Dedicated GitHub Repo -> Dedicated Cloudflare Worker (exam-ceosvg)
+// Shares D1 (cg_ceosvg_db + ceosvg-portal-db), Private R2 (edesc-scripts),
+// and AUTH_SECRET (seamless One-Click SSO from cg.ceosvg.in)
+// ============================================================================
+
+const PORTAL_AUTH_SALT = "CEOSVG_SEC_SALT_2026_V4::";
+const MOBILE_RE = /^[6-9]\d{9}$/;
+const UDISE_RE = /^\d{11}$/;
+
+function jsonResponse(obj, status = 200, extraHeaders = {}) {
+  return new Response(JSON.stringify(obj), {
+    status,
+    headers: { "Content-Type": "application/json; charset=utf-8", ...extraHeaders }
+  });
+}
+
+function getAuthSecret(env) {
+  return String((env && env.AUTH_SECRET) || "ceosvg-default-auth-secret-change-me").trim();
+}
+
+function getBearerToken(request) {
+  const h = request.headers.get("Authorization") || "";
+  if (h.startsWith("Bearer ")) return h.slice(7).trim();
+  return "";
+}
+
+function safeEqual(a, b) {
+  const sa = String(a || "");
+  const sb = String(b || "");
+  if (!sa || sa.length !== sb.length) return false;
+  let diff = 0;
+  for (let i = 0; i < sa.length; i++) diff |= sa.charCodeAt(i) ^ sb.charCodeAt(i);
+  return diff === 0;
+}
+
+function clean10Digits(raw) {
+  const d = String(raw || "").replace(/\D/g, "");
+  if (d.length === 10 && /^[6-9]/.test(d)) return d;
+  if (d.length === 12 && d.startsWith("91") && /^[6-9]/.test(d.slice(2))) return d.slice(2);
+  if (d.length > 10 && /^[6-9]/.test(d.slice(-10))) return d.slice(-10);
+  return d.length === 10 ? d : "";
+}
+
+function bytesToHex(bytes) {
+  return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function base64UrlEncode(str) {
+  return btoa(unescape(encodeURIComponent(str))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+function base64UrlDecode(str) {
+  const b64 = str.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((str.length + 3) % 4);
+  return decodeURIComponent(escape(atob(b64)));
+}
+
+async function sha256Hex(str) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(str || "")));
+  return bytesToHex(new Uint8Array(buf));
+}
+
+async function hashPin(pin, saltHex) {
+  const enc = new TextEncoder();
+  const keyMaterial = await crypto.subtle.importKey("raw", enc.encode(String(pin)), "PBKDF2", false, ["deriveBits"]);
+  const bits = await crypto.subtle.deriveBits(
+    { name: "PBKDF2", salt: enc.encode(String(saltHex)), iterations: 100000, hash: "SHA-256" },
+    keyMaterial,
+    256
+  );
+  return bytesToHex(new Uint8Array(bits));
+}
+
+async function signHmac(message, secret) {
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey("raw", enc.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const sig = await crypto.subtle.sign("HMAC", key, enc.encode(message));
+  return bytesToHex(new Uint8Array(sig));
+}
+
+async function createSessionToken(payload, secret, ttlSeconds = 60 * 60 * 24 * 30) {
+  const body = Object.assign({}, payload, { exp: Math.floor(Date.now() / 1000) + ttlSeconds });
+  const encoded = base64UrlEncode(JSON.stringify(body));
+  const sig = await signHmac(encoded, secret);
+  return `${encoded}.${sig}`;
+}
+
+async function verifySessionToken(token, secret) {
+  if (!token || typeof token !== "string" || !token.includes(".")) return null;
+  const [encoded, sig] = token.split(".");
+  if (!encoded || !sig) return null;
+  const expected = await signHmac(encoded, secret);
+  if (!safeEqual(sig, expected)) return null;
+  try {
+    const data = JSON.parse(base64UrlDecode(encoded));
+    if (!data || !data.exp || data.exp < Math.floor(Date.now() / 1000)) return null;
+    return data;
+  } catch {
+    return null;
+  }
+}
+
+async function resolvePortalChunkedVal(portalDb, key, rawVal) {
+  if (typeof rawVal !== "string" || rawVal.charCodeAt(0) !== 123 || rawVal.indexOf("__ceosvgChunked") !== 2) return rawVal;
+  try {
+    const meta = JSON.parse(rawVal);
+    const n = Number(meta && meta.chunks) || 0;
+    if (n <= 0 || n > 40) return rawVal;
+    const cKeys = [];
+    for (let i = 0; i < n; i++) cKeys.push(key + "#__chunk_" + i);
+    const ph = cKeys.map(() => "?").join(",");
+    const cres = await portalDb.prepare(`SELECT k, v FROM portal_kv_store WHERE k IN (${ph})`).bind(...cKeys).all();
+    const map = {};
+    for (const cr of ((cres && cres.results) || [])) map[cr.k] = cr.v;
+    let joined = "";
+    for (let i = 0; i < n; i++) {
+      const part = map[key + "#__chunk_" + i];
+      if (typeof part !== "string") return rawVal;
+      joined += part;
+    }
+    return joined;
+  } catch {
+    return rawVal;
+  }
+}
+
+async function verifySchoolViaDirectPortalDb(portalDb, localDb, rawLoginId, password) {
+  if (!portalDb) return null;
+  try {
+    const cleanId = String(rawLoginId || "").trim();
+    const digitsOnly = cleanId.replace(/\D/g, "");
+    let uNo = "";
+    if (UDISE_RE.test(digitsOnly) && localDb) {
+      const localSc = await localDb.prepare("SELECT uno FROM schools WHERE udise = ?").bind(digitsOnly).first().catch(() => null);
+      if (localSc && localSc.uno) uNo = String(localSc.uno).trim();
+    } else {
+      uNo = cleanId;
+    }
+    if (!uNo) return null;
+
+    const [authRow, schoolRow] = await Promise.all([
+      portalDb.prepare("SELECT v FROM portal_kv_store WHERE k = ?").bind(`ceosvg_live/school_auth/${uNo}`).first(),
+      portalDb.prepare("SELECT v FROM portal_kv_store WHERE k = ?").bind(`ceosvg_live/master_schools_by_uno/${uNo}`).first()
+    ]);
+    if (!authRow || !authRow.v) return null;
+
+    const expectedHash = (await sha256Hex(PORTAL_AUTH_SALT + password)).toLowerCase();
+    let parsedAuth = null;
+    try { parsedAuth = JSON.parse(authRow.v); } catch { parsedAuth = String(authRow.v).trim(); }
+
+    let matched = false;
+    if (typeof parsedAuth === "string") {
+      matched = safeEqual(parsedAuth.toLowerCase(), expectedHash);
+    } else if (parsedAuth && typeof parsedAuth === "object") {
+      const candidateHashes = [
+        parsedAuth.hash, parsedAuth.passHash, parsedAuth.passwordHash,
+        parsedAuth.pinHash, parsedAuth.sha256, parsedAuth.pwdHash
+      ].filter((h) => typeof h === "string" && h.length >= 32);
+      for (const h of candidateHashes) {
+        if (safeEqual(h.trim().toLowerCase(), expectedHash)) { matched = true; break; }
+      }
+      if (!matched && parsedAuth.password && String(parsedAuth.password).trim() === password) matched = true;
+      if (!matched && parsedAuth.pin && String(parsedAuth.pin).trim() === password) matched = true;
+    }
+    if (!matched) return null;
+
+    let schoolObj = { uNo };
+    if (schoolRow && schoolRow.v) {
+      try { schoolObj = Object.assign({ uNo }, JSON.parse(schoolRow.v)); } catch {}
+    }
+    return { ok: true, verified: true, uNo, school: schoolObj };
+  } catch {
+    return null;
+  }
+}
+
+async function sha256HexPlain(str) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(str || "")));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+function extractBirthYear4(dobRaw) {
+  const s = String(dobRaw || "").trim();
+  if (!s) return "";
+  const m4 = s.match(/(19\d{2}|20\d{2})/);
+  if (m4) return m4[1];
+  return "";
+}
+
+async function resolveSchoolMetaByUno(db, uNo) {
+  const u = String(uNo || "").trim();
+  if (!db || !u) return { udise: "", school_name: "", block_name: "" };
+  const row = await db.prepare("SELECT udise, school_name_en, block_name FROM schools WHERE uno = ? LIMIT 1").bind(u).first().catch(() => null);
+  if (row) return { udise: row.udise || "", school_name: row.school_name_en || "", block_name: row.block_name || "" };
+  return { udise: "", school_name: "", block_name: "" };
+}
+
+async function verifyPortalTeacherCredentials(env, rawLoginId, rawPassword) {
+  const loginId = String(rawLoginId || "").trim();
+  const password = String(rawPassword || "").trim();
+  if (!loginId || !password) return null;
+
+  // Tier 1: Exact portal.ceosvg.in Class Teacher Auth (ceosvg_live/class_teacher_auth/<emisId>)
+  if (env.PORTAL_DB) {
+    try {
+      const ctKey = "ceosvg_live/class_teacher_auth/" + loginId;
+      const row = await env.PORTAL_DB.prepare("SELECT v FROM portal_kv_store WHERE k = ?").bind(ctKey).first().catch(() => null);
+      if (row && row.v) {
+        const rec = JSON.parse(await resolvePortalChunkedVal(env.PORTAL_DB, ctKey, row.v));
+        if (rec && rec.passHash) {
+          const computed = await sha256HexPlain(`${loginId}::${password}`);
+          if (safeEqual(computed.toLowerCase(), String(rec.passHash).trim().toLowerCase())) {
+            const sch = await resolveSchoolMetaByUno(env.DB, rec.uNo);
+            return {
+              ok: true,
+              source: "portal_class_teacher",
+              emis_id: String(rec.emisId || loginId),
+              name: String(rec.nameEn || rec.nameTa || loginId).trim(),
+              name_ta: String(rec.nameTa || "").trim(),
+              desig: String(rec.desig || "Class Teacher").trim(),
+              subject: `Class ${rec.std || "10"} (${rec.secId || "A"}) • ${rec.desig || "Class Teacher"}`,
+              uNo: String(rec.uNo || ""),
+              school_udise: sch.udise,
+              school_name: sch.school_name || String(rec.schoolNameEn || rec.schoolNameTa || ""),
+              block_name: sch.block_name || "",
+              std: String(rec.std || "10"),
+              sec_id: String(rec.secId || ""),
+              allowed_secs: Array.isArray(rec.allowedSecIds) ? rec.allowedSecIds : (rec.secId ? [rec.secId] : [])
+            };
+          }
+          return { ok: false, error: "வகுப்பாசிரியர் கடவுச்சொல் தவறானது (எ.கா: முதல் 4 இலக்க WhatsApp@பிறந்த ஆண்டு — 9626@1980)." };
+        }
+      }
+    } catch {}
+
+    // Tier 2: Any Subject Teacher in PORTAL_DB (emis_staff_by_uno + school_extra WhatsApp + DOB year)
+    if (/^\d{4}@\d{4}$/.test(password) && /^\d{5,15}$/.test(loginId)) {
+      try {
+        const [wa4Input, yobInput] = password.split("@");
+        const likePat = `%${loginId}%`;
+        const [metaRow, staffRes, staticRes] = await Promise.all([
+          env.PORTAL_DB.prepare("SELECT v FROM portal_kv_store WHERE k = ?").bind("ceosvg_live/emis_staff_meta").first().catch(() => null),
+          env.PORTAL_DB.prepare("SELECT k, v FROM portal_kv_store WHERE k >= ? AND k < ? AND v LIKE ? LIMIT 6").bind("ceosvg_live/emis_staff_by_uno/", "ceosvg_live/emis_staff_by_uno0", likePat).all().catch(() => ({ results: [] })),
+          env.PORTAL_DB.prepare("SELECT k, v FROM portal_kv_store WHERE k >= ? AND k < ? AND v LIKE ? LIMIT 6").bind("ceosvg_live/static_master/emis_staff_by_uno/", "ceosvg_live/static_master/emis_staff_by_uno0", likePat).all().catch(() => ({ results: [] }))
+        ]);
+        let pool = [];
+        if (metaRow && metaRow.v) {
+          try { const mo = JSON.parse(metaRow.v); if (Array.isArray(mo.pool)) pool = mo.pool; } catch {}
+        }
+        const allRows = [
+          ...((staffRes && staffRes.results) || []).map(r => ({ uNo: String(r.k || "").replace("ceosvg_live/emis_staff_by_uno/", ""), k: r.k, v: r.v })),
+          ...((staticRes && staticRes.results) || []).map(r => ({ uNo: String(r.k || "").replace("ceosvg_live/static_master/emis_staff_by_uno/", ""), k: r.k, v: r.v }))
+        ];
+        for (const sr of allRows) {
+          let arr = [];
+          try { arr = JSON.parse(await resolvePortalChunkedVal(env.PORTAL_DB, sr.k, sr.v)); } catch { continue; }
+          if (!Array.isArray(arr)) continue;
+          const hit = arr.find(r => Array.isArray(r) && String(r[1] || "").trim() === loginId);
+          if (!hit) continue;
+
+          // Load school_extra/<uNo> to get updated WhatsApp & DOB
+          let prof = null;
+          const exRow = await env.PORTAL_DB.prepare("SELECT v FROM portal_kv_store WHERE k = ?").bind("ceosvg_live/school_extra/" + sr.uNo).first().catch(() => null);
+          if (exRow && exRow.v) {
+            try {
+              const exObj = JSON.parse(await resolvePortalChunkedVal(env.PORTAL_DB, "ceosvg_live/school_extra/" + sr.uNo, exRow.v));
+              if (exObj && exObj.ebs2026 && exObj.ebs2026.staffProfiles && exObj.ebs2026.staffProfiles[loginId]) {
+                prof = exObj.ebs2026.staffProfiles[loginId];
+              }
+            } catch {}
+          }
+          const phones = [
+            prof && prof.whatsapp, prof && prof.whatsappNo, prof && prof.whatsappNumber, prof && prof.mobile, prof && prof.phone, prof && prof.altMobile,
+            hit[17], hit[18]
+          ].map(clean10Digits).filter(Boolean);
+          const yob = extractBirthYear4((prof && prof.dob) || hit[5] || "");
+          const waOk = phones.some(ph => ph.slice(0, 4) === wa4Input);
+          const yobOk = yob && yob === yobInput;
+          if (waOk && yobOk) {
+            const sch = await resolveSchoolMetaByUno(env.DB, sr.uNo);
+            const desig = String((prof && prof.desig) || pool[hit[3]] || "Subject Teacher").trim();
+            const subj = String((prof && prof.subject) || pool[hit[7]] || desig).trim();
+            return {
+              ok: true,
+              source: "portal_subject_teacher",
+              emis_id: loginId,
+              name: String((prof && prof.name) || hit[2] || loginId).trim(),
+              name_ta: String((prof && prof.nameTa) || hit[13] || "").trim(),
+              desig,
+              subject: subj,
+              mobile: phones[0] || "",
+              uNo: sr.uNo,
+              school_udise: sch.udise,
+              school_name: sch.school_name,
+              block_name: sch.block_name
+            };
+          }
+          return { ok: false, error: "ஆசிரியர் கடவுச்சொல் பொருந்தவில்லை (முதல் 4 இலக்க WhatsApp@பிறந்த ஆண்டு, எ.கா: 9626@1980)." };
+        }
+      } catch {}
+    }
+  }
+  return null;
+}
+
+async function handleExamSsoHandoff(request, env) {
+  if (request.method !== "POST") return jsonResponse({ ok: false, error: "Method not allowed." }, 405);
+  const secret = getAuthSecret(env);
+  const rawTok = getBearerToken(request);
+  let body = {};
+  try { body = await request.json(); } catch {}
+  const sess = await verifySessionToken(rawTok || String(body.token || ""), secret);
+  if (!sess) return jsonResponse({ ok: false, error: "Valid cg.ceosvg.in session required." }, 401);
+
+  const roleUp = String(sess.role || "STUDENT").toUpperCase();
+  const payload = {
+    type: "exam_sso",
+    role: roleUp === "ADMIN" ? "CEO" : roleUp,
+    display_name: String(sess.display_name || sess.name || sess.school_name || roleUp),
+    emis: String(sess.emis || sess.emis_id || ""),
+    mobile: String(sess.mobile || sess.username || ""),
+    school_udise: String(sess.udise || sess.school_udise || ""),
+    school_name: String(sess.school_name || ""),
+    block_name: String(sess.block_name || sess.block || ""),
+    subject: String(sess.subject || ""),
+    exp: Date.now() + 120000
+  };
+  const handoffToken = await createSessionToken(payload, secret);
+  return jsonResponse({ ok: true, exam_sso: handoffToken, role: payload.role, display_name: payload.display_name });
+}
+
+async function handleExamSsoExchange(request, env) {
+  if (request.method !== "POST") return jsonResponse({ ok: false, error: "Method not allowed." }, 405);
+  const secret = getAuthSecret(env);
+  let body = {};
+  try { body = await request.json(); } catch {}
+  const raw = String(body.exam_sso || "").trim();
+  const data = await verifySessionToken(raw, secret);
+  if (!data || data.type !== "exam_sso" || (data.exp && Date.now() > Number(data.exp))) {
+    return jsonResponse({ ok: false, error: "SSO இணைப்பு காலாவதியாகிவிட்டது. cg.ceosvg.in வழியே மீண்டும் உள்நுழையவும்." }, 401);
+  }
+  const freshToken = await createSessionToken({
+    role: data.role,
+    display_name: data.display_name,
+    emis: data.emis,
+    mobile: data.mobile,
+    udise: data.school_udise,
+    school_name: data.school_name,
+    block_name: data.block_name,
+    subject: data.subject
+  }, secret);
+  return jsonResponse({
+    ok: true,
+    role: data.role,
+    display_name: data.display_name,
+    emis: data.emis,
+    mobile: data.mobile,
+    school_udise: data.school_udise,
+    school_name: data.school_name,
+    block_name: data.block_name,
+    subject: data.subject,
+    token: freshToken
+  });
+}
+
+async function ensureEdescSchema(db) {
+  if (_edescSchemaReady || !db) return;
+  const stmts = [
+    `CREATE TABLE IF NOT EXISTS edesc_attempts (
+      attempt_id TEXT PRIMARY KEY,
+      exam_id TEXT NOT NULL,
+      student_emis TEXT NOT NULL,
+      student_name TEXT NOT NULL DEFAULT '',
+      school_udise TEXT NOT NULL DEFAULT '',
+      school_name TEXT NOT NULL DEFAULT '',
+      block_name TEXT NOT NULL DEFAULT '',
+      medium TEXT NOT NULL DEFAULT 'TA',
+      started_at TEXT NOT NULL DEFAULT (datetime('now')),
+      submitted_at TEXT DEFAULT '',
+      mcq_score REAL NOT NULL DEFAULT 0,
+      descriptive_ai_score REAL NOT NULL DEFAULT 0,
+      descriptive_final_score REAL NOT NULL DEFAULT 0,
+      total_score REAL NOT NULL DEFAULT 0,
+      max_score REAL NOT NULL DEFAULT 84,
+      status TEXT NOT NULL DEFAULT 'IN_PROGRESS',
+      verified_by TEXT DEFAULT '',
+      verified_at TEXT DEFAULT '',
+      published_at TEXT DEFAULT ''
+    )`,
+    `CREATE TABLE IF NOT EXISTS edesc_responses (
+      response_id INTEGER PRIMARY KEY AUTOINCREMENT,
+      attempt_id TEXT NOT NULL,
+      question_id TEXT NOT NULL,
+      selected_option TEXT DEFAULT '',
+      typed_text TEXT DEFAULT '',
+      is_mcq_correct INTEGER DEFAULT 0,
+      mcq_marks REAL DEFAULT 0,
+      updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+      UNIQUE(attempt_id, question_id)
+    )`,
+    `CREATE TABLE IF NOT EXISTS edesc_answer_files (
+      file_id TEXT PRIMARY KEY,
+      attempt_id TEXT NOT NULL,
+      question_id TEXT NOT NULL,
+      page_order INTEGER NOT NULL DEFAULT 1,
+      r2_key TEXT NOT NULL,
+      mime_type TEXT NOT NULL DEFAULT 'image/webp',
+      size_bytes INTEGER NOT NULL DEFAULT 0,
+      rotation_deg INTEGER NOT NULL DEFAULT 0,
+      quality_score REAL DEFAULT 1.0,
+      anonymized_flag INTEGER NOT NULL DEFAULT 1,
+      retention_delete_after TEXT DEFAULT '',
+      uploaded_at TEXT NOT NULL DEFAULT (datetime('now'))
+    )`,
+    `CREATE TABLE IF NOT EXISTS edesc_ai_evaluations (
+      eval_id INTEGER PRIMARY KEY AUTOINCREMENT,
+      attempt_id TEXT NOT NULL,
+      question_id TEXT NOT NULL,
+      model_name TEXT NOT NULL DEFAULT 'gemini-3.8-flash',
+      ocr_extracted_text TEXT DEFAULT '',
+      step_breakdown_json TEXT NOT NULL DEFAULT '[]',
+      ai_suggested_marks REAL NOT NULL DEFAULT 0,
+      max_marks REAL NOT NULL DEFAULT 2,
+      confidence_score REAL NOT NULL DEFAULT 0,
+      uncertainty_flag INTEGER NOT NULL DEFAULT 0,
+      uncertainty_reason TEXT DEFAULT '',
+      feedback_ta TEXT DEFAULT '',
+      feedback_en TEXT DEFAULT '',
+      evaluated_at TEXT NOT NULL DEFAULT (datetime('now')),
+      UNIQUE(attempt_id, question_id)
+    )`,
+    `CREATE TABLE IF NOT EXISTS edesc_teacher_approvals (
+      approval_id INTEGER PRIMARY KEY AUTOINCREMENT,
+      attempt_id TEXT NOT NULL,
+      question_id TEXT NOT NULL,
+      teacher_id TEXT NOT NULL,
+      teacher_name TEXT NOT NULL DEFAULT '',
+      ai_marks REAL NOT NULL DEFAULT 0,
+      final_marks REAL NOT NULL DEFAULT 0,
+      override_reason TEXT DEFAULT '',
+      teacher_remark TEXT DEFAULT '',
+      approved_at TEXT NOT NULL DEFAULT (datetime('now')),
+      UNIQUE(attempt_id, question_id)
+    )`,
+    `CREATE TABLE IF NOT EXISTS edesc_audit_logs (
+      log_id INTEGER PRIMARY KEY AUTOINCREMENT,
+      actor_role TEXT NOT NULL,
+      actor_id TEXT NOT NULL,
+      action TEXT NOT NULL,
+      target_type TEXT NOT NULL,
+      target_id TEXT NOT NULL,
+      old_val_json TEXT DEFAULT '{}',
+      new_val_json TEXT DEFAULT '{}',
+      created_at TEXT NOT NULL DEFAULT (datetime('now'))
+    )`
+  ];
+  for (const s of stmts) {
+    try { await db.prepare(s).run(); } catch (e) {}
+  }
+  const seedStmts = [
+    `INSERT OR IGNORE INTO edesc_exams (exam_id, title_ta, title_en, class_level, subject_code, status) VALUES ('SVG_10_MATH_PILOT_01', '10-ஆம் வகுப்பு கணிதம் முன்னோட்டத் தேர்வு', 'Class 10 Maths Pilot Exam', 10, 'MATH', 'ACTIVE')`,
+    `INSERT OR IGNORE INTO edesc_questions (question_id, exam_id, q_no, section, q_type, max_marks, question_ta, question_en) VALUES ('Q01','SVG_10_MATH_PILOT_01',1,'A','MCQ',1,'Q01','Q01'),('Q02','SVG_10_MATH_PILOT_01',2,'A','MCQ',1,'Q02','Q02'),('Q03','SVG_10_MATH_PILOT_01',3,'A','MCQ',1,'Q03','Q03'),('Q04','SVG_10_MATH_PILOT_01',4,'A','MCQ',1,'Q04','Q04'),('Q05','SVG_10_MATH_PILOT_01',5,'A','MCQ',1,'Q05','Q05'),('Q06','SVG_10_MATH_PILOT_01',6,'A','MCQ',1,'Q06','Q06'),('Q07','SVG_10_MATH_PILOT_01',7,'A','MCQ',1,'Q07','Q07'),('Q08','SVG_10_MATH_PILOT_01',8,'A','MCQ',1,'Q08','Q08'),('Q09','SVG_10_MATH_PILOT_01',9,'A','MCQ',1,'Q09','Q09'),('Q10','SVG_10_MATH_PILOT_01',10,'A','MCQ',1,'Q10','Q10'),('Q11','SVG_10_MATH_PILOT_01',11,'A','MCQ',1,'Q11','Q11'),('Q12','SVG_10_MATH_PILOT_01',12,'A','MCQ',1,'Q12','Q12'),('Q13','SVG_10_MATH_PILOT_01',13,'A','MCQ',1,'Q13','Q13'),('Q14','SVG_10_MATH_PILOT_01',14,'A','MCQ',1,'Q14','Q14'),('Q15','SVG_10_MATH_PILOT_01',15,'B','SHORT',2,'Q15','Q15'),('Q16','SVG_10_MATH_PILOT_01',16,'B','SHORT',2,'Q16','Q16'),('Q17','SVG_10_MATH_PILOT_01',17,'B','SHORT',2,'Q17','Q17'),('Q18','SVG_10_MATH_PILOT_01',18,'B','SHORT',2,'Q18','Q18'),('Q19','SVG_10_MATH_PILOT_01',19,'B','SHORT',2,'Q19','Q19'),('Q20','SVG_10_MATH_PILOT_01',20,'B','SHORT',2,'Q20','Q20'),('Q21','SVG_10_MATH_PILOT_01',21,'B','SHORT',2,'Q21','Q21'),('Q22','SVG_10_MATH_PILOT_01',22,'B','SHORT',2,'Q22','Q22'),('Q23','SVG_10_MATH_PILOT_01',23,'B','SHORT',2,'Q23','Q23'),('Q24','SVG_10_MATH_PILOT_01',24,'B','SHORT',2,'Q24','Q24'),('Q25','SVG_10_MATH_PILOT_01',25,'C','LONG',5,'Q25','Q25'),('Q26','SVG_10_MATH_PILOT_01',26,'C','LONG',5,'Q26','Q26'),('Q27','SVG_10_MATH_PILOT_01',27,'C','LONG',5,'Q27','Q27'),('Q28','SVG_10_MATH_PILOT_01',28,'C','LONG',5,'Q28','Q28'),('Q29','SVG_10_MATH_PILOT_01',29,'C','LONG',5,'Q29','Q29'),('Q30','SVG_10_MATH_PILOT_01',30,'C','LONG',5,'Q30','Q30'),('Q31','SVG_10_MATH_PILOT_01',31,'C','LONG',5,'Q31','Q31'),('Q32','SVG_10_MATH_PILOT_01',32,'C','LONG',5,'Q32','Q32'),('Q33','SVG_10_MATH_PILOT_01',33,'C','LONG',5,'Q33','Q33'),('Q34','SVG_10_MATH_PILOT_01',34,'C','LONG',5,'Q34','Q34')`
+  ];
+  for (const ss of seedStmts) { try { await db.prepare(ss).run(); } catch (e) {} }
+  _edescSchemaReady = true;
+}
+
+function base64ToUint8Array(b64) {
+  const binStr = atob(b64);
+  const len = binStr.length;
+  const bytes = new Uint8Array(len);
+  for (let i = 0; i < len; i++) bytes[i] = binStr.charCodeAt(i);
+  return bytes;
+}
+
+async function handleEdescApi(request, env, path) {
+  if (request.method === "OPTIONS") return new Response(null, { status: 204 });
+  await ensureEdescSchema(env.DB);
+  const url = new URL(request.url);
+
+  // 0) GET /api/edesc/health — Live status check for R2, D1 & Gemini API Key
+  if (path === "/api/edesc/health" && request.method === "GET") {
+    let r2Count = 0;
+    try {
+      const r = await env.DB.prepare(`SELECT COUNT(*) AS c FROM edesc_answer_files`).first();
+      r2Count = r ? Number(r.c || 0) : 0;
+    } catch (e) {}
+    return jsonResponse({
+      ok: true,
+      version: "v5.06",
+      r2_connected: Boolean(env.EDESC_R2),
+      d1_connected: Boolean(env.DB),
+      gemini_configured: Boolean(env.GEMINI_API_KEY),
+      stored_files_count: r2Count
+    });
+  }
+
+  // 1) POST /api/edesc/upload-file — Store anonymized compressed WebP in Private R2 (edesc-scripts) + D1 metadata
+  if (path === "/api/edesc/upload-file" && request.method === "POST") {
+    let body = {};
+    try { body = await request.json(); } catch (e) {
+      return jsonResponse({ ok: false, error: "Invalid JSON body." }, 400);
+    }
+    const examId = String(body.exam_id || "SVG_10_MATH_PILOT_01").replace(/[^A-Za-z0-9_-]/g, "");
+    const attemptId = String(body.attempt_id || ("ATT_" + Date.now().toString(36).toUpperCase())).replace(/[^A-Za-z0-9_-]/g, "");
+    const questionId = String(body.question_id || "Q15").replace(/[^A-Za-z0-9_-]/g, "");
+    const pageOrder = Math.max(1, Number(body.page_order || 1));
+    const rot = Number(body.rotation_deg || 0);
+    const dataUrl = String(body.image_data_url || "");
+    const m = dataUrl.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/);
+    if (!m) return jsonResponse({ ok: false, error: "Valid image_data_url required." }, 400);
+
+    const mimeType = m[1];
+    const ext = mimeType.includes("webp") ? "webp" : (mimeType.includes("png") ? "png" : "jpg");
+    const bytes = base64ToUint8Array(m[2]);
+    if (bytes.byteLength > 2 * 1024 * 1024) {
+      return jsonResponse({ ok: false, error: "Image exceeds 2 MB limit after compression." }, 413);
+    }
+
+    const fileId = "F_" + Date.now().toString(36).toUpperCase() + "_" + Math.random().toString(36).slice(2, 6).toUpperCase();
+    const r2Key = `edesc/2026/${examId}/${attemptId}_${questionId}_p${pageOrder}_${fileId}.${ext}`;
+    const deleteAfter = new Date(Date.now() + 180 * 24 * 3600 * 1000).toISOString().slice(0, 10);
+
+    let storedInR2 = false;
+    if (env.EDESC_R2) {
+      await env.EDESC_R2.put(r2Key, bytes, {
+        httpMetadata: { contentType: mimeType },
+        customMetadata: { exam_id: examId, attempt_id: attemptId, question_id: questionId, anonymized: "1" }
+      });
+      storedInR2 = true;
+    }
+
+    // Ensure parent attempt row exists before FK insert
+    await env.DB.prepare(
+      `INSERT OR IGNORE INTO edesc_attempts (attempt_id, exam_id, student_emis, student_name, school_udise, block_name, status)
+       VALUES (?, ?, ?, ?, ?, ?, 'IN_PROGRESS')`
+    ).bind(
+      attemptId, examId,
+      String(body.student_emis || "PILOT_STU").trim(),
+      String(body.student_name || "").trim(),
+      String(body.school_udise || "").trim(),
+      String(body.block_name || "").trim()
+    ).run();
+
+    await env.DB.prepare(
+      `INSERT INTO edesc_answer_files (file_id, attempt_id, question_id, page_order, r2_key, mime_type, size_bytes, rotation_deg, anonymized_flag, retention_delete_after)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, 1, ?)`
+    ).bind(fileId, attemptId, questionId, pageOrder, r2Key, mimeType, bytes.byteLength, rot, deleteAfter).run();
+
+    return jsonResponse({
+      ok: true,
+      file_id: fileId,
+      attempt_id: attemptId,
+      r2_key: r2Key,
+      size_bytes: bytes.byteLength,
+      storage: storedInR2 ? "R2_PRIVATE" : "D1_META_ONLY",
+      file_url: "/api/edesc/file?key=" + encodeURIComponent(r2Key)
+    });
+  }
+
+  // 2) GET /api/edesc/file?key=... — Private R2 Answer-Sheet Stream
+  if (path === "/api/edesc/file" && request.method === "GET") {
+    const key = String(url.searchParams.get("key") || "").trim();
+    if (!key || !key.startsWith("edesc/") || key.includes("..")) {
+      return jsonResponse({ ok: false, error: "Invalid file key." }, 400);
+    }
+    if (!env.EDESC_R2) {
+      return jsonResponse({ ok: false, error: "EDESC_R2 bucket binding not configured." }, 503);
+    }
+    const obj = await env.EDESC_R2.get(key);
+    if (!obj) return jsonResponse({ ok: false, error: "Answer sheet not found in R2." }, 404);
+    const headers = new Headers();
+    obj.writeHttpMetadata(headers);
+    headers.set("Cache-Control", "private, max-age=3600");
+    return new Response(obj.body, { headers });
+  }
+
+  // 3) POST /api/edesc/submit — Save student attempt & auto-graded MCQ responses in D1
+  if (path === "/api/edesc/submit" && request.method === "POST") {
+    let body = {};
+    try { body = await request.json(); } catch (e) {
+      return jsonResponse({ ok: false, error: "Invalid JSON body." }, 400);
+    }
+    const examId = String(body.exam_id || "SVG_10_MATH_PILOT_01").trim();
+    const attemptId = String(body.attempt_id || ("ATT_" + Date.now().toString(36).toUpperCase() + "_" + Math.random().toString(36).slice(2, 6).toUpperCase())).trim();
+    const emis = String(body.student_emis || "").trim() || ("ANON_" + Date.now());
+    const name = String(body.student_name || "").trim();
+    const udise = String(body.school_udise || "").trim();
+    const block = String(body.block_name || "").trim();
+    const mcqScore = Number(body.mcq_score || 0);
+    const mcqMap = body.mcq && typeof body.mcq === "object" ? body.mcq : {};
+    const mcqKey = body.mcq_key && typeof body.mcq_key === "object" ? body.mcq_key : {};
+
+    await env.DB.prepare(
+      `INSERT INTO edesc_attempts (attempt_id, exam_id, student_emis, student_name, school_udise, block_name, mcq_score, total_score, status, submitted_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'SUBMITTED', datetime('now'))
+       ON CONFLICT(attempt_id) DO UPDATE SET
+         student_emis=excluded.student_emis,
+         student_name=excluded.student_name,
+         school_udise=excluded.school_udise,
+         block_name=excluded.block_name,
+         mcq_score=excluded.mcq_score,
+         status='SUBMITTED',
+         submitted_at=datetime('now')`
+    ).bind(attemptId, examId, emis, name, udise, block, mcqScore, mcqScore).run();
+
+    for (const [qId, opt] of Object.entries(mcqMap)) {
+      const isCorrect = mcqKey[qId] && mcqKey[qId] === opt ? 1 : 0;
+      await env.DB.prepare(
+        `INSERT INTO edesc_responses (attempt_id, question_id, selected_option, is_mcq_correct, mcq_marks, updated_at)
+         VALUES (?, ?, ?, ?, ?, datetime('now'))
+         ON CONFLICT(attempt_id, question_id) DO UPDATE SET
+           selected_option=excluded.selected_option,
+           is_mcq_correct=excluded.is_mcq_correct,
+           mcq_marks=excluded.mcq_marks,
+           updated_at=datetime('now')`
+      ).bind(attemptId, qId, String(opt || ""), isCorrect, isCorrect).run();
+    }
+
+    return jsonResponse({ ok: true, attempt_id: attemptId, mcq_score: mcqScore, status: "SUBMITTED" });
+  }
+
+  // 4) POST /api/edesc/evaluate-ai — Zero-PII Gemini 3.8 Flash Vision + Auto-Persist to D1
+  if (path === "/api/edesc/evaluate-ai" && request.method === "POST") {
+    let body = {};
+    try { body = await request.json(); } catch (e) {
+      return jsonResponse({ ok: false, error: "Invalid JSON body." }, 400);
+    }
+    const apiKey = env.GEMINI_API_KEY || "";
+    if (!apiKey) {
+      return jsonResponse({
+        ok: false,
+        configured: false,
+        error: "GEMINI_API_KEY secret is not configured yet."
+      }, 200);
+    }
+    const primaryModel = env.GEMINI_MODEL || "gemini-3.8-flash";
+    const candidateModels = [primaryModel, "gemini-3.5-flash-lite", "gemini-3.5-flash"].filter((v, i, a) => a.indexOf(v) === i);
+    const attemptId = String(body.attempt_id || "").trim();
+    const questionId = String(body.question_id || "Q15").trim();
+    const questionText = String(body.question_text || "").slice(0, 1500);
+    const maxMarks = Number(body.max_marks || 2);
+    const rubric = Array.isArray(body.rubric) ? body.rubric : [];
+    const dataUrl = String(body.image_data_url || "");
+    const m = dataUrl.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/);
+    if (!m) return jsonResponse({ ok: false, error: "Valid base64 image_data_url required." }, 400);
+
+    const prompt = [
+      "You are an experienced Tamil Nadu State Board Class 10 Mathematics examiner.",
+      "Evaluate ONLY the handwritten mathematical solution in the attached anonymized image against the marking scheme.",
+      "Read both Tamil and English mathematical handwriting carefully.",
+      "Award step marks fairly even if an alternate valid mathematical method is used.",
+      "If handwriting is blurry, scratched out, or uncertain, set uncertainty_flag to true and explain briefly in Tamil.",
+      `Question: ${questionText}`,
+      `Max Marks: ${maxMarks}`,
+      `Marking Scheme (Rubric): ${JSON.stringify(rubric)}`,
+      "Respond STRICTLY as valid JSON matching this schema:",
+      '{"ocr_extracted_text":"string","steps":[{"step":1,"awarded":0,"max":1,"note":"string"}],"ai_suggested_marks":0,"confidence_score":0.95,"uncertainty_flag":false,"uncertainty_reason":"","feedback_ta":"string","feedback_en":"string"}'
+    ].join("\n");
+
+    const reqPayload = JSON.stringify({
+      contents: [{
+        parts: [
+          { text: prompt },
+          { inline_data: { mime_type: m[1], data: m[2] } }
+        ]
+      }],
+      generationConfig: {
+        temperature: 0.1,
+        responseMimeType: "application/json"
+      }
+    });
+
+    let lastErr = "No Gemini model succeeded.";
+    for (const mdl of candidateModels) {
+      const gUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(mdl)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      let gResp;
+      try {
+        gResp = await fetch(gUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: reqPayload,
+          signal: AbortSignal.timeout(22000)
+        });
+      } catch (tErr) {
+        lastErr = `${mdl} timeout/network: ${tErr && tErr.message ? tErr.message : String(tErr)}`;
+        continue;
+      }
+      if (gResp.ok) {
+        const gJson = await gResp.json();
+        const rawText = gJson?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
+        let parsed = {};
+        try { parsed = JSON.parse(rawText); } catch (e) { parsed = { raw: rawText }; }
+
+        let savedToD1 = false;
+        if (attemptId) {
+          try {
+            const aiMarks = Number(parsed.ai_suggested_marks ?? 0);
+            const conf = Number(parsed.confidence_score ?? 0.9);
+            const uFlag = parsed.uncertainty_flag || conf < 0.8 ? 1 : 0;
+            await env.DB.prepare(
+              `INSERT INTO edesc_ai_evaluations
+               (attempt_id, question_id, model_name, ocr_extracted_text, step_breakdown_json, ai_suggested_marks, max_marks, confidence_score, uncertainty_flag, uncertainty_reason, feedback_ta, feedback_en, evaluated_at)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'))
+               ON CONFLICT(attempt_id, question_id) DO UPDATE SET
+                 model_name=excluded.model_name,
+                 ocr_extracted_text=excluded.ocr_extracted_text,
+                 step_breakdown_json=excluded.step_breakdown_json,
+                 ai_suggested_marks=excluded.ai_suggested_marks,
+                 confidence_score=excluded.confidence_score,
+                 uncertainty_flag=excluded.uncertainty_flag,
+                 uncertainty_reason=excluded.uncertainty_reason,
+                 feedback_ta=excluded.feedback_ta,
+                 feedback_en=excluded.feedback_en,
+                 evaluated_at=datetime('now')`
+            ).bind(
+              attemptId, questionId, mdl,
+              String(parsed.ocr_extracted_text || ""),
+              JSON.stringify(parsed.steps || []),
+              aiMarks, maxMarks, conf, uFlag,
+              String(parsed.uncertainty_reason || ""),
+              String(parsed.feedback_ta || ""),
+              String(parsed.feedback_en || "")
+            ).run();
+
+            const sumRow = await env.DB.prepare(
+              `SELECT COALESCE(SUM(ai_suggested_marks), 0) AS s FROM edesc_ai_evaluations WHERE attempt_id = ?`
+            ).bind(attemptId).first();
+            const descAi = sumRow ? Number(sumRow.s || 0) : aiMarks;
+            await env.DB.prepare(
+              `UPDATE edesc_attempts SET descriptive_ai_score = ?, status = CASE WHEN status IN ('IN_PROGRESS','SUBMITTED') THEN 'AI_EVALUATED' ELSE status END WHERE attempt_id = ?`
+            ).bind(descAi, attemptId).run();
+
+            await env.DB.prepare(
+              `INSERT INTO edesc_audit_logs (actor_role, actor_id, action, target_type, target_id, new_val_json)
+               VALUES ('SYSTEM_AI', ?, 'AI_EVAL', 'QUESTION', ?, ?)`
+            ).bind(mdl, `${attemptId}:${questionId}`, JSON.stringify({ ai_marks: aiMarks, conf })).run();
+            savedToD1 = true;
+          } catch (dbErr) {}
+        }
+        return jsonResponse({ ok: true, model: mdl, saved_to_d1: savedToD1, evaluation: parsed });
+      }
+      const errTxt = await gResp.text();
+      lastErr = `${mdl} (${gResp.status}): ${errTxt.slice(0, 220)}`;
+      if (gResp.status === 429) {
+        return jsonResponse({ ok: false, error: "Gemini Rate Limit (429): 15 வினாடிகள் கழித்து மீண்டும் முயலவும். " + lastErr }, 200);
+      }
+    }
+    return jsonResponse({ ok: false, error: "Gemini API error: " + lastErr }, 200);
+  }
+
+  // 5) POST /api/edesc/teacher-verify — Save mandatory teacher approval, override & immutable D1 audit log
+  if (path === "/api/edesc/teacher-verify" && request.method === "POST") {
+    let body = {};
+    try { body = await request.json(); } catch (e) {
+      return jsonResponse({ ok: false, error: "Invalid JSON body." }, 400);
+    }
+    const attemptId = String(body.attempt_id || "").trim();
+    const questionId = String(body.question_id || "").trim();
+    const teacherId = String(body.teacher_id || "MATH_TEACHER_SVG01").trim();
+    const teacherName = String(body.teacher_name || "Class 10 Maths Teacher").trim();
+    const publishNow = Boolean(body.publish);
+
+    if (!attemptId) return jsonResponse({ ok: false, error: "attempt_id required." }, 400);
+
+    if (questionId) {
+      const aiMarks = Number(body.ai_marks || 0);
+      const finalMarks = Number(body.final_marks ?? aiMarks);
+      const reason = String(body.override_reason || "").trim();
+      const remark = String(body.teacher_remark || "").trim();
+
+      await env.DB.prepare(
+        `INSERT INTO edesc_teacher_approvals (attempt_id, question_id, teacher_id, teacher_name, ai_marks, final_marks, override_reason, teacher_remark, approved_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, datetime('now'))
+         ON CONFLICT(attempt_id, question_id) DO UPDATE SET
+           teacher_id=excluded.teacher_id,
+           teacher_name=excluded.teacher_name,
+           final_marks=excluded.final_marks,
+           override_reason=excluded.override_reason,
+           teacher_remark=excluded.teacher_remark,
+           approved_at=datetime('now')`
+      ).bind(attemptId, questionId, teacherId, teacherName, aiMarks, finalMarks, reason, remark).run();
+
+      await env.DB.prepare(
+        `INSERT INTO edesc_audit_logs (actor_role, actor_id, action, target_type, target_id, old_val_json, new_val_json)
+         VALUES ('TEACHER', ?, ?, 'QUESTION', ?, ?, ?)`
+      ).bind(
+        teacherId,
+        finalMarks !== aiMarks ? "MARK_OVERRIDE" : "VERIFY_AI_MARK",
+        `${attemptId}:${questionId}`,
+        JSON.stringify({ ai_marks: aiMarks }),
+        JSON.stringify({ final_marks: finalMarks, reason })
+      ).run();
+    }
+
+    const finSum = await env.DB.prepare(
+      `SELECT COALESCE(SUM(final_marks), 0) AS s FROM edesc_teacher_approvals WHERE attempt_id = ?`
+    ).bind(attemptId).first();
+    const descFinal = finSum ? Number(finSum.s || 0) : 0;
+
+    if (publishNow) {
+      await env.DB.prepare(
+        `UPDATE edesc_attempts SET descriptive_final_score = ?, total_score = mcq_score + ?, status = 'PUBLISHED', verified_by = ?, verified_at = datetime('now'), published_at = datetime('now') WHERE attempt_id = ?`
+      ).bind(descFinal, descFinal, teacherId, attemptId).run();
+      await env.DB.prepare(
+        `INSERT INTO edesc_audit_logs (actor_role, actor_id, action, target_type, target_id, new_val_json)
+         VALUES ('TEACHER', ?, 'PUBLISH_RESULT', 'ATTEMPT', ?, ?)`
+      ).bind(teacherId, attemptId, JSON.stringify({ descriptive_final_score: descFinal })).run();
+    } else {
+      await env.DB.prepare(
+        `UPDATE edesc_attempts SET descriptive_final_score = ?, total_score = mcq_score + ?, status = 'TEACHER_VERIFIED', verified_by = ?, verified_at = datetime('now') WHERE attempt_id = ?`
+      ).bind(descFinal, descFinal, teacherId, attemptId).run();
+    }
+
+    return jsonResponse({ ok: true, attempt_id: attemptId, descriptive_final_score: descFinal, published: publishNow });
+  }
+
+  // 6) GET /api/edesc/attempts — Filtered by school_udise (Teacher) or published_only (CEO)
+  if (path === "/api/edesc/attempts" && request.method === "GET") {
+    const schoolUdise = String(url.searchParams.get("school_udise") || "").trim();
+    const publishedOnly = url.searchParams.get("published_only") === "1";
+    let sql = `SELECT attempt_id, exam_id, student_emis, student_name, school_udise, school_name, block_name, mcq_score, descriptive_ai_score, descriptive_final_score, total_score, status, verified_by, submitted_at, published_at FROM edesc_attempts WHERE 1=1`;
+    const binds = [];
+    if (schoolUdise) { sql += ` AND school_udise = ?`; binds.push(schoolUdise); }
+    if (publishedOnly) { sql += ` AND status IN ('TEACHER_VERIFIED','PUBLISHED')`; }
+    sql += ` ORDER BY rowid DESC LIMIT 100`;
+    const stmt = env.DB.prepare(sql);
+    const res = binds.length ? await stmt.bind(...binds).all() : await stmt.all();
+    return jsonResponse({ ok: true, attempts: res.results || [] });
+  }
+
+  // 7) GET /api/edesc/attempt-detail?attempt_id=... — Full R2 files + AI evals + Teacher approvals + Audit logs
+  if (path === "/api/edesc/attempt-detail" && request.method === "GET") {
+    const attemptId = String(url.searchParams.get("attempt_id") || "").trim();
+    if (!attemptId) return jsonResponse({ ok: false, error: "attempt_id required." }, 400);
+    const attempt = await env.DB.prepare(`SELECT * FROM edesc_attempts WHERE attempt_id = ?`).bind(attemptId).first();
+    const files = await env.DB.prepare(`SELECT * FROM edesc_answer_files WHERE attempt_id = ? ORDER BY question_id, page_order`).bind(attemptId).all();
+    const evals = await env.DB.prepare(`SELECT * FROM edesc_ai_evaluations WHERE attempt_id = ?`).bind(attemptId).all();
+    const approvals = await env.DB.prepare(`SELECT * FROM edesc_teacher_approvals WHERE attempt_id = ?`).bind(attemptId).all();
+    const logs = await env.DB.prepare(`SELECT * FROM edesc_audit_logs WHERE target_id LIKE ? ORDER BY log_id DESC LIMIT 40`).bind(attemptId + "%").all();
+    return jsonResponse({
+      ok: true,
+      attempt: attempt || null,
+      files: files.results || [],
+      evaluations: evals.results || [],
+      approvals: approvals.results || [],
+      audit_logs: logs.results || []
+    });
+  }
+
+  // 8) GET /api/edesc/analytics — Live District / Block / R2 Stats from D1
+  if (path === "/api/edesc/analytics" && request.method === "GET") {
+    const agg = await env.DB.prepare(
+      `SELECT
+        COUNT(*) AS total_attempts,
+        SUM(CASE WHEN status IN ('TEACHER_VERIFIED','PUBLISHED') THEN 1 ELSE 0 END) AS verified_count,
+        AVG(total_score) AS avg_score
+       FROM edesc_attempts`
+    ).first();
+    const filesAgg = await env.DB.prepare(
+      `SELECT COUNT(*) AS r2_files, COALESCE(SUM(size_bytes), 0) AS total_bytes FROM edesc_answer_files`
+    ).first();
+    const blocks = await env.DB.prepare(
+      `SELECT block_name, COUNT(*) AS students, AVG(total_score) AS avg_score
+       FROM edesc_attempts WHERE block_name != '' GROUP BY block_name ORDER BY avg_score DESC`
+    ).all();
+    return jsonResponse({
+      ok: true,
+      r2_connected: Boolean(env.EDESC_R2),
+      total_attempts: agg ? Number(agg.total_attempts || 0) : 0,
+      verified_count: agg ? Number(agg.verified_count || 0) : 0,
+      avg_score: agg && agg.avg_score ? Number(Number(agg.avg_score).toFixed(2)) : 0,
+      r2_files: filesAgg ? Number(filesAgg.r2_files || 0) : 0,
+      r2_kb: filesAgg ? Math.round(Number(filesAgg.total_bytes || 0) / 1024) : 0,
+      blocks: blocks.results || []
+    });
+  }
+
+
+  // 9) GET /api/edesc/questions — Fetch custom/D1-saved questions for an exam
+  if (path === "/api/edesc/questions" && request.method === "GET") {
+    const examId = String(url.searchParams.get("exam_id") || "SVG_10_MATH_PILOT_01").trim();
+    const res = await env.DB.prepare(
+      `SELECT question_id, q_no, section, q_type, max_marks, chapter_no, chapter_name_ta, chapter_name_en, competency, question_ta, question_en, options_json, correct_option, marking_scheme_json
+       FROM edesc_questions WHERE exam_id = ? AND LENGTH(question_ta) > 4 ORDER BY q_no ASC`
+    ).bind(examId).all();
+    return jsonResponse({ ok: true, exam_id: examId, questions: res.results || [] });
+  }
+
+  // 10) POST /api/edesc/admin/question — Add or update a question + rubric in D1 Question Bank
+  if (path === "/api/edesc/admin/question" && request.method === "POST") {
+    let body = {};
+    try { body = await request.json(); } catch (e) {
+      return jsonResponse({ ok: false, error: "Invalid JSON body." }, 400);
+    }
+    const examId = String(body.exam_id || "SVG_10_MATH_PILOT_01").trim();
+    const qNo = Math.max(1, Number(body.q_no || 35));
+    const qId = String(body.question_id || ("Q" + String(qNo).padStart(2, "0"))).trim();
+    const sec = String(body.section || "B").toUpperCase();
+    const qType = sec === "A" ? "MCQ" : (sec === "B" ? "SHORT" : "LONG");
+    const maxMarks = Number(body.max_marks || (sec === "A" ? 1 : (sec === "B" ? 2 : 5)));
+    const qTa = String(body.question_ta || "").trim();
+    const qEn = String(body.question_en || qTa).trim();
+    if (!qTa) return jsonResponse({ ok: false, error: "Question text is required." }, 400);
+
+    await env.DB.prepare(
+      `INSERT INTO edesc_questions
+       (question_id, exam_id, q_no, section, q_type, max_marks, chapter_no, chapter_name_ta, chapter_name_en, competency, question_ta, question_en, options_json, correct_option, marking_scheme_json)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT(question_id) DO UPDATE SET
+         q_no=excluded.q_no, section=excluded.section, q_type=excluded.q_type, max_marks=excluded.max_marks,
+         chapter_no=excluded.chapter_no, chapter_name_ta=excluded.chapter_name_ta, chapter_name_en=excluded.chapter_name_en,
+         competency=excluded.competency, question_ta=excluded.question_ta, question_en=excluded.question_en,
+         options_json=excluded.options_json, correct_option=excluded.correct_option, marking_scheme_json=excluded.marking_scheme_json`
+    ).bind(
+      qId, examId, qNo, sec, qType, maxMarks,
+      Number(body.chapter_no || 1),
+      String(body.chapter_name_ta || "கணிதம்"),
+      String(body.chapter_name_en || "Mathematics"),
+      String(body.competency || "Application"),
+      qTa, qEn,
+      JSON.stringify(body.options || []),
+      String(body.correct_option || ""),
+      JSON.stringify(body.rubric || [])
+    ).run();
+
+    return jsonResponse({ ok: true, question_id: qId, message: "Question saved to D1 Question Bank." });
+  }
+
+  // 11) POST /api/edesc/role-login — Real D1 Student (EMIS+PIN) & Teacher (Mobile+PIN) + CEO Auth
+  if (path === "/api/edesc/role-login" && request.method === "POST") {
+    let body = {};
+    try { body = await request.json(); } catch (e) {
+      return jsonResponse({ ok: false, error: "Invalid JSON body." }, 400);
+    }
+    const role = String(body.role || "STUDENT").toUpperCase();
+    const secret = getAuthSecret(env);
+
+    if (role === "STUDENT") {
+      const emis = String(body.student_emis || "").replace(/\D/g, "");
+      const pin = String(body.pin || "").trim();
+      if (!emis) return jsonResponse({ ok: false, error: "மாணவர் EMIS எண் அவசியம்." }, 400);
+
+      const stu = await env.DB.prepare(
+        "SELECT id, emis_id, name, school_udise, school_name, block_name, class_group, pin_hash, pin_salt FROM students WHERE emis_id = ?"
+      ).bind(emis).first().catch(() => null);
+
+      if (stu) {
+        if (pin && stu.pin_hash && stu.pin_salt) {
+          const chk = await hashPin(pin, stu.pin_salt);
+          if (!safeEqual(chk, stu.pin_hash)) {
+            return jsonResponse({ ok: false, error: "தவறான மாணவர் 4-இலக்க PIN." }, 401);
+          }
+        }
+        const token = await createSessionToken({ role: "STUDENT", emis: stu.emis_id, name: stu.name, udise: stu.school_udise || "", block: stu.block_name || "" }, secret);
+        return jsonResponse({
+          ok: true, role: "STUDENT", verified_from_d1: true,
+          display_name: stu.name, emis: stu.emis_id,
+          school_udise: stu.school_udise || "", school_name: stu.school_name || "", block_name: stu.block_name || "",
+          token
+        });
+      }
+      const name = String(body.student_name || "").trim();
+      if (!name) return jsonResponse({ ok: false, error: "இந்த EMIS எண் பள்ளியில் பதிவு செய்யப்படவில்லை. பள்ளி உள்நுழைவில் மாணவரைச் சேர்க்கவும் அல்லது பெயரையும் உள்ளிடவும்." }, 404);
+      const token = await createSessionToken({ role: "STUDENT", emis, name, udise: String(body.school_udise || ""), block: String(body.block_name || "") }, secret);
+      return jsonResponse({ ok: true, role: "STUDENT", verified_from_d1: false, display_name: name, emis, school_udise: String(body.school_udise || ""), block_name: String(body.block_name || ""), token });
+    }
+
+    if (role === "SCHOOL") {
+      const rawSid = String(body.school_id || body.uNo || body.udise || "").trim();
+      const pwd = String(body.passcode || body.password || "").trim();
+      if (!rawSid || !pwd) return jsonResponse({ ok: false, error: "பள்ளி U.No / UDISE மற்றும் கடவுச்சொல் அவசியம்." }, 400);
+      const portalOk = await verifySchoolViaDirectPortalDb(env.PORTAL_DB, env.DB, rawSid, pwd).catch(() => null);
+      if (portalOk && portalOk.ok) {
+        const sc = portalOk.school || {};
+        const token = await createSessionToken({ role: "SCHOOL", display_name: sc.nameEn || sc.nameTa || rawSid, udise: sc.udiseNo || "", school_name: sc.nameEn || "", block_name: sc.block || "" }, secret);
+        return jsonResponse({ ok: true, role: "SCHOOL", verified_from_d1: true, display_name: sc.nameEn || sc.nameTa || rawSid, school_udise: sc.udiseNo || "", school_name: sc.nameEn || "", block_name: sc.block || "", token });
+      }
+      return jsonResponse({ ok: false, error: "பள்ளி U.No / UDISE அல்லது கடவுச்சொல் தவறானது." }, 401);
+    }
+
+    if (role === "TEACHER") {
+      const rawId = String(body.emis_id || body.mobile || "").trim();
+      const mobile = rawId.replace(/\D/g, "");
+      const pin = String(body.passcode || "").trim();
+      if (!pin) return jsonResponse({ ok: false, error: "ஆசிரியர் கடவுச்சொல் (எ.கா: 9626@1980) அல்லது 4-இலக்க PIN அவசியம்." }, 400);
+
+      // v5.06: First verify portal.ceosvg.in Class Teacher / Subject Teacher (EMIS + WA4@YOB)
+      if (rawId) {
+        const ptRes = await verifyPortalTeacherCredentials(env, rawId, pin);
+        if (ptRes && ptRes.ok) {
+          const token = await createSessionToken({
+            role: "TEACHER",
+            emis: ptRes.emis_id,
+            name: ptRes.name,
+            udise: ptRes.school_udise || "",
+            school_name: ptRes.school_name || "",
+            block_name: ptRes.block_name || "",
+            subject: ptRes.subject || ""
+          }, secret);
+          return jsonResponse({
+            ok: true, role: "TEACHER", verified_from_d1: true, auth_source: ptRes.source,
+            display_name: ptRes.name, emis: ptRes.emis_id, mobile: ptRes.mobile || "",
+            school_udise: ptRes.school_udise || "", school_name: ptRes.school_name || "", block_name: ptRes.block_name || "",
+            subject: ptRes.subject || "", token
+          });
+        }
+        if (ptRes && ptRes.ok === false) {
+          return jsonResponse({ ok: false, error: ptRes.error }, 401);
+        }
+      }
+
+      if (mobile && MOBILE_RE.test(mobile)) {
+        const tch = await env.DB.prepare(
+          "SELECT id, username, display_name, school_udise, school_name, block_name, subject, pin_hash, pin_salt, active FROM portal_users WHERE role = 'teacher' AND username = ?"
+        ).bind(mobile).first().catch(() => null);
+        if (tch && tch.active) {
+          const chk = await hashPin(pin, tch.pin_salt);
+          if (!safeEqual(chk, tch.pin_hash)) {
+            return jsonResponse({ ok: false, error: "தவறான ஆசிரியர் 4-இலக்க PIN." }, 401);
+          }
+          const token = await createSessionToken({ role: "TEACHER", user_id: tch.id, name: tch.display_name, udise: tch.school_udise || "", subject: tch.subject || "" }, secret);
+          return jsonResponse({
+            ok: true, role: "TEACHER", verified_from_d1: true,
+            display_name: tch.display_name, mobile: tch.username,
+            school_udise: tch.school_udise || "", school_name: tch.school_name || "", block_name: tch.block_name || "", subject: tch.subject || "",
+            token
+          });
+        }
+      }
+
+      const expectedPin = env.EDESC_TEACHER_PIN || "SVG2026";
+      const adminKey = env.ADMIN_KEY || "";
+      if (pin !== expectedPin && (!adminKey || pin !== adminKey)) {
+        return jsonResponse({ ok: false, error: "தவறான ஆசிரியர் மொபைல் / PIN. பள்ளி உள்நுழைவில் உருவாக்கிய மொபைல் & 4-இலக்க PIN உள்ளிடவும்." }, 401);
+      }
+      const tName = String(body.teacher_name || "Class 10 Maths Teacher").trim();
+      const token = await createSessionToken({ role: "TEACHER", name: tName, udise: String(body.school_udise || "") }, secret);
+      return jsonResponse({ ok: true, role: "TEACHER", verified_from_d1: false, display_name: tName, school_udise: String(body.school_udise || ""), token });
+    }
+
+    if (role === "CEO") {
+      const pass = String(body.passcode || "").trim();
+      const adminKey = env.ADMIN_KEY || "";
+      const ceoPass = env.CEO_PASSWORD || "CEOSVG2026";
+      if (!pass || (pass !== ceoPass && (!adminKey || pass !== adminKey))) {
+        return jsonResponse({ ok: false, error: "தவறான CEO / அலுவலர் கடவுச்சொல்." }, 401);
+      }
+      const token = await createSessionToken({ role: "CEO", name: "CEO / District Officer, Sivagangai" }, secret);
+      return jsonResponse({ ok: true, role: "CEO", display_name: "CEO / District Officer, Sivagangai", token });
+    }
+
+    return jsonResponse({ ok: false, error: "Invalid role." }, 400);
+  }
+
+  return jsonResponse({ ok: false, error: "Unknown E-Descriptive endpoint: " + path }, 404);
+}
+
+function buildDynamicCeosvgCors(request) {
+  const origin = String(request.headers.get("Origin") || "").trim();
+  const allowed = /^https:\/\/([a-z0-9-]+\.)?ceosvg\.in$/i.test(origin);
+  const hdrs = {
+    "Access-Control-Allow-Methods": "GET, POST, PUT, PATCH, DELETE, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type, Authorization, x-admin-key",
+    "Access-Control-Max-Age": "86400",
+    "Vary": "Origin"
+  };
+  if (allowed) hdrs["Access-Control-Allow-Origin"] = origin;
+  return hdrs;
+}
+
+function withCeosvgCors(resp, corsHdrs) {
+  const out = new Response(resp.body, resp);
+  for (const [k, v] of Object.entries(corsHdrs)) out.headers.set(k, v);
+  return out;
+}
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    const p = url.pathname;
+    const corsHdrs = buildDynamicCeosvgCors(request);
+
+    if (request.method === "OPTIONS") {
+      return new Response(null, { status: 204, headers: corsHdrs });
+    }
+
+    if (p.startsWith("/api/")) {
+      const apiResp = await (async () => {
+        try {
+          if (p === "/api/sso/exam-handoff") return await handleExamSsoHandoff(request, env);
+          if (p === "/api/sso/exam-exchange") return await handleExamSsoExchange(request, env);
+          if (p.startsWith("/api/edesc/")) return await handleEdescApi(request, env, p);
+          return jsonResponse({ ok: false, error: "Exam API endpoint not found: " + p }, 404);
+        } catch (err) {
+          return jsonResponse({ ok: false, error: "Exam Worker error (" + p + "): " + (err && err.message ? err.message : String(err)) }, 500);
+        }
+      })();
+      return withCeosvgCors(apiResp, corsHdrs);
+    }
+
+    // Serve root & /e-descriptive/ seamlessly from public/index.html
+    if (p === "/e-descriptive" || p === "/e-descriptive/" || p === "/e-descriptive/index.html") {
+      const rewritten = new URL("/index.html" + url.search, url.origin);
+      if (env.ASSETS) return env.ASSETS.fetch(new Request(rewritten.toString(), request));
+    }
+
+    if (env.ASSETS) return env.ASSETS.fetch(request);
+    return new Response("Not Found", { status: 404 });
+  }
+};
