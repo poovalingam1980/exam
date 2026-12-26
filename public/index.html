@@ -3472,15 +3472,18 @@ function zoomViewer(delta) {
 
 async function refreshD1Attempts(autoLoadFirst = false) {
   try {
-    const scopeQ = (activeUserRole === 'TEACHER' && activeUserSchoolUdise) ? ('?school_udise=' + encodeURIComponent(activeUserSchoolUdise)) : '';
-    let resp = await fetch('/api/edesc/attempts' + scopeQ);
-    let data = await resp.json();
-    let list = (data && data.ok && Array.isArray(data.attempts)) ? data.attempts : [];
-    if (list.length === 0 && scopeQ) {
-      resp = await fetch('/api/edesc/attempts');
-      data = await resp.json();
-      list = (data && data.ok && Array.isArray(data.attempts)) ? data.attempts : [];
+    const qp = new URLSearchParams();
+    if ((activeUserRole === 'TEACHER' || activeUserRole === 'SCHOOL') && activeUserSchoolUdise) {
+      qp.set('school_udise', activeUserSchoolUdise);
     }
+    if (activeUserRole === 'TEACHER') {
+      if (activeUserName) qp.set('teacher_name', activeUserName);
+      if (activeUserMobile) qp.set('teacher_mobile', activeUserMobile);
+    }
+    const scopeQ = qp.toString() ? ('?' + qp.toString()) : '';
+    const resp = await fetch('/api/edesc/attempts' + scopeQ);
+    const data = await resp.json();
+    const list = (data && data.ok && Array.isArray(data.attempts)) ? data.attempts : [];
     const optsHtml = (list.length ? '' : `<option value="">— சமர்ப்பித்த விடைத்தாள்கள் இல்லை —</option>`) +
       list.map(a => `<option value="${a.attempt_id}">${a.student_name || a.student_emis} (${a.student_emis || ''}) • ${a.file_count ? (a.file_count + ' தாள்கள் • ') : ''}[${a.status}] • ${a.total_score || a.mcq_score || 0}/${a.exam_id === 'SVG_10_MATH_TEST_02' ? 100 : 25}</option>`).join('');
     ['d1AttemptSelect', 'aiD1AttemptSelect'].forEach(id => {
@@ -3858,6 +3861,7 @@ let activeUserName = localStorage.getItem('edesc_token') ? (localStorage.getItem
 let activeUserSchoolUdise = localStorage.getItem('edesc_school_udise') || '';
 let activeUserEmis = localStorage.getItem('edesc_emis') || '';
 let activeUserBlock = localStorage.getItem('edesc_block_name') || '';
+let activeUserMobile = localStorage.getItem('edesc_mobile') || '';
 let _selectedLoginRole = 'STUDENT';
 
 async function loadExamQuestionsForId(examId) {
@@ -4143,7 +4147,7 @@ async function submitRoleLogin() {
     activeUserBlock = d.block_name || '';
     localStorage.setItem('edesc_school_udise', activeUserSchoolUdise);
     localStorage.setItem('edesc_emis', activeUserEmis);
-    localStorage.setItem('edesc_block_name', activeUserBlock); if (d.class_group) localStorage.setItem('edesc_class_group', d.class_group);
+    localStorage.setItem('edesc_block_name', activeUserBlock); activeUserMobile = d.mobile || ''; localStorage.setItem('edesc_mobile', activeUserMobile); if (d.class_group) localStorage.setItem('edesc_class_group', d.class_group);
     if (d.school_udise && document.getElementById('stuUdise')) document.getElementById('stuUdise').value = d.school_udise;
     if (d.block_name && document.getElementById('stuBlock')) document.getElementById('stuBlock').value = d.block_name;
     if (d.role === 'STUDENT') {
@@ -4217,7 +4221,7 @@ checkSystemHealth();
         localStorage.setItem('edesc_token', d.token || '');
         localStorage.setItem('edesc_school_udise', activeUserSchoolUdise);
         localStorage.setItem('edesc_emis', activeUserEmis);
-        localStorage.setItem('edesc_block_name', activeUserBlock); if (d.class_group) localStorage.setItem('edesc_class_group', d.class_group);
+        localStorage.setItem('edesc_block_name', activeUserBlock); activeUserMobile = d.mobile || ''; localStorage.setItem('edesc_mobile', activeUserMobile); if (d.class_group) localStorage.setItem('edesc_class_group', d.class_group);
         if (d.school_udise && document.getElementById('stuUdise')) document.getElementById('stuUdise').value = d.school_udise;
         if (d.block_name && document.getElementById('stuBlock')) document.getElementById('stuBlock').value = d.block_name;
         if (d.role === 'STUDENT') {
@@ -4469,7 +4473,7 @@ async function escalateStudentToTeacher() {
       if (decBar) {
         decBar.style.background = '#fffbeb';
         decBar.style.borderColor = '#f59e0b';
-        decBar.innerHTML = `<div style="font-weight:900;color:#92400e;font-size:0.9rem;">👩‍🏫 உங்கள் விடைத்தாள் மற்றும் AI உரையாடல் பதிவு உங்கள் கணித ஆசிரியரின் மறுஆய்விற்கு அனுப்பப்பட்டுவிட்டது! ஆசிரியர் சரிபார்த்தவுடன் இறுதி மதிப்பெண் மாணவர் முகப்பில் தோன்றும்.</div>`;
+        decBar.innerHTML = `<div style="font-weight:900;color:#92400e;font-size:0.9rem;">👩‍🏫 ${escHtmlLocal(d.message || 'உங்கள் விடைத்தாள் மற்றும் AI உரையாடல் பதிவு உங்கள் கணித ஆசிரியரின் மறுஆய்விற்கு அனுப்பப்பட்டுவிட்டது!')} ஆசிரியர் சரிபார்த்தவுடன் இறுதி மதிப்பெண் மாணவர் முகப்பில் தோன்றும்.</div>`;
       }
       showToast('👩‍🏫 கணித ஆசிரியருக்கு Forward செய்யப்பட்டது!');
       return;

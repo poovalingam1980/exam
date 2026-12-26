@@ -552,7 +552,7 @@ async function handleEdescApi(request, env, path) {
     } catch (e) {}
     return jsonResponse({
       ok: true,
-      version: "v1.30-live",
+      version: "v1.31-live",
       r2_connected: Boolean(env.EDESC_R2),
       d1_connected: Boolean(env.DB),
       gemini_configured: Boolean(env.GEMINI_FREE_API_KEY || env.GEMINI_API_KEY || env.GEMINI_PAID_API_KEY),
@@ -1495,11 +1495,19 @@ async function handleEdescApi(request, env, path) {
       ).bind(attRow.student_emis || "STUDENT", attemptId, JSON.stringify({ reason }))
     ]);
 
+    const stuInfo = await env.DB.prepare(
+      "SELECT assigned_teacher_name, assigned_teacher_mobile, class_group FROM students WHERE emis_id = ? OR mobile = ? LIMIT 1"
+    ).bind(String(attRow.student_emis || "").trim(), String(attRow.student_emis || "").trim()).first().catch(() => null);
+    const assignedTchName = String((stuInfo && stuInfo.assigned_teacher_name) || "").trim();
+    const tchMsg = assignedTchName
+      ? `உங்கள் விடைத்தாள் மற்றும் AI உரையாடல் பதிவு உங்கள் கணித ஆசிரியர் ${assignedTchName} அவர்களின் மறுஆய்விற்கு மட்டும் அனுப்பப்பட்டுள்ளது.`
+      : "உங்கள் விடைத்தாள் மற்றும் AI உரையாடல் பதிவு உங்கள் கணித ஆசிரியரின் மறுஆய்விற்கு அனுப்பப்பட்டுள்ளது.";
     return jsonResponse({
       ok: true,
       attempt_id: attemptId,
       status: "ESCALATED_TO_TEACHER",
-      message: "உங்கள் விடைத்தாள் மற்றும் AI உரையாடல் பதிவு உங்கள் கணித ஆசிரியரின் மறுஆய்விற்கு அனுப்பப்பட்டுள்ளது."
+      assigned_teacher_name: assignedTchName,
+      message: tchMsg
     });
   }
 
@@ -1667,38 +1675,59 @@ async function handleEdescApi(request, env, path) {
   // 6) GET /api/edesc/attempts — Filtered by school_udise (Teacher) or published_only (CEO)
   if (path === "/api/edesc/attempts" && request.method === "GET") {
     const schoolUdise = String(url.searchParams.get("school_udise") || "").trim();
+    const teacherNameQ = String(url.searchParams.get("teacher_name") || "").trim();
+    const teacherMobQ = clean10Digits(url.searchParams.get("teacher_mobile") || "");
     const publishedOnly = url.searchParams.get("published_only") === "1";
     let sql = `SELECT a.*,
       COALESCE(NULLIF(sc.school_name_en, ''), NULLIF(sc.school_name_ta, ''), NULLIF(st.school_name, ''), a.school_udise, '') AS school_name,
       COALESCE(NULLIF(a.block_name, ''), NULLIF(sc.block_name, ''), '') AS resolved_block,
+      COALESCE(st.class_group, '') AS class_group,
+      COALESCE(st.assigned_teacher_name, '') AS assigned_teacher_name,
+      COALESCE(st.assigned_teacher_mobile, '') AS assigned_teacher_mobile,
       (SELECT COUNT(DISTINCT f.question_id) FROM edesc_answer_files f WHERE f.attempt_id = a.attempt_id) AS file_count,
       (SELECT COUNT(DISTINCT e.question_id) FROM edesc_ai_evaluations e WHERE e.attempt_id = a.attempt_id) AS eval_count,
       (SELECT COUNT(DISTINCT p.question_id) FROM edesc_teacher_approvals p WHERE p.attempt_id = a.attempt_id) AS approval_count
       FROM edesc_attempts a
       LEFT JOIN schools sc ON sc.udise = a.school_udise
-      LEFT JOIN students st ON st.emis_id = a.student_emis
+      LEFT JOIN students st ON (st.emis_id = a.student_emis OR st.mobile = a.student_emis)
       WHERE 1=1`;
     const binds = [];
     if (schoolUdise) { sql += ` AND a.school_udise = ?`; binds.push(schoolUdise); }
     if (publishedOnly) { sql += ` AND a.status IN ('TEACHER_VERIFIED','PUBLISHED')`; }
-    sql += ` ORDER BY a.rowid DESC LIMIT 100`;
+    sql += ` ORDER BY a.rowid DESC LIMIT 200`;
     const stmt = env.DB.prepare(sql);
     const res = binds.length ? await stmt.bind(...binds).all() : await stmt.all();
+
+    // v1.31-live: Strict Assigned-Teacher-Only Isolation (when teacher_name or teacher_mobile is passed)
+    const normTchName = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9஀-௿]+/g, " ").trim();
+    const qNameNorm = normTchName(teacherNameQ);
+    const filterByTeacher = Boolean(teacherMobQ || (qNameNorm && qNameNorm !== "teacher" && qNameNorm !== "district evaluator" && qNameNorm !== "ஆசிரியர்"));
+    const scopedRows = filterByTeacher
+      ? (res.results || []).filter(r => {
+          const aMob = clean10Digits(r.assigned_teacher_mobile || "");
+          const aName = normTchName(r.assigned_teacher_name || "");
+          // Unassigned student fallback within same school so no script gets orphaned
+          if (!aMob && !aName) return true;
+          if (teacherMobQ && aMob && aMob === teacherMobQ) return true;
+          if (qNameNorm && aName && (aName === qNameNorm || aName.includes(qNameNorm) || qNameNorm.includes(aName))) return true;
+          return false;
+        })
+      : (res.results || []);
+
     const nowMs = Date.now();
     const submittedByStu = new Map();
-    for (const r of (res.results || [])) {
-      if (['SUBMITTED', 'AI_EVALUATED', 'TEACHER_VERIFIED', 'PUBLISHED'].includes(r.status)) {
+    for (const r of scopedRows) {
+      if (['SUBMITTED', 'AI_EVALUATED', 'ESCALATED_TO_TEACHER', 'TEACHER_VERIFIED', 'PUBLISHED'].includes(r.status)) {
         const k = `${r.exam_id}::${String(r.student_emis || '').trim()}`;
         const arr = submittedByStu.get(k) || [];
         arr.push(r);
         submittedByStu.set(k, arr);
       }
     }
-    const list = (res.results || [])
+    const list = scopedRows
       .filter(row => {
         const k = `${row.exam_id}::${String(row.student_emis || '').trim()}`;
         const subs = submittedByStu.get(k) || [];
-        // Hide ghost IN_PROGRESS/PAUSED only if student already submitted >=2 OR has 1 submitted without APPROVED retake
         if (row.status === 'IN_PROGRESS' || row.status === 'PAUSED') {
           if (subs.length >= 2) return false;
           if (subs.length === 1 && subs[0].retake_status !== 'APPROVED') return false;
@@ -1725,7 +1754,8 @@ async function handleEdescApi(request, env, path) {
       live_writing: list.filter(x => x.status === 'IN_PROGRESS').length,
       submitted_total: list.filter(x => !['IN_PROGRESS', 'PAUSED'].includes(x.status)).length,
       ai_pending: list.filter(x => x.status === 'SUBMITTED' && Number(x.file_count || 0) > 0 && Number(x.eval_count || 0) === 0).length,
-      teacher_pending: list.filter(x => ['SUBMITTED', 'AI_EVALUATED', 'TEACHER_VERIFIED'].includes(x.status)).length,
+      teacher_pending: list.filter(x => ['SUBMITTED', 'AI_EVALUATED', 'ESCALATED_TO_TEACHER', 'TEACHER_VERIFIED'].includes(x.status)).length,
+      escalated_count: list.filter(x => x.status === 'ESCALATED_TO_TEACHER').length,
       published: list.filter(x => x.status === 'PUBLISHED').length
     };
     return jsonResponse({ ok: true, attempts: list, summary });
