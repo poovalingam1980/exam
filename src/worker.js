@@ -486,7 +486,7 @@ async function ensureEdescSchema(db) {
     "ALTER TABLE edesc_attempts ADD COLUMN verified_at TEXT DEFAULT ''",
     "ALTER TABLE edesc_attempts ADD COLUMN time_taken_sec INTEGER DEFAULT 0"
   ]) {
-    try { await env.DB.prepare(colSql).run(); } catch (e) {}
+    try { await db.prepare(colSql).run(); } catch (e) {}
   }
   _edescSchemaReady = true;
 }
@@ -513,7 +513,7 @@ async function handleEdescApi(request, env, path) {
     } catch (e) {}
     return jsonResponse({
       ok: true,
-      version: "v1.11-live",
+      version: "v1.12-live",
       r2_connected: Boolean(env.EDESC_R2),
       d1_connected: Boolean(env.DB),
       gemini_configured: Boolean(env.GEMINI_API_KEY),
@@ -915,12 +915,7 @@ async function handleEdescApi(request, env, path) {
     let sql = `SELECT a.*,
       (SELECT COUNT(DISTINCT f.question_id) FROM edesc_answer_files f WHERE f.attempt_id = a.attempt_id) AS file_count,
       (SELECT COUNT(DISTINCT e.question_id) FROM edesc_ai_evaluations e WHERE e.attempt_id = a.attempt_id) AS eval_count,
-      (SELECT COUNT(DISTINCT p.question_id) FROM edesc_teacher_approvals p WHERE p.attempt_id = a.attempt_id) AS approval_count,
-      CASE
-        WHEN COALESCE(a.time_taken_sec, 0) > 0 THEN a.time_taken_sec
-        WHEN a.submitted_at != '' AND a.started_at != '' THEN MAX(0, CAST(strftime('%s', a.submitted_at) - strftime('%s', a.started_at) AS INTEGER))
-        ELSE 0
-      END AS computed_time_sec
+      (SELECT COUNT(DISTINCT p.question_id) FROM edesc_teacher_approvals p WHERE p.attempt_id = a.attempt_id) AS approval_count
       FROM edesc_attempts a WHERE 1=1`;
     const binds = [];
     if (schoolUdise) { sql += ` AND a.school_udise = ?`; binds.push(schoolUdise); }
@@ -928,7 +923,15 @@ async function handleEdescApi(request, env, path) {
     sql += ` ORDER BY a.rowid DESC LIMIT 100`;
     const stmt = env.DB.prepare(sql);
     const res = binds.length ? await stmt.bind(...binds).all() : await stmt.all();
-    const list = res.results || [];
+    const list = (res.results || []).map(row => {
+      let sec = Number(row.time_taken_sec || 0);
+      if (!sec && row.submitted_at && row.started_at) {
+        const t1 = Date.parse(String(row.started_at).replace(' ', 'T') + 'Z');
+        const t2 = Date.parse(String(row.submitted_at).replace(' ', 'T') + 'Z');
+        if (!isNaN(t1) && !isNaN(t2) && t2 > t1) sec = Math.floor((t2 - t1) / 1000);
+      }
+      return { ...row, computed_time_sec: sec };
+    });
     const summary = {
       live_writing: list.filter(x => x.status === 'IN_PROGRESS').length,
       submitted_total: list.filter(x => x.status !== 'IN_PROGRESS').length,
