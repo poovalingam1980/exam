@@ -483,7 +483,8 @@ async function ensureEdescSchema(db) {
   for (const colSql of [
     "ALTER TABLE edesc_attempts ADD COLUMN school_name TEXT NOT NULL DEFAULT ''",
     "ALTER TABLE edesc_attempts ADD COLUMN published_at TEXT DEFAULT ''",
-    "ALTER TABLE edesc_attempts ADD COLUMN verified_at TEXT DEFAULT ''"
+    "ALTER TABLE edesc_attempts ADD COLUMN verified_at TEXT DEFAULT ''",
+    "ALTER TABLE edesc_attempts ADD COLUMN time_taken_sec INTEGER DEFAULT 0"
   ]) {
     try { await env.DB.prepare(colSql).run(); } catch (e) {}
   }
@@ -512,7 +513,7 @@ async function handleEdescApi(request, env, path) {
     } catch (e) {}
     return jsonResponse({
       ok: true,
-      version: "v1.10-live",
+      version: "v1.11-live",
       r2_connected: Boolean(env.EDESC_R2),
       d1_connected: Boolean(env.DB),
       gemini_configured: Boolean(env.GEMINI_API_KEY),
@@ -600,6 +601,26 @@ async function handleEdescApi(request, env, path) {
     return new Response(obj.body, { headers });
   }
 
+  // 2b) POST /api/edesc/start-attempt — Track live IN_PROGRESS exam students & start time
+  if (path === "/api/edesc/start-attempt" && request.method === "POST") {
+    let body = {};
+    try { body = await request.json(); } catch (e) {}
+    const examId = String(body.exam_id || "SVG_10_MATH_PILOT_01").trim();
+    const attemptId = String(body.attempt_id || "").trim();
+    const emis = String(body.student_emis || "").trim();
+    if (!attemptId || !emis) return jsonResponse({ ok: false, error: "attempt_id & student_emis required" }, 400);
+    await env.DB.prepare(
+      `INSERT OR IGNORE INTO edesc_attempts (attempt_id, exam_id, student_emis, student_name, school_udise, block_name, status, started_at)
+       VALUES (?, ?, ?, ?, ?, ?, 'IN_PROGRESS', datetime('now'))`
+    ).bind(
+      attemptId, examId, emis,
+      String(body.student_name || "").trim(),
+      String(body.school_udise || "").trim(),
+      String(body.block_name || "").trim()
+    ).run().catch(() => {});
+    return jsonResponse({ ok: true, attempt_id: attemptId, status: "IN_PROGRESS" });
+  }
+
   // 3) POST /api/edesc/submit — Save student attempt & auto-graded MCQ responses in D1
   if (path === "/api/edesc/submit" && request.method === "POST") {
     let body = {};
@@ -627,21 +648,24 @@ async function handleEdescApi(request, env, path) {
     const udise = String(body.school_udise || "").trim();
     const block = String(body.block_name || "").trim();
     const mcqScore = Number(body.mcq_score || 0);
+    const timeTakenSec = Math.max(0, Number(body.time_taken_sec || 0));
     const mcqMap = body.mcq && typeof body.mcq === "object" ? body.mcq : {};
     const mcqKey = body.mcq_key && typeof body.mcq_key === "object" ? body.mcq_key : {};
 
     await env.DB.prepare(
-      `INSERT INTO edesc_attempts (attempt_id, exam_id, student_emis, student_name, school_udise, block_name, mcq_score, total_score, status, submitted_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'SUBMITTED', datetime('now'))
+      `INSERT INTO edesc_attempts (attempt_id, exam_id, student_emis, student_name, school_udise, block_name, mcq_score, total_score, status, submitted_at, time_taken_sec)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'SUBMITTED', datetime('now'), ?)
        ON CONFLICT(attempt_id) DO UPDATE SET
          student_emis=excluded.student_emis,
          student_name=excluded.student_name,
          school_udise=excluded.school_udise,
          block_name=excluded.block_name,
          mcq_score=excluded.mcq_score,
+         total_score=excluded.mcq_score + COALESCE(edesc_attempts.descriptive_ai_score, 0),
          status='SUBMITTED',
-         submitted_at=datetime('now')`
-    ).bind(attemptId, examId, emis, name, udise, block, mcqScore, mcqScore).run();
+         submitted_at=datetime('now'),
+         time_taken_sec=CASE WHEN excluded.time_taken_sec > 0 THEN excluded.time_taken_sec ELSE edesc_attempts.time_taken_sec END`
+    ).bind(attemptId, examId, emis, name, udise, block, mcqScore, mcqScore, timeTakenSec).run();
 
     for (const [qId, opt] of Object.entries(mcqMap)) {
       const isCorrect = mcqKey[qId] && mcqKey[qId] === opt ? 1 : 0;
@@ -797,7 +821,7 @@ async function handleEdescApi(request, env, path) {
             ).bind(attemptId).first();
             const descAi = sumRow ? Number(sumRow.s || 0) : aiMarks;
             await env.DB.prepare(
-              `UPDATE edesc_attempts SET descriptive_ai_score = ?, status = CASE WHEN status IN ('IN_PROGRESS','SUBMITTED') THEN 'AI_EVALUATED' ELSE status END WHERE attempt_id = ?`
+              `UPDATE edesc_attempts SET descriptive_ai_score = ?, total_score = CASE WHEN status = 'PUBLISHED' THEN total_score ELSE mcq_score + ? END, status = CASE WHEN status IN ('IN_PROGRESS','SUBMITTED') THEN 'AI_EVALUATED' ELSE status END WHERE attempt_id = ?`
             ).bind(descAi, attemptId).run();
 
             await env.DB.prepare(
@@ -888,14 +912,31 @@ async function handleEdescApi(request, env, path) {
   if (path === "/api/edesc/attempts" && request.method === "GET") {
     const schoolUdise = String(url.searchParams.get("school_udise") || "").trim();
     const publishedOnly = url.searchParams.get("published_only") === "1";
-    let sql = `SELECT a.*, (SELECT COUNT(*) FROM edesc_answer_files f WHERE f.attempt_id = a.attempt_id) AS file_count FROM edesc_attempts a WHERE 1=1`;
+    let sql = `SELECT a.*,
+      (SELECT COUNT(DISTINCT f.question_id) FROM edesc_answer_files f WHERE f.attempt_id = a.attempt_id) AS file_count,
+      (SELECT COUNT(DISTINCT e.question_id) FROM edesc_ai_evaluations e WHERE e.attempt_id = a.attempt_id) AS eval_count,
+      (SELECT COUNT(DISTINCT p.question_id) FROM edesc_teacher_approvals p WHERE p.attempt_id = a.attempt_id) AS approval_count,
+      CASE
+        WHEN COALESCE(a.time_taken_sec, 0) > 0 THEN a.time_taken_sec
+        WHEN a.submitted_at != '' AND a.started_at != '' THEN MAX(0, CAST(strftime('%s', a.submitted_at) - strftime('%s', a.started_at) AS INTEGER))
+        ELSE 0
+      END AS computed_time_sec
+      FROM edesc_attempts a WHERE 1=1`;
     const binds = [];
     if (schoolUdise) { sql += ` AND a.school_udise = ?`; binds.push(schoolUdise); }
     if (publishedOnly) { sql += ` AND a.status IN ('TEACHER_VERIFIED','PUBLISHED')`; }
     sql += ` ORDER BY a.rowid DESC LIMIT 100`;
     const stmt = env.DB.prepare(sql);
     const res = binds.length ? await stmt.bind(...binds).all() : await stmt.all();
-    return jsonResponse({ ok: true, attempts: res.results || [] });
+    const list = res.results || [];
+    const summary = {
+      live_writing: list.filter(x => x.status === 'IN_PROGRESS').length,
+      submitted_total: list.filter(x => x.status !== 'IN_PROGRESS').length,
+      ai_pending: list.filter(x => x.status === 'SUBMITTED' && Number(x.file_count || 0) > Number(x.eval_count || 0)).length,
+      teacher_pending: list.filter(x => ['SUBMITTED', 'AI_EVALUATED', 'TEACHER_VERIFIED'].includes(x.status)).length,
+      published: list.filter(x => x.status === 'PUBLISHED').length
+    };
+    return jsonResponse({ ok: true, attempts: list, summary });
   }
 
   // 6b) GET /api/edesc/student-portal?emis=... — Student Dashboard: profile, active exams, own attempts with percentage

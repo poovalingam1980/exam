@@ -760,15 +760,60 @@
       </div>
 
       
-      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:10px 12px; background:var(--surface-2); border:1px solid var(--border); border-radius:10px; margin-bottom:12px;">
-        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-          <strong style="font-size:0.84rem; color:var(--primary-dark);">🗄️ D1 மாணவர் விடைத்தாள்கள்:</strong>
-          <select id="d1AttemptSelect" class="input-sm" onchange="loadAttemptFromD1(this.value)">
-            <option value="">— நடப்பு அமர்வு (Current Session) —</option>
-          </select>
-        </div>
-        <button class="btn btn-outline btn-sm" onclick="refreshD1Attempts()">🔄 D1 பட்டியலைப் புதுப்பி</button>
+      <!-- LIVE TEACHER STATUS KPIs -->
+      <div class="kpi-grid" id="teacherLiveKpis" style="margin-bottom:14px;">
+        <div class="kpi" style="border-top:4px solid #0ea5e9;"><div class="k-label">🟢 நடப்பு நேரத்தில் தேர்வெழுதுவோர்</div><div class="k-val" id="tkLiveWriting">0</div><div class="k-sub">Live Writing Now</div></div>
+        <div class="kpi" style="border-top:4px solid #2563eb;"><div class="k-label">📤 தேர்வு சமர்ப்பித்தவர்கள்</div><div class="k-val" id="tkSubmitted">0</div><div class="k-sub">Submitted Students</div></div>
+        <div class="kpi" style="border-top:4px solid #7c3aed;"><div class="k-label">🤖 AI திருத்தத்தில் / நிலுவை</div><div class="k-val" id="tkAiPending">0</div><div class="k-sub">Pending AI Grading</div></div>
+        <div class="kpi" style="border-top:4px solid #d97706;"><div class="k-label">⏳ ஆசிரியர் ஒப்புதல் நிலுவை</div><div class="k-val" id="tkTchPending">0</div><div class="k-sub">Pending Approval</div></div>
+        <div class="kpi" style="border-top:4px solid #059669;"><div class="k-label">✅ இறுதி ஒப்புதல் முடிந்தவை</div><div class="k-val" id="tkPublished">0</div><div class="k-sub">Verified &amp; Published</div></div>
       </div>
+
+      <!-- STUDENT EXAM ATTEMPTS TABLE -->
+      <div style="margin-bottom:14px; border:1px solid var(--border); border-radius:12px; background:#fff; overflow:hidden;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; padding:10px 14px; background:#f8fafc; border-bottom:1px solid var(--border);">
+          <strong style="font-size:0.88rem; color:var(--primary-dark);">👨‍🎓 தேர்வெழுதிய மாணவர்கள் பட்டியல் &amp; நிலை (Live Student Attempts)</strong>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <select id="d1AttemptSelect" class="input-sm" onchange="loadAttemptFromD1(this.value)" style="max-width:250px;">
+              <option value="">— மாணவர் தேர்ந்தெடு —</option>
+            </select>
+            <button class="btn btn-outline btn-sm" onclick="refreshD1Attempts(false)">🔄 புதுப்பி</button>
+          </div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="step-table" style="width:100%; margin:0; font-size:0.8rem;">
+            <thead>
+              <tr>
+                <th>மாணவர் &amp; EMIS</th>
+                <th>தேர்வு விவரம்</th>
+                <th>எடுத்துக்கொண்ட நேரம்</th>
+                <th>MCQ (/14)</th>
+                <th>விரிவுரை (/70)</th>
+                <th>மொத்தம் (/84) &amp; %</th>
+                <th>நிலை (Status)</th>
+                <th>செயல்</th>
+              </tr>
+            </thead>
+            <tbody id="teacherAttemptsTableBody">
+              <tr><td colspan="8" style="text-align:center;color:#64748b;padding:16px;">பட்டியல் ஏற்றப்படுகிறது...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TEACHER AI PROCESSING PROGRESS BAR -->
+      <div id="teacherAiProgressWrap" style="display:none; margin-bottom:12px; padding:10px 14px; background:#eff6ff; border:1.5px solid #93c5fd; border-radius:10px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.82rem; font-weight:800; color:#1e3a8a; margin-bottom:6px;">
+          <span id="teacherAiProgressText">🤖 Gemini Vision AI விடைத்தாளைத் திருத்துகிறது...</span>
+          <span id="teacherAiProgressPct">0%</span>
+        </div>
+        <div style="height:8px; background:#dbeafe; border-radius:999px; overflow:hidden;">
+          <div id="teacherAiProgressFill" style="height:100%; width:0%; background:linear-gradient(90deg,#2563eb,#0d9488); transition:width 0.25s;"></div>
+        </div>
+      </div>
+
+      <!-- SELECTED STUDENT TOTAL SCORE SUMMARY BAR -->
+      <div id="teacherScoreSummaryBar" style="display:none; margin-bottom:12px; padding:12px 14px; background:linear-gradient(135deg,#f0fdfa 0%,#eff6ff 100%); border:1.5px solid #93c5fd; border-radius:12px;"></div>
 
       <div class="split-2">
         <!-- Left: Answer Sheet Viewer -->
@@ -1135,6 +1180,16 @@ function hideAiBanner() {
 
 let _aiElapsedTimer = null;
 function setAiProgress(active, text, pct) {
+  const tw = document.getElementById('teacherAiProgressWrap');
+  if (tw) {
+    tw.style.display = active ? 'block' : 'none';
+    if (text && document.getElementById('teacherAiProgressText')) document.getElementById('teacherAiProgressText').textContent = text;
+    if (typeof pct === 'number') {
+      const p = Math.max(8, Math.min(100, pct));
+      if (document.getElementById('teacherAiProgressPct')) document.getElementById('teacherAiProgressPct').textContent = p + '%';
+      if (document.getElementById('teacherAiProgressFill')) document.getElementById('teacherAiProgressFill').style.width = p + '%';
+    }
+  }
   const box = document.getElementById('aiProgressBox');
   const txt = document.getElementById('aiProgressText');
   const fill = document.getElementById('aiProgFill');
@@ -1571,7 +1626,8 @@ async function submitStudentAttempt() {
         block_name: document.getElementById('stuBlock').value,
         mcq: state.mcq,
         mcq_key: mcqKey,
-        mcq_score: mcqScore
+        mcq_score: mcqScore,
+        time_taken_sec: Math.max(1, 9000 - (typeof remSecs === 'number' ? remSecs : 9000))
       })
     });
     const subJson = await subResp.json().catch(() => ({}));
@@ -1751,7 +1807,9 @@ async function runAiEvaluation(tryLiveApi, targetQIds = null) {
 function renderAiPanel() {
   const kpiEl = document.getElementById('aiKpiGrid');
   const listEl = document.getElementById('aiEvalList');
-  const mcqTotal = PILOT_QUESTIONS.filter(q => q.type === 'MCQ').reduce((acc, q) => acc + (state.mcq[q.id] === q.ans ? q.marks : 0), 0);
+  const mcqTotal = (state.loadedAttempt && state.loadedAttempt.mcq_score != null)
+    ? Number(state.loadedAttempt.mcq_score)
+    : PILOT_QUESTIONS.filter(q => q.type === 'MCQ').reduce((acc, q) => acc + (state.mcq[q.id] === q.ans ? q.marks : 0), 0);
   const evalKeys = Object.keys(state.aiEvals);
   const upKeys = Object.keys(state.uploads).filter(k => (state.uploads[k] || []).length > 0);
   if (evalKeys.length === 0) {
@@ -1776,11 +1834,15 @@ function renderAiPanel() {
   const aiMax = evalKeys.reduce((a, k) => a + state.aiEvals[k].max, 0);
   const flagged = evalKeys.filter(k => state.aiEvals[k].flag).length;
 
+  const sec2Ai = evalKeys.filter(k => { const q = PILOT_QUESTIONS.find(x => x.id === k); return q && q.marks === 2; }).reduce((a, k) => a + state.aiEvals[k].suggested, 0);
+  const sec5Ai = evalKeys.filter(k => { const q = PILOT_QUESTIONS.find(x => x.id === k); return q && q.marks === 5; }).reduce((a, k) => a + state.aiEvals[k].suggested, 0);
+  const grandTotal = Math.round((mcqTotal + aiDesc) * 10) / 10;
+  const grandPct = Math.round((grandTotal / 84) * 1000) / 10;
   kpiEl.innerHTML = `
-    <div class="kpi"><div class="k-label">MCQ தானியங்கி மதிப்பெண்</div><div class="k-val">${mcqTotal} / ${PILOT_QUESTIONS.filter(q=>q.type==='MCQ').length}</div><div class="k-sub">Instant Auto-Graded</div></div>
-    <div class="kpi"><div class="k-label">AI விரிவான பரிந்துரை</div><div class="k-val">${aiDesc} / ${aiMax}</div><div class="k-sub">Step-Mark Breakdown</div></div>
+    <div class="kpi" style="border-top:4px solid #1e3a8a;"><div class="k-label">🏆 மொத்த மதிப்பெண் (Total)</div><div class="k-val" style="color:#1e3a8a;">${grandTotal} / 84</div><div class="k-sub">${grandPct}% • MCQ + 2m + 5m</div></div>
+    <div class="kpi"><div class="k-label">MCQ தானியங்கி மதிப்பெண்</div><div class="k-val">${mcqTotal} / 14</div><div class="k-sub">பிரிவு A (14 × 1)</div></div>
+    <div class="kpi"><div class="k-label">AI விரிவுரை (2m: ${sec2Ai}/20 • 5m: ${sec5Ai}/50)</div><div class="k-val">${aiDesc} / 70</div><div class="k-sub">மதிப்பிட்ட வினாக்கள்: ${evalKeys.length}</div></div>
     <div class="kpi"><div class="k-label">⚠️ ஆசிரியர் கவனக் குறியீடு</div><div class="k-val" style="color:${flagged ? 'var(--danger)' : 'var(--accent)'};">${flagged}</div><div class="k-sub">Confidence &lt; 80%</div></div>
-    <div class="kpi"><div class="k-label">தனியுரிமை நிலை</div><div class="k-val">100%</div><div class="k-sub">Zero PII Sent to AI</div></div>
   `;
 
   listEl.innerHTML = evalKeys.map(qId => {
@@ -1830,9 +1892,118 @@ function initTeacherPanel(skipRefresh = false) {
   const flaggedQ = allQIds.find(k => state.aiEvals[k] && state.aiEvals[k].flag);
   if (flaggedQ) sel.value = flaggedQ;
   renderTeacherQuestion();
+  renderTeacherScoreSummary();
   renderAuditLogs();
 }
 
+
+
+function formatDurationTa(sec) {
+  const s = Math.max(0, Math.floor(Number(sec || 0)));
+  if (!s) return '—';
+  const hrs = Math.floor(s / 3600);
+  const mins = Math.floor((s % 3600) / 60);
+  const rem = s % 60;
+  if (hrs > 0) return `${hrs} ம ${mins} நி`;
+  if (mins > 0) return `${mins} நி ${rem} வி`;
+  return `${rem} வினாடி`;
+}
+
+function renderTeacherScoreSummary() {
+  const bar = document.getElementById('teacherScoreSummaryBar');
+  if (!bar) return;
+  const att = state.loadedAttempt;
+  if (!att) { bar.style.display = 'none'; return; }
+  const mcq = Number(att.mcq_score || 0);
+  let m2 = 0, m5 = 0;
+  const allQ = Array.from(new Set([...Object.keys(state.teacher), ...Object.keys(state.aiEvals)]));
+  allQ.forEach(qId => {
+    const q = PILOT_QUESTIONS.find(x => x.id === qId);
+    const val = state.teacher[qId] ? Number(state.teacher[qId].finalMarks || 0) : (state.aiEvals[qId] ? Number(state.aiEvals[qId].suggested || 0) : 0);
+    if (q && q.marks === 2) m2 += val;
+    else if (q && q.marks === 5) m5 += val;
+    else m2 += val;
+  });
+  const descTot = Math.round((m2 + m5) * 10) / 10;
+  const grandTot = Math.round((mcq + descTot) * 10) / 10;
+  const pct = Math.round((grandTot / 84) * 1000) / 10;
+  const unEvalCount = Object.keys(state.uploads).filter(k => !state.aiEvals[k]).length;
+  bar.style.display = 'block';
+  bar.innerHTML = `<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+    <div>
+      <div style="font-weight:900;font-size:0.95rem;color:#0f172a;">👨‍🎓 ${att.student_name || att.student_emis} <span style="font-size:0.78rem;color:#475569;font-weight:700;">(EMIS: ${att.student_emis || '—'} • எடுத்துக்கொண்ட நேரம்: ${formatDurationTa(att.time_taken_sec)})</span></div>
+      <div style="font-size:0.82rem;color:#334155;margin-top:4px;">
+        MCQ: <strong>${mcq} / 14</strong> • 2-மதிப்பெண்: <strong>${m2} / 20</strong> • 5-மதிப்பெண்: <strong>${m5} / 50</strong> • <span style="color:#1e3a8a;font-size:0.95rem;font-weight:900;">🏆 மொத்த மதிப்பெண்: ${grandTot} / 84 (${pct}%)</span>
+      </div>
+    </div>
+    ${unEvalCount > 0 ? `<button type="button" class="btn btn-primary btn-sm" onclick="runTeacherAiOnPending()">🤖 AI திருத்தாமல் உள்ள ${unEvalCount} வினாவைத் திருத்து</button>` : '<span class="tag tag-green">🤖 அனைத்து பதிவேற்றிய வினாக்களும் AI திருத்தப்பட்டன</span>'}
+  </div>`;
+}
+
+async function runTeacherAiOnPending() {
+  const pendingQs = Object.keys(state.uploads).filter(k => !state.aiEvals[k]);
+  const target = pendingQs.length ? pendingQs : Object.keys(state.uploads);
+  if (!target.length) { showToast('⚠️ AI திருத்த விடைத்தாள் படங்கள் இல்லை.'); return; }
+  await runAiEvaluation(true, target);
+  renderTeacherScoreSummary();
+  initTeacherPanel(true);
+  refreshD1Attempts(false);
+}
+
+async function triggerTeacherAiForAttempt(attemptId) {
+  await loadAttemptFromD1(attemptId);
+  await runTeacherAiOnPending();
+}
+
+function renderTeacherAttemptsTable(list, summary) {
+  const s = summary || {
+    live_writing: list.filter(x => x.status === 'IN_PROGRESS').length,
+    submitted_total: list.filter(x => x.status !== 'IN_PROGRESS').length,
+    ai_pending: list.filter(x => x.status === 'SUBMITTED' && Number(x.file_count || 0) > Number(x.eval_count || 0)).length,
+    teacher_pending: list.filter(x => ['SUBMITTED', 'AI_EVALUATED', 'TEACHER_VERIFIED'].includes(x.status)).length,
+    published: list.filter(x => x.status === 'PUBLISHED').length
+  };
+  if (document.getElementById('tkLiveWriting')) document.getElementById('tkLiveWriting').textContent = String(s.live_writing || 0);
+  if (document.getElementById('tkSubmitted')) document.getElementById('tkSubmitted').textContent = String(s.submitted_total || 0);
+  if (document.getElementById('tkAiPending')) document.getElementById('tkAiPending').textContent = String(s.ai_pending || 0);
+  if (document.getElementById('tkTchPending')) document.getElementById('tkTchPending').textContent = String(s.teacher_pending || 0);
+  if (document.getElementById('tkPublished')) document.getElementById('tkPublished').textContent = String(s.published || 0);
+
+  const tb = document.getElementById('teacherAttemptsTableBody');
+  if (!tb) return;
+  if (!list.length) {
+    tb.innerHTML = '<tr><td colspan="8" style="text-align:center;color:#64748b;padding:18px;">இதுவரை எந்த மாணவரும் தேர்வெழுதவில்லை.</td></tr>';
+    return;
+  }
+  tb.innerHTML = list.map(a => {
+    const mcq = Number(a.mcq_score || 0);
+    const desc = a.status === 'PUBLISHED' ? Number(a.descriptive_final_score || 0) : Number(a.descriptive_final_score || a.descriptive_ai_score || 0);
+    const tot = Math.round((mcq + desc) * 10) / 10;
+    const pct = Math.round((tot / 84) * 1000) / 10;
+    const fc = Number(a.file_count || 0);
+    const ec = Number(a.eval_count || 0);
+    const needsAi = a.status !== 'IN_PROGRESS' && fc > ec;
+    let stHtml = '<span class="tag tag-blue">🟢 தேர்வெழுதுகிறார்</span>';
+    if (a.status === 'PUBLISHED') stHtml = '<span class="tag tag-green">✅ வெளியிடப்பட்டது</span>';
+    else if (a.status === 'TEACHER_VERIFIED') stHtml = '<span class="tag tag-blue">👩‍🏫 சரிபார்க்கப்பட்டது</span>';
+    else if (a.status === 'AI_EVALUATED') stHtml = '<span class="tag tag-amber">⏳ AI முடிந்தது • ஒப்புதல் நிலுவை</span>';
+    else if (a.status === 'SUBMITTED') stHtml = needsAi ? '<span class="tag tag-red">🤖 AI திருத்தம் நிலுவை</span>' : '<span class="tag tag-amber">📤 சமர்ப்பிக்கப்பட்டது</span>';
+    const isSel = a.attempt_id === state.attemptId;
+    return `<tr style="${isSel ? 'background:#eff6ff;' : ''}">
+      <td><strong>${a.student_name || 'மாணவர்'}</strong><br/><span style="font-size:0.72rem;color:#64748b;">${a.student_emis || ''}</span></td>
+      <td><strong>#01 • 10-ஆம் வகுப்பு கணிதம்</strong><br/><span style="font-size:0.72rem;color:#64748b;">விடைத்தாள்கள்: ${fc} • AI: ${ec}</span></td>
+      <td style="white-space:nowrap;">${a.status === 'IN_PROGRESS' ? '⏱ எழுதுகிறார்...' : formatDurationTa(a.computed_time_sec || a.time_taken_sec)}</td>
+      <td style="font-weight:800;">${mcq} / 14</td>
+      <td style="font-weight:800;color:#0f766e;">${desc} / 70</td>
+      <td style="font-weight:900;color:#1e3a8a;">${tot} / 84 <span style="font-size:0.74rem;color:${pct>=60?'#059669':'#d97706'};">(${pct}%)</span></td>
+      <td>${stHtml}</td>
+      <td style="white-space:nowrap;">
+        <button type="button" class="btn btn-outline btn-sm" onclick="loadAttemptFromD1('${a.attempt_id}')">👁️ சரிபார்</button>
+        ${needsAi ? `<button type="button" class="btn btn-primary btn-sm" style="margin-left:4px;" onclick="triggerTeacherAiForAttempt('${a.attempt_id}')">🤖 AI திருத்து</button>` : ''}
+      </td>
+    </tr>`;
+  }).join('');
+}
 
 function renderTeacherMcqReview() {
   const card = document.getElementById('teacherMcqReviewCard');
@@ -1857,9 +2028,11 @@ function renderTeacherMcqReview() {
     if (isOk) totalCorrect += Number(q.marks || 1);
     const optText = (letter) => {
       if (!letter || !q.opts) return letter || '—';
-      const idx = ['A','B','C','D'].indexOf(letter.toUpperCase());
-      const txt = idx >= 0 && q.opts[idx] ? q.opts[idx] : '';
-      return txt ? `<strong>(${letter})</strong> ${txt}` : `<strong>(${letter})</strong>`;
+      const up = letter.toUpperCase();
+      const idx = ['A','B','C','D'].indexOf(up);
+      const raw = q.opts.find(o => o && typeof o === 'object' && String(o.k || '').toUpperCase() === up) || (idx >= 0 ? q.opts[idx] : null);
+      const txt = !raw ? '' : (typeof raw === 'string' ? raw : (currentLang === 'ta' ? (raw.ta || raw.en || '') : (raw.en || raw.ta || '')));
+      return txt ? `<strong>(${up})</strong> ${txt}` : `<strong>(${up})</strong>`;
     };
     const statusHtml = !sel
       ? '<span class="tag" style="background:#f1f5f9;color:#64748b;">— இல்லை</span>'
@@ -1959,6 +2132,7 @@ async function refreshD1Attempts(autoLoadFirst = false) {
       const el = document.getElementById(id);
       if (el) el.innerHTML = optsHtml;
     });
+    renderTeacherAttemptsTable(list, data && data.summary);
     if (autoLoadFirst && list.length > 0) {
       await loadAttemptFromD1(list[0].attempt_id);
     } else if (data && !data.ok && data.error) {
@@ -1978,6 +2152,8 @@ async function loadAttemptFromD1(attemptId) {
     state.attemptId = attemptId;
     state.loadedAttempt = data.attempt || null;
     state.loadedMcqResponses = Array.isArray(data.responses) ? data.responses : [];
+    state.mcq = {};
+    state.loadedMcqResponses.forEach(r => { if (r.question_id && r.selected_option) state.mcq[r.question_id] = r.selected_option; });
     state.uploads = {};
     (data.files || []).forEach(f => {
       if (!state.uploads[f.question_id]) state.uploads[f.question_id] = [];
@@ -2016,6 +2192,7 @@ async function loadAttemptFromD1(attemptId) {
     });
     renderAiPanel();
     renderTeacherMcqReview();
+    renderTeacherScoreSummary();
     initTeacherPanel(true);
     showToast(`☁️ D1 & R2-இலிருந்து ${data.attempt.student_name || attemptId} (${(data.files || []).length} விடைத்தாள்கள்) ஏற்றப்பட்டது!`);
   } catch (e) {}
@@ -2290,6 +2467,20 @@ function applyRolePermissions() {
       }
     } catch (e) {}
     examTimerRunning = true;
+    try {
+      fetch('/api/edesc/start-attempt', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          exam_id: 'SVG_10_MATH_PILOT_01',
+          attempt_id: state.attemptId,
+          student_emis: activeUserEmis || (document.getElementById('stuEmis') && document.getElementById('stuEmis').value) || '',
+          student_name: activeUserName || (document.getElementById('stuName') && document.getElementById('stuName').value) || '',
+          school_udise: activeUserSchoolUdise || '',
+          block_name: activeUserBlock || ''
+        })
+      }).catch(() => {});
+    } catch (e) {}
     // Fetch real student profile silently to fill Name/UDISE/Block if missing
     if (typeof loadStudentPortalDashboard === 'function') loadStudentPortalDashboard();
   } else if (activeUserRole === 'TEACHER' || activeUserRole === 'SCHOOL') {
