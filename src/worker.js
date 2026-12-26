@@ -513,7 +513,7 @@ async function handleEdescApi(request, env, path) {
     } catch (e) {}
     return jsonResponse({
       ok: true,
-      version: "v1.12-live",
+      version: "v1.13-live",
       r2_connected: Boolean(env.EDESC_R2),
       d1_connected: Boolean(env.DB),
       gemini_configured: Boolean(env.GEMINI_API_KEY),
@@ -906,6 +906,52 @@ async function handleEdescApi(request, env, path) {
     }
 
     return jsonResponse({ ok: true, attempt_id: attemptId, descriptive_final_score: descFinal, published: publishNow });
+  }
+
+  // 5b) POST /api/edesc/reset-attempt — Teacher resets a student's attempt so they can retake the exam
+  if (path === "/api/edesc/reset-attempt" && request.method === "POST") {
+    let body = {};
+    try { body = await request.json(); } catch (e) {}
+    const attemptId = String(body.attempt_id || "").trim();
+    const teacherName = String(body.teacher_name || "TEACHER").trim();
+    const reason = String(body.reason || "ஆசிரியர் மறுதேர்வு அனுமதி (Teacher Reset)").trim();
+    if (!attemptId) return jsonResponse({ ok: false, error: "attempt_id required." }, 400);
+
+    const existing = await env.DB.prepare(`SELECT attempt_id, exam_id, student_emis, student_name FROM edesc_attempts WHERE attempt_id = ?`).bind(attemptId).first();
+    if (!existing) return jsonResponse({ ok: false, error: "தேர்வுப் பதிவு கிடைக்கவில்லை." }, 404);
+
+    // Delete stored R2 answer-sheet images cleanly
+    const filesRes = await env.DB.prepare(`SELECT r2_key FROM edesc_answer_files WHERE attempt_id = ?`).bind(attemptId).all().catch(() => ({ results: [] }));
+    if (env.EDESC_R2) {
+      for (const f of (filesRes.results || [])) {
+        if (f && f.r2_key) {
+          try { await env.EDESC_R2.delete(f.r2_key); } catch (e) {}
+        }
+      }
+    }
+
+    // Delete D1 child records & parent attempt row so student can retake Exam #01
+    for (const delSql of [
+      `DELETE FROM edesc_teacher_approvals WHERE attempt_id = ?`,
+      `DELETE FROM edesc_ai_evaluations WHERE attempt_id = ?`,
+      `DELETE FROM edesc_answer_files WHERE attempt_id = ?`,
+      `DELETE FROM edesc_responses WHERE attempt_id = ?`,
+      `DELETE FROM edesc_attempts WHERE attempt_id = ?`
+    ]) {
+      await env.DB.prepare(delSql).bind(attemptId).run().catch(() => {});
+    }
+
+    // Record immutable audit trail
+    await env.DB.prepare(
+      `INSERT INTO edesc_audit_logs (actor_role, actor_id, action, target_id, new_val_json)
+       VALUES ('TEACHER', ?, 'RESET_ATTEMPT', ?, ?)`
+    ).bind(
+      teacherName,
+      attemptId,
+      JSON.stringify({ student_emis: existing.student_emis, student_name: existing.student_name, reason })
+    ).run().catch(() => {});
+
+    return jsonResponse({ ok: true, reset: true, attempt_id: attemptId, student_name: existing.student_name || existing.student_emis });
   }
 
   // 6) GET /api/edesc/attempts — Filtered by school_udise (Teacher) or published_only (CEO)

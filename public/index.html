@@ -2000,6 +2000,7 @@ function renderTeacherAttemptsTable(list, summary) {
       <td style="white-space:nowrap;">
         <button type="button" class="btn btn-outline btn-sm" onclick="loadAttemptFromD1('${a.attempt_id}')">👁️ சரிபார்</button>
         ${needsAi ? `<button type="button" class="btn btn-primary btn-sm" style="margin-left:4px;" onclick="triggerTeacherAiForAttempt('${a.attempt_id}')">🤖 AI திருத்து</button>` : ''}
+        <button type="button" class="btn btn-outline btn-sm" style="margin-left:4px;border-color:#dc2626;color:#dc2626;" onclick="resetStudentAttempt('${a.attempt_id}', '${(a.student_name || a.student_emis || '').replace(/'/g, '')}')">🔄 Reset</button>
       </td>
     </tr>`;
   }).join('');
@@ -2190,6 +2191,7 @@ async function loadAttemptFromD1(attemptId) {
       const el = document.getElementById(id);
       if (el) el.value = attemptId;
     });
+    updatePublishBadge(data.attempt && data.attempt.status);
     renderAiPanel();
     renderTeacherMcqReview();
     renderTeacherScoreSummary();
@@ -2232,26 +2234,82 @@ async function saveTeacherMark(qId) {
   showToast(`✅ ${qId} மதிப்பெண் (${newMark}) D1 தணிக்கைப் பதிவில் சேமிக்கப்பட்டது!`);
 }
 
-async function approveAndPublish() {
-  state.published = true;
+function updatePublishBadge(status) {
+  const badge = document.getElementById('publishLockBadge');
+  if (!badge) return;
+  if (status === 'PUBLISHED') {
+    state.published = true;
+    badge.className = 'tag tag-green';
+    badge.textContent = '✅ ஆசிரியர் ஒப்புதல் பெற்று வெளியிடப்பட்டது (Published)';
+  } else {
+    state.published = false;
+    badge.className = 'tag tag-amber';
+    badge.textContent = '🔒 ஒப்புதல் நிலுவையில் (Pending Approval)';
+  }
+}
+
+async function resetStudentAttempt(attemptId, stuLabel) {
+  if (!attemptId) return;
+  const ok = window.confirm(`⚠️ "${stuLabel || attemptId}" மாணவரின் இந்தத் தேர்வை Reset செய்யவா?\n\nஇதை Reset செய்தால் மாணவரின் பழைய விடைத்தாள்கள் நீக்கப்பட்டு, மாணவர் மீண்டும் தேர்வு #01-ஐ புதிதாக எழுத முடியும்.`);
+  if (!ok) return;
+  const reason = window.prompt('Reset செய்வதற்கான காரணம் (விருப்பம்):', 'தவறாக சமர்ப்பித்தார் / மீண்டும் எழுத அனுமதி') || 'ஆசிரியர் மறுதேர்வு அனுமதி';
   try {
-    await fetch('/api/edesc/teacher-verify', {
+    const resp = await fetch('/api/edesc/reset-attempt', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ attempt_id: attemptId, teacher_name: activeUserName || 'TEACHER', reason })
+    });
+    const d = await resp.json().catch(() => ({}));
+    if (!resp.ok || !d.ok) {
+      showToast('⚠️ Reset தோல்வி: ' + (d.error || 'மீண்டும் முயற்சிக்கவும்.'));
+      return;
+    }
+    if (state.attemptId === attemptId) {
+      state.loadedAttempt = null;
+      state.loadedMcqResponses = [];
+      state.uploads = {};
+      state.aiEvals = {};
+      state.teacher = {};
+      updatePublishBadge('');
+      renderTeacherMcqReview();
+      renderTeacherScoreSummary();
+      initTeacherPanel(true);
+    }
+    await refreshD1Attempts(true);
+    showToast(`✅ ${stuLabel || 'மாணவர்'} தேர்வு Reset செய்யப்பட்டது! இப்போது மாணவர் மீண்டும் தேர்வெழுதலாம்.`);
+  } catch (e) {
+    showToast('⚠️ Reset இணையப் பிழை. மீண்டும் முயற்சிக்கவும்.');
+  }
+}
+
+async function approveAndPublish() {
+  if (!state.attemptId) { showToast('⚠️ முதலில் மாணவர் விடைத்தாளைத் தேர்ந்தெடுக்கவும்.'); return; }
+  try {
+    const resp = await fetch('/api/edesc/teacher-verify', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ attempt_id: state.attemptId, teacher_id: activeUserName, teacher_name: activeUserName, publish: true })
     });
-  } catch (e) {}
-  state.auditLogs.unshift({
-    time: new Date().toLocaleTimeString(),
-    actor: 'MATH_TEACHER_SVG01',
-    action: 'PUBLISH_RESULT',
-    detail: `Attempt ${state.attemptId} verified & published in D1`
-  });
-  const badge = document.getElementById('publishLockBadge');
-  badge.className = 'tag tag-green';
-  badge.textContent = '✅ ஆசிரியர் ஒப்புதல் பெற்று D1-இல் வெளியிடப்பட்டது (Published)';
-  renderAuditLogs();
-  showToast('🎉 ஆசிரியர் ஒப்புதலுடன் முடிவுகள் D1-இல் வெளியிடப்பட்டன!');
+    const d = await resp.json().catch(() => ({}));
+    if (!resp.ok || !d.ok) {
+      showToast('⚠️ வெளியீடு தோல்வி: ' + (d.error || 'D1 பிழை'));
+      return;
+    }
+    if (state.loadedAttempt) state.loadedAttempt.status = 'PUBLISHED';
+    updatePublishBadge('PUBLISHED');
+    state.auditLogs.unshift({
+      time: new Date().toLocaleTimeString(),
+      actor: activeUserName || 'TEACHER',
+      action: 'PUBLISH_RESULT',
+      detail: `Attempt ${state.attemptId} verified & published in D1`
+    });
+    renderAuditLogs();
+    renderTeacherScoreSummary();
+    await refreshD1Attempts(false);
+    showToast('🎉 ஆசிரியர் ஒப்புதலுடன் முடிவுகள் வெளியிடப்பட்டு அனைத்து முகப்புகளிலும் புதுப்பிக்கப்பட்டன!');
+  } catch (e) {
+    showToast('⚠️ வெளியீடு இணையப் பிழை. மீண்டும் முயற்சிக்கவும்.');
+  }
 }
 
 function renderAuditLogs() {
