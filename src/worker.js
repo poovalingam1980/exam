@@ -524,7 +524,7 @@ async function handleEdescApi(request, env, path) {
     } catch (e) {}
     return jsonResponse({
       ok: true,
-      version: "v1.21-live",
+      version: "v1.22-live",
       r2_connected: Boolean(env.EDESC_R2),
       d1_connected: Boolean(env.DB),
       gemini_configured: Boolean(env.GEMINI_API_KEY),
@@ -1056,7 +1056,7 @@ async function handleEdescApi(request, env, path) {
 
     const reqPayload = JSON.stringify({
       contents: [{ parts: [{ text: bulkPrompt }, ...imgParts] }],
-      generationConfig: { temperature: 0.1, maxOutputTokens: section === "ALL" ? 2200 : 1600, responseMimeType: "application/json" }
+      generationConfig: { temperature: 0.1, maxOutputTokens: questions.length > 10 ? 3600 : (section === "ALL" ? 2200 : 1600), responseMimeType: "application/json" }
     });
 
     const errList = [];

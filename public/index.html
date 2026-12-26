@@ -552,7 +552,7 @@
       <h1>
         <span>📝</span>
         <span data-ta="சிவகங்கை மின்-விரிவுரைத் தேர்வு (E-Descriptive)" data-en="Sivagangai E-Descriptive Assessment">சிவகங்கை மின்-விரிவுரைத் தேர்வு (E-Descriptive)</span>
-        <span class="pill-badge">LIVE • 10TH ALGEBRA</span>
+        <span class="pill-badge" id="topExamPillBadge">LIVE • 10TH MATHS</span>
       </h1>
       <div class="sub" data-ta="முதன்மைக் கல்வி அலுவலகம், சிவகங்கை மாவட்டம் • THINK • WRITE • ASSESS • IMPROVE" data-en="Chief Educational Office, Sivagangai District • THINK • WRITE • ASSESS • IMPROVE">
         முதன்மைக் கல்வி அலுவலகம், சிவகங்கை மாவட்டம் • THINK • WRITE • ASSESS • IMPROVE
@@ -564,7 +564,8 @@
       <button class="btn btn-ghost btn-sm" id="btnSwitchRoleTop" onclick="openRoleModal()">🔄 Role மாற்று</button>
       <button class="btn btn-ghost btn-sm" id="qbOpenBtn" style="display:none;" onclick="openQbModal()">➕ வினா வங்கி</button>
       <button class="btn btn-ghost btn-sm" id="langToggleBtn" onclick="toggleLang()">🌐 English / தமிழ்</button>
-      <a class="btn btn-ghost btn-sm" href="https://cg.ceosvg.in/" style="text-decoration:none;">🏠 cg.ceosvg.in</a>
+      <a class="btn btn-ghost btn-sm" id="topCgHomeLink" href="https://cg.ceosvg.in/" style="text-decoration:none;">🏠 cg.ceosvg.in</a>
+      <button class="btn btn-ghost btn-sm" id="topEmbedCloseBtn" style="display:none;background:rgba(16,185,129,0.28);border-color:rgba(16,185,129,0.6);font-weight:800;" onclick="closeEmbeddedWorkbench()">← முகப்புக்குத் திரும்பு</button>
       <button class="btn btn-ghost btn-sm" id="topLogoutBtn" onclick="logoutExamPortal()" style="background:rgba(239,68,68,0.28); border-color:rgba(248,113,113,0.6);">🚪 வெளியேறு</button>
     </div>
   </div>
@@ -651,15 +652,15 @@
     <div id="studentExamArena">
     <div class="card">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;background:#fef3c7;border:1px solid #fcd34d;border-radius:12px;margin-bottom:12px;">
-        <div style="font-size:0.84rem;font-weight:800;color:#92400e;">📝 தேர்வு எண்: #01 • 10-ஆம் வகுப்பு இயற்கணிதம் / Algebra (31 மதிப்பெண்கள்)</div>
+        <div id="examArenaBannerTitle" style="font-size:0.84rem;font-weight:800;color:#92400e;">📝 தேர்வு எண்: #01 • 10-ஆம் வகுப்பு இயற்கணிதம் / Algebra (31 மதிப்பெண்கள்)</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button type="button" class="btn btn-outline btn-sm" style="background:#fff;border-color:#d97706;color:#92400e;font-weight:800;" onclick="pauseStudentExam()">⏸️ தேர்வை இடைநிறுத்து (Pause)</button>
           <button type="button" class="btn btn-outline btn-sm" style="background:#fff;" onclick="returnToStudentDash()">← மாணவர் முகப்புக்குத் திரும்பு</button>
         </div>
       </div>
       <div class="card-header">
-        <h2 class="card-title" data-ta="10-ஆம் வகுப்பு இயற்கணிதம் (Algebra) — சோதனைத் தேர்வு (31 மதிப்பெண்கள்)" data-en="Class 10 Algebra — Quick E-Descriptive Exam (31 Marks)">10-ஆம் வகுப்பு இயற்கணிதம் (Algebra) — சோதனைத் தேர்வு (31 மதிப்பெண்கள்)</h2>
-        <div>
+        <h2 class="card-title" id="examArenaCardTitle" data-ta="10-ஆம் வகுப்பு இயற்கணிதம் (Algebra) — சோதனைத் தேர்வு (31 மதிப்பெண்கள்)" data-en="Class 10 Algebra — Quick E-Descriptive Exam (31 Marks)">10-ஆம் வகுப்பு இயற்கணிதம் (Algebra) — சோதனைத் தேர்வு (31 மதிப்பெண்கள்)</h2>
+        <div id="examArenaMarksTags">
           <span class="tag tag-blue">Sec A: 14×1 = 14</span>
           <span class="tag tag-green">Sec B: 4×3 = 12</span>
           <span class="tag tag-amber">Sec C: 1×5 = 5</span>
@@ -694,7 +695,7 @@
         🔒 தனியுரிமைப் பாதுகாப்பு: விடைத்தாள் புகைப்படங்கள் பதிவேற்றும் முன்பே உலாவியில் ~150 KB WebP ஆக சுருக்கப்பட்டு, பெயர்/EMIS இல்லாமல் அநாமதேயமாக (Anonymized) மட்டுமே AI திருத்தத்திற்கு அனுப்பப்படும்.
       </div>
 
-      <div class="section-pills">
+      <div class="section-pills" id="examSectionPills">
         <button class="sec-pill active" onclick="filterSection('A', this)" data-ta="பிரிவு A: ஒரு மதிப்பெண் (14×1 = 14)" data-en="Section A: MCQs (14×1 = 14)">பிரிவு A: ஒரு மதிப்பெண் (14×1 = 14)</button>
         <button class="sec-pill" onclick="filterSection('B', this)" data-ta="பிரிவு B: 3 மதிப்பெண் வினாக்கள் (4×3 = 12)" data-en="Section B: 3-Mark Short (4×3 = 12)">பிரிவு B: 3 மதிப்பெண் வினாக்கள் (4×3 = 12)</button>
         <button class="sec-pill" onclick="filterSection('C', this)" data-ta="பிரிவு C: 5 மதிப்பெண் வினா (1×5 = 5)" data-en="Section C: 5-Mark Long (1×5 = 5)">பிரிவு C: 5 மதிப்பெண் வினா (1×5 = 5)</button>
@@ -1700,6 +1701,69 @@ let PILOT_QUESTIONS = [
   }
 ];
 
+// ==================== MULTI-EXAM CATALOG (#01 Algebra 31m & #02 Maths 100m) ====================
+const EXAM_CATALOG = {
+  SVG_10_MATH_PILOT_01: {
+    exam_id: 'SVG_10_MATH_PILOT_01',
+    exam_no: '#01',
+    pill: 'LIVE • தேர்வு #01 (31m)',
+    title_ta: 'தேர்வு எண்: #01 • 10-ஆம் வகுப்பு இயற்கணிதம் / Algebra (31 மதிப்பெண்கள்)',
+    title_en: 'Exam #01 • Class 10 Algebra — Quick Test (31 Marks)',
+    short_ta: '#01 • 10-ஆம் வகுப்பு இயற்கணிதம் (Algebra)',
+    json_file: './class10_maths_pilot.json?v=1.22',
+    total_marks: 31, mcq_marks: 14, desc_marks: 17, duration_sec: 45 * 60,
+    desc_range: 'Q.15 – Q.19',
+    tags: ['Sec A: 14×1 = 14', 'Sec B: 4×3 = 12', 'Sec C: 1×5 = 5'],
+    sections: [
+      { k: 'A', ta: 'பிரிவு A: ஒரு மதிப்பெண் (14×1 = 14)', en: 'Section A: MCQs (14×1 = 14)' },
+      { k: 'B', ta: 'பிரிவு B: 3 மதிப்பெண் வினாக்கள் (4×3 = 12)', en: 'Section B: 3-Mark Short (4×3 = 12)' },
+      { k: 'C', ta: 'பிரிவு C: 5 மதிப்பெண் வினா (1×5 = 5)', en: 'Section C: 5-Mark Long (1×5 = 5)' }
+    ]
+  },
+  SVG_10_MATH_TEST_02: {
+    exam_id: 'SVG_10_MATH_TEST_02',
+    exam_no: '#02',
+    pill: 'LIVE • தேர்வு #02 (100m)',
+    title_ta: 'தேர்வு எண்: #02 • 10-ஆம் வகுப்பு கணிதம் (100 மதிப்பெண்கள் • 3 மணி நேரம்)',
+    title_en: 'Exam #02 • Class 10 Mathematics — Full Model Test (100 Marks • 3 Hrs)',
+    short_ta: '#02 • 10-ஆம் வகுப்பு கணிதம் (100 மதிப்பெண்கள்)',
+    json_file: './class10_maths_test02.json?v=1.22',
+    total_marks: 100, mcq_marks: 14, desc_marks: 86, duration_sec: 180 * 60,
+    desc_range: 'Q.15 – Q.44',
+    tags: ['பகுதி I: 14×1 = 14', 'பகுதி II: 10×2 = 20', 'பகுதி III: 10×5 = 50', 'பகுதி IV: 2×8 = 16'],
+    sections: [
+      { k: 'A', ta: 'பகுதி I: ஒரு மதிப்பெண் (14×1 = 14)', en: 'Part I: MCQs (14×1 = 14)' },
+      { k: 'B', ta: 'பகுதி II: 2 மதிப்பெண் (10×2 = 20 • Q.28 கட்டாயம்)', en: 'Part II: 2-Mark (Any 10 • Q.28 Compulsory)' },
+      { k: 'C', ta: 'பகுதி III: 5 மதிப்பெண் (10×5 = 50 • Q.42 கட்டாயம்)', en: 'Part III: 5-Mark (Any 10 • Q.42 Compulsory)' },
+      { k: 'D', ta: 'பகுதி IV: 8 மதிப்பெண் வடிவியல் & வரைபடம் (2×8 = 16)', en: 'Part IV: 8-Mark Geometry & Graph (2×8 = 16)' }
+    ]
+  }
+};
+const _initUrlParams = new URLSearchParams(window.location.search);
+let ACTIVE_EXAM_ID = EXAM_CATALOG[_initUrlParams.get('exam_id')] ? _initUrlParams.get('exam_id') : 'SVG_10_MATH_PILOT_01';
+const _EXAM_BANK_CACHE = {};
+function getActiveExamMeta(eid) {
+  return EXAM_CATALOG[eid || ACTIVE_EXAM_ID] || EXAM_CATALOG.SVG_10_MATH_PILOT_01;
+}
+function applyActiveExamUi() {
+  const meta = getActiveExamMeta();
+  const pb = document.getElementById('topExamPillBadge');
+  if (pb) pb.textContent = meta.pill;
+  const bn = document.getElementById('examArenaBannerTitle');
+  if (bn) bn.textContent = '📝 ' + meta.title_ta;
+  const ct = document.getElementById('examArenaCardTitle');
+  if (ct) { ct.textContent = currentLang === 'ta' ? meta.title_ta : meta.title_en; ct.setAttribute('data-ta', meta.title_ta); ct.setAttribute('data-en', meta.title_en); }
+  const mt = document.getElementById('examArenaMarksTags');
+  if (mt) {
+    const cls = ['tag-blue', 'tag-green', 'tag-amber', 'tag-blue'];
+    mt.innerHTML = meta.tags.map((t, i) => `<span class="tag ${cls[i % cls.length]}">${t}</span>`).join(' ');
+  }
+  const sp = document.getElementById('examSectionPills');
+  if (sp) {
+    sp.innerHTML = meta.sections.map(s => `<button class="sec-pill ${activeSection === s.k ? 'active' : ''}" onclick="filterSection('${s.k}', this)" data-ta="${s.ta}" data-en="${s.en}">${currentLang === 'ta' ? s.ta : s.en}</button>`).join('');
+  }
+}
+
 // State
 const state = {
   attemptId: 'ATT_' + Date.now().toString(36).toUpperCase() + '_' + Math.random().toString(36).slice(2, 5).toUpperCase(),
@@ -2293,17 +2357,23 @@ function renderQuestions() {
   const wrap = document.getElementById('questionContainer');
   const list = PILOT_QUESTIONS.filter(q => q.sec === activeSection);
   let bulkHeaderHtml = '';
-  if (activeSection === 'B' || activeSection === 'C') {
+  if (activeSection === 'B' || activeSection === 'C' || activeSection === 'D') {
+    const meta = getActiveExamMeta();
     const bulkKey = 'ALL';
     const bPages = (state.bulkPages && state.bulkPages[bulkKey]) || [];
     const totKb = bPages.reduce((s, p) => s + (p.compKb || 0), 0);
     const hasDirPdf = Boolean(state.bulkDirectPdf && state.bulkDirectPdf[bulkKey]);
+    const isExam2 = meta.exam_id === 'SVG_10_MATH_TEST_02';
+    const rangeTxt = meta.desc_range || 'Q.15 – Q.19';
+    const subDesc = isExam2
+      ? '<strong>பகுதி II (2 மதிப்பெண்) + பகுதி III (5 மதிப்பெண்) + பகுதி IV (8 மதிப்பெண் வடிவியல்/வரைபடம்) அனைத்தும் ஒன்றாக!</strong> — தாளில் வினா எண்ணை (<code>Q.15</code> ... <code>Q.44</code>) தெளிவாக எழுதி அனைத்துப் பக்கங்களையும் ஒரே முறையில் படம் எடுக்கவும் அல்லது ஒரே PDF கோப்பாகப் பதிவேற்றவும். Gemini AI தானாகப் பிரித்துத் திருத்தும்.'
+      : '<strong>பிரிவு B (3 மதிப்பெண்: Q.15–Q.18) + பிரிவு C (5 மதிப்பெண்: Q.19) அனைத்தும் ஒன்றாக!</strong> — தாளில் வினா எண்ணை (<code>Q.15</code>, <code>Q.16</code> ... <code>Q.19</code>) தெளிவாக எழுதி அனைத்துப் பக்கங்களையும் ஒரே முறையில் படம் எடுக்கவும் அல்லது ஒரே PDF கோப்பாகப் பதிவேற்றவும். Gemini AI தானாகப் பிரித்துத் திருத்தும்.';
     bulkHeaderHtml = `
       <div class="q-card" style="border:2px solid #0d9488; background:linear-gradient(135deg,#f0fdfa 0%,#eff6ff 100%);">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
           <div>
-            <div style="font-size:1rem; font-weight:900; color:#0f766e;">📸 ஒரே தடவையில் முழு விரிவான விடைத்தாள் பதிவேற்றம் &amp; Auto-PDF (Q.15 – Q.19)</div>
-            <div style="font-size:0.8rem; color:#334155; margin-top:2px;"><strong>பிரிவு B (3 மதிப்பெண்: Q.15–Q.18) + பிரிவு C (5 மதிப்பெண்: Q.19) அனைத்தும் ஒன்றாக!</strong> — தாளில் வினா எண்ணை (<code>Q.15</code>, <code>Q.16</code> ... <code>Q.19</code>) தெளிவாக எழுதி அனைத்துப் பக்கங்களையும் ஒரே முறையில் படம் எடுக்கவும் அல்லது ஒரே PDF கோப்பாகப் பதிவேற்றவும். Gemini AI தானாகப் பிரித்துத் திருத்தும்.</div>
+            <div style="font-size:1rem; font-weight:900; color:#0f766e;">📸 ஒரே தடவையில் முழு விரிவான விடைத்தாள் பதிவேற்றம் &amp; Auto-PDF (${rangeTxt})</div>
+            <div style="font-size:0.8rem; color:#334155; margin-top:2px;">${subDesc}</div>
           </div>
           <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.78rem; font-weight:800; color:#1e3a8a; background:#fff; padding:6px 10px; border-radius:8px; border:1px solid #bfdbfe; cursor:pointer;">
             <input type="checkbox" ${state.bulkEnhanceOn ? 'checked' : ''} onchange="state.bulkEnhanceOn=this.checked;" />
@@ -2426,42 +2496,26 @@ function renderQuestions() {
         </div>`;
     }
   }).join('');
-  let bottomNavHtml = '';
-  if (activeSection === 'A') {
-    bottomNavHtml = `
-      <div style="display:flex; justify-content:flex-end; align-items:center; gap:10px; margin-top:16px; padding:14px; background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:12px;">
-        <button type="button" class="btn btn-primary" onclick="goToSection('B')" style="font-weight:800;">
-          ${currentLang === 'ta' ? 'பிரிவு 2 (B - 3 மதிப்பெண்)-க்கு செல்க →' : 'Go to Section B (3-Mark) →'}
-        </button>
-      </div>`;
-  } else if (activeSection === 'B') {
-    bottomNavHtml = `
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:16px; padding:14px; background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:12px;">
-        <button type="button" class="btn btn-outline" onclick="goToSection('A')" style="font-weight:800; background:#fff;">
-          ${currentLang === 'ta' ? '← பிரிவு 1 (A - 1 மதிப்பெண்)-க்கு செல்க' : '← Go to Section A (MCQs)'}
-        </button>
-        <button type="button" class="btn btn-primary" onclick="goToSection('C')" style="font-weight:800;">
-          ${currentLang === 'ta' ? 'பிரிவு 3 (C - 5 மதிப்பெண்)-க்கு செல்க →' : 'Go to Section C (5-Mark) →'}
-        </button>
-      </div>`;
-  } else if (activeSection === 'C') {
-    bottomNavHtml = `
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:16px; padding:14px; background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:12px;">
-        <button type="button" class="btn btn-outline" onclick="goToSection('A')" style="font-weight:800; background:#fff;">
-          ${currentLang === 'ta' ? '← பிரிவு 1 (A - 1 மதிப்பெண்)-க்கு செல்க' : '← Go to Section A (MCQs)'}
-        </button>
-        <button type="button" class="btn btn-outline" onclick="goToSection('B')" style="font-weight:800; background:#fff;">
-          ${currentLang === 'ta' ? '← பிரிவு 2 (B - 3 மதிப்பெண்)-க்கு செல்க' : '← Go to Section B (3-Mark)'}
-        </button>
-      </div>`;
+  const metaNav = getActiveExamMeta();
+  const secsArr = metaNav.sections || [];
+  const curIdx = secsArr.findIndex(s => s.k === activeSection);
+  const navBtns = [];
+  if (curIdx > 0) {
+    const prevS = secsArr[curIdx - 1];
+    navBtns.push(`<button type="button" class="btn btn-outline" onclick="goToSection('${prevS.k}')" style="font-weight:800; background:#fff;">← ${currentLang === 'ta' ? prevS.ta : prevS.en}</button>`);
   }
+  if (curIdx >= 0 && curIdx < secsArr.length - 1) {
+    const nextS = secsArr[curIdx + 1];
+    navBtns.push(`<button type="button" class="btn btn-primary" onclick="goToSection('${nextS.k}')" style="font-weight:800;">${currentLang === 'ta' ? nextS.ta : nextS.en} →</button>`);
+  }
+  const bottomNavHtml = navBtns.length ? `<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:16px; padding:14px; background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:12px;">${navBtns.join('')}</div>` : '';
   wrap.innerHTML += bottomNavHtml;
   updateAttemptSummary();
 }
 
 function goToSection(sec) {
   const pills = document.querySelectorAll('.sec-pill');
-  const idx = sec === 'A' ? 0 : (sec === 'B' ? 1 : 2);
+  const idx = sec === 'A' ? 0 : (sec === 'B' ? 1 : (sec === 'C' ? 2 : 3));
   filterSection(sec, pills[idx] || null);
   const arena = document.getElementById('studentExamArena');
   if (arena) arena.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -2664,7 +2718,7 @@ async function submitStudentAttempt() {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        exam_id: 'SVG_10_MATH_PILOT_01',
+        exam_id: ACTIVE_EXAM_ID,
         attempt_id: state.attemptId,
         student_emis: document.getElementById('stuEmis').value,
         student_name: document.getElementById('stuName').value,
@@ -2673,7 +2727,7 @@ async function submitStudentAttempt() {
         mcq: state.mcq,
         mcq_key: mcqKey,
         mcq_score: mcqScore,
-        time_taken_sec: Math.max(1, 2700 - (typeof remSecs === 'number' ? remSecs : 9000))
+        time_taken_sec: Math.max(1, getActiveExamMeta().duration_sec - (typeof remSecs === 'number' ? remSecs : getActiveExamMeta().duration_sec))
       })
     });
     const subJson = await subResp.json().catch(() => ({}));
@@ -2696,7 +2750,7 @@ async function submitStudentAttempt() {
   if (activeUserRole === 'STUDENT') {
     examTimerRunning = false;
     state.submitted = true;
-    try { localStorage.removeItem(getPauseStorageKey('SVG_10_MATH_PILOT_01')); } catch(e){}
+    try { localStorage.removeItem(getPauseStorageKey(ACTIVE_EXAM_ID)); } catch(e){}
     const m = document.getElementById('examDoneModal');
     const s = document.getElementById('examDoneSummary');
     if (s) s.textContent = '🤖 உங்கள் விடைத்தாள்கள் AI மூலம் திருத்தப்பட்டு ஆசிரியருக்கு அனுப்பப்படுகின்றன... தயவுசெய்து சிறிது நேரம் காத்திருக்கவும்.';
@@ -2926,7 +2980,7 @@ function initTeacherPanel(skipRefresh = false) {
   const hasSecAll = Boolean((state.bulkPages && state.bulkPages.ALL && state.bulkPages.ALL.length) || (state.bulkPdfUrls && state.bulkPdfUrls.ALL) || (state.bulkPdfKeys && state.bulkPdfKeys.ALL));
   const hasSecB = Boolean((state.bulkPages && state.bulkPages.B && state.bulkPages.B.length) || (state.bulkPdfUrls && state.bulkPdfUrls.B) || (state.bulkPdfKeys && state.bulkPdfKeys.B));
   const hasSecC = Boolean((state.bulkPages && state.bulkPages.C && state.bulkPages.C.length) || (state.bulkPdfUrls && state.bulkPdfUrls.C) || (state.bulkPdfKeys && state.bulkPdfKeys.C));
-  if (hasSecAll) bulkSeedQs.push('Q15', 'Q16', 'Q17', 'Q18', 'Q19');
+  if (hasSecAll) PILOT_QUESTIONS.filter(q => q.type !== 'MCQ').forEach(q => bulkSeedQs.push(q.id));
   if (hasSecB) bulkSeedQs.push('Q15', 'Q16', 'Q17', 'Q18');
   if (hasSecC) bulkSeedQs.push('Q19');
   const allQIds = Array.from(new Set([...Object.keys(state.uploads), ...Object.keys(state.aiEvals), ...bulkSeedQs]));
@@ -3015,16 +3069,17 @@ function renderTeacherScoreSummary() {
     else if (q && q.marks === 5) m5 += val;
     else m2 += val;
   });
+  const attMeta = getActiveExamMeta(att.exam_id);
   const descTot = Math.round((m2 + m5) * 10) / 10;
   const grandTot = Math.round((mcq + descTot) * 10) / 10;
-  const pct = Math.round((grandTot / 31) * 1000) / 10;
+  const pct = Math.round((grandTot / attMeta.total_marks) * 1000) / 10;
   const unEvalCount = Object.keys(state.uploads).filter(k => !state.aiEvals[k]).length;
   bar.style.display = 'block';
   bar.innerHTML = `<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
     <div>
-      <div style="font-weight:900;font-size:0.95rem;color:#0f172a;">👨‍🎓 ${att.student_name || att.student_emis} <span style="font-size:0.78rem;color:#475569;font-weight:700;">(EMIS: ${att.student_emis || '—'} • எடுத்துக்கொண்ட நேரம்: ${formatDurationTa(att.time_taken_sec)})</span></div>
+      <div style="font-weight:900;font-size:0.95rem;color:#0f172a;">👨‍🎓 ${att.student_name || att.student_emis} <span style="font-size:0.74rem;background:#e0e7ff;color:#1e3a8a;padding:2px 7px;border-radius:6px;margin-left:4px;">${attMeta.exam_no}</span> <span style="font-size:0.78rem;color:#475569;font-weight:700;">(EMIS: ${att.student_emis || '—'} • எடுத்துக்கொண்ட நேரம்: ${formatDurationTa(att.time_taken_sec)})</span></div>
       <div style="font-size:0.82rem;color:#334155;margin-top:4px;">
-        MCQ: <strong>${mcq} / 14</strong> • 3-மதிப்பெண்: <strong>${m2} / 12</strong> • 5-மதிப்பெண்: <strong>${m5} / 5</strong> • <span style="color:#1e3a8a;font-size:0.95rem;font-weight:900;">🏆 மொத்த மதிப்பெண்: ${grandTot} / 31 (${pct}%)</span>
+        MCQ: <strong>${mcq} / ${attMeta.mcq_marks}</strong> • விரிவுரை: <strong>${descTot} / ${attMeta.desc_marks}</strong> • <span style="color:#1e3a8a;font-size:0.95rem;font-weight:900;">🏆 மொத்த மதிப்பெண்: ${grandTot} / ${attMeta.total_marks} (${pct}%)</span>
       </div>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
@@ -3113,10 +3168,11 @@ function renderTeacherAttemptsTable(list, summary) {
     stuAttemptsMap[k].push(x);
   });
   tb.innerHTML = list.map(a => {
+    const aMeta = getActiveExamMeta(a.exam_id);
     const mcq = Number(a.mcq_score || 0);
     const desc = a.status === 'PUBLISHED' ? Number(a.descriptive_final_score || 0) : Number(a.descriptive_final_score || a.descriptive_ai_score || 0);
     const tot = Math.round((mcq + desc) * 10) / 10;
-    const pct = Math.round((tot / 31) * 1000) / 10;
+    const pct = Math.round((tot / aMeta.total_marks) * 1000) / 10;
     const fc = Number(a.file_count || 0);
     const ec = Number(a.eval_count || 0);
     const attNo = Number(a.attempt_no || 1);
@@ -3152,11 +3208,11 @@ function renderTeacherAttemptsTable(list, summary) {
     const isSel = a.attempt_id === state.attemptId;
     return `<tr style="${isSel ? 'background:#eff6ff;' : ''}">
       <td><strong>${a.student_name || 'மாணவர்'}</strong>${attPill}<br/><span style="font-size:0.72rem;color:#64748b;">${a.student_emis || ''}</span>${retakeBadge}</td>
-      <td><strong>#01 • 10-ஆம் வகுப்பு இயற்கணிதம் (Algebra)</strong><br/><span style="font-size:0.72rem;color:#64748b;">விடைத்தாள்கள்: ${fc} • AI: ${ec}</span></td>
+      <td><strong>${aMeta.short_ta}</strong><br/><span style="font-size:0.72rem;color:#64748b;">விடைத்தாள்கள்: ${fc} • AI: ${ec}</span></td>
       <td style="white-space:nowrap;">${a.status === 'IN_PROGRESS' ? '⏱ எழுதுகிறார்...' : formatDurationTa(a.computed_time_sec || a.time_taken_sec)}</td>
-      <td style="font-weight:800;">${mcq} / 14</td>
-      <td style="font-weight:800;color:#0f766e;">${desc} / 17</td>
-      <td style="font-weight:900;color:#1e3a8a;">${tot} / 31 <span style="font-size:0.74rem;color:${pct>=60?'#059669':'#d97706'};">(${pct}%)</span></td>
+      <td style="font-weight:800;">${mcq} / ${aMeta.mcq_marks}</td>
+      <td style="font-weight:800;color:#0f766e;">${desc} / ${aMeta.desc_marks}</td>
+      <td style="font-weight:900;color:#1e3a8a;">${tot} / ${aMeta.total_marks} <span style="font-size:0.74rem;color:${pct>=60?'#059669':'#d97706'};">(${pct}%)</span></td>
       <td>${stHtml}</td>
       <td style="white-space:nowrap;">
         <button type="button" class="btn btn-outline btn-sm" onclick="loadAttemptFromD1('${a.attempt_id}')">👁️ சரிபார்</button>
@@ -3342,6 +3398,9 @@ async function loadAttemptFromD1(attemptId) {
     if (!data.ok || !data.attempt) return;
     state.attemptId = attemptId;
     state.loadedAttempt = data.attempt || null;
+    if (data.attempt && data.attempt.exam_id) {
+      await loadExamQuestionsForId(data.attempt.exam_id);
+    }
     state.loadedMcqResponses = Array.isArray(data.responses) ? data.responses : [];
     state.mcq = {};
     state.loadedMcqResponses.forEach(r => { if (r.question_id && r.selected_option) state.mcq[r.question_id] = r.selected_option; });
@@ -3643,7 +3702,7 @@ function exportAnalyticsCsv() {
 }
 
 // Countdown Timer (150 mins — ticks ONLY while exam is active & not paused)
-let remSecs = 45 * 60;
+let remSecs = getActiveExamMeta().duration_sec;
 let examTimerRunning = false;
 setInterval(() => {
   if (examTimerRunning && remSecs > 0) remSecs--;
@@ -3688,16 +3747,30 @@ let activeUserEmis = localStorage.getItem('edesc_emis') || '';
 let activeUserBlock = localStorage.getItem('edesc_block_name') || '';
 let _selectedLoginRole = 'STUDENT';
 
-async function loadFull34QuestionsAndD1() {
+async function loadExamQuestionsForId(examId) {
+  const meta = getActiveExamMeta(examId);
+  ACTIVE_EXAM_ID = meta.exam_id;
+  if (_EXAM_BANK_CACHE[meta.exam_id]) {
+    PILOT_QUESTIONS = _EXAM_BANK_CACHE[meta.exam_id];
+    applyActiveExamUi();
+    return PILOT_QUESTIONS;
+  }
   try {
-    const r = await fetch('./class10_maths_pilot.json?v=1.16');
+    const r = await fetch(meta.json_file);
     if (r.ok) {
       const d = await r.json();
-      if (d && Array.isArray(d.questions) && d.questions.length >= 1) {
-        PILOT_QUESTIONS = d.questions;
+      const arr = Array.isArray(d) ? d : (d && Array.isArray(d.questions) ? d.questions : []);
+      if (arr.length >= 1) {
+        _EXAM_BANK_CACHE[meta.exam_id] = arr;
+        PILOT_QUESTIONS = arr;
       }
     }
   } catch (e) {}
+  applyActiveExamUi();
+  return PILOT_QUESTIONS;
+}
+async function loadFull34QuestionsAndD1() {
+  await loadExamQuestionsForId(ACTIVE_EXAM_ID);
   renderQuestions();
 }
 
@@ -3729,9 +3802,15 @@ function applyRolePermissions() {
   const hb = document.getElementById('systemHealthBar');
   const rtb = document.getElementById('roleTabsBar');
   const srBtn = document.getElementById('btnSwitchRoleTop');
+  const cgHome = document.getElementById('topCgHomeLink');
+  const embClose = document.getElementById('topEmbedCloseBtn');
   if (hb) hb.style.display = (isStu || isTchOrSch) ? 'none' : '';
   if (rtb) rtb.style.display = isStu ? 'none' : '';
   if (srBtn) srBtn.style.display = isStu ? 'none' : '';
+  if (isEmbeddedInCg()) {
+    if (cgHome) cgHome.style.display = 'none';
+    if (embClose && !isStu) embClose.style.display = '';
+  }
 
   if (isStu) {
     switchRole('student', tabs[0]);
@@ -3741,7 +3820,7 @@ function applyRolePermissions() {
     if (ea) ea.style.display = 'block';
     // Auto-resume paused exam if saved
     try {
-      const saved = JSON.parse(localStorage.getItem(getPauseStorageKey('SVG_10_MATH_PILOT_01')) || 'null');
+      const saved = JSON.parse(localStorage.getItem(getPauseStorageKey(ACTIVE_EXAM_ID)) || 'null');
       if (saved && saved.remSecs) {
         remSecs = Number(saved.remSecs);
         if (saved.attemptId) state.attemptId = saved.attemptId;
@@ -3756,7 +3835,7 @@ function applyRolePermissions() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          exam_id: 'SVG_10_MATH_PILOT_01',
+          exam_id: ACTIVE_EXAM_ID,
           attempt_id: state.attemptId,
           student_emis: activeUserEmis || (document.getElementById('stuEmis') && document.getElementById('stuEmis').value) || '',
           student_name: activeUserName || (document.getElementById('stuName') && document.getElementById('stuName').value) || '',
@@ -3787,7 +3866,10 @@ function applyRolePermissions() {
 }
 
 function isEmbeddedInCg() {
-  try { return window.self !== window.top; } catch (e) { return true; }
+  try { return window.self !== window.top || new URLSearchParams(window.location.search).get('embed') === '1'; } catch (e) { return true; }
+}
+function closeEmbeddedWorkbench() {
+  try { window.parent.postMessage({ type: 'EDESC_EMBED_ACTION', action: 'close' }, '*'); } catch (e) {}
 }
 
 function toggleExamFullscreen() {
@@ -3826,8 +3908,8 @@ function pauseStudentExam() {
   examTimerRunning = false;
   notifyLeaveAttempt('pause');
   try {
-    localStorage.setItem(getPauseStorageKey('SVG_10_MATH_PILOT_01'), JSON.stringify({
-      remSecs: typeof remSecs === 'number' ? remSecs : 2700,
+    localStorage.setItem(getPauseStorageKey(ACTIVE_EXAM_ID), JSON.stringify({
+      remSecs: typeof remSecs === 'number' ? remSecs : getActiveExamMeta().duration_sec,
       mcqAns: typeof mcqAns === 'object' ? mcqAns : {},
       pausedAt: new Date().toISOString()
     }));
@@ -4030,6 +4112,10 @@ checkSystemHealth();
           if (d.display_name && document.getElementById('stuName')) document.getElementById('stuName').value = d.display_name;
         }
         applyRolePermissions();
+        const targetAtt = (new URLSearchParams(window.location.search).get('attempt_id') || '').trim();
+        if (targetAtt && activeUserRole !== 'STUDENT') {
+          setTimeout(() => { loadAttemptFromD1(targetAtt); }, 350);
+        }
         showToast(`✅ cg.ceosvg.in வழியே ${activeUserName} (${activeUserRole}) உள்நுழைவு வெற்றிகரம்!`);
         return;
       }
