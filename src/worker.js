@@ -491,7 +491,11 @@ async function ensureEdescSchema(db) {
     "ALTER TABLE edesc_attempts ADD COLUMN total_score REAL NOT NULL DEFAULT 0",
     "ALTER TABLE edesc_attempts ADD COLUMN mcq_score REAL NOT NULL DEFAULT 0",
     "ALTER TABLE edesc_attempts ADD COLUMN submitted_at TEXT DEFAULT ''",
-    "ALTER TABLE edesc_attempts ADD COLUMN started_at TEXT DEFAULT ''"
+    "ALTER TABLE edesc_attempts ADD COLUMN started_at TEXT DEFAULT ''",
+    "ALTER TABLE edesc_attempts ADD COLUMN attempt_no INTEGER NOT NULL DEFAULT 1",
+    "ALTER TABLE edesc_attempts ADD COLUMN retake_status TEXT DEFAULT ''",
+    "ALTER TABLE edesc_attempts ADD COLUMN retake_reason TEXT DEFAULT ''",
+    "ALTER TABLE edesc_attempts ADD COLUMN retake_approved_by TEXT DEFAULT ''"
   ]) {
     try { await db.prepare(colSql).run(); } catch (e) {}
   }
@@ -520,7 +524,7 @@ async function handleEdescApi(request, env, path) {
     } catch (e) {}
     return jsonResponse({
       ok: true,
-      version: "v1.19-live",
+      version: "v1.20-live",
       r2_connected: Boolean(env.EDESC_R2),
       d1_connected: Boolean(env.DB),
       gemini_configured: Boolean(env.GEMINI_API_KEY),
@@ -566,25 +570,36 @@ async function handleEdescApi(request, env, path) {
     }
 
     const stuEmisUp = String(body.student_emis || "PILOT_STU").trim();
+    let nextAttemptNoUp = 1;
     if (stuEmisUp && stuEmisUp !== "PILOT_STU") {
-      const doneRow = await env.DB.prepare(
-        `SELECT attempt_id FROM edesc_attempts WHERE exam_id = ? AND TRIM(student_emis) = ? AND status IN ('SUBMITTED','AI_EVALUATED','TEACHER_VERIFIED','PUBLISHED') LIMIT 1`
-      ).bind(examId, stuEmisUp).first().catch(() => null);
-      if (doneRow && doneRow.attempt_id) {
-        return jsonResponse({ ok: false, already_submitted: true, error: "இந்தத் தேர்வை நீங்கள் ஏற்கனவே சமர்ப்பித்துவிட்டீர்கள். ஆசிரியர் Reset செய்தால் மட்டுமே மீண்டும் பதிவேற்ற முடியும்." }, 409);
+      const doneRows = (await env.DB.prepare(
+        `SELECT attempt_id, attempt_no, status, retake_status FROM edesc_attempts
+         WHERE exam_id = ? AND TRIM(student_emis) = ? AND status IN ('SUBMITTED','AI_EVALUATED','TEACHER_VERIFIED','PUBLISHED')
+         ORDER BY rowid ASC`
+      ).bind(examId, stuEmisUp).all().catch(() => ({ results: [] }))).results || [];
+      if (doneRows.length >= 2) {
+        return jsonResponse({ ok: false, already_submitted: true, error: "அதிகபட்சம் 2 முயற்சிகள் மட்டுமே அனுமதிக்கப்படும். நீங்கள் ஏற்கனவே 2 முயற்சிகளையும் நிறைவு செய்துவிட்டீர்கள்." }, 409);
+      }
+      if (doneRows.length === 1) {
+        if (doneRows[0].retake_status === "APPROVED") {
+          nextAttemptNoUp = 2;
+        } else {
+          return jsonResponse({ ok: false, already_submitted: true, error: "இந்தத் தேர்வை நீங்கள் ஏற்கனவே சமர்ப்பித்துவிட்டீர்கள். 2-ஆம் முயற்சிக்கு மாணவர் முகப்பில் விண்ணப்பித்து ஆசிரியர் அனுமதி பெறவும்." }, 409);
+        }
       }
     }
 
     // Ensure parent attempt row exists before FK insert
     await env.DB.prepare(
-      `INSERT OR IGNORE INTO edesc_attempts (attempt_id, exam_id, student_emis, student_name, school_udise, block_name, status)
-       VALUES (?, ?, ?, ?, ?, ?, 'IN_PROGRESS')`
+      `INSERT OR IGNORE INTO edesc_attempts (attempt_id, exam_id, student_emis, student_name, school_udise, block_name, status, attempt_no)
+       VALUES (?, ?, ?, ?, ?, ?, 'IN_PROGRESS', ?)`
     ).bind(
       attemptId, examId,
       stuEmisUp,
       String(body.student_name || "").trim(),
       String(body.school_udise || "").trim(),
-      String(body.block_name || "").trim()
+      String(body.block_name || "").trim(),
+      nextAttemptNoUp
     ).run();
 
     await env.DB.prepare(
@@ -628,40 +643,56 @@ async function handleEdescApi(request, env, path) {
     let attemptId = String(body.attempt_id || "").trim();
     const emis = String(body.student_emis || "").trim();
     if (!attemptId || !emis) return jsonResponse({ ok: false, error: "attempt_id & student_emis required" }, 400);
-    const doneRow = await env.DB.prepare(
-      `SELECT attempt_id, status, mcq_score, total_score FROM edesc_attempts
-       WHERE exam_id = ? AND TRIM(student_emis) = ? AND status IN ('SUBMITTED', 'AI_EVALUATED', 'TEACHER_VERIFIED', 'PUBLISHED') LIMIT 1`
-    ).bind(examId, emis).first().catch(() => null);
-    if (doneRow && doneRow.attempt_id) {
+    const doneRows = (await env.DB.prepare(
+      `SELECT attempt_id, attempt_no, status, retake_status, mcq_score, total_score FROM edesc_attempts
+       WHERE exam_id = ? AND TRIM(student_emis) = ? AND status IN ('SUBMITTED', 'AI_EVALUATED', 'TEACHER_VERIFIED', 'PUBLISHED')
+       ORDER BY rowid ASC`
+    ).bind(examId, emis).all().catch(() => ({ results: [] }))).results || [];
+    let attemptNo = 1;
+    if (doneRows.length >= 2) {
       return jsonResponse({
         ok: false,
         already_submitted: true,
-        attempt_id: doneRow.attempt_id,
-        status: doneRow.status,
-        error: "இந்தத் தேர்வை நீங்கள் ஏற்கனவே சமர்ப்பித்துவிட்டீர்கள். ஒரு மாணவர் ஒருமுறை மட்டுமே தேர்வெழுத முடியும்."
+        attempt_id: doneRows[doneRows.length - 1].attempt_id,
+        status: doneRows[doneRows.length - 1].status,
+        error: "அதிகபட்சம் 2 முயற்சிகள் மட்டுமே அனுமதிக்கப்படும். நீங்கள் ஏற்கனவே 2 முயற்சிகளையும் நிறைவு செய்துவிட்டீர்கள்."
       }, 409);
     }
+    if (doneRows.length === 1) {
+      if (doneRows[0].retake_status === "APPROVED") {
+        attemptNo = 2;
+      } else {
+        return jsonResponse({
+          ok: false,
+          already_submitted: true,
+          attempt_id: doneRows[0].attempt_id,
+          status: doneRows[0].status,
+          error: "இந்தத் தேர்வை நீங்கள் ஏற்கனவே சமர்ப்பித்துவிட்டீர்கள். 2-ஆம் முயற்சிக்கு மாணவர் முகப்பில் விண்ணப்பித்து ஆசிரியர் அனுமதி பெறவும்."
+        }, 409);
+      }
+    }
     const existingOpen = await env.DB.prepare(
-      `SELECT attempt_id FROM edesc_attempts
+      `SELECT attempt_id, attempt_no FROM edesc_attempts
        WHERE exam_id = ? AND TRIM(student_emis) = ? AND status IN ('IN_PROGRESS', 'PAUSED') ORDER BY rowid DESC LIMIT 1`
     ).bind(examId, emis).first().catch(() => null);
     if (existingOpen && existingOpen.attempt_id) {
       attemptId = existingOpen.attempt_id;
       await env.DB.prepare(
-        `UPDATE edesc_attempts SET status = 'IN_PROGRESS', started_at = datetime('now') WHERE attempt_id = ?`
-      ).bind(attemptId).run().catch(() => {});
-      return jsonResponse({ ok: true, attempt_id: attemptId, status: "IN_PROGRESS", resumed: true });
+        `UPDATE edesc_attempts SET status = 'IN_PROGRESS', attempt_no = ?, started_at = datetime('now') WHERE attempt_id = ?`
+      ).bind(attemptNo, attemptId).run().catch(() => {});
+      return jsonResponse({ ok: true, attempt_id: attemptId, attempt_no: attemptNo, status: "IN_PROGRESS", resumed: true });
     }
     await env.DB.prepare(
-      `INSERT OR IGNORE INTO edesc_attempts (attempt_id, exam_id, student_emis, student_name, school_udise, block_name, status, started_at)
-       VALUES (?, ?, ?, ?, ?, ?, 'IN_PROGRESS', datetime('now'))`
+      `INSERT OR IGNORE INTO edesc_attempts (attempt_id, exam_id, student_emis, student_name, school_udise, block_name, status, attempt_no, started_at)
+       VALUES (?, ?, ?, ?, ?, ?, 'IN_PROGRESS', ?, datetime('now'))`
     ).bind(
       attemptId, examId, emis,
       String(body.student_name || "").trim(),
       String(body.school_udise || "").trim(),
-      String(body.block_name || "").trim()
+      String(body.block_name || "").trim(),
+      attemptNo
     ).run().catch(() => {});
-    return jsonResponse({ ok: true, attempt_id: attemptId, status: "IN_PROGRESS" });
+    return jsonResponse({ ok: true, attempt_id: attemptId, attempt_no: attemptNo, status: "IN_PROGRESS" });
   }
 
   // 3) POST /api/edesc/submit — Save student attempt & auto-graded MCQ responses in D1
@@ -676,17 +707,32 @@ async function handleEdescApi(request, env, path) {
     const name = String(body.student_name || "").trim();
     if (!emis) return jsonResponse({ ok: false, error: "மாணவர் EMIS எண் அவசியம். முதலில் உள்நுழையவும்." }, 400);
 
-    // Production Single-Attempt Lock: prevent duplicate submissions for the same exam_id + student_emis
-    const existingSubmitted = await env.DB.prepare(
-      `SELECT attempt_id, status FROM edesc_attempts WHERE exam_id = ? AND student_emis = ? AND status IN ('SUBMITTED', 'AI_EVALUATED', 'TEACHER_VERIFIED', 'PUBLISHED') LIMIT 1`
-    ).bind(examId, emis).first().catch(() => null);
-    if (existingSubmitted && existingSubmitted.attempt_id) {
+    // Max-2-Attempts Lock: Attempt 1 always allowed; Attempt 2 allowed ONLY when Attempt 1 has retake_status = 'APPROVED'
+    const doneRowsSub = (await env.DB.prepare(
+      `SELECT attempt_id, attempt_no, status, retake_status FROM edesc_attempts
+       WHERE exam_id = ? AND TRIM(student_emis) = ? AND status IN ('SUBMITTED', 'AI_EVALUATED', 'TEACHER_VERIFIED', 'PUBLISHED')
+       ORDER BY rowid ASC`
+    ).bind(examId, emis).all().catch(() => ({ results: [] }))).results || [];
+    let attemptNoSub = 1;
+    if (doneRowsSub.length >= 2) {
       return jsonResponse({
         ok: false,
         already_submitted: true,
-        attempt_id: existingSubmitted.attempt_id,
-        error: "இந்தத் தேர்வை நீங்கள் ஏற்கனவே சமர்ப்பித்துவிட்டீர்கள். ஒரு மாணவர் ஒருமுறை மட்டுமே சமர்ப்பிக்க முடியும்."
+        attempt_id: doneRowsSub[doneRowsSub.length - 1].attempt_id,
+        error: "அதிகபட்சம் 2 முயற்சிகள் மட்டுமே அனுமதிக்கப்படும். நீங்கள் ஏற்கனவே 2 முயற்சிகளையும் நிறைவு செய்துவிட்டீர்கள்."
       }, 409);
+    }
+    if (doneRowsSub.length === 1) {
+      if (doneRowsSub[0].retake_status === "APPROVED") {
+        attemptNoSub = 2;
+      } else {
+        return jsonResponse({
+          ok: false,
+          already_submitted: true,
+          attempt_id: doneRowsSub[0].attempt_id,
+          error: "இந்தத் தேர்வை நீங்கள் ஏற்கனவே சமர்ப்பித்துவிட்டீர்கள். 2-ஆம் முயற்சிக்கு ஆசிரியர் அனுமதி அவசியம்."
+        }, 409);
+      }
     }
     const udise = String(body.school_udise || "").trim();
     const block = String(body.block_name || "").trim();
@@ -696,8 +742,8 @@ async function handleEdescApi(request, env, path) {
     const mcqKey = body.mcq_key && typeof body.mcq_key === "object" ? body.mcq_key : {};
 
     await env.DB.prepare(
-      `INSERT INTO edesc_attempts (attempt_id, exam_id, student_emis, student_name, school_udise, block_name, mcq_score, total_score, status, submitted_at, time_taken_sec)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'SUBMITTED', datetime('now'), ?)
+      `INSERT INTO edesc_attempts (attempt_id, exam_id, student_emis, student_name, school_udise, block_name, mcq_score, total_score, status, attempt_no, submitted_at, time_taken_sec)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'SUBMITTED', ?, datetime('now'), ?)
        ON CONFLICT(attempt_id) DO UPDATE SET
          student_emis=excluded.student_emis,
          student_name=excluded.student_name,
@@ -706,9 +752,10 @@ async function handleEdescApi(request, env, path) {
          mcq_score=excluded.mcq_score,
          total_score=excluded.mcq_score + COALESCE(edesc_attempts.descriptive_ai_score, 0),
          status='SUBMITTED',
+         attempt_no=excluded.attempt_no,
          submitted_at=datetime('now'),
          time_taken_sec=CASE WHEN excluded.time_taken_sec > 0 THEN excluded.time_taken_sec ELSE edesc_attempts.time_taken_sec END`
-    ).bind(attemptId, examId, emis, name, udise, block, mcqScore, mcqScore, timeTakenSec).run();
+    ).bind(attemptId, examId, emis, name, udise, block, mcqScore, mcqScore, attemptNoSub, timeTakenSec).run();
 
     for (const [qId, opt] of Object.entries(mcqMap)) {
       const isCorrect = mcqKey[qId] && mcqKey[qId] === opt ? 1 : 0;
@@ -1226,6 +1273,37 @@ async function handleEdescApi(request, env, path) {
     return jsonResponse({ ok: true, reset: true, attempt_id: attemptId, student_name: existing.student_name || existing.student_emis });
   }
 
+  // 5c) POST /api/edesc/decide-retake — Teacher approves or rejects a student's 2nd-attempt request (Max 2 attempts, preserves Attempt 1)
+  if (path === "/api/edesc/decide-retake" && request.method === "POST") {
+    let body = {};
+    try { body = await request.json(); } catch (e) {}
+    const attemptId = String(body.attempt_id || "").trim();
+    const decision = String(body.decision || "APPROVED").trim().toUpperCase();
+    const teacherName = String(body.teacher_name || "TEACHER").trim();
+    if (!attemptId || !["APPROVED", "REJECTED"].includes(decision)) {
+      return jsonResponse({ ok: false, error: "attempt_id and decision (APPROVED/REJECTED) required." }, 400);
+    }
+    const att = await env.DB.prepare(`SELECT * FROM edesc_attempts WHERE attempt_id = ? LIMIT 1`).bind(attemptId).first();
+    if (!att) return jsonResponse({ ok: false, error: "Attempt not found." }, 404);
+    if (Number(att.attempt_no || 1) >= 2) {
+      return jsonResponse({ ok: false, error: "அதிகபட்சம் 2 முயற்சிகள் மட்டுமே அனுமதிக்கப்படும்." }, 400);
+    }
+    const cntRow = await env.DB.prepare(
+      `SELECT COUNT(*) AS c FROM edesc_attempts WHERE exam_id = ? AND TRIM(student_emis) = ? AND status IN ('SUBMITTED','AI_EVALUATED','TEACHER_VERIFIED','PUBLISHED')`
+    ).bind(att.exam_id, String(att.student_emis || "").trim()).first();
+    if (decision === "APPROVED" && Number(cntRow?.c || 0) >= 2) {
+      return jsonResponse({ ok: false, error: "இந்த மாணவர் ஏற்கனவே 2-ஆம் முயற்சியை முடித்துவிட்டார்." }, 400);
+    }
+    await env.DB.prepare(
+      `UPDATE edesc_attempts SET retake_status = ?, retake_approved_by = ? WHERE attempt_id = ?`
+    ).bind(decision, teacherName, attemptId).run();
+    await env.DB.prepare(
+      `INSERT INTO edesc_audit_logs (actor_role, actor_id, action, target_type, target_id, new_val_json)
+       VALUES ('TEACHER', ?, ?, 'ATTEMPT', ?, ?)`
+    ).bind(teacherName, decision === "APPROVED" ? "RETAKE_APPROVED" : "RETAKE_REJECTED", attemptId, JSON.stringify({ student_emis: att.student_emis, decision })).run().catch(() => {});
+    return jsonResponse({ ok: true, attempt_id: attemptId, retake_status: decision });
+  }
+
   // 6) GET /api/edesc/attempts — Filtered by school_udise (Teacher) or published_only (CEO)
   if (path === "/api/edesc/attempts" && request.method === "GET") {
     const schoolUdise = String(url.searchParams.get("school_udise") || "").trim();
@@ -1242,16 +1320,24 @@ async function handleEdescApi(request, env, path) {
     const stmt = env.DB.prepare(sql);
     const res = binds.length ? await stmt.bind(...binds).all() : await stmt.all();
     const nowMs = Date.now();
-    const submittedKeys = new Set(
-      (res.results || [])
-        .filter(r => ['SUBMITTED', 'AI_EVALUATED', 'TEACHER_VERIFIED', 'PUBLISHED'].includes(r.status))
-        .map(r => `${r.exam_id}::${String(r.student_emis || '').trim()}`)
-    );
+    const submittedByStu = new Map();
+    for (const r of (res.results || [])) {
+      if (['SUBMITTED', 'AI_EVALUATED', 'TEACHER_VERIFIED', 'PUBLISHED'].includes(r.status)) {
+        const k = `${r.exam_id}::${String(r.student_emis || '').trim()}`;
+        const arr = submittedByStu.get(k) || [];
+        arr.push(r);
+        submittedByStu.set(k, arr);
+      }
+    }
     const list = (res.results || [])
       .filter(row => {
-        // Hide stale/duplicate IN_PROGRESS or PAUSED rows if student already submitted this exam
         const k = `${row.exam_id}::${String(row.student_emis || '').trim()}`;
-        if ((row.status === 'IN_PROGRESS' || row.status === 'PAUSED') && submittedKeys.has(k)) return false;
+        const subs = submittedByStu.get(k) || [];
+        // Hide ghost IN_PROGRESS/PAUSED only if student already submitted >=2 OR has 1 submitted without APPROVED retake
+        if (row.status === 'IN_PROGRESS' || row.status === 'PAUSED') {
+          if (subs.length >= 2) return false;
+          if (subs.length === 1 && subs[0].retake_status !== 'APPROVED') return false;
+        }
         return true;
       })
       .map(row => {

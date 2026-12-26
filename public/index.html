@@ -3088,6 +3088,13 @@ function renderTeacherAttemptsTable(list, summary) {
     tb.innerHTML = '<tr><td colspan="8" style="text-align:center;color:#64748b;padding:18px;">இதுவரை எந்த மாணவரும் தேர்வெழுதவில்லை.</td></tr>';
     return;
   }
+  const stuAttemptsMap = {};
+  list.forEach(x => {
+    const k = String(x.student_emis || '').trim();
+    if (!k) return;
+    if (!stuAttemptsMap[k]) stuAttemptsMap[k] = [];
+    stuAttemptsMap[k].push(x);
+  });
   tb.innerHTML = list.map(a => {
     const mcq = Number(a.mcq_score || 0);
     const desc = a.status === 'PUBLISHED' ? Number(a.descriptive_final_score || 0) : Number(a.descriptive_final_score || a.descriptive_ai_score || 0);
@@ -3095,17 +3102,39 @@ function renderTeacherAttemptsTable(list, summary) {
     const pct = Math.round((tot / 31) * 1000) / 10;
     const fc = Number(a.file_count || 0);
     const ec = Number(a.eval_count || 0);
+    const attNo = Number(a.attempt_no || 1);
+    const stuKey = String(a.student_emis || '').trim();
+    const stuAtts = stuAttemptsMap[stuKey] || [];
+    const hasAttempt2 = stuAtts.some(x => Number(x.attempt_no || 1) >= 2 && !['IN_PROGRESS', 'PAUSED'].includes(x.status));
     const needsAi = !['IN_PROGRESS', 'PAUSED'].includes(a.status) && fc > 0 && ec === 0;
     const canPublish = ['SUBMITTED', 'AI_EVALUATED', 'TEACHER_VERIFIED'].includes(a.status);
+    const retakeSt = String(a.retake_status || '');
+    let retakeBadge = '';
+    let retakeBtns = '';
+    if (attNo === 1 && a.status === 'PUBLISHED' && !hasAttempt2) {
+      if (retakeSt === 'REQUESTED') {
+        retakeBadge = `<div style="margin-top:4px;font-size:0.72rem;background:#fef3c7;color:#92400e;padding:2px 6px;border-radius:6px;font-weight:800;">📩 2-ஆம் முயற்சி விண்ணப்பம்${a.retake_reason ? ': ' + a.retake_reason : ''}</div>`;
+        retakeBtns = `<button type="button" class="btn btn-primary btn-sm" style="margin-left:4px;background:#0f766e;" onclick="decideStudentRetake('${a.attempt_id}','APPROVED','${(a.student_name || '').replace(/'/g, '')}')">✅ 2-ஆம் முயற்சி அனுமதி</button><button type="button" class="btn btn-outline btn-sm" style="margin-left:4px;color:#b91c1c;" onclick="decideStudentRetake('${a.attempt_id}','REJECTED','${(a.student_name || '').replace(/'/g, '')}')">❌ நிராகரி</button>`;
+      } else if (retakeSt === 'APPROVED') {
+        retakeBadge = `<div style="margin-top:4px;font-size:0.72rem;background:#dcfce7;color:#166534;padding:2px 6px;border-radius:6px;font-weight:800;">🟢 2-ஆம் முயற்சி அனுமதிக்கப்பட்டது</div>`;
+      } else if (retakeSt === 'REJECTED') {
+        retakeBadge = `<div style="margin-top:4px;font-size:0.72rem;background:#fee2e2;color:#991b1b;padding:2px 6px;border-radius:6px;font-weight:800;">❌ 2-ஆம் முயற்சி நிராகரிக்கப்பட்டது</div>`;
+      } else {
+        retakeBtns = `<button type="button" class="btn btn-outline btn-sm" style="margin-left:4px;border-color:#0f766e;color:#0f766e;" onclick="decideStudentRetake('${a.attempt_id}','APPROVED','${(a.student_name || '').replace(/'/g, '')}')">🔁 2-ஆம் முயற்சி அனுமதி</button>`;
+      }
+    }
     let stHtml = '<span class="tag tag-blue">🟢 தேர்வெழுதுகிறார்</span>';
     if (a.status === 'PAUSED') stHtml = '<span class="tag tag-amber">⏸️ இடைநிறுத்தப்பட்டது</span>';
     else if (a.status === 'PUBLISHED') stHtml = '<span class="tag tag-green">✅ வெளியிடப்பட்டது</span>';
     else if (a.status === 'TEACHER_VERIFIED') stHtml = '<span class="tag tag-blue">👩‍🏫 சரிபார்க்கப்பட்டது</span>';
     else if (a.status === 'AI_EVALUATED') stHtml = '<span class="tag tag-amber">⏳ AI முடிந்தது • ஒப்புதல் நிலுவை</span>';
     else if (a.status === 'SUBMITTED') stHtml = needsAi ? '<span class="tag tag-red">🤖 AI திருத்தம் நிலுவை</span>' : '<span class="tag tag-amber">📤 சமர்ப்பிக்கப்பட்டது</span>';
+    const attPill = attNo >= 2
+      ? '<span style="background:#7c3aed;color:#fff;padding:1px 7px;border-radius:999px;font-size:0.68rem;font-weight:800;margin-left:4px;">முயற்சி 2</span>'
+      : '<span style="background:#1e3a8a;color:#fff;padding:1px 7px;border-radius:999px;font-size:0.68rem;font-weight:800;margin-left:4px;">முயற்சி 1</span>';
     const isSel = a.attempt_id === state.attemptId;
     return `<tr style="${isSel ? 'background:#eff6ff;' : ''}">
-      <td><strong>${a.student_name || 'மாணவர்'}</strong><br/><span style="font-size:0.72rem;color:#64748b;">${a.student_emis || ''}</span></td>
+      <td><strong>${a.student_name || 'மாணவர்'}</strong>${attPill}<br/><span style="font-size:0.72rem;color:#64748b;">${a.student_emis || ''}</span>${retakeBadge}</td>
       <td><strong>#01 • 10-ஆம் வகுப்பு இயற்கணிதம் (Algebra)</strong><br/><span style="font-size:0.72rem;color:#64748b;">விடைத்தாள்கள்: ${fc} • AI: ${ec}</span></td>
       <td style="white-space:nowrap;">${a.status === 'IN_PROGRESS' ? '⏱ எழுதுகிறார்...' : formatDurationTa(a.computed_time_sec || a.time_taken_sec)}</td>
       <td style="font-weight:800;">${mcq} / 14</td>
@@ -3116,6 +3145,7 @@ function renderTeacherAttemptsTable(list, summary) {
         <button type="button" class="btn btn-outline btn-sm" onclick="loadAttemptFromD1('${a.attempt_id}')">👁️ சரிபார்</button>
         ${needsAi ? `<button type="button" class="btn btn-primary btn-sm" style="margin-left:4px;" onclick="triggerTeacherAiForAttempt('${a.attempt_id}')">🤖 AI திருத்து</button>` : ''}
         ${canPublish ? `<button type="button" class="btn btn-accent btn-sm" style="margin-left:4px;" onclick="approveAndPublish('${a.attempt_id}')">✅ ஒப்புதல்</button>` : ''}
+        ${retakeBtns}
         <button type="button" class="btn btn-outline btn-sm" style="margin-left:4px;border-color:#dc2626;color:#dc2626;" onclick="resetStudentAttempt('${a.attempt_id}', '${(a.student_name || a.student_emis || '').replace(/'/g, '')}')">🔄 Reset</button>
       </td>
     </tr>`;
@@ -3411,6 +3441,29 @@ function updatePublishBadge(status) {
     state.published = false;
     badge.className = 'tag tag-amber';
     badge.textContent = '🔒 ஒப்புதல் நிலுவையில் (Pending Approval)';
+  }
+}
+
+async function decideStudentRetake(attemptId, decision, stuLabel) {
+  const msg = decision === 'APPROVED'
+    ? `"${stuLabel || 'மாணவர்'}" 2-ஆம் முயற்சி எழுத அனுமதி அளிக்கவா?\n\nமுதல் முயற்சியின் மதிப்பெண் பாதுகாப்பாகத் தக்கவைக்கப்படும்; மாணவர் அதிகபட்சம் 2-ஆம் முறை மட்டும் தேர்வு எழுத முடியும்.`
+    : `"${stuLabel || 'மாணவர்'}" 2-ஆம் முயற்சி விண்ணப்பத்தை நிராகரிக்கவா?`;
+  if (!window.confirm(msg)) return;
+  try {
+    const resp = await fetch('/api/edesc/decide-retake', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ attempt_id: attemptId, decision, teacher_name: activeUserName || 'TEACHER' })
+    });
+    const d = await resp.json().catch(() => ({}));
+    if (!resp.ok || !d.ok) {
+      showToast('⚠️ பிழை: ' + (d.error || 'மீண்டும் முயற்சிக்கவும்.'));
+      return;
+    }
+    showToast(decision === 'APPROVED' ? '✅ 2-ஆம் முயற்சிக்கு அனுமதி அளிக்கப்பட்டது! மாணவர் முகப்பில் உடனடியாகத் திறக்கும்.' : '❌ 2-ஆம் முயற்சி விண்ணப்பம் நிராகரிக்கப்பட்டது.');
+    await refreshD1Attempts(false);
+  } catch (e) {
+    showToast('⚠️ இணையப் பிழை. மீண்டும் முயற்சிக்கவும்.');
   }
 }
 

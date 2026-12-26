@@ -40,7 +40,9 @@
           "en": "x = 1, y = −2, z = 3"
         }
       ],
-      "ans": "A"
+      "ans": "A",
+      "expTa": "3z = 9 ⇒ z = 3. −7y + 7(3) = 7 ⇒ −7y = −14 ⇒ y = 2. x + 2 − 3(3) = −6 ⇒ x − 7 = −6 ⇒ x = 1. எனவே தீர்வு x = 1, y = 2, z = 3.",
+      "expEn": "From 3z = 9 ⇒ z = 3; −7y + 21 = 7 ⇒ y = 2; x + 2 − 9 = −6 ⇒ x = 1. Solution: x = 1, y = 2, z = 3."
     },
     {
       "id": "Q02",
@@ -76,7 +78,9 @@
           "en": "x² − y²"
         }
       ],
-      "ans": "C"
+      "ans": "C",
+      "expTa": "x² − 2xy + y² = (x − y)² மற்றும் x⁴ − y⁴ = (x² + y²)(x + y)(x − y). இரு கோவைகளின் மீ.பொ.வ (GCD) = (x − y).",
+      "expEn": "Factoring gives (x − y)² and (x² + y²)(x + y)(x − y), so their GCD is (x − y)."
     },
     {
       "id": "Q03",
@@ -112,7 +116,9 @@
           "en": "(7(y² − 2y + 1)) / y²"
         }
       ],
-      "ans": "A"
+      "ans": "A",
+      "expTa": "(3y − 3)/y ÷ (7y − 7)/(3y²) = [3(y − 1)/y] × [3y² / 7(y − 1)] = 9y / 7.",
+      "expEn": "Factoring gives [3(y − 1)/y] × [3y² / (7(y − 1))] = 9y / 7."
     },
     {
       "id": "Q04",
@@ -148,7 +154,9 @@
           "en": "(y + 1/y)² − 2"
         }
       ],
-      "ans": "B"
+      "ans": "B",
+      "expTa": "y² + 1/y² = (y + 1/y)² − 2 = (y − 1/y)² + 2 ஆகும். ஆனால் (y + 1/y)² = y² + 1/y² + 2 என்பதால், y² + 1/y² ≠ (y + 1/y)².",
+      "expEn": "y² + 1/y² equals (y + 1/y)² − 2 and (y − 1/y)² + 2, so it is NOT equal to (y + 1/y)²."
     },
     {
       "id": "Q05",
@@ -184,7 +192,9 @@
           "en": "(x² + 10) / ((x² − 25)(x + 1))"
         }
       ],
-      "ans": "A"
+      "ans": "A",
+      "expTa": "x/(x² − 25) − 8/(x² + 6x + 5) = x/[(x−5)(x+5)] − 8/[(x+5)(x+1)] = [x(x+1) − 8(x−5)] / [(x−5)(x+5)(x+1)] = (x² − 7x + 40) / [(x − 5)(x + 5)(x + 1)].",
+      "expEn": "Common denominator is (x−5)(x+5)(x+1). Numerator: x(x+1) − 8(x−5) = x² − 7x + 40."
     },
     {
       "id": "Q06",
@@ -220,7 +230,9 @@
           "en": "(16 / 5) |x z² / y|"
         }
       ],
-      "ans": "D"
+      "ans": "D",
+      "expTa": "√(256 x⁸ y⁴ z¹⁰ / 25 x⁶ y⁶ z⁶) = (16/5) × √(x² z⁴ / y²) = (16/5) |x z² / y|.",
+      "expEn": "Simplifying powers inside the root gives (256/25)·(x² z⁴ / y²), whose square root is (16/5) |xz² / y|."
     },
     {
       "id": "Q07",
@@ -256,7 +268,9 @@
           "en": "−8x²"
         }
       ],
-      "ans": "B"
+      "ans": "B",
+      "expTa": "x⁴ + 64 = (x²)² + 8² = (x² + 8)² − 16x². எனவே முழு வர்க்கமாக்க 16x² கூட்ட வேண்டும்.",
+      "expEn": "x⁴ + 64 + 16x² = (x² + 8)², which is a perfect square. Hence 16x² must be added."
     },
     {
       "id": "Q08",
@@ -292,7 +306,9 @@
           "en": "None of these"
         }
       ],
-      "ans": "C"
+      "ans": "C",
+      "expTa": "(2x − 1)² = 9 ⇒ 2x − 1 = ±3. 2x − 1 = 3 ⇒ x = 2; 2x − 1 = −3 ⇒ x = −1. எனவே தீர்வு {−1, 2}.",
+      "expEn": "Taking square root: 2x − 1 = ±3, giving 2x = 4 (x = 2) or 2x = −2 (x = −1)."
     },
     {
       "id": "Q09",
@@ -328,7 +344,9 @@
           "en": "12, 10"
         }
       ],
-      "ans": "C"
+      "ans": "C",
+      "expTa": "4x⁴ − 24x³ + 76x² + ax + b = (2x² − 6x + 10)² = 4x⁴ − 24x³ + 76x² − 120x + 100. ஒப்பிட a = −120, b = 100.",
+      "expEn": "Expanding (2x² − 6x + 10)² gives 4x⁴ − 24x³ + 76x² − 120x + 100, so a = −120 and b = 100."
     },
     {
       "id": "Q10",
@@ -364,7 +382,9 @@
           "en": "None of these"
         }
       ],
-      "ans": "B"
+      "ans": "B",
+      "expTa": "qx² + px + r = 0-இன் மூலங்கள் α, β எனில் α + β = −p/q, αβ = r/q. வர்க்க மூலங்களின் கூடுதல் α² + β² = (α + β)² − 2αβ = (p² − 2qr)/q² = −p²/q² ⇒ 2p² = 2qr ⇒ p² = qr. எனவே q, p, r பெருக்குத் தொடர்வரிசையில் (G.P.) உள்ளன.",
+      "expEn": "Since α² + β² = (α + β)² − 2αβ = (p² − 2qr)/q² equals −p²/q², we get p² = qr, meaning q, p, r are in Geometric Progression (G.P.)."
     },
     {
       "id": "Q11",
@@ -400,7 +420,9 @@
           "en": "Hyperbola"
         }
       ],
-      "ans": "A"
+      "ans": "A",
+      "expTa": "நேரிய சமன்பாட்டின் வரைபடம் எப்போதும் ஒரு நேர்க்கோடு (Straight line) ஆகும்.",
+      "expEn": "A linear equation of degree 1 always represents a straight line on the Cartesian plane."
     },
     {
       "id": "Q12",
@@ -436,7 +458,9 @@
           "en": "2"
         }
       ],
-      "ans": "B"
+      "ans": "B",
+      "expTa": "x² + 4x + 4 = (x + 2)² = 0 ⇒ x = −2 (இரு சம மெய் மூலங்கள்). எனவே X-அச்சை ஒரே ஒரு புள்ளியில் (−2, 0) மட்டும் வெட்டும்.",
+      "expEn": "x² + 4x + 4 = (x + 2)² has a repeated real root at x = −2, so the parabola touches the X-axis at exactly 1 point."
     },
     {
       "id": "Q13",
@@ -472,7 +496,9 @@
           "en": "5"
         }
       ],
-      "ans": "B"
+      "ans": "B",
+      "expTa": "A என்பது 2×3 அணி மற்றும் B என்பது 3×4 அணி எனில், AB அணியின் வரிசை 2×4 ஆகும். எனவே நிரல்களின் எண்ணிக்கை = 4.",
+      "expEn": "If A is 2×3 and B is 3×4, the product AB has order 2×4, so it has 4 columns."
     },
     {
       "id": "Q14",
@@ -508,7 +534,9 @@
           "en": "Unit matrix"
         }
       ],
-      "ans": "B"
+      "ans": "B",
+      "expTa": "ஒரு அணியில் நிரைகளின் எண்ணிக்கையும் (rows) நிரல்களின் எண்ணிக்கையும் (columns) சமமாக இல்லை என்றால் (m ≠ n), அது செவ்வக அணி (Rectangular matrix) எனப்படும்.",
+      "expEn": "A matrix whose number of rows is not equal to its number of columns (m ≠ n) is called a rectangular matrix."
     },
     {
       "id": "Q15",
