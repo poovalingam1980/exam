@@ -1441,10 +1441,329 @@ function generateDemoHandwrittenPage(qId, lines) {
   };
 }
 
+
+// ==================== CAMSCANNER AUTO-ENHANCE & MULTI-PAGE PDF ENGINE (v1.14-live) ====================
+state.bulkPages = { B: [], C: [] }; // Each: { dataUrl, jpegBytesB64, width, height, origKb, compKb, rot, enhanced, r2Key }
+state.bulkPdfUrls = { B: '', C: '' };
+state.bulkEnhanceOn = true;
+let activeViewerPageIdx = 0;
+
+function enhanceCanvasCamScanner(ctx, w, h) {
+  const imgData = ctx.getImageData(0, 0, w, h);
+  const d = imgData.data;
+  // Pass 1: Sample luminance percentiles for adaptive white-paper & dark-ink stretching
+  let minL = 255, maxL = 0;
+  for (let i = 0; i < d.length; i += 16) {
+    const lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+    if (lum < minL) minL = lum;
+    if (lum > maxL) maxL = lum;
+  }
+  const low = Math.min(80, minL + 10);
+  const high = Math.max(170, maxL - 12);
+  const span = Math.max(40, high - low);
+  // Pass 2: CamScanner Magic Color (lift paper background to crisp white, deepen pen ink)
+  for (let i = 0; i < d.length; i += 4) {
+    let r = ((d[i] - low) * 255) / span;
+    let g = ((d[i + 1] - low) * 255) / span;
+    let b = ((d[i + 2] - low) * 255) / span;
+    const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+    if (lum > 188) {
+      // Lift light paper/shadow toward pure crisp white
+      const lift = (lum - 188) / 67;
+      r = r + (255 - r) * Math.min(1, lift * 0.85);
+      g = g + (255 - g) * Math.min(1, lift * 0.85);
+      b = b + (255 - b) * Math.min(1, lift * 0.85);
+    } else if (lum < 145) {
+      // Deepen handwritten ink for crystal-clear OCR & readability
+      r *= 0.86; g *= 0.86; b *= 0.86;
+    }
+    d[i] = Math.max(0, Math.min(255, Math.round(r)));
+    d[i + 1] = Math.max(0, Math.min(255, Math.round(g)));
+    d[i + 2] = Math.max(0, Math.min(255, Math.round(b)));
+  }
+  ctx.putImageData(imgData, 0, 0);
+}
+
+function processCamScanFile(file, useMagicEnhance) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('File read failed'));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error('Image decode failed'));
+      img.onload = () => {
+        const maxW = 1240;
+        const scale = img.width > maxW ? (maxW / img.width) : 1;
+        const w = Math.max(1, Math.round(img.width * scale));
+        const h = Math.max(1, Math.round(img.height * scale));
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+        if (useMagicEnhance) enhanceCanvasCamScanner(ctx, w, h);
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+        const b64 = dataUrl.split(',')[1] || '';
+        resolve({
+          dataUrl,
+          width: w,
+          height: h,
+          origKb: Math.max(1, Math.round((file.size || 0) / 1024)),
+          compKb: Math.max(1, Math.round((b64.length * 0.75) / 1024)),
+          rot: 0,
+          enhanced: !!useMagicEnhance,
+          r2Key: ''
+        });
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+// Pure-JS Zero-Dependency Multi-Page A4 PDF 1.4 Builder (Native JPEG DCTDecode embedding!)
+function buildMultiPagePdfFromJpegs(pages) {
+  const enc = new TextEncoder();
+  const chunks = [];
+  let offset = 0;
+  const offsets = [0];
+  const pushStr = (s) => { const b = enc.encode(s); chunks.push(b); offset += b.length; };
+  const pushBytes = (u8) => { chunks.push(u8); offset += u8.length; };
+  const b64ToU8 = (b64) => {
+    const bin = atob(b64);
+    const u8 = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+    return u8;
+  };
+
+  pushStr('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+  const n = pages.length;
+  // Object IDs: 1 = Catalog, 2 = Pages, per page i (0..n-1): imgObj = 3+3*i, contentObj = 4+3*i, pageObj = 5+3*i
+  const pageObjIds = [];
+  for (let i = 0; i < n; i++) pageObjIds.push(5 + 3 * i);
+
+  offsets[1] = offset;
+  pushStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+
+  offsets[2] = offset;
+  pushStr(`2 0 obj\n<< /Type /Pages /Kids [${pageObjIds.map(id => id + ' 0 R').join(' ')}] /Count ${n} >>\nendobj\n`);
+
+  const pageW = 595.28, pageH = 841.89, margin = 18;
+  for (let i = 0; i < n; i++) {
+    const p = pages[i];
+    const b64 = (p.dataUrl || '').split(',')[1] || '';
+    const jpegBytes = b64ToU8(b64);
+    const imgW = p.width || 1000, imgH = p.height || 1400;
+    const availW = pageW - margin * 2, availH = pageH - margin * 2;
+    const ratio = Math.min(availW / imgW, availH / imgH);
+    const drawW = (imgW * ratio).toFixed(2), drawH = (imgH * ratio).toFixed(2);
+    const x = ((pageW - imgW * ratio) / 2).toFixed(2);
+    const y = ((pageH - imgH * ratio) / 2).toFixed(2);
+
+    const imgId = 3 + 3 * i;
+    const contId = 4 + 3 * i;
+    const pgId = 5 + 3 * i;
+
+    offsets[imgId] = offset;
+    pushStr(`${imgId} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${imgW} /Height ${imgH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpegBytes.length} >>\nstream\n`);
+    pushBytes(jpegBytes);
+    pushStr('\nendstream\nendobj\n');
+
+    const streamTxt = `q\n${drawW} 0 0 ${drawH} ${x} ${y} cm\n/Im${i} Do\nQ\n`;
+    offsets[contId] = offset;
+    pushStr(`${contId} 0 obj\n<< /Length ${streamTxt.length} >>\nstream\n${streamTxt}endstream\nendobj\n`);
+
+    offsets[pgId] = offset;
+    pushStr(`${pgId} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageW} ${pageH}] /Resources << /XObject << /Im${i} ${imgId} 0 R >> >> /Contents ${contId} 0 R >>\nendobj\n`);
+  }
+
+  const totalObjs = 2 + 3 * n;
+  const xrefPos = offset;
+  pushStr(`xref\n0 ${totalObjs + 1}\n0000000000 65535 f \n`);
+  for (let id = 1; id <= totalObjs; id++) {
+    pushStr(String(offsets[id] || 0).padStart(10, '0') + ' 00000 n \n');
+  }
+  pushStr(`trailer\n<< /Size ${totalObjs + 1} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`);
+
+  const totalLen = chunks.reduce((s, c) => s + c.length, 0);
+  const out = new Uint8Array(totalLen);
+  let pos = 0;
+  for (const c of chunks) { out.set(c, pos); pos += c.length; }
+  return out;
+}
+
+function uint8ToBase64(u8) {
+  let bin = '';
+  const chunk = 0x8000;
+  for (let i = 0; i < u8.length; i += chunk) {
+    bin += String.fromCharCode.apply(null, u8.subarray(i, i + chunk));
+  }
+  return btoa(bin);
+}
+
+async function handleBulkScanInput(sec, inputEl) {
+  const files = Array.from(inputEl.files || []);
+  inputEl.value = '';
+  if (!files.length) return;
+  showToast(`✨ ${files.length} பக்கம்(கள்) CamScanner தெளிவுடன் செயலாக்கப்படுகிறது...`);
+  for (const f of files) {
+    try {
+      const pg = await processCamScanFile(f, state.bulkEnhanceOn);
+      state.bulkPages[sec].push(pg);
+    } catch (e) {}
+  }
+  renderQuestions();
+  showToast(`✅ பிரிவு ${sec}: மொத்தம் ${state.bulkPages[sec].length} பக்கங்கள் தெளிவான PDF-க்குத் தயார்!`);
+}
+
+async function rotateBulkPage(sec, idx) {
+  const p = state.bulkPages[sec][idx];
+  if (!p) return;
+  const img = new Image();
+  img.onload = () => {
+    const c = document.createElement('canvas');
+    c.width = img.height; c.height = img.width;
+    const ctx = c.getContext('2d');
+    ctx.translate(c.width / 2, c.height / 2);
+    ctx.rotate(Math.PI / 2);
+    ctx.drawImage(img, -img.width / 2, -img.height / 2);
+    const dataUrl = c.toDataURL('image/jpeg', 0.82);
+    p.dataUrl = dataUrl;
+    p.width = c.width; p.height = c.height;
+    p.r2Key = '';
+    renderQuestions();
+  };
+  img.src = p.dataUrl;
+}
+
+function moveBulkPage(sec, idx, dir) {
+  const arr = state.bulkPages[sec];
+  const ni = idx + dir;
+  if (ni < 0 || ni >= arr.length) return;
+  const tmp = arr[idx]; arr[idx] = arr[ni]; arr[ni] = tmp;
+  renderQuestions();
+}
+
+function removeBulkPage(sec, idx) {
+  state.bulkPages[sec].splice(idx, 1);
+  renderQuestions();
+}
+
+function previewBulkPdf(sec) {
+  const pages = state.bulkPages[sec] || [];
+  if (!pages.length) { showToast('⚠️ முதலில் பக்கங்களைப் படம் எடுக்கவும்.'); return; }
+  const pdfBytes = buildMultiPagePdfFromJpegs(pages);
+  const blob = new Blob([pdfBytes], { type: 'application/pdf' });
+  const url = URL.createObjectURL(blob);
+  window.open(url, '_blank');
+}
+
+async function runBulkAiEvaluation(sectionsToGrade = null) {
+  const secs = sectionsToGrade || ['B', 'C'];
+  let totalGraded = 0;
+  for (let sIdx = 0; sIdx < secs.length; sIdx++) {
+    const sec = secs[sIdx];
+    const pages = state.bulkPages[sec] || [];
+    if (!pages.length) continue;
+    const secQs = PILOT_QUESTIONS.filter(q => q.sec === sec).map(q => ({
+      id: q.id, qNo: q.qNo, text: currentLang === 'ta' ? q.ta : q.en, max_marks: q.marks, rubric: q.rubric || []
+    }));
+    setAiProgress(true, `🤖 பிரிவு ${sec} (${pages.length} பக்கங்கள்) Gemini 3.8 Flash Vision மொத்தமாகத் திருத்துகிறது...`, Math.round(((sIdx + 0.3) / secs.length) * 100));
+    try {
+      const resp = await fetch('/api/edesc/evaluate-ai-bulk', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          attempt_id: state.attemptId,
+          section: sec,
+          r2_keys: pages.map(p => p.r2Key || ''),
+          pages_data_urls: pages.map(p => (p.dataUrl && p.dataUrl.startsWith('data:')) ? p.dataUrl : ''),
+          questions: secQs
+        })
+      });
+      const data = await resp.json().catch(() => ({}));
+      if (resp.ok && data && data.ok && Array.isArray(data.evaluations)) {
+        data.evaluations.forEach(ev => {
+          const qId = String(ev.question_id || '').toUpperCase();
+          const qObj = PILOT_QUESTIONS.find(x => x.id === qId);
+          if (!qObj) return;
+          state.aiEvals[qId] = {
+            live: true, model: data.model || 'gemini-3.8-flash',
+            pageNumber: Number(ev.page_number || 1),
+            ocr: `[Page ${Number(ev.page_number || 1)}] ${ev.ocr_extracted_text || ''}`,
+            steps: Array.isArray(ev.steps) && ev.steps.length ? ev.steps : [{ step: 1, awarded: ev.ai_suggested_marks || 0, max: qObj.marks, note: 'Bulk Vision AI' }],
+            suggested: Number(ev.ai_suggested_marks || 0), max: qObj.marks,
+            conf: Number(ev.confidence_score ?? 0.9), flag: Boolean(ev.uncertainty_flag),
+            flagReason: ev.uncertainty_reason || '', fbTa: ev.feedback_ta || '', fbEn: ev.feedback_en || ''
+          };
+          if (!state.teacher[qId]) {
+            state.teacher[qId] = { finalMarks: state.aiEvals[qId].suggested, reason: '', remark: state.aiEvals[qId].fbTa, approved: false };
+          }
+          totalGraded++;
+        });
+      }
+    } catch (e) {}
+  }
+  setAiProgress(false);
+  if (totalGraded > 0) {
+    renderAiPanel();
+    showToast(`✅ மொத்த விடைத்தாளில் ${totalGraded} வினாக்கள் Live Gemini Vision AI மூலம் திருத்தப்பட்டன!`);
+  }
+  return totalGraded;
+}
+
 function renderQuestions() {
   const wrap = document.getElementById('questionContainer');
   const list = PILOT_QUESTIONS.filter(q => q.sec === activeSection);
-  wrap.innerHTML = list.map(q => {
+  let bulkHeaderHtml = '';
+  if (activeSection === 'B' || activeSection === 'C') {
+    const bPages = state.bulkPages[activeSection] || [];
+    const totKb = bPages.reduce((s, p) => s + (p.compKb || 0), 0);
+    const secTitle = activeSection === 'B' ? 'பிரிவு B — 2 மதிப்பெண் வினாக்கள் (Q.15 – Q.24)' : 'பிரிவு C — 5 மதிப்பெண் வினாக்கள் (Q.25 – Q.34)';
+    bulkHeaderHtml = `
+      <div class="q-card" style="border:2px solid #0d9488; background:linear-gradient(135deg,#f0fdfa 0%,#eff6ff 100%);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+          <div>
+            <div style="font-size:1rem; font-weight:900; color:#0f766e;">📸 CamScanner மொத்த விடைத்தாள் பதிவேற்றம் &amp; Auto-PDF</div>
+            <div style="font-size:0.8rem; color:#334155; margin-top:2px;"><strong>${secTitle}</strong> — நோட்டுத் தாளில் வினா எண்ணை (<code>Q.15</code>, <code>Q.25</code>...) தெளிவாக எழுதி அனைத்துப் பக்கங்களையும் ஒரே முறையில் படம் எடுக்கவும். தானாக CamScanner தெளிவுடன் ஒரே PDF கோப்பாக இணைக்கப்படும்.</div>
+          </div>
+          <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.78rem; font-weight:800; color:#1e3a8a; background:#fff; padding:6px 10px; border-radius:8px; border:1px solid #bfdbfe; cursor:pointer;">
+            <input type="checkbox" ${state.bulkEnhanceOn ? 'checked' : ''} onchange="state.bulkEnhanceOn=this.checked;" />
+            ✨ CamScanner தெளிவு (Magic Color)
+          </label>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:10px;">
+          <label class="btn btn-accent btn-sm" style="cursor:pointer;">
+            📷 கேமராவில் அடுத்த பக்கம் எடு (Scan Page)
+            <input type="file" accept="image/*" capture="environment" style="display:none;" onchange="handleBulkScanInput('${activeSection}', this)" />
+          </label>
+          <label class="btn btn-primary btn-sm" style="cursor:pointer;">
+            🖼️ பல பக்கங்களைத் தேர்ந்தெடு (Select Multiple)
+            <input type="file" accept="image/*" multiple style="display:none;" onchange="handleBulkScanInput('${activeSection}', this)" />
+          </label>
+          ${bPages.length > 0 ? `<button type="button" class="btn btn-outline btn-sm" style="background:#fff;" onclick="previewBulkPdf('${activeSection}')">📄 உருவாக்கப்பட்ட PDF பார் (${bPages.length} பக்கங்கள் • ~${totKb} KB)</button>` : ''}
+        </div>
+        ${bPages.length > 0 ? `
+          <div class="preview-strip">
+            ${bPages.map((p, i) => `
+              <div class="page-thumb">
+                <img src="${p.dataUrl}" alt="Page ${i + 1}" />
+                <div class="thumb-meta"><strong>பக்கம் ${i + 1}</strong> • ${p.compKb} KB ${p.enhanced ? '✨' : ''}</div>
+                <div class="thumb-actions">
+                  <button type="button" class="btn btn-outline btn-sm" onclick="moveBulkPage('${activeSection}',${i},-1)" title="முன் நகர்த்து">◀</button>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="rotateBulkPage('${activeSection}',${i})" title="சுழற்று">↻</button>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="moveBulkPage('${activeSection}',${i},1)" title="பின் நகர்த்து">▶</button>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="removeBulkPage('${activeSection}',${i})" title="நீக்கு">🗑️</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        ` : `<div style="font-size:0.78rem; color:#475569; background:rgba(255,255,255,0.75); padding:8px 12px; border-radius:8px; border:1px dashed #94a3b8;">💡 இன்னும் பக்கங்கள் ஸ்கேன் செய்யப்படவில்லை. கீழுள்ள வினாக்களைப் படித்துத் தாளில் விடை எழுதி, மேலுள்ள <strong>📷 கேமராவில் அடுத்த பக்கம் எடு</strong> பொத்தான் மூலம் வரிசையாகப் படம் எடுக்கவும்.</div>`}
+      </div>`;
+  }
+  wrap.innerHTML = bulkHeaderHtml + list.map(q => {
     const qText = currentLang === 'ta' ? q.ta : q.en;
     const chName = currentLang === 'ta' ? q.chTa : q.chEn;
     if (q.type === 'MCQ') {
@@ -1481,7 +1800,9 @@ function renderQuestions() {
               ${q.rubric.map(r => `<li><strong>Step ${r.step} (${r.marks}m):</strong> ${currentLang === 'ta' ? r.ta : r.en}</li>`).join('')}
             </ul>
           </details>
-          <div class="upload-zone">
+          <details style="margin-top:6px;" ${pages.length > 0 ? 'open' : ''}>
+            <summary style="cursor:pointer; font-size:0.76rem; font-weight:700; color:#64748b;">📎 தனி வினாவாக மட்டும் பதிவேற்ற வேண்டுமெனில் (Optional Single-Question Upload)</summary>
+          <div class="upload-zone" style="margin-top:6px;">
             <div class="upload-controls">
               <button class="btn btn-accent btn-sm" type="button" onclick="openCameraModal('${q.id}')">
                 📸 ${currentLang === 'ta' ? 'நேரடி கேமராவில் படம் பிடி' : 'Capture via Live Camera'}
@@ -1510,6 +1831,7 @@ function renderQuestions() {
               `).join('')}
             </div>
           </div>
+          </details>
         </div>`;
     }
   }).join('');
@@ -1596,8 +1918,12 @@ function loadSampleDemoAttempt() {
 }
 
 async function submitStudentAttempt() {
-  if (Object.keys(state.uploads).length === 0) {
-    showToast('⚠️ முதலில் விடைகளைத் தேர்ந்தெடுக்கவும் அல்லது விடைத்தாள் படத்தைப் பதிவேற்றவும்.'); return;
+  const hasBulkB = (state.bulkPages.B || []).length > 0;
+  const hasBulkC = (state.bulkPages.C || []).length > 0;
+  const hasIndiv = Object.keys(state.uploads).length > 0;
+  const hasMcq = Object.keys(state.mcq).length > 0;
+  if (!hasBulkB && !hasBulkC && !hasIndiv && !hasMcq) {
+    showToast('⚠️ முதலில் விடைகளைத் தேர்ந்தெடுக்கவும் அல்லது விடைத்தாள் பக்கங்களைப் பதிவேற்றவும்.'); return;
   }
   const mcqKey = {};
   let mcqScore = 0;
@@ -1606,7 +1932,21 @@ async function submitStudentAttempt() {
     if (state.mcq[q.id] === q.ans) mcqScore += q.marks;
   });
 
-  // Upload any un-uploaded pages to R2 first
+  // Upload Bulk CamScanner pages + auto-compiled multi-page PDF to R2
+  for (const sec of ['B', 'C']) {
+    const bPages = state.bulkPages[sec] || [];
+    if (!bPages.length) continue;
+    showToast(`📄 பிரிவு ${sec} (${bPages.length} பக்கங்கள்) CamScanner PDF ஆக இணைத்துப் பதிவேற்றப்படுகிறது...`);
+    for (let i = 0; i < bPages.length; i++) {
+      if (!bPages[i].r2Key) await uploadPageToR2('BOOKLET_SEC_' + sec, bPages[i], i + 1);
+    }
+    try {
+      const pdfBytes = buildMultiPagePdfFromJpegs(bPages);
+      const pdfDataUrl = 'data:application/pdf;base64,' + uint8ToBase64(pdfBytes);
+      await uploadPageToR2('BOOKLET_PDF_' + sec, { dataUrl: pdfDataUrl, rot: 0 }, 1);
+    } catch (e) {}
+  }
+  // Upload any individual question pages to R2
   for (const [qId, pages] of Object.entries(state.uploads)) {
     for (let i = 0; i < pages.length; i++) {
       if (!pages[i].r2Key) await uploadPageToR2(qId, pages[i], i + 1);
@@ -1654,7 +1994,7 @@ async function submitStudentAttempt() {
     const s = document.getElementById('examDoneSummary');
     if (s) s.textContent = '🤖 உங்கள் விடைத்தாள்கள் AI மூலம் திருத்தப்பட்டு ஆசிரியருக்கு அனுப்பப்படுகின்றன... தயவுசெய்து சிறிது நேரம் காத்திருக்கவும்.';
     if (m) m.style.display = 'flex';
-    try { await runAiEvaluation(true); } catch (e) {}
+    try { if ((state.bulkPages.B||[]).length || (state.bulkPages.C||[]).length) await runBulkAiEvaluation(); if (Object.keys(state.uploads).length) await runAiEvaluation(true); } catch (e) {}
     if (s) s.textContent = `✅ தேர்வு வெற்றிகரமாகச் சமர்ப்பிக்கப்பட்டு AI திருத்தத்துடன் உங்கள் ஆசிரியருக்கு அனுப்பப்பட்டுவிட்டது! ஒரு மதிப்பெண் (MCQ): ${mcqScore} / 14. ஆசிரியர் ஒப்புதல் அளித்தவுடன் இறுதி மதிப்பெண் & Review உங்கள் மாணவர் முகப்பில் தோன்றும்.`;
     return;
   }
@@ -1871,7 +2211,10 @@ function renderAiPanel() {
 // ==================== 3. TEACHER VERIFICATION WORKBENCH ====================
 function initTeacherPanel(skipRefresh = false) {
   if (!skipRefresh) refreshD1Attempts(Object.keys(state.uploads).length === 0 && Object.keys(state.aiEvals).length === 0);
-  const allQIds = Array.from(new Set([...Object.keys(state.uploads), ...Object.keys(state.aiEvals)]));
+  const bulkSeedQs = [];
+  if ((state.bulkPages.B || []).length && !Object.keys(state.aiEvals).some(k => k.startsWith('Q1') || k.startsWith('Q2'))) bulkSeedQs.push('Q15');
+  if ((state.bulkPages.C || []).length && !Object.keys(state.aiEvals).some(k => Number(k.slice(1)) >= 25)) bulkSeedQs.push('Q25');
+  const allQIds = Array.from(new Set([...Object.keys(state.uploads), ...Object.keys(state.aiEvals), ...bulkSeedQs]));
   const sel = document.getElementById('teacherQSelect');
   if (!allQIds.length) {
     sel.innerHTML = '<option value="">— விடைத்தாள் எதுவும் ஏற்றப்படவில்லை —</option>';
@@ -1936,15 +2279,27 @@ function renderTeacherScoreSummary() {
         MCQ: <strong>${mcq} / 14</strong> • 2-மதிப்பெண்: <strong>${m2} / 20</strong> • 5-மதிப்பெண்: <strong>${m5} / 50</strong> • <span style="color:#1e3a8a;font-size:0.95rem;font-weight:900;">🏆 மொத்த மதிப்பெண்: ${grandTot} / 84 (${pct}%)</span>
       </div>
     </div>
-    ${unEvalCount > 0 ? `<button type="button" class="btn btn-primary btn-sm" onclick="runTeacherAiOnPending()">🤖 AI திருத்தாமல் உள்ள ${unEvalCount} வினாவைத் திருத்து</button>` : '<span class="tag tag-green">🤖 அனைத்து பதிவேற்றிய வினாக்களும் AI திருத்தப்பட்டன</span>'}
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+      ${state.bulkPdfUrls && state.bulkPdfUrls.B ? `<a href="${state.bulkPdfUrls.B}" target="_blank" class="btn btn-outline btn-sm" style="background:#fff;text-decoration:none;">📄 பிரிவு B PDF</a>` : ''}
+      ${state.bulkPdfUrls && state.bulkPdfUrls.C ? `<a href="${state.bulkPdfUrls.C}" target="_blank" class="btn btn-outline btn-sm" style="background:#fff;text-decoration:none;">📄 பிரிவு C PDF</a>` : ''}
+      ${(unEvalCount > 0 || (((state.bulkPages.B||[]).length + (state.bulkPages.C||[]).length) > 0 && Object.keys(state.aiEvals).length === 0)) ? `<button type="button" class="btn btn-primary btn-sm" onclick="runTeacherAiOnPending()">🤖 AI திருத்து</button>` : '<span class="tag tag-green">🤖 AI திருத்தம் முடிந்தது</span>'}
+    </div>
   </div>`;
 }
 
 async function runTeacherAiOnPending() {
+  const hasBulk = (state.bulkPages.B && state.bulkPages.B.length) || (state.bulkPages.C && state.bulkPages.C.length);
+  if (hasBulk) {
+    await runBulkAiEvaluation();
+  }
   const pendingQs = Object.keys(state.uploads).filter(k => !state.aiEvals[k]);
-  const target = pendingQs.length ? pendingQs : Object.keys(state.uploads);
-  if (!target.length) { showToast('⚠️ AI திருத்த விடைத்தாள் படங்கள் இல்லை.'); return; }
-  await runAiEvaluation(true, target);
+  if (pendingQs.length) {
+    await runAiEvaluation(true, pendingQs);
+  } else if (!hasBulk) {
+    const target = Object.keys(state.uploads);
+    if (!target.length) { showToast('⚠️ AI திருத்த விடைத்தாள் படங்கள் இல்லை.'); return; }
+    await runAiEvaluation(true, target);
+  }
   renderTeacherScoreSummary();
   initTeacherPanel(true);
   refreshD1Attempts(false);
@@ -2062,16 +2417,38 @@ function renderTeacherQuestion() {
     state.teacher[qId] = { finalMarks: ev ? ev.suggested : 0, reason: '', remark: ev ? ev.fbTa : '', approved: false };
   }
   const tr = state.teacher[qId];
-  const pages = state.uploads[qId] || [];
+  const sec = (q && q.sec) ? q.sec : (Number(q.marks) >= 5 ? 'C' : 'B');
+  const pages = (state.uploads[qId] && state.uploads[qId].length) ? state.uploads[qId] : (state.bulkPages[sec] || []);
+  const pdfUrl = state.bulkPdfUrls[sec] || state.bulkPdfUrls.B || state.bulkPdfUrls.C || '';
   viewerRotation = 0; viewerZoom = 1;
-
-  const canvasWrap = document.getElementById('sheetCanvasWrap');
-  if (pages.length > 0) {
-    canvasWrap.innerHTML = `<img id="activeSheetImg" src="${pages[0].dataUrl}" alt="${qId}" />`;
-    document.getElementById('viewerCompressionInfo').textContent = `WebP ${pages[0].compKb} KB • மாணவர் விடைத்தாள் (View-Only)`;
-  } else {
-    canvasWrap.innerHTML = `<div style="color:#94a3b8;">விடைத்தாள் படம் இல்லை</div>`;
+  let startIdx = 0;
+  if (ev && ev.ocr) {
+    const pm = String(ev.ocr).match(/\[Page\s+(\d+)\]/i);
+    if (pm) startIdx = Math.max(0, Math.min(pages.length - 1, Number(pm[1]) - 1));
   }
+  activeViewerPageIdx = startIdx;
+
+  window.renderActiveViewerPage = function() {
+    const canvasWrap = document.getElementById('sheetCanvasWrap');
+    if (pages.length > 0) {
+      const pg = pages[activeViewerPageIdx] || pages[0];
+      const navHtml = pages.length > 1
+        ? `<div style="display:flex;justify-content:center;align-items:center;gap:8px;margin-bottom:8px;">
+            <button type="button" class="btn btn-ghost btn-sm" onclick="activeViewerPageIdx=Math.max(0,activeViewerPageIdx-1);renderActiveViewerPage()">◀ முந்தைய பக்கம்</button>
+            <span style="font-size:0.78rem;font-weight:800;color:#e2e8f0;">பக்கம் ${activeViewerPageIdx + 1} / ${pages.length}</span>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="activeViewerPageIdx=Math.min(${pages.length - 1},activeViewerPageIdx+1);renderActiveViewerPage()">அடுத்த பக்கம் ▶</button>
+            ${pdfUrl ? `<a href="${pdfUrl}" target="_blank" class="btn btn-accent btn-sm" style="text-decoration:none;">📄 முழு PDF பார்</a>` : ''}
+          </div>`
+        : (pdfUrl ? `<div style="margin-bottom:8px;text-align:center;"><a href="${pdfUrl}" target="_blank" class="btn btn-accent btn-sm" style="text-decoration:none;">📄 முழு CamScanner PDF பார்</a></div>` : '');
+      canvasWrap.innerHTML = `<div style="width:100%;text-align:center;">${navHtml}<img id="activeSheetImg" src="${pg.dataUrl}" alt="${qId}" /></div>`;
+      document.getElementById('viewerCompressionInfo').textContent = `${pg.compKb || 0} KB • பக்கம் ${activeViewerPageIdx + 1}/${pages.length} (View-Only)`;
+    } else if (pdfUrl) {
+      canvasWrap.innerHTML = `<div style="padding:20px;text-align:center;"><a href="${pdfUrl}" target="_blank" class="btn btn-accent">📄 முழு CamScanner PDF விடைத்தாள் பார்வையிடு</a></div>`;
+    } else {
+      canvasWrap.innerHTML = `<div style="color:#94a3b8;">விடைத்தாள் படம் இல்லை</div>`;
+    }
+  };
+  renderActiveViewerPage();
   document.getElementById('viewerTitle').textContent = `Q.${q.qNo} விடைத்தாள் (${q.marks} Marks)`;
 
   document.getElementById('teacherVerifyBox').innerHTML = `
@@ -2156,10 +2533,29 @@ async function loadAttemptFromD1(attemptId) {
     state.mcq = {};
     state.loadedMcqResponses.forEach(r => { if (r.question_id && r.selected_option) state.mcq[r.question_id] = r.selected_option; });
     state.uploads = {};
+    state.bulkPages = { B: [], C: [] };
+    state.bulkPdfUrls = { B: '', C: '' };
     (data.files || []).forEach(f => {
+      const fUrl = '/api/edesc/file?key=' + encodeURIComponent(f.r2_key);
+      if (f.question_id === 'BOOKLET_PDF_B' || (f.mime_type === 'application/pdf' && String(f.question_id).includes('_B'))) {
+        state.bulkPdfUrls.B = fUrl;
+        return;
+      }
+      if (f.question_id === 'BOOKLET_PDF_C' || (f.mime_type === 'application/pdf' && String(f.question_id).includes('_C'))) {
+        state.bulkPdfUrls.C = fUrl;
+        return;
+      }
+      if (f.question_id === 'BOOKLET_SEC_B') {
+        state.bulkPages.B.push({ dataUrl: fUrl, r2Key: f.r2_key, compKb: Math.round((f.size_bytes || 0) / 1024), rot: f.rotation_deg || 0 });
+        return;
+      }
+      if (f.question_id === 'BOOKLET_SEC_C') {
+        state.bulkPages.C.push({ dataUrl: fUrl, r2Key: f.r2_key, compKb: Math.round((f.size_bytes || 0) / 1024), rot: f.rotation_deg || 0 });
+        return;
+      }
       if (!state.uploads[f.question_id]) state.uploads[f.question_id] = [];
       state.uploads[f.question_id].push({
-        dataUrl: '/api/edesc/file?key=' + encodeURIComponent(f.r2_key),
+        dataUrl: fUrl,
         r2Key: f.r2_key,
         origKb: Math.round((f.size_bytes || 0) / 1024),
         compKb: Math.round((f.size_bytes || 0) / 1024),

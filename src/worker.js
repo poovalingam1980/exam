@@ -513,7 +513,7 @@ async function handleEdescApi(request, env, path) {
     } catch (e) {}
     return jsonResponse({
       ok: true,
-      version: "v1.13-live",
+      version: "v1.14-live",
       r2_connected: Boolean(env.EDESC_R2),
       d1_connected: Boolean(env.DB),
       gemini_configured: Boolean(env.GEMINI_API_KEY),
@@ -533,14 +533,16 @@ async function handleEdescApi(request, env, path) {
     const pageOrder = Math.max(1, Number(body.page_order || 1));
     const rot = Number(body.rotation_deg || 0);
     const dataUrl = String(body.image_data_url || "");
-    const m = dataUrl.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/);
-    if (!m) return jsonResponse({ ok: false, error: "Valid image_data_url required." }, 400);
+    const m = dataUrl.match(/^data:((?:image\/[a-zA-Z0-9.+-]+)|application\/pdf);base64,(.+)$/);
+    if (!m) return jsonResponse({ ok: false, error: "Valid image or PDF data URL required." }, 400);
 
     const mimeType = m[1];
-    const ext = mimeType.includes("webp") ? "webp" : (mimeType.includes("png") ? "png" : "jpg");
+    const isPdf = mimeType === "application/pdf";
+    const ext = isPdf ? "pdf" : (mimeType.includes("webp") ? "webp" : (mimeType.includes("png") ? "png" : "jpg"));
     const bytes = base64ToUint8Array(m[2]);
-    if (bytes.byteLength > 2 * 1024 * 1024) {
-      return jsonResponse({ ok: false, error: "Image exceeds 2 MB limit after compression." }, 413);
+    const maxBytes = isPdf ? 12 * 1024 * 1024 : 2 * 1024 * 1024;
+    if (bytes.byteLength > maxBytes) {
+      return jsonResponse({ ok: false, error: isPdf ? "PDF exceeds 12 MB limit." : "Image exceeds 2 MB limit after compression." }, 413);
     }
 
     const fileId = "F_" + Date.now().toString(36).toUpperCase() + "_" + Math.random().toString(36).slice(2, 6).toUpperCase();
@@ -840,6 +842,142 @@ async function handleEdescApi(request, env, path) {
       }
     }
     return jsonResponse({ ok: false, error: "Gemini API error: " + lastErr }, 200);
+  }
+
+  // 4b) POST /api/edesc/evaluate-ai-bulk — Multi-Page Booklet Gemini 3.8 Flash Vision Auto-Grader (Section B / C)
+  if (path === "/api/edesc/evaluate-ai-bulk" && request.method === "POST") {
+    let body = {};
+    try { body = await request.json(); } catch (e) {
+      return jsonResponse({ ok: false, error: "Invalid JSON body." }, 400);
+    }
+    const apiKey = env.GEMINI_API_KEY || "";
+    if (!apiKey) return jsonResponse({ ok: false, configured: false, error: "GEMINI_API_KEY not configured." }, 200);
+
+    const attemptId = String(body.attempt_id || "").trim();
+    const section = String(body.section || "B").trim().toUpperCase();
+    const questions = Array.isArray(body.questions) ? body.questions : [];
+    const r2Keys = Array.isArray(body.r2_keys) ? body.r2_keys : [];
+    const inlineUrls = Array.isArray(body.pages_data_urls) ? body.pages_data_urls : [];
+
+    const imgParts = [];
+    for (let i = 0; i < Math.max(r2Keys.length, inlineUrls.length); i++) {
+      let mime = "";
+      let b64 = "";
+      const rawUrl = String(inlineUrls[i] || "");
+      const mm = rawUrl.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/);
+      if (mm) {
+        mime = mm[1];
+        b64 = mm[2];
+      } else {
+        const key = String(r2Keys[i] || "").trim();
+        if (key && key.startsWith("edesc/") && !key.includes("..") && env.EDESC_R2) {
+          const obj = await env.EDESC_R2.get(key);
+          if (obj) {
+            const buf = await obj.arrayBuffer();
+            const bytes = new Uint8Array(buf);
+            let bin = "";
+            const chunk = 0x8000;
+            for (let j = 0; j < bytes.length; j += chunk) {
+              bin += String.fromCharCode.apply(null, bytes.subarray(j, j + chunk));
+            }
+            b64 = btoa(bin);
+            mime = (obj.httpMetadata && obj.httpMetadata.contentType) || "image/jpeg";
+          }
+        }
+      }
+      if (mime && b64) {
+        imgParts.push({ text: `[Scanned Answer Sheet Page ${i + 1}]` });
+        imgParts.push({ inline_data: { mime_type: mime, data: b64 } });
+      }
+    }
+    if (!imgParts.length) {
+      return jsonResponse({ ok: false, error: "மதிப்பீடு செய்ய ஸ்கேன் செய்யப்பட்ட பக்கங்கள் எதுவும் இல்லை." }, 400);
+    }
+
+    const qListText = questions.map(q =>
+      `- ${q.id} (Q.${q.qNo}, Max ${q.max_marks}m): ${String(q.text || "").slice(0, 300)} | Rubric: ${JSON.stringify(q.rubric || [])}`
+    ).join("\n");
+
+    const bulkPrompt = [
+      "You are an experienced Tamil Nadu State Board Class 10 Mathematics examiner.",
+      `The student has uploaded scanned handwritten answer booklet pages for Section ${section}.`,
+      "Carefully read ALL attached pages in order. Students write question numbers like Q.15, 15, Q16, 25, etc. An answer may continue across consecutive pages.",
+      "Identify EVERY question from the list below that the student attempted on these pages, award fair step-by-step marks against the rubric (including valid alternate methods), and note which 1-based page_number the answer starts on.",
+      "Do NOT invent evaluations for questions the student did not attempt.",
+      "Questions & Rubrics:",
+      qListText,
+      "Respond STRICTLY as valid JSON matching this schema:",
+      '{"evaluations":[{"question_id":"Q15","page_number":1,"ocr_extracted_text":"string","steps":[{"step":1,"awarded":1,"max":1,"note":"string"}],"ai_suggested_marks":1.5,"confidence_score":0.92,"uncertainty_flag":false,"uncertainty_reason":"","feedback_ta":"string","feedback_en":"string"}]}'
+    ].join("\n");
+
+    const primaryModel = env.GEMINI_MODEL || "gemini-3.8-flash";
+    const candidateModels = [primaryModel, "gemini-3.5-flash-lite", "gemini-3.5-flash"].filter((v, i, a) => a.indexOf(v) === i);
+    const reqPayload = JSON.stringify({
+      contents: [{ parts: [{ text: bulkPrompt }, ...imgParts] }],
+      generationConfig: { temperature: 0.1, responseMimeType: "application/json" }
+    });
+
+    let lastErr = "No Gemini model succeeded.";
+    for (const mdl of candidateModels) {
+      const gUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(mdl)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      try {
+        const gResp = await fetch(gUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: reqPayload,
+          signal: AbortSignal.timeout(45000)
+        });
+        const gJson = await gResp.json().catch(() => null);
+        if (!gResp.ok || !gJson) {
+          lastErr = (gJson && gJson.error && gJson.error.message) || `HTTP ${gResp.status}`;
+          continue;
+        }
+        const rawTxt = gJson.candidates?.[0]?.content?.parts?.[0]?.text || "";
+        const cleaned = rawTxt.replace(/^```json\s*/i, "").replace(/```\s*$/, "").trim();
+        const parsed = JSON.parse(cleaned);
+        const evalList = Array.isArray(parsed.evaluations) ? parsed.evaluations : [];
+
+        // Persist each detected question evaluation to D1
+        if (attemptId && evalList.length) {
+          const qMaxMap = {};
+          questions.forEach(q => { qMaxMap[q.id] = Number(q.max_marks || 2); });
+          for (const ev of evalList) {
+            const qId = String(ev.question_id || "").trim().toUpperCase();
+            if (!qId) continue;
+            const maxM = qMaxMap[qId] || (section === "C" ? 5 : 2);
+            const sug = Math.min(maxM, Math.max(0, Number(ev.ai_suggested_marks || 0)));
+            const conf = Math.min(1, Math.max(0, Number(ev.confidence_score ?? 0.9)));
+            const unc = ev.uncertainty_flag ? 1 : (conf < 0.8 ? 1 : 0);
+            const stepsWithPage = Array.isArray(ev.steps) ? ev.steps : [];
+            const ocrWithPage = `[Page ${Number(ev.page_number || 1)}] ${String(ev.ocr_extracted_text || "")}`;
+            await env.DB.prepare(
+              `INSERT INTO edesc_ai_evaluations (attempt_id, question_id, model_name, ocr_extracted_text, step_breakdown_json, ai_suggested_marks, max_marks, confidence_score, uncertainty_flag, uncertainty_reason, feedback_ta, feedback_en, evaluated_at)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'))
+               ON CONFLICT(attempt_id, question_id) DO UPDATE SET
+                 model_name=excluded.model_name, ocr_extracted_text=excluded.ocr_extracted_text,
+                 step_breakdown_json=excluded.step_breakdown_json, ai_suggested_marks=excluded.ai_suggested_marks,
+                 confidence_score=excluded.confidence_score, uncertainty_flag=excluded.uncertainty_flag,
+                 uncertainty_reason=excluded.uncertainty_reason, feedback_ta=excluded.feedback_ta,
+                 feedback_en=excluded.feedback_en, evaluated_at=datetime('now')`
+            ).bind(
+              attemptId, qId, mdl, ocrWithPage, JSON.stringify(stepsWithPage),
+              sug, maxM, conf, unc, String(ev.uncertainty_reason || ""),
+              String(ev.feedback_ta || ""), String(ev.feedback_en || "")
+            ).run().catch(() => {});
+          }
+          const sumRow = await env.DB.prepare(`SELECT COALESCE(SUM(ai_suggested_marks), 0) AS s FROM edesc_ai_evaluations WHERE attempt_id = ?`).bind(attemptId).first().catch(() => null);
+          const aiSum = sumRow ? Number(sumRow.s || 0) : 0;
+          await env.DB.prepare(
+            `UPDATE edesc_attempts SET descriptive_ai_score = ?, total_score = CASE WHEN status = 'PUBLISHED' THEN total_score ELSE mcq_score + ? END, status = CASE WHEN status IN ('IN_PROGRESS','SUBMITTED') THEN 'AI_EVALUATED' ELSE status END WHERE attempt_id = ?`
+          ).bind(aiSum, aiSum, attemptId).run().catch(() => {});
+        }
+
+        return jsonResponse({ ok: true, model: mdl, section, count: evalList.length, evaluations: evalList });
+      } catch (e) {
+        lastErr = String(e && e.message || e);
+      }
+    }
+    return jsonResponse({ ok: false, error: "Bulk Gemini Vision AI failed: " + lastErr }, 502);
   }
 
   // 5) POST /api/edesc/teacher-verify — Save mandatory teacher approval, override & immutable D1 audit log
