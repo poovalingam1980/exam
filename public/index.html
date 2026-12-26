@@ -552,14 +552,14 @@
       <h1>
         <span>📝</span>
         <span data-ta="சிவகங்கை மின்-விரிவுரைத் தேர்வு (E-Descriptive)" data-en="Sivagangai E-Descriptive Assessment">சிவகங்கை மின்-விரிவுரைத் தேர்வு (E-Descriptive)</span>
-        <span class="pill-badge">LIVE • CLASS 10 MATHS</span>
+        <span class="pill-badge">LIVE • 10TH ALGEBRA</span>
       </h1>
       <div class="sub" data-ta="முதன்மைக் கல்வி அலுவலகம், சிவகங்கை மாவட்டம் • THINK • WRITE • ASSESS • IMPROVE" data-en="Chief Educational Office, Sivagangai District • THINK • WRITE • ASSESS • IMPROVE">
         முதன்மைக் கல்வி அலுவலகம், சிவகங்கை மாவட்டம் • THINK • WRITE • ASSESS • IMPROVE
       </div>
     </div>
     <div class="top-actions">
-      <span class="pill-badge" id="timerBadge">⏱ 02:30:00</span>
+      <span class="pill-badge" id="timerBadge">⏱ 00:45:00</span>
       <span class="pill-badge" id="activeRoleBadge" style="background:rgba(16,185,129,0.28); border-color:rgba(16,185,129,0.5);">🔐 உள்நுழைக</span>
       <button class="btn btn-ghost btn-sm" id="btnSwitchRoleTop" onclick="openRoleModal()">🔄 Role மாற்று</button>
       <button class="btn btn-ghost btn-sm" id="qbOpenBtn" style="display:none;" onclick="openQbModal()">➕ வினா வங்கி</button>
@@ -634,8 +634,8 @@
                 <th style="padding:9px;text-align:left;">தேர்வு எண்</th>
                 <th style="padding:9px;text-align:left;">பாடம் (Subject)</th>
                 <th style="padding:9px;text-align:left;">MCQ (/14)</th>
-                <th style="padding:9px;text-align:left;">விரிவுரை (/70)</th>
-                <th style="padding:9px;text-align:left;">மொத்தம் (/84)</th>
+                <th style="padding:9px;text-align:left;">விரிவுரை (/17)</th>
+                <th style="padding:9px;text-align:left;">மொத்தம் (/31)</th>
                 <th style="padding:9px;text-align:left;">சதவீதம் (%)</th>
                 <th style="padding:9px;text-align:left;">நிலை (Status)</th>
                 <th style="padding:9px;text-align:left;">Review</th>
@@ -651,18 +651,18 @@
     <div id="studentExamArena">
     <div class="card">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;background:#fef3c7;border:1px solid #fcd34d;border-radius:12px;margin-bottom:12px;">
-        <div style="font-size:0.84rem;font-weight:800;color:#92400e;">📝 தேர்வு எண்: #01 • 10-ஆம் வகுப்பு கணிதம் (84 மதிப்பெண்கள்)</div>
+        <div style="font-size:0.84rem;font-weight:800;color:#92400e;">📝 தேர்வு எண்: #01 • 10-ஆம் வகுப்பு இயற்கணிதம் / Algebra (31 மதிப்பெண்கள்)</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button type="button" class="btn btn-outline btn-sm" style="background:#fff;border-color:#d97706;color:#92400e;font-weight:800;" onclick="pauseStudentExam()">⏸️ தேர்வை இடைநிறுத்து (Pause)</button>
           <button type="button" class="btn btn-outline btn-sm" style="background:#fff;" onclick="returnToStudentDash()">← மாணவர் முகப்புக்குத் திரும்பு</button>
         </div>
       </div>
       <div class="card-header">
-        <h2 class="card-title" data-ta="10-ஆம் வகுப்பு கணிதம் — மின்-விரிவுரைத் தேர்வு (84 மதிப்பெண்கள்)" data-en="Class 10 Mathematics — E-Descriptive Exam (84 Marks)">10-ஆம் வகுப்பு கணிதம் — மின்-விரிவுரைத் தேர்வு (84 மதிப்பெண்கள்)</h2>
+        <h2 class="card-title" data-ta="10-ஆம் வகுப்பு இயற்கணிதம் (Algebra) — சோதனைத் தேர்வு (31 மதிப்பெண்கள்)" data-en="Class 10 Algebra — Quick E-Descriptive Exam (31 Marks)">10-ஆம் வகுப்பு இயற்கணிதம் (Algebra) — சோதனைத் தேர்வு (31 மதிப்பெண்கள்)</h2>
         <div>
           <span class="tag tag-blue">Sec A: 14×1 = 14</span>
-          <span class="tag tag-green">Sec B: 10×2 = 20</span>
-          <span class="tag tag-amber">Sec C: 10×5 = 50</span>
+          <span class="tag tag-green">Sec B: 4×3 = 12</span>
+          <span class="tag tag-amber">Sec C: 1×5 = 5</span>
         </div>
       </div>
 
@@ -696,8 +696,8 @@
 
       <div class="section-pills">
         <button class="sec-pill active" onclick="filterSection('A', this)" data-ta="பிரிவு A: ஒரு மதிப்பெண் (14×1 = 14)" data-en="Section A: MCQs (14×1 = 14)">பிரிவு A: ஒரு மதிப்பெண் (14×1 = 14)</button>
-        <button class="sec-pill" onclick="filterSection('B', this)" data-ta="பிரிவு B: 2 மதிப்பெண் குறுவினா (10×2 = 20)" data-en="Section B: 2-Mark Short (10×2 = 20)">பிரிவு B: 2 மதிப்பெண் குறுவினா (10×2 = 20)</button>
-        <button class="sec-pill" onclick="filterSection('C', this)" data-ta="பிரிவு C: 5 மதிப்பெண் விரிவான வினா (10×5 = 50)" data-en="Section C: 5-Mark Long (10×5 = 50)">பிரிவு C: 5 மதிப்பெண் விரிவான வினா (10×5 = 50)</button>
+        <button class="sec-pill" onclick="filterSection('B', this)" data-ta="பிரிவு B: 3 மதிப்பெண் வினாக்கள் (4×3 = 12)" data-en="Section B: 2-Mark Short (10×2 = 20)">பிரிவு B: 3 மதிப்பெண் வினாக்கள் (4×3 = 12)</button>
+        <button class="sec-pill" onclick="filterSection('C', this)" data-ta="பிரிவு C: 5 மதிப்பெண் வினா (1×5 = 5)" data-en="Section C: 5-Mark Long (10×5 = 50)">பிரிவு C: 5 மதிப்பெண் வினா (1×5 = 5)</button>
       </div>
 
       <div id="questionContainer"></div>
@@ -788,8 +788,8 @@
                 <th>தேர்வு விவரம்</th>
                 <th>எடுத்துக்கொண்ட நேரம்</th>
                 <th>MCQ (/14)</th>
-                <th>விரிவுரை (/70)</th>
-                <th>மொத்தம் (/84) &amp; %</th>
+                <th>விரிவுரை (/17)</th>
+                <th>மொத்தம் (/31) &amp; %</th>
                 <th>நிலை (Status)</th>
                 <th>செயல்</th>
               </tr>
@@ -901,7 +901,7 @@
           <div class="k-sub">98.4% Teacher Verified</div>
         </div>
         <div class="kpi">
-          <div class="k-label" data-ta="மாவட்ட சராசரி (/84)" data-en="District Average (/84)">மாவட்ட சராசரி (/84)</div>
+          <div class="k-label" data-ta="மாவட்ட சராசரி (/31)" data-en="District Average (/31)">மாவட்ட சராசரி (/31)</div>
           <div class="k-val" id="anAvgScore">56.4</div>
           <div class="k-sub">67.1% Mastery</div>
         </div>
@@ -1721,7 +1721,7 @@ function renderQuestions() {
   if (activeSection === 'B' || activeSection === 'C') {
     const bPages = state.bulkPages[activeSection] || [];
     const totKb = bPages.reduce((s, p) => s + (p.compKb || 0), 0);
-    const secTitle = activeSection === 'B' ? 'பிரிவு B — 2 மதிப்பெண் வினாக்கள் (Q.15 – Q.24)' : 'பிரிவு C — 5 மதிப்பெண் வினாக்கள் (Q.25 – Q.34)';
+    const secTitle = activeSection === 'B' ? 'பிரிவு B — 3 மதிப்பெண் வினாக்கள் (Q.15 – Q.18)' : 'பிரிவு C — 5 மதிப்பெண் வினா (Q.19)';
     bulkHeaderHtml = `
       <div class="q-card" style="border:2px solid #0d9488; background:linear-gradient(135deg,#f0fdfa 0%,#eff6ff 100%);">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
@@ -1967,7 +1967,7 @@ async function submitStudentAttempt() {
         mcq: state.mcq,
         mcq_key: mcqKey,
         mcq_score: mcqScore,
-        time_taken_sec: Math.max(1, 9000 - (typeof remSecs === 'number' ? remSecs : 9000))
+        time_taken_sec: Math.max(1, 2700 - (typeof remSecs === 'number' ? remSecs : 9000))
       })
     });
     const subJson = await subResp.json().catch(() => ({}));
@@ -2174,14 +2174,14 @@ function renderAiPanel() {
   const aiMax = evalKeys.reduce((a, k) => a + state.aiEvals[k].max, 0);
   const flagged = evalKeys.filter(k => state.aiEvals[k].flag).length;
 
-  const sec2Ai = evalKeys.filter(k => { const q = PILOT_QUESTIONS.find(x => x.id === k); return q && q.marks === 2; }).reduce((a, k) => a + state.aiEvals[k].suggested, 0);
+  const sec2Ai = evalKeys.filter(k => { const q = PILOT_QUESTIONS.find(x => x.id === k); return q && q.marks === 3; }).reduce((a, k) => a + state.aiEvals[k].suggested, 0);
   const sec5Ai = evalKeys.filter(k => { const q = PILOT_QUESTIONS.find(x => x.id === k); return q && q.marks === 5; }).reduce((a, k) => a + state.aiEvals[k].suggested, 0);
   const grandTotal = Math.round((mcqTotal + aiDesc) * 10) / 10;
-  const grandPct = Math.round((grandTotal / 84) * 1000) / 10;
+  const grandPct = Math.round((grandTotal / 31) * 1000) / 10;
   kpiEl.innerHTML = `
-    <div class="kpi" style="border-top:4px solid #1e3a8a;"><div class="k-label">🏆 மொத்த மதிப்பெண் (Total)</div><div class="k-val" style="color:#1e3a8a;">${grandTotal} / 84</div><div class="k-sub">${grandPct}% • MCQ + 2m + 5m</div></div>
+    <div class="kpi" style="border-top:4px solid #1e3a8a;"><div class="k-label">🏆 மொத்த மதிப்பெண் (Total)</div><div class="k-val" style="color:#1e3a8a;">${grandTotal} / 31</div><div class="k-sub">${grandPct}% • MCQ + 3m + 5m</div></div>
     <div class="kpi"><div class="k-label">MCQ தானியங்கி மதிப்பெண்</div><div class="k-val">${mcqTotal} / 14</div><div class="k-sub">பிரிவு A (14 × 1)</div></div>
-    <div class="kpi"><div class="k-label">AI விரிவுரை (2m: ${sec2Ai}/20 • 5m: ${sec5Ai}/50)</div><div class="k-val">${aiDesc} / 70</div><div class="k-sub">மதிப்பிட்ட வினாக்கள்: ${evalKeys.length}</div></div>
+    <div class="kpi"><div class="k-label">AI விரிவுரை (3m: ${sec2Ai}/12 • 5m: ${sec5Ai}/5)</div><div class="k-val">${aiDesc} / 17</div><div class="k-sub">மதிப்பிட்ட வினாக்கள்: ${evalKeys.length}</div></div>
     <div class="kpi"><div class="k-label">⚠️ ஆசிரியர் கவனக் குறியீடு</div><div class="k-val" style="color:${flagged ? 'var(--danger)' : 'var(--accent)'};">${flagged}</div><div class="k-sub">Confidence &lt; 80%</div></div>
   `;
 
@@ -2213,7 +2213,7 @@ function initTeacherPanel(skipRefresh = false) {
   if (!skipRefresh) refreshD1Attempts(Object.keys(state.uploads).length === 0 && Object.keys(state.aiEvals).length === 0);
   const bulkSeedQs = [];
   if ((state.bulkPages.B || []).length && !Object.keys(state.aiEvals).some(k => k.startsWith('Q1') || k.startsWith('Q2'))) bulkSeedQs.push('Q15');
-  if ((state.bulkPages.C || []).length && !Object.keys(state.aiEvals).some(k => Number(k.slice(1)) >= 25)) bulkSeedQs.push('Q25');
+  if ((state.bulkPages.C || []).length && !Object.keys(state.aiEvals).some(k => k === 'Q19')) bulkSeedQs.push('Q19');
   const allQIds = Array.from(new Set([...Object.keys(state.uploads), ...Object.keys(state.aiEvals), ...bulkSeedQs]));
   const sel = document.getElementById('teacherQSelect');
   if (!allQIds.length) {
@@ -2263,20 +2263,20 @@ function renderTeacherScoreSummary() {
   allQ.forEach(qId => {
     const q = PILOT_QUESTIONS.find(x => x.id === qId);
     const val = state.teacher[qId] ? Number(state.teacher[qId].finalMarks || 0) : (state.aiEvals[qId] ? Number(state.aiEvals[qId].suggested || 0) : 0);
-    if (q && q.marks === 2) m2 += val;
+    if (q && q.marks === 3) m2 += val;
     else if (q && q.marks === 5) m5 += val;
     else m2 += val;
   });
   const descTot = Math.round((m2 + m5) * 10) / 10;
   const grandTot = Math.round((mcq + descTot) * 10) / 10;
-  const pct = Math.round((grandTot / 84) * 1000) / 10;
+  const pct = Math.round((grandTot / 31) * 1000) / 10;
   const unEvalCount = Object.keys(state.uploads).filter(k => !state.aiEvals[k]).length;
   bar.style.display = 'block';
   bar.innerHTML = `<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
     <div>
       <div style="font-weight:900;font-size:0.95rem;color:#0f172a;">👨‍🎓 ${att.student_name || att.student_emis} <span style="font-size:0.78rem;color:#475569;font-weight:700;">(EMIS: ${att.student_emis || '—'} • எடுத்துக்கொண்ட நேரம்: ${formatDurationTa(att.time_taken_sec)})</span></div>
       <div style="font-size:0.82rem;color:#334155;margin-top:4px;">
-        MCQ: <strong>${mcq} / 14</strong> • 2-மதிப்பெண்: <strong>${m2} / 20</strong> • 5-மதிப்பெண்: <strong>${m5} / 50</strong> • <span style="color:#1e3a8a;font-size:0.95rem;font-weight:900;">🏆 மொத்த மதிப்பெண்: ${grandTot} / 84 (${pct}%)</span>
+        MCQ: <strong>${mcq} / 14</strong> • 3-மதிப்பெண்: <strong>${m2} / 12</strong> • 5-மதிப்பெண்: <strong>${m5} / 5</strong> • <span style="color:#1e3a8a;font-size:0.95rem;font-weight:900;">🏆 மொத்த மதிப்பெண்: ${grandTot} / 31 (${pct}%)</span>
       </div>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
@@ -2334,7 +2334,7 @@ function renderTeacherAttemptsTable(list, summary) {
     const mcq = Number(a.mcq_score || 0);
     const desc = a.status === 'PUBLISHED' ? Number(a.descriptive_final_score || 0) : Number(a.descriptive_final_score || a.descriptive_ai_score || 0);
     const tot = Math.round((mcq + desc) * 10) / 10;
-    const pct = Math.round((tot / 84) * 1000) / 10;
+    const pct = Math.round((tot / 31) * 1000) / 10;
     const fc = Number(a.file_count || 0);
     const ec = Number(a.eval_count || 0);
     const needsAi = a.status !== 'IN_PROGRESS' && fc > ec;
@@ -2346,11 +2346,11 @@ function renderTeacherAttemptsTable(list, summary) {
     const isSel = a.attempt_id === state.attemptId;
     return `<tr style="${isSel ? 'background:#eff6ff;' : ''}">
       <td><strong>${a.student_name || 'மாணவர்'}</strong><br/><span style="font-size:0.72rem;color:#64748b;">${a.student_emis || ''}</span></td>
-      <td><strong>#01 • 10-ஆம் வகுப்பு கணிதம்</strong><br/><span style="font-size:0.72rem;color:#64748b;">விடைத்தாள்கள்: ${fc} • AI: ${ec}</span></td>
+      <td><strong>#01 • 10-ஆம் வகுப்பு இயற்கணிதம் (Algebra)</strong><br/><span style="font-size:0.72rem;color:#64748b;">விடைத்தாள்கள்: ${fc} • AI: ${ec}</span></td>
       <td style="white-space:nowrap;">${a.status === 'IN_PROGRESS' ? '⏱ எழுதுகிறார்...' : formatDurationTa(a.computed_time_sec || a.time_taken_sec)}</td>
       <td style="font-weight:800;">${mcq} / 14</td>
-      <td style="font-weight:800;color:#0f766e;">${desc} / 70</td>
-      <td style="font-weight:900;color:#1e3a8a;">${tot} / 84 <span style="font-size:0.74rem;color:${pct>=60?'#059669':'#d97706'};">(${pct}%)</span></td>
+      <td style="font-weight:800;color:#0f766e;">${desc} / 17</td>
+      <td style="font-weight:900;color:#1e3a8a;">${tot} / 31 <span style="font-size:0.74rem;color:${pct>=60?'#059669':'#d97706'};">(${pct}%)</span></td>
       <td>${stHtml}</td>
       <td style="white-space:nowrap;">
         <button type="button" class="btn btn-outline btn-sm" onclick="loadAttemptFromD1('${a.attempt_id}')">👁️ சரிபார்</button>
@@ -2505,7 +2505,7 @@ async function refreshD1Attempts(autoLoadFirst = false) {
       list = (data && data.ok && Array.isArray(data.attempts)) ? data.attempts : [];
     }
     const optsHtml = (list.length ? '' : `<option value="">— சமர்ப்பித்த விடைத்தாள்கள் இல்லை —</option>`) +
-      list.map(a => `<option value="${a.attempt_id}">${a.student_name || a.student_emis} (${a.student_emis || ''}) • ${a.file_count ? (a.file_count + ' தாள்கள் • ') : ''}[${a.status}] • ${a.total_score || a.mcq_score || 0}/84</option>`).join('');
+      list.map(a => `<option value="${a.attempt_id}">${a.student_name || a.student_emis} (${a.student_emis || ''}) • ${a.file_count ? (a.file_count + ' தாள்கள் • ') : ''}[${a.status}] • ${a.total_score || a.mcq_score || 0}/31</option>`).join('');
     ['d1AttemptSelect', 'aiD1AttemptSelect'].forEach(id => {
       const el = document.getElementById(id);
       if (el) el.innerHTML = optsHtml;
@@ -2790,7 +2790,7 @@ function exportAnalyticsCsv() {
 }
 
 // Countdown Timer (150 mins — ticks ONLY while exam is active & not paused)
-let remSecs = 150 * 60;
+let remSecs = 45 * 60;
 let examTimerRunning = false;
 setInterval(() => {
   if (examTimerRunning && remSecs > 0) remSecs--;
@@ -2837,7 +2837,7 @@ let _selectedLoginRole = 'STUDENT';
 
 async function loadFull34QuestionsAndD1() {
   try {
-    const r = await fetch('./class10_maths_pilot.json?v=5.04');
+    const r = await fetch('./class10_maths_pilot.json?v=1.15');
     if (r.ok) {
       const d = await r.json();
       if (d && Array.isArray(d.questions) && d.questions.length >= 34) {
@@ -2971,7 +2971,7 @@ function pauseStudentExam() {
   examTimerRunning = false;
   try {
     localStorage.setItem(getPauseStorageKey('SVG_10_MATH_PILOT_01'), JSON.stringify({
-      remSecs: typeof remSecs === 'number' ? remSecs : 9000,
+      remSecs: typeof remSecs === 'number' ? remSecs : 2700,
       mcqAns: typeof mcqAns === 'object' ? mcqAns : {},
       pausedAt: new Date().toISOString()
     }));

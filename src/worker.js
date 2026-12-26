@@ -399,7 +399,7 @@ async function ensureEdescSchema(db) {
       descriptive_ai_score REAL NOT NULL DEFAULT 0,
       descriptive_final_score REAL NOT NULL DEFAULT 0,
       total_score REAL NOT NULL DEFAULT 0,
-      max_score REAL NOT NULL DEFAULT 84,
+      max_score REAL NOT NULL DEFAULT 31,
       status TEXT NOT NULL DEFAULT 'IN_PROGRESS',
       verified_by TEXT DEFAULT '',
       verified_at TEXT DEFAULT '',
@@ -513,7 +513,7 @@ async function handleEdescApi(request, env, path) {
     } catch (e) {}
     return jsonResponse({
       ok: true,
-      version: "v1.14-live",
+      version: "v1.15-live",
       r2_connected: Boolean(env.EDESC_R2),
       d1_connected: Boolean(env.DB),
       gemini_configured: Boolean(env.GEMINI_API_KEY),
@@ -1151,7 +1151,7 @@ async function handleEdescApi(request, env, path) {
       ).bind(emis).all().catch(() => ({ results: [] }));
       attempts = (attRes.results || []).map(a => ({
         ...a,
-        percentage: Math.round((Number(a.total_score || a.mcq_score || 0) / 84) * 1000) / 10
+        percentage: Math.round((Number(a.total_score || a.mcq_score || 0) / 31) * 1000) / 10
       }));
     }
     return jsonResponse({ ok: true, student: stuProfile, exams: examsRes.results || [], attempts });
@@ -1172,7 +1172,7 @@ async function handleEdescApi(request, env, path) {
     const approvals = (await env.DB.prepare(`SELECT question_id, final_marks, teacher_remarks, teacher_name, approved_at FROM edesc_teacher_approvals WHERE attempt_id = ? ORDER BY question_id`).bind(attemptId).all()).results || [];
     return jsonResponse({
       ok: true,
-      attempt: { ...attempt, percentage: Math.round((Number(attempt.total_score || 0) / 84) * 1000) / 10 },
+      attempt: { ...attempt, percentage: Math.round((Number(attempt.total_score || 0) / 31) * 1000) / 10 },
       responses, files, evals, approvals
     });
   }
