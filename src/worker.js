@@ -520,7 +520,7 @@ async function handleEdescApi(request, env, path) {
     } catch (e) {}
     return jsonResponse({
       ok: true,
-      version: "v1.18-live",
+      version: "v1.19-live",
       r2_connected: Boolean(env.EDESC_R2),
       d1_connected: Boolean(env.DB),
       gemini_configured: Boolean(env.GEMINI_API_KEY),
@@ -772,8 +772,8 @@ async function handleEdescApi(request, env, path) {
         error: "GEMINI_API_KEY secret is not configured yet."
       }, 200);
     }
-    const primaryModel = env.GEMINI_MODEL || "gemini-2.5-flash";
-    const candidateModels = [primaryModel, "gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"].filter((v, i, a) => v && a.indexOf(v) === i);
+    const primaryModel = env.GEMINI_MODEL || "gemini-3.8-flash";
+    const candidateModels = [primaryModel, "gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3.5-flash"].filter((v, i, a) => v && a.indexOf(v) === i);
     const attemptId = String(body.attempt_id || "").trim();
     const questionId = String(body.question_id || "Q15").trim();
     const questionText = String(body.question_text || "").slice(0, 1500);
@@ -988,9 +988,10 @@ async function handleEdescApi(request, env, path) {
       return jsonResponse({ ok: false, error: "மதிப்பீடு செய்ய ஸ்கேன் செய்யப்பட்ட பக்கங்கள் அல்லது PDF கோப்பு எதுவும் இல்லை." }, 400);
     }
 
-    const qListText = questions.map(q =>
-      `- ${q.id} (Q.${q.qNo}, Max ${q.max_marks}m): ${String(q.text || "").slice(0, 300)} | Rubric: ${JSON.stringify(q.rubric || [])}`
-    ).join("\n");
+    const qListText = questions.map(q => {
+      const rubShort = Array.isArray(q.rubric) ? q.rubric.map(r => `S${r.step}(${r.marks}m):${String(r.en || r.ta || '').slice(0, 60)}`).join("; ") : "";
+      return `- ${q.id} (Q.${q.qNo}, ${q.max_marks}m): ${String(q.text || "").slice(0, 180)}${rubShort ? " | " + rubShort : ""}`;
+    }).join("\n");
 
     const bulkPrompt = [
       "You are a fast, experienced Tamil Nadu State Board Class 10 Mathematics examiner.",
@@ -1003,30 +1004,30 @@ async function handleEdescApi(request, env, path) {
       '{"evaluations":[{"question_id":"Q15","page_number":1,"ocr_extracted_text":"short summary","steps":[{"step":1,"awarded":1,"max":1,"note":"short note"}],"ai_suggested_marks":1.5,"confidence_score":0.92,"uncertainty_flag":false,"uncertainty_reason":"","feedback_ta":"தமிழ் பின்னூட்டம்","feedback_en":"English feedback"}]}'
     ].join("\n");
 
-    const primaryModel = env.GEMINI_MODEL || "gemini-2.5-flash";
-    const candidateModels = [primaryModel, "gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"].filter((v, i, a) => v && a.indexOf(v) === i);
+    const primaryModel = env.GEMINI_MODEL || "gemini-3.8-flash";
+    const candidateModels = [primaryModel, "gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3.5-flash"].filter((v, i, a) => v && a.indexOf(v) === i);
 
+    const reqPayload = JSON.stringify({
+      contents: [{ parts: [{ text: bulkPrompt }, ...imgParts] }],
+      generationConfig: { temperature: 0.1, maxOutputTokens: 1600, responseMimeType: "application/json" }
+    });
+
+    const errList = [];
     let lastErr = "No Gemini model succeeded.";
     for (const mdl of candidateModels) {
       const gUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(mdl)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-      const genCfg = { temperature: 0.1, maxOutputTokens: 2048, responseMimeType: "application/json" };
-      if (/gemini-2\.5|gemini-3/i.test(mdl)) {
-        genCfg.thinkingConfig = { thinkingBudget: 0 };
-      }
-      const reqPayload = JSON.stringify({
-        contents: [{ parts: [{ text: bulkPrompt }, ...imgParts] }],
-        generationConfig: genCfg
-      });
       try {
         const gResp = await fetch(gUrl, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: reqPayload,
-          signal: AbortSignal.timeout(22000)
+          signal: AbortSignal.timeout(28000)
         });
         const gJson = await gResp.json().catch(() => null);
         if (!gResp.ok || !gJson) {
-          lastErr = (gJson && gJson.error && gJson.error.message) || `HTTP ${gResp.status}`;
+          const msg = (gJson && gJson.error && gJson.error.message) || `HTTP ${gResp.status}`;
+          errList.push(`${mdl}: ${msg}`);
+          lastErr = errList.join(" | ");
           continue;
         }
         const rawTxt = gJson.candidates?.[0]?.content?.parts?.[0]?.text || "";
