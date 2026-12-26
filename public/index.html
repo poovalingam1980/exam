@@ -1739,6 +1739,42 @@ const EXAM_CATALOG = {
       { k: 'C', ta: 'பகுதி III: 5 மதிப்பெண் (10×5 = 50 • Q.42 கட்டாயம்)', en: 'Part III: 5-Mark (Any 10 • Q.42 Compulsory)' },
       { k: 'D', ta: 'பகுதி IV: 8 மதிப்பெண் வடிவியல் & வரைபடம் (2×8 = 16)', en: 'Part IV: 8-Mark Geometry & Graph (2×8 = 16)' }
     ]
+  },
+  SVG_10_SCI_PILOT_01: {
+    exam_id: 'SVG_10_SCI_PILOT_01',
+    exam_no: '#03',
+    subject_code: 'SCI',
+    pill: 'LIVE • அறிவியல் #03 (25m)',
+    title_ta: 'தேர்வு எண்: #03 • 10-ஆம் வகுப்பு அறிவியல் / Science (25 மதிப்பெண்கள்)',
+    title_en: 'Exam #03 • Class 10 Science — Pilot Test 1 (25 Marks)',
+    short_ta: '#03 • 10-ஆம் வகுப்பு அறிவியல் (Science)',
+    json_file: './class10_science_pilot.json?v=1.32',
+    total_marks: 25, mcq_marks: 14, desc_marks: 11, duration_sec: 45 * 60,
+    desc_range: 'Q.15 – Q.18',
+    tags: ['Sec A: 14×1 = 14', 'Sec B: 3×2 = 6', 'Sec C: 1×5 = 5'],
+    sections: [
+      { k: 'A', ta: 'பிரிவு A: ஒரு மதிப்பெண் (14×1 = 14)', en: 'Section A: MCQs (14×1 = 14)' },
+      { k: 'B', ta: 'பிரிவு B: 2 மதிப்பெண் & படம் (3×2 = 6)', en: 'Section B: 2-Mark Short & Diagram (3×2 = 6)' },
+      { k: 'C', ta: 'பிரிவு C: 5 மதிப்பெண் விரிவான விடை & படம் (1×5 = 5)', en: 'Section C: 5-Mark Long & Diagram (1×5 = 5)' }
+    ]
+  },
+  SVG_10_SOC_PILOT_01: {
+    exam_id: 'SVG_10_SOC_PILOT_01',
+    exam_no: '#04',
+    subject_code: 'SOC',
+    pill: 'LIVE • சமூக அறிவியல் #04 (25m)',
+    title_ta: 'தேர்வு எண்: #04 • 10-ஆம் வகுப்பு சமூக அறிவியல் / Social Science (25 மதிப்பெண்கள்)',
+    title_en: 'Exam #04 • Class 10 Social Science — Pilot Test 1 (25 Marks)',
+    short_ta: '#04 • 10-ஆம் வகுப்பு சமூக அறிவியல் (Social Science)',
+    json_file: './class10_social_pilot.json?v=1.32',
+    total_marks: 25, mcq_marks: 14, desc_marks: 11, duration_sec: 45 * 60,
+    desc_range: 'Q.15 – Q.18',
+    tags: ['Sec A: 14×1 = 14', 'Sec B: 3×2 = 6', 'Sec C: 1×5 = 5'],
+    sections: [
+      { k: 'A', ta: 'பிரிவு A: ஒரு மதிப்பெண் (14×1 = 14)', en: 'Section A: MCQs (14×1 = 14)' },
+      { k: 'B', ta: 'பிரிவு B: 2 மதிப்பெண் குறுவினாக்கள் (3×2 = 6)', en: 'Section B: 2-Mark Short Answers (3×2 = 6)' },
+      { k: 'C', ta: 'பிரிவு C: 5 மதிப்பெண் காலக்கோடு / விரிவான விடை (1×5 = 5)', en: 'Section C: 5-Mark Timeline / Long Answer (1×5 = 5)' }
+    ]
   }
 };
 const _initUrlParams = new URLSearchParams(window.location.search);
@@ -4336,7 +4372,7 @@ async function openStudentAiReviewInModal(attemptId, mcqScore) {
 function renderStudentAiReviewCards() {
   const wrap = document.getElementById('stuAiReviewCards');
   if (!wrap) return;
-  const descQs = (typeof PILOT_QUESTIONS !== 'undefined' ? PILOT_QUESTIONS : []).filter(q => q.section === 'B' || q.section === 'C');
+  const descQs = (typeof PILOT_QUESTIONS !== 'undefined' ? PILOT_QUESTIONS : []).filter(q => q.sec === 'B' || q.sec === 'C' || q.section === 'B' || q.section === 'C');
   if (!descQs.length) { wrap.innerHTML = ''; return; }
 
   wrap.innerHTML = descQs.map(q => {
@@ -4383,6 +4419,7 @@ async function sendStudentAiChat(qId) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         attempt_id: _stuReviewState.attemptId,
+        exam_id: ACTIVE_EXAM_ID,
         question_id: qId,
         student_message: msg,
         question_text: qObj.ta || qObj.en || '',

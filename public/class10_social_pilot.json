@@ -1,0 +1,668 @@
+{
+  "exam_id": "SVG_10_SOC_PILOT_01",
+  "title_ta": "தேர்வு எண்: #04 • 10-ஆம் வகுப்பு சமூக அறிவியல் — மாதிரித் தேர்வு 1 (25 மதிப்பெண்கள்)",
+  "title_en": "Exam #04 • Class 10 Social Science — Pilot Test 1 (25 Marks)",
+  "total_questions": 18,
+  "total_marks": 25,
+  "duration_min": 45,
+  "questions": [
+    {
+      "id": "Q01",
+      "qNo": 1,
+      "sec": "A",
+      "type": "MCQ",
+      "marks": 1,
+      "ch": "History 1",
+      "chTa": "முதல் உலகப்போர்",
+      "chEn": "World War I",
+      "competency": "Fact",
+      "ta": "முதல் உலகப்போர் எப்போது முடிவுக்கு வந்தது?",
+      "en": "When did the First World War come to an end?",
+      "opts": [
+        {
+          "k": "A",
+          "ta": "1914",
+          "en": "1914"
+        },
+        {
+          "k": "B",
+          "ta": "1918",
+          "en": "1918"
+        },
+        {
+          "k": "C",
+          "ta": "1919",
+          "en": "1919"
+        },
+        {
+          "k": "D",
+          "ta": "1920",
+          "en": "1920"
+        }
+      ],
+      "ans": "B",
+      "expTa": "முதல் உலகப்போர் 1914 முதல் 1918 வரை நடைபெற்றது (நவம்பர் 11, 1918-இல் முடிந்தது).",
+      "expEn": "The First World War lasted from 1914 to 1918."
+    },
+    {
+      "id": "Q02",
+      "qNo": 2,
+      "sec": "A",
+      "type": "MCQ",
+      "marks": 1,
+      "ch": "History 3",
+      "chTa": "இரண்டாம் உலகப்போர்",
+      "chEn": "World War II",
+      "competency": "Fact",
+      "ta": "ஐக்கிய நாடுகள் சபை (UNO) எந்த ஆண்டு உருவாக்கப்பட்டது?",
+      "en": "In which year was the United Nations Organisation (UNO) established?",
+      "opts": [
+        {
+          "k": "A",
+          "ta": "1942",
+          "en": "1942"
+        },
+        {
+          "k": "B",
+          "ta": "1944",
+          "en": "1944"
+        },
+        {
+          "k": "C",
+          "ta": "1945",
+          "en": "1945"
+        },
+        {
+          "k": "D",
+          "ta": "1947",
+          "en": "1947"
+        }
+      ],
+      "ans": "C",
+      "expTa": "ஐக்கிய நாடுகள் சபை அக்டோபர் 24, 1945 அன்று நிறுவப்பட்டது.",
+      "expEn": "The UNO was established on 24 October 1945."
+    },
+    {
+      "id": "Q03",
+      "qNo": 3,
+      "sec": "A",
+      "type": "MCQ",
+      "marks": 1,
+      "ch": "History 5",
+      "chTa": "சமூக சீர்திருத்த இயக்கங்கள்",
+      "chEn": "Social Reform Movements",
+      "competency": "Fact",
+      "ta": "சமரச சுத்த சன்மார்க்க சத்திய சங்கத்தை நிறுவியவர் யார்?",
+      "en": "Who founded the Samarasa Suddha Sanmarga Satya Sangam?",
+      "opts": [
+        {
+          "k": "A",
+          "ta": "ராஜாராம் மோகன் ராய்",
+          "en": "Raja Ram Mohan Roy"
+        },
+        {
+          "k": "B",
+          "ta": "இராமலிங்க அடிகள் (வள்ளலார்)",
+          "en": "Ramalinga Adigal (Vallalar)"
+        },
+        {
+          "k": "C",
+          "ta": "அயோத்திதாசர்",
+          "en": "Iyothee Thassar"
+        },
+        {
+          "k": "D",
+          "ta": "வைகுண்ட சுவாமிகள்",
+          "en": "Vaikunda Swamigal"
+        }
+      ],
+      "ans": "B",
+      "expTa": "1865-ஆம் ஆண்டு இராமலிங்க அடிகள் (வள்ளலார்) சமரச சுத்த சன்மார்க்க சத்திய சங்கத்தை நிறுவினார்.",
+      "expEn": "Ramalinga Adigal (Vallalar) founded Samarasa Suddha Sanmarga Satya Sangam in 1865."
+    },
+    {
+      "id": "Q04",
+      "qNo": 4,
+      "sec": "A",
+      "type": "MCQ",
+      "marks": 1,
+      "ch": "History 6",
+      "chTa": "ஆங்கிலேய ஆட்சிக்கு எதிரான தொடக்ககால கிளர்ச்சிகள்",
+      "chEn": "Early Revolts",
+      "competency": "Regional",
+      "ta": "சிவகங்கையை மீட்கப் போராடிய வீரமங்கை யார்?",
+      "en": "Who was the brave queen who fought to reclaim Sivagangai?",
+      "opts": [
+        {
+          "k": "A",
+          "ta": "ராணி லட்சுமிபாய்",
+          "en": "Rani Lakshmibai"
+        },
+        {
+          "k": "B",
+          "ta": "வேலு நாச்சியார்",
+          "en": "Velu Nachiyar"
+        },
+        {
+          "k": "C",
+          "ta": "கிட்டூர் சென்னம்மா",
+          "en": "Kittur Chennamma"
+        },
+        {
+          "k": "D",
+          "ta": "ராணி மங்கம்மாள்",
+          "en": "Rani Mangammal"
+        }
+      ],
+      "ans": "B",
+      "expTa": "சிவகங்கை சீமையின் ராணி வேலு நாச்சியார் 1780-இல் மருது சகோதரர்கள் உதவியுடன் சிவகங்கையை மீட்டார்.",
+      "expEn": "Queen Velu Nachiyar reclaimed Sivagangai in 1780 with the help of the Marudhu brothers."
+    },
+    {
+      "id": "Q05",
+      "qNo": 5,
+      "sec": "A",
+      "type": "MCQ",
+      "marks": 1,
+      "ch": "History 8",
+      "chTa": "தேசியம்: காந்திய காலகட்டம்",
+      "chEn": "Gandhian Phase",
+      "competency": "Fact",
+      "ta": "தமிழ்நாட்டில் வேதாரண்யம் உப்பு சத்தியாகிரகத்திற்குத் தலைமை தாங்கியவர் யார்?",
+      "en": "Who led the Vedaranyam Salt Satyagraha in Tamil Nadu?",
+      "opts": [
+        {
+          "k": "A",
+          "ta": "வ.உ. சிதம்பரனார்",
+          "en": "V.O. Chidambaranar"
+        },
+        {
+          "k": "B",
+          "ta": "சக்ரவர்த்தி ராஜகோபாலாச்சாரி (ராஜாஜி)",
+          "en": "C. Rajagopalachari (Rajaji)"
+        },
+        {
+          "k": "C",
+          "ta": "காமராஜர்",
+          "en": "K. Kamaraj"
+        },
+        {
+          "k": "D",
+          "ta": "சத்தியமூர்த்தி",
+          "en": "Sathyamurthi"
+        }
+      ],
+      "ans": "B",
+      "expTa": "1930 ஏப்ரல் மாதம் திருச்சியிலிருந்து வேதாரண்யம் வரை ராஜாஜி தலைமையில் உப்பு சத்தியாகிரகம் நடைபெற்றது.",
+      "expEn": "C. Rajagopalachari (Rajaji) led the Vedaranyam Salt Satyagraha in April 1930."
+    },
+    {
+      "id": "Q06",
+      "qNo": 6,
+      "sec": "A",
+      "type": "MCQ",
+      "marks": 1,
+      "ch": "Geography 1",
+      "chTa": "இந்தியா — அமைவிடம் & வடிகாலமைப்பு",
+      "chEn": "India - Location & Drainage",
+      "competency": "Fact",
+      "ta": "தென்னிந்தியாவின் மிக உயரமான சிகரம் எது?",
+      "en": "Which is the highest peak in South India?",
+      "opts": [
+        {
+          "k": "A",
+          "ta": "தொட்டபெட்டா",
+          "en": "Doddabetta"
+        },
+        {
+          "k": "B",
+          "ta": "ஆனைமுடி",
+          "en": "Anaimudi"
+        },
+        {
+          "k": "C",
+          "ta": "மகேந்திரகிரி",
+          "en": "Mahendragiri"
+        },
+        {
+          "k": "D",
+          "ta": "குருசிகார்",
+          "en": "Guru Shikhar"
+        }
+      ],
+      "ans": "B",
+      "expTa": "ஆனைமுடி (2,695 மீ) தென்னிந்தியாவின் மிக உயரமான சிகரம் ஆகும்.",
+      "expEn": "Anaimudi (2,695 m) is the highest peak in South India."
+    },
+    {
+      "id": "Q07",
+      "qNo": 7,
+      "sec": "A",
+      "type": "MCQ",
+      "marks": 1,
+      "ch": "Geography 2",
+      "chTa": "இந்தியா — காலநிலை",
+      "chEn": "Climate of India",
+      "competency": "Concept",
+      "ta": "தமிழ்நாட்டிற்கு அதிக மழையைத் தரும் பருவக்காற்று எது?",
+      "en": "Which monsoon brings the maximum rainfall to Tamil Nadu?",
+      "opts": [
+        {
+          "k": "A",
+          "ta": "தென்மேற்குப் பருவக்காற்று",
+          "en": "South-West Monsoon"
+        },
+        {
+          "k": "B",
+          "ta": "வடகிழக்குப் பருவக்காற்று",
+          "en": "North-East Monsoon"
+        },
+        {
+          "k": "C",
+          "ta": "மேற்கத்திய இடையூறுகள்",
+          "en": "Western Disturbances"
+        },
+        {
+          "k": "D",
+          "ta": "வணிகக் காற்றுகள்",
+          "en": "Trade Winds"
+        }
+      ],
+      "ans": "B",
+      "expTa": "தமிழ்நாடு தனது வருடாந்திர மழையளவில் பெரும்பகுதியை (அக்டோபர்–டிசம்பர்) வடகிழக்குப் பருவக்காற்றிலிருந்து பெறுகிறது.",
+      "expEn": "Tamil Nadu receives most of its annual rainfall from the North-East Monsoon."
+    },
+    {
+      "id": "Q08",
+      "qNo": 8,
+      "sec": "A",
+      "type": "MCQ",
+      "marks": 1,
+      "ch": "Geography 3",
+      "chTa": "வேளாண்மைக் கூறுகள்",
+      "chEn": "Agriculture",
+      "competency": "Fact",
+      "ta": "பருத்தி விளைய மிகவும் ஏற்ற மண் எது?",
+      "en": "Which soil is most suitable for cotton cultivation?",
+      "opts": [
+        {
+          "k": "A",
+          "ta": "செம்மண்",
+          "en": "Red soil"
+        },
+        {
+          "k": "B",
+          "ta": "கரிசல் மண் (Black soil)",
+          "en": "Black soil"
+        },
+        {
+          "k": "C",
+          "ta": "சரளை மண்",
+          "en": "Laterite soil"
+        },
+        {
+          "k": "D",
+          "ta": "மலை மண்",
+          "en": "Mountain soil"
+        }
+      ],
+      "ans": "B",
+      "expTa": "கரிசல் மண் (ரெகர் மண்) ஈரப்பதத்தைத் தக்கவைக்கும் திறன் கொண்டதால் பருத்தி சாகுபடிக்கு மிகச் சிறந்தது.",
+      "expEn": "Black soil (Regur soil) retains moisture well and is ideal for cotton."
+    },
+    {
+      "id": "Q09",
+      "qNo": 9,
+      "sec": "A",
+      "type": "MCQ",
+      "marks": 1,
+      "ch": "Geography 6",
+      "chTa": "தமிழ்நாடு — இயற்கைப் பிரிவுகள்",
+      "chEn": "Tamil Nadu Physical Geography",
+      "competency": "Fact",
+      "ta": "தமிழ்நாட்டின் மிக உயரமான சிகரம் எது?",
+      "en": "Which is the highest peak in Tamil Nadu?",
+      "opts": [
+        {
+          "k": "A",
+          "ta": "தொட்டபெட்டா (Doddabetta)",
+          "en": "Doddabetta"
+        },
+        {
+          "k": "B",
+          "ta": "மகேந்திரகிரி",
+          "en": "Mahendragiri"
+        },
+        {
+          "k": "C",
+          "ta": "சேர்வராயன்",
+          "en": "Servarayan"
+        },
+        {
+          "k": "D",
+          "ta": "அகத்தியமலை",
+          "en": "Agasthiyamalai"
+        }
+      ],
+      "ans": "A",
+      "expTa": "நீலகிரி மலையில் அமைந்துள்ள தொட்டபெட்டா (2,637 மீ) தமிழ்நாட்டின் மிக உயரமான சிகரம் ஆகும்.",
+      "expEn": "Doddabetta (2,637 m) in the Nilgiris is the highest peak in Tamil Nadu."
+    },
+    {
+      "id": "Q10",
+      "qNo": 10,
+      "sec": "A",
+      "type": "MCQ",
+      "marks": 1,
+      "ch": "Civics 1",
+      "chTa": "இந்திய அரசியலமைப்பு",
+      "chEn": "Indian Constitution",
+      "competency": "Fact",
+      "ta": "இந்திய அரசியலமைப்பு எப்போது நடைமுறைக்கு வந்தது?",
+      "en": "When did the Constitution of India come into force?",
+      "opts": [
+        {
+          "k": "A",
+          "ta": "ஆகஸ்ட் 15, 1947",
+          "en": "15 August 1947"
+        },
+        {
+          "k": "B",
+          "ta": "நவம்பர் 26, 1949",
+          "en": "26 November 1949"
+        },
+        {
+          "k": "C",
+          "ta": "ஜனவரி 26, 1950",
+          "en": "26 January 1950"
+        },
+        {
+          "k": "D",
+          "ta": "ஜனவரி 26, 1949",
+          "en": "26 January 1949"
+        }
+      ],
+      "ans": "C",
+      "expTa": "இந்திய அரசியலமைப்பு 1949 நவம்பர் 26-இல் ஏற்றுக்கொள்ளப்பட்டு, 1950 ஜனவரி 26-இல் நடைமுறைக்கு வந்தது.",
+      "expEn": "The Indian Constitution came into force on 26 January 1950."
+    },
+    {
+      "id": "Q11",
+      "qNo": 11,
+      "sec": "A",
+      "type": "MCQ",
+      "marks": 1,
+      "ch": "Civics 2",
+      "chTa": "நடுவண் அரசு",
+      "chEn": "Central Government",
+      "competency": "Fact",
+      "ta": "இந்திய அரசியலமைப்பின் பாதுகாவலன் என அழைக்கப்படுவது எது?",
+      "en": "Who is called the Guardian of the Indian Constitution?",
+      "opts": [
+        {
+          "k": "A",
+          "ta": "நாடாளுமன்றம்",
+          "en": "Parliament"
+        },
+        {
+          "k": "B",
+          "ta": "உச்ச நீதிமன்றம் (Supreme Court)",
+          "en": "Supreme Court"
+        },
+        {
+          "k": "C",
+          "ta": "குடியரசுத் தலைவர்",
+          "en": "President"
+        },
+        {
+          "k": "D",
+          "ta": "தேர்தல் ஆணையம்",
+          "en": "Election Commission"
+        }
+      ],
+      "ans": "B",
+      "expTa": "இந்திய உச்ச நீதிமன்றம் அரசியலமைப்பின் பாதுகாவலன் என அழைக்கப்படுகிறது.",
+      "expEn": "The Supreme Court of India is called the Guardian of the Constitution."
+    },
+    {
+      "id": "Q12",
+      "qNo": 12,
+      "sec": "A",
+      "type": "MCQ",
+      "marks": 1,
+      "ch": "Civics 3",
+      "chTa": "மாநில அரசு",
+      "chEn": "State Government",
+      "competency": "Fact",
+      "ta": "மாநில ஆளுநரை நியமிப்பவர் யார்?",
+      "en": "Who appoints the Governor of a State?",
+      "opts": [
+        {
+          "k": "A",
+          "ta": "பிரதமர்",
+          "en": "Prime Minister"
+        },
+        {
+          "k": "B",
+          "ta": "முதலமைச்சர்",
+          "en": "Chief Minister"
+        },
+        {
+          "k": "C",
+          "ta": "குடியரசுத் தலைவர் (President)",
+          "en": "President of India"
+        },
+        {
+          "k": "D",
+          "ta": "தலைமை நீதிபதி",
+          "en": "Chief Justice"
+        }
+      ],
+      "ans": "C",
+      "expTa": "இந்தியக் குடியரசுத் தலைவரால் மாநில ஆளுநர் நியமிக்கப்படுகிறார்.",
+      "expEn": "The Governor of a State is appointed by the President of India."
+    },
+    {
+      "id": "Q13",
+      "qNo": 13,
+      "sec": "A",
+      "type": "MCQ",
+      "marks": 1,
+      "ch": "Economics 1",
+      "chTa": "மொத்த உள்நாட்டு உற்பத்தி",
+      "chEn": "GDP and its Growth",
+      "competency": "Concept",
+      "ta": "இந்தியப் பொருளாதாரத்தில் முதன்மைத் துறை (Primary Sector) என்பது ______.",
+      "en": "Primary sector in the Indian economy consists of ______.",
+      "opts": [
+        {
+          "k": "A",
+          "ta": "வேளாண்மை மற்றும் சார்ந்த தொழில்கள்",
+          "en": "Agriculture and allied activities"
+        },
+        {
+          "k": "B",
+          "ta": "தொழிற்சாலைகள்",
+          "en": "Manufacturing industries"
+        },
+        {
+          "k": "C",
+          "ta": "வங்கி மற்றும் காப்பீடு",
+          "en": "Banking and insurance"
+        },
+        {
+          "k": "D",
+          "ta": "மென்பொருள் சேவைகள்",
+          "en": "Software services"
+        }
+      ],
+      "ans": "A",
+      "expTa": "வேளாண்மை, காடுகள், மீன்பிடித்தல், சுரங்கம் ஆகியவை முதன்மைத் துறையில் அடங்கும்.",
+      "expEn": "Agriculture, forestry, fishing, and mining belong to the primary sector."
+    },
+    {
+      "id": "Q14",
+      "qNo": 14,
+      "sec": "A",
+      "type": "MCQ",
+      "marks": 1,
+      "ch": "Economics 4",
+      "chTa": "அரசாங்கமும் வரிகளும்",
+      "chEn": "Government and Taxes",
+      "competency": "Fact",
+      "ta": "இந்தியாவில் சரக்கு மற்றும் சேவை வரி (GST) எப்போது நடைமுறைக்கு வந்தது?",
+      "en": "When was the Goods and Services Tax (GST) implemented in India?",
+      "opts": [
+        {
+          "k": "A",
+          "ta": "ஏப்ரல் 1, 2016",
+          "en": "1 April 2016"
+        },
+        {
+          "k": "B",
+          "ta": "ஜூலை 1, 2017",
+          "en": "1 July 2017"
+        },
+        {
+          "k": "C",
+          "ta": "ஜனவரி 1, 2018",
+          "en": "1 January 2018"
+        },
+        {
+          "k": "D",
+          "ta": "நவம்பர் 8, 2016",
+          "en": "8 November 2016"
+        }
+      ],
+      "ans": "B",
+      "expTa": "இந்தியாவில் GST ஜூலை 1, 2017 முதல் நடைமுறைக்கு வந்தது.",
+      "expEn": "GST came into effect in India on 1 July 2017."
+    },
+    {
+      "id": "Q15",
+      "qNo": 15,
+      "sec": "B",
+      "type": "SHORT",
+      "marks": 2,
+      "ch": "History 6",
+      "chTa": "ஆங்கிலேய ஆட்சிக்கு எதிரான கிளர்ச்சிகள்",
+      "chEn": "Early Revolts",
+      "competency": "Points",
+      "ta": "வேலூர் புரட்சி (1806) வெடிப்பதற்கான ஏதேனும் இரண்டு காரணங்களைக் குறிப்பிடுக.",
+      "en": "Mention any two causes for the outbreak of the Vellore Revolt (1806).",
+      "rubric": [
+        {
+          "step": 1,
+          "marks": 1,
+          "ta": "புதிய இராணுவ விதிமுறைகள்: இந்திய சிப்பாய்கள் நெற்றியில் சமயச் சின்னங்கள் அணியத் தடை, தாடி-மீசை எடுக்கக் கட்டாயம் மற்றும் புதிய தலைப்பாகை (அக்னியூ தலைப்பாகை) அணிய வற்புறுத்தல்.",
+          "en": "New military regulations banning religious marks, insisting on shaved beards, and introducing the new Agnew turban with leather cockade."
+        },
+        {
+          "step": 2,
+          "marks": 1,
+          "ta": "குறைந்த ஊதியம், பதவி உயர்வு மறுப்பு மற்றும் திப்பு சுல்தானின் மகன்கள் வேலூர் கோட்டையில் சிறை வைக்கப்பட்டிருந்த சூழல்.",
+          "en": "Low salary, lack of promotion for Indian sepoys, and presence of Tipu Sultan's sons in Vellore Fort."
+        }
+      ]
+    },
+    {
+      "id": "Q16",
+      "qNo": 16,
+      "sec": "B",
+      "type": "SHORT",
+      "marks": 2,
+      "ch": "Geography 1",
+      "chTa": "இந்தியா — வடிகாலமைப்பு",
+      "chEn": "Drainage",
+      "competency": "Distinguish",
+      "ta": "இமயமலை ஆறுகளுக்கும் தீபகற்ப இந்திய ஆறுகளுக்கும் இடையே உள்ள ஏதேனும் இரண்டு வேறுபாடுகளை எழுதுக.",
+      "en": "Write any two differences between Himalayan rivers and Peninsular rivers.",
+      "rubric": [
+        {
+          "step": 1,
+          "marks": 1,
+          "ta": "இமயமலை ஆறுகள்: இமயமலையில் உற்பத்தியாகும் வற்றாத ஜீவநதிகள் (எ.கா. கங்கை, சிந்து).",
+          "en": "Himalayan rivers: Originate in Himalayas and are perennial (e.g., Ganga, Indus)."
+        },
+        {
+          "step": 2,
+          "marks": 1,
+          "ta": "தீபகற்ப ஆறுகள்: மேற்குத் தொடர்ச்சி மலையில் உற்பத்தியாகும் பருவகால ஆறுகள் (எ.கா. காவிரி, கோதாவரி).",
+          "en": "Peninsular rivers: Originate in Western Ghats and are seasonal/non-perennial (e.g., Kaveri, Godavari)."
+        }
+      ]
+    },
+    {
+      "id": "Q17",
+      "qNo": 17,
+      "sec": "B",
+      "type": "SHORT",
+      "marks": 2,
+      "ch": "Civics 1",
+      "chTa": "இந்திய அரசியலமைப்பு",
+      "chEn": "Indian Constitution",
+      "competency": "Points",
+      "ta": "இந்திய அரசியலமைப்பு வழங்கும் ஏதேனும் நான்கு அடிப்படை உரிமைகளைப் பட்டியலிடுக.",
+      "en": "List any four Fundamental Rights guaranteed by the Indian Constitution.",
+      "rubric": [
+        {
+          "step": 1,
+          "marks": 1,
+          "ta": "சமத்துவ உரிமை, சுதந்திர உரிமை (எந்த 2 சரியான உரிமைகளுக்கும் 1 மதிப்பெண்).",
+          "en": "Right to Equality, Right to Freedom (1 mark for any 2 correct rights)."
+        },
+        {
+          "step": 2,
+          "marks": 1,
+          "ta": "சுரண்டலுக்கு எதிரான உரிமை, சமயச் சுதந்திர உரிமை, கல்வி-கலாச்சார உரிமை, அரசியலமைப்புக்குட்பட்டு தீர்வு காணும் உரிமை (மேலும் 2 உரிமைகளுக்கு 1 மதிப்பெண்).",
+          "en": "Right against Exploitation, Right to Freedom of Religion, Cultural & Educational Rights, Right to Constitutional Remedies (1 mark for 2 more)."
+        }
+      ]
+    },
+    {
+      "id": "Q18",
+      "qNo": 18,
+      "sec": "C",
+      "type": "LONG",
+      "marks": 5,
+      "ch": "History Timeline",
+      "chTa": "இந்திய தேசிய இயக்கம் — காலக்கோடு",
+      "chEn": "Indian National Movement — Timeline",
+      "competency": "Timeline",
+      "ta": "1920 முதல் 1947 வரை நடைபெற்ற இந்திய தேசிய இயக்கத்தின் ஏதேனும் ஐந்து முக்கிய நிகழ்வுகளைக் காலக்கோடு (Timeline) வரைந்து வரிசையாகக் குறிக்கவும்.",
+      "en": "Draw a Timeline for the period 1920 to 1947 and mark any five important events of the Indian National Movement in chronological order.",
+      "rubric": [
+        {
+          "step": 1,
+          "marks": 1,
+          "ta": "1920–1947 அளவுகோலுடன் (1 அலகு = 5 ஆண்டுகள்) நேர்த்தியான காலக்கோடு வரைதல்.",
+          "en": "Neat timeline drawn with scale for 1920–1947."
+        },
+        {
+          "step": 2,
+          "marks": 1,
+          "ta": "நிகழ்வு 1 & 2 (எ.கா. 1920 ஒத்துழையாமை இயக்கம், 1922 சௌரி சௌரா, 1930 உப்பு சத்தியாகிரகம் / தண்டி யாத்திரை).",
+          "en": "Correctly plotted Event 1 & 2 (e.g., 1920 Non-Cooperation Movement, 1922 Chauri Chaura, 1930 Salt Satyagraha)."
+        },
+        {
+          "step": 3,
+          "marks": 1,
+          "ta": "நிகழ்வு 3 (எ.கா. 1931 காந்தி-இர்வின் ஒப்பந்தம், 1932 பூனா ஒப்பந்தம், 1935 இந்திய அரசு சட்டம்).",
+          "en": "Correctly plotted Event 3 (e.g., 1931 Gandhi-Irwin Pact, 1932 Poona Pact, 1935 Govt of India Act)."
+        },
+        {
+          "step": 4,
+          "marks": 1,
+          "ta": "நிகழ்வு 4 (எ.கா. 1942 வெள்ளையனே வெளியேறு இயக்கம் / கிரிப்ஸ் தூதுக்குழு).",
+          "en": "Correctly plotted Event 4 (e.g., 1942 Quit India Movement / Cripps Mission)."
+        },
+        {
+          "step": 5,
+          "marks": 1,
+          "ta": "நிகழ்வு 5 (எ.கா. 1946 அமைச்சரவைத் தூதுக்குழு, 1947 இந்திய விடுதலை).",
+          "en": "Correctly plotted Event 5 (e.g., 1946 Cabinet Mission, 1947 Indian Independence)."
+        }
+      ]
+    }
+  ]
+}

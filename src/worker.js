@@ -474,6 +474,17 @@ async function ensureEdescSchema(db) {
     )`,
     `ALTER TABLE edesc_attempts ADD COLUMN student_review_status TEXT DEFAULT ''`,
     `ALTER TABLE edesc_attempts ADD COLUMN escalation_reason TEXT DEFAULT ''`,
+    `CREATE TABLE IF NOT EXISTS section_subject_teachers (
+      school_udise TEXT NOT NULL,
+      std TEXT NOT NULL DEFAULT '10',
+      section TEXT NOT NULL,
+      subject_code TEXT NOT NULL,
+      teacher_name TEXT NOT NULL DEFAULT '',
+      teacher_mobile TEXT NOT NULL DEFAULT '',
+      staff_id TEXT NOT NULL DEFAULT '',
+      updated_at TEXT DEFAULT (datetime('now')),
+      PRIMARY KEY (school_udise, std, section, subject_code)
+    )`,
     `CREATE TABLE IF NOT EXISTS edesc_audit_logs (
       log_id INTEGER PRIMARY KEY AUTOINCREMENT,
       actor_role TEXT NOT NULL,
@@ -490,7 +501,10 @@ async function ensureEdescSchema(db) {
     try { await db.prepare(s).run(); } catch (e) {}
   }
   const seedStmts = [
-    `INSERT OR IGNORE INTO edesc_exams (exam_id, title_ta, title_en, class_level, subject_code, status) VALUES ('SVG_10_MATH_PILOT_01', '10-ஆம் வகுப்பு கணிதம் முன்னோட்டத் தேர்வு', 'Class 10 Maths Pilot Exam', 10, 'MATH', 'ACTIVE')`,
+    `INSERT OR IGNORE INTO edesc_exams (exam_id, title_ta, title_en, class_level, subject_code, status) VALUES ('SVG_10_MATH_PILOT_01', '10-ஆம் வகுப்பு கணிதம் முன்னோட்டத் தேர்வு', 'Class 10 Maths Pilot Exam', 10, 'MAT', 'ACTIVE')`,
+    `INSERT OR IGNORE INTO edesc_exams (exam_id, title_ta, title_en, class_level, subject_code, status) VALUES ('SVG_10_MATH_TEST_02', '10-ஆம் வகுப்பு கணிதம் — முழுப் பாடத்திட்டத் தேர்வு 2', 'Class 10 Maths Full Model Test 2', 10, 'MAT', 'ACTIVE')`,
+    `INSERT OR IGNORE INTO edesc_exams (exam_id, title_ta, title_en, class_level, subject_code, status) VALUES ('SVG_10_SCI_PILOT_01', '10-ஆம் வகுப்பு அறிவியல் — மாதிரித் தேர்வு 1', 'Class 10 Science Pilot Test 1', 10, 'SCI', 'ACTIVE')`,
+    `INSERT OR IGNORE INTO edesc_exams (exam_id, title_ta, title_en, class_level, subject_code, status) VALUES ('SVG_10_SOC_PILOT_01', '10-ஆம் வகுப்பு சமூக அறிவியல் — மாதிரித் தேர்வு 1', 'Class 10 Social Science Pilot Test 1', 10, 'SOC', 'ACTIVE')`,
     `INSERT OR IGNORE INTO edesc_questions (question_id, exam_id, q_no, section, q_type, max_marks, question_ta, question_en) VALUES ('Q01','SVG_10_MATH_PILOT_01',1,'A','MCQ',1,'Q01','Q01'),('Q02','SVG_10_MATH_PILOT_01',2,'A','MCQ',1,'Q02','Q02'),('Q03','SVG_10_MATH_PILOT_01',3,'A','MCQ',1,'Q03','Q03'),('Q04','SVG_10_MATH_PILOT_01',4,'A','MCQ',1,'Q04','Q04'),('Q05','SVG_10_MATH_PILOT_01',5,'A','MCQ',1,'Q05','Q05'),('Q06','SVG_10_MATH_PILOT_01',6,'A','MCQ',1,'Q06','Q06'),('Q07','SVG_10_MATH_PILOT_01',7,'A','MCQ',1,'Q07','Q07'),('Q08','SVG_10_MATH_PILOT_01',8,'A','MCQ',1,'Q08','Q08'),('Q09','SVG_10_MATH_PILOT_01',9,'A','MCQ',1,'Q09','Q09'),('Q10','SVG_10_MATH_PILOT_01',10,'A','MCQ',1,'Q10','Q10'),('Q11','SVG_10_MATH_PILOT_01',11,'A','MCQ',1,'Q11','Q11'),('Q12','SVG_10_MATH_PILOT_01',12,'A','MCQ',1,'Q12','Q12'),('Q13','SVG_10_MATH_PILOT_01',13,'A','MCQ',1,'Q13','Q13'),('Q14','SVG_10_MATH_PILOT_01',14,'A','MCQ',1,'Q14','Q14'),('Q15','SVG_10_MATH_PILOT_01',15,'B','SHORT',2,'Q15','Q15'),('Q16','SVG_10_MATH_PILOT_01',16,'B','SHORT',2,'Q16','Q16'),('Q17','SVG_10_MATH_PILOT_01',17,'B','SHORT',2,'Q17','Q17'),('Q18','SVG_10_MATH_PILOT_01',18,'B','SHORT',2,'Q18','Q18'),('Q19','SVG_10_MATH_PILOT_01',19,'B','SHORT',2,'Q19','Q19'),('Q20','SVG_10_MATH_PILOT_01',20,'B','SHORT',2,'Q20','Q20'),('Q21','SVG_10_MATH_PILOT_01',21,'B','SHORT',2,'Q21','Q21'),('Q22','SVG_10_MATH_PILOT_01',22,'B','SHORT',2,'Q22','Q22'),('Q23','SVG_10_MATH_PILOT_01',23,'B','SHORT',2,'Q23','Q23'),('Q24','SVG_10_MATH_PILOT_01',24,'B','SHORT',2,'Q24','Q24'),('Q25','SVG_10_MATH_PILOT_01',25,'C','LONG',5,'Q25','Q25'),('Q26','SVG_10_MATH_PILOT_01',26,'C','LONG',5,'Q26','Q26'),('Q27','SVG_10_MATH_PILOT_01',27,'C','LONG',5,'Q27','Q27'),('Q28','SVG_10_MATH_PILOT_01',28,'C','LONG',5,'Q28','Q28'),('Q29','SVG_10_MATH_PILOT_01',29,'C','LONG',5,'Q29','Q29'),('Q30','SVG_10_MATH_PILOT_01',30,'C','LONG',5,'Q30','Q30'),('Q31','SVG_10_MATH_PILOT_01',31,'C','LONG',5,'Q31','Q31'),('Q32','SVG_10_MATH_PILOT_01',32,'C','LONG',5,'Q32','Q32'),('Q33','SVG_10_MATH_PILOT_01',33,'C','LONG',5,'Q33','Q33'),('Q34','SVG_10_MATH_PILOT_01',34,'C','LONG',5,'Q34','Q34')`
   ];
   for (const ss of seedStmts) { try { await db.prepare(ss).run(); } catch (e) {} }
@@ -538,6 +552,62 @@ function isQuotaOrKeyFailure(status, msg) {
   return s === 429 || s === 402 || s === 403 || m.includes("quota") || m.includes("rate limit") || m.includes("resource_exhausted") || m.includes("billing");
 }
 
+function getSubjectProfileForExam(examId) {
+  const e = String(examId || "").toUpperCase();
+  if (e.includes("_SCI_") || e.includes("SCIENCE")) {
+    return {
+      code: "SCI",
+      nameEn: "Science (Physics, Chemistry & Biology)",
+      nameTa: "அறிவியல்",
+      gradingRules: "Award marks for accurate scientific keywords, correct laws/formulas, properly balanced chemical equations, and neat labelled diagrams (check both drawing accuracy and part labels). Accept equivalent valid Tamil or English scientific terms.",
+      chatRules: "ONLY increase revised_marks if you genuinely verify scientific keywords, formulas, balanced equations, or diagram labels visibly present in the handwritten script that were missed during initial grading."
+    };
+  }
+  if (e.includes("_SOC_") || e.includes("SOCIAL")) {
+    return {
+      code: "SOC",
+      nameEn: "Social Science (History, Geography, Civics & Economics)",
+      nameTa: "சமூக அறிவியல்",
+      gradingRules: "Award point-wise marks for accurate historical facts, causes/effects, distinctions, constitutional rights, and neatly drawn chronological Timelines (check scale, years, and event order) or map markings. Accept concise bullet points in Tamil or English.",
+      chatRules: "ONLY increase revised_marks if you genuinely verify historical/geographical/civics facts, point-wise answers, or timeline years/events visibly written in the handwritten script that were missed during initial grading."
+    };
+  }
+  if (e.includes("_TAM_") || e.includes("TAMIL")) {
+    return {
+      code: "TAM",
+      nameEn: "Tamil",
+      nameTa: "தமிழ்",
+      gradingRules: "Evaluate Tamil prose, poetry, and grammar answers fairly for content accuracy, key ideas, and grammatical clarity.",
+      chatRules: "ONLY increase revised_marks if valid Tamil content points visibly written in the script were missed."
+    };
+  }
+  if (e.includes("_ENG_") || e.includes("ENGLISH")) {
+    return {
+      code: "ENG",
+      nameEn: "English",
+      nameTa: "ஆங்கிலம்",
+      gradingRules: "Evaluate English comprehension, prose, poetry, and grammar answers fairly for content points and expression.",
+      chatRules: "ONLY increase revised_marks if valid content points visibly written in the script were missed."
+    };
+  }
+  return {
+    code: "MAT",
+    nameEn: "Mathematics",
+    nameTa: "கணிதம்",
+    gradingRules: "Award step marks fairly even if an alternate valid mathematical method is used.",
+    chatRules: "ONLY increase revised_marks if you genuinely verify valid mathematical steps, formulas, or answers visibly written in the handwritten script that were missed or misread during initial grading."
+  };
+}
+
+function extractSecKeyFromClassGroup(classGroup) {
+  const s = String(classGroup || "").trim().toUpperCase();
+  if (!s) return "";
+  const m = s.match(/(?:SEC(?:TION)?[\s\-_.:]*|[\-\/]\s*)([A-Z0-9]{1,3})\s*$/i) || s.match(/10\s*([A-Z])/i);
+  if (m && m[1]) return m[1].toUpperCase();
+  if (/^[A-Z]$/.test(s)) return s;
+  return "";
+}
+
 async function handleEdescApi(request, env, path) {
   if (request.method === "OPTIONS") return new Response(null, { status: 204 });
   await ensureEdescSchema(env.DB);
@@ -552,7 +622,7 @@ async function handleEdescApi(request, env, path) {
     } catch (e) {}
     return jsonResponse({
       ok: true,
-      version: "v1.31-live",
+      version: "v1.32-live",
       r2_connected: Boolean(env.EDESC_R2),
       d1_connected: Boolean(env.DB),
       gemini_configured: Boolean(env.GEMINI_FREE_API_KEY || env.GEMINI_API_KEY || env.GEMINI_PAID_API_KEY),
@@ -891,11 +961,18 @@ async function handleEdescApi(request, env, path) {
       return jsonResponse({ ok: false, error: "Valid base64 image_data_url or stored R2 script required." }, 400);
     }
 
+    let evalExamId = String(body.exam_id || "").trim();
+    if (!evalExamId && attemptId) {
+      const exRow = await env.DB.prepare("SELECT exam_id FROM edesc_attempts WHERE attempt_id = ? LIMIT 1").bind(attemptId).first().catch(() => null);
+      if (exRow && exRow.exam_id) evalExamId = String(exRow.exam_id);
+    }
+    const subjProf = getSubjectProfileForExam(evalExamId);
+
     const prompt = [
-      "You are an experienced Tamil Nadu State Board Class 10 Mathematics examiner.",
-      "Evaluate ONLY the handwritten mathematical solution in the attached anonymized image against the marking scheme.",
-      "Read both Tamil and English mathematical handwriting carefully.",
-      "Award step marks fairly even if an alternate valid mathematical method is used.",
+      `You are an experienced Tamil Nadu State Board Class 10 ${subjProf.nameEn} examiner.`,
+      "Evaluate ONLY the handwritten student answer (including any diagrams, equations, or timelines) in the attached anonymized image against the marking scheme.",
+      "Read both Tamil and English handwriting carefully.",
+      subjProf.gradingRules,
       "If handwriting is blurry, scratched out, or uncertain, set uncertainty_flag to true and explain briefly in Tamil.",
       `Question: ${questionText}`,
       `Max Marks: ${maxMarks}`,
@@ -1078,10 +1155,18 @@ async function handleEdescApi(request, env, path) {
       return `- ${q.id} (Q.${q.qNo}, ${q.max_marks}m): ${String(q.text || "").slice(0, 180)}${rubShort ? " | " + rubShort : ""}`;
     }).join("\n");
 
+    let bulkExamId = String(body.exam_id || "").trim();
+    if (!bulkExamId && attemptId) {
+      const exRow = await env.DB.prepare("SELECT exam_id FROM edesc_attempts WHERE attempt_id = ? LIMIT 1").bind(attemptId).first().catch(() => null);
+      if (exRow && exRow.exam_id) bulkExamId = String(exRow.exam_id);
+    }
+    const bulkSubjProf = getSubjectProfileForExam(bulkExamId);
+
     const bulkPrompt = [
-      "You are a fast, experienced Tamil Nadu State Board Class 10 Mathematics examiner.",
+      `You are a fast, experienced Tamil Nadu State Board Class 10 ${bulkSubjProf.nameEn} examiner.`,
       section === "ALL" ? "The student uploaded a single combined handwritten answer booklet (PDF / scanned pages) containing ALL descriptive questions (2-mark, 5-mark, and any 8-mark questions)." : `The student uploaded handwritten answer sheet pages/PDF for Section ${section}.`,
       "Read ALL attached pages in order. Match handwritten question numbers (Q.15, 15, Q16, 19, etc.) to the Question list below.",
+      bulkSubjProf.gradingRules,
       "For EVERY question attempted (even if the written answer is wrong or unrelated to the prompt, award 0 marks with clear feedback), return step-by-step marks against the rubric and 1-based page_number. Keep OCR and notes concise.",
       "Questions & Rubrics:",
       qListText,
@@ -1263,12 +1348,13 @@ async function handleEdescApi(request, env, path) {
 
     const chatHistoryTxt = prevChats.map(c => `Turn ${c.turn_no} Student: ${c.student_message}\nTurn ${c.turn_no} Examiner: ${c.ai_reply_ta} (Marks: ${c.new_marks}/${maxMarks})`).join("\n");
 
+    const chatSubjProf = getSubjectProfileForExam(body.exam_id || (attRow && attRow.exam_id) || "");
     const recheckPrompt = [
-      "You are a fair, strict Tamil Nadu State Board Class 10 Mathematics examiner conducting a student-requested re-evaluation chat.",
+      `You are a fair, strict Tamil Nadu State Board Class 10 ${chatSubjProf.nameEn} examiner conducting a student-requested re-evaluation chat.`,
       "CRITICAL INTEGRITY RULES:",
       "1. Re-examine the attached handwritten answer script carefully against the official Marking Scheme and the student's message.",
-      "2. NEVER increase marks merely because the student asks, pleads, or demands more marks without mathematical proof in the script.",
-      "3. ONLY increase revised_marks if you genuinely verify valid mathematical steps, formulas, or answers visibly written in the handwritten script that were missed or misread during initial grading.",
+      "2. NEVER increase marks merely because the student asks, pleads, or demands more marks without written proof in the script.",
+      `3. ${chatSubjProf.chatRules}`,
       `4. NEVER decrease marks below the previous awarded marks (${prevMarks}). revised_marks MUST satisfy: ${prevMarks} <= revised_marks <= ${maxMarks} (in 0.5 increments).`,
       "5. Reply warmly, clearly, and concisely in Tamil (3-5 sentences) explaining step-by-step why marks were kept or upgraded.",
       `Question (${questionId}): ${questionText}`,
@@ -1496,12 +1582,24 @@ async function handleEdescApi(request, env, path) {
     ]);
 
     const stuInfo = await env.DB.prepare(
-      "SELECT assigned_teacher_name, assigned_teacher_mobile, class_group FROM students WHERE emis_id = ? OR mobile = ? LIMIT 1"
+      "SELECT assigned_teacher_name, assigned_teacher_mobile, class_group, school_udise FROM students WHERE emis_id = ? OR mobile = ? LIMIT 1"
     ).bind(String(attRow.student_emis || "").trim(), String(attRow.student_emis || "").trim()).first().catch(() => null);
-    const assignedTchName = String((stuInfo && stuInfo.assigned_teacher_name) || "").trim();
+    const escSubjProf = getSubjectProfileForExam(attRow.exam_id);
+    const stuSecKey = extractSecKeyFromClassGroup((stuInfo && stuInfo.class_group) || "");
+    const escUdise = String(attRow.school_udise || (stuInfo && stuInfo.school_udise) || "").trim();
+    let assignedTchName = "";
+    if (escUdise && stuSecKey) {
+      const sstRow = await env.DB.prepare(
+        "SELECT teacher_name FROM section_subject_teachers WHERE school_udise = ? AND std = '10' AND UPPER(section) = ? AND subject_code = ? LIMIT 1"
+      ).bind(escUdise, stuSecKey, escSubjProf.code).first().catch(() => null);
+      if (sstRow && sstRow.teacher_name) assignedTchName = String(sstRow.teacher_name).trim();
+    }
+    if (!assignedTchName && escSubjProf.code === "MAT") {
+      assignedTchName = String((stuInfo && stuInfo.assigned_teacher_name) || "").trim();
+    }
     const tchMsg = assignedTchName
-      ? `உங்கள் விடைத்தாள் மற்றும் AI உரையாடல் பதிவு உங்கள் கணித ஆசிரியர் ${assignedTchName} அவர்களின் மறுஆய்விற்கு மட்டும் அனுப்பப்பட்டுள்ளது.`
-      : "உங்கள் விடைத்தாள் மற்றும் AI உரையாடல் பதிவு உங்கள் கணித ஆசிரியரின் மறுஆய்விற்கு அனுப்பப்பட்டுள்ளது.";
+      ? `உங்கள் விடைத்தாள் மற்றும் AI உரையாடல் பதிவு உங்கள் ${escSubjProf.nameTa} ஆசிரியர் ${assignedTchName} அவர்களின் மறுஆய்விற்கு மட்டும் அனுப்பப்பட்டுள்ளது.`
+      : `உங்கள் விடைத்தாள் மற்றும் AI உரையாடல் பதிவு உங்கள் ${escSubjProf.nameTa} ஆசிரியரின் மறுஆய்விற்கு அனுப்பப்பட்டுள்ளது.`;
     return jsonResponse({
       ok: true,
       attempt_id: attemptId,
@@ -1698,15 +1796,37 @@ async function handleEdescApi(request, env, path) {
     const stmt = env.DB.prepare(sql);
     const res = binds.length ? await stmt.bind(...binds).all() : await stmt.all();
 
-    // v1.31-live: Strict Assigned-Teacher-Only Isolation (when teacher_name or teacher_mobile is passed)
-    const normTchName = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9஀-௿]+/g, " ").trim();
+    // v1.32-live: Strict Multi-Subject Section-Teacher Isolation via section_subject_teachers
+    const sstMap = new Map();
+    if (schoolUdise) {
+      const sstRows = (await env.DB.prepare(
+        "SELECT section, subject_code, teacher_name, teacher_mobile FROM section_subject_teachers WHERE school_udise = ? AND std = '10'"
+      ).bind(schoolUdise).all().catch(() => ({ results: [] }))).results || [];
+      for (const sr of sstRows) {
+        const sk = String(sr.section || "").trim().toUpperCase();
+        const sc = String(sr.subject_code || "").trim().toUpperCase();
+        if (sk && sc) sstMap.set(`${sk}::${sc}`, { name: sr.teacher_name || "", mobile: sr.teacher_mobile || "" });
+      }
+    }
+    const normTchName = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9\u0B80-\u0BFF]+/g, " ").trim();
     const qNameNorm = normTchName(teacherNameQ);
     const filterByTeacher = Boolean(teacherMobQ || (qNameNorm && qNameNorm !== "teacher" && qNameNorm !== "district evaluator" && qNameNorm !== "ஆசிரியர்"));
     const scopedRows = filterByTeacher
       ? (res.results || []).filter(r => {
-          const aMob = clean10Digits(r.assigned_teacher_mobile || "");
-          const aName = normTchName(r.assigned_teacher_name || "");
-          // Unassigned student fallback within same school so no script gets orphaned
+          const subjCode = getSubjectProfileForExam(r.exam_id).code;
+          const sk = extractSecKeyFromClassGroup(r.class_group || "");
+          const sstHit = sk ? sstMap.get(`${sk}::${subjCode}`) : null;
+          let effName = "";
+          let effMob = "";
+          if (sstHit && (sstHit.name || sstHit.mobile)) {
+            effName = sstHit.name;
+            effMob = sstHit.mobile;
+          } else if (subjCode === "MAT") {
+            effName = r.assigned_teacher_name || "";
+            effMob = r.assigned_teacher_mobile || "";
+          }
+          const aMob = clean10Digits(effMob);
+          const aName = normTchName(effName);
           if (!aMob && !aName) return true;
           if (teacherMobQ && aMob && aMob === teacherMobQ) return true;
           if (qNameNorm && aName && (aName === qNameNorm || aName.includes(qNameNorm) || qNameNorm.includes(aName))) return true;

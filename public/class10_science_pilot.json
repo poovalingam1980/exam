@@ -1,0 +1,662 @@
+{
+  "exam_id": "SVG_10_SCI_PILOT_01",
+  "title_ta": "தேர்வு எண்: #03 • 10-ஆம் வகுப்பு அறிவியல் — மாதிரித் தேர்வு 1 (25 மதிப்பெண்கள்)",
+  "title_en": "Exam #03 • Class 10 Science — Pilot Test 1 (25 Marks)",
+  "total_questions": 18,
+  "total_marks": 25,
+  "duration_min": 45,
+  "questions": [
+    {
+      "id": "Q01",
+      "qNo": 1,
+      "sec": "A",
+      "type": "MCQ",
+      "marks": 1,
+      "ch": "Unit 1",
+      "chTa": "இயக்க விதிகள்",
+      "chEn": "Laws of Motion",
+      "competency": "Concept",
+      "ta": "நிலைமம் என்பது எதைச் சார்ந்தது?",
+      "en": "Inertia of a body depends on:",
+      "opts": [
+        {
+          "k": "A",
+          "ta": "பொருளின் எடை",
+          "en": "Weight of the object"
+        },
+        {
+          "k": "B",
+          "ta": "கோளின் ஈர்ப்பு முடுக்கம்",
+          "en": "Acceleration due to gravity of the planet"
+        },
+        {
+          "k": "C",
+          "ta": "பொருளின் நிறை",
+          "en": "Mass of the object"
+        },
+        {
+          "k": "D",
+          "ta": "அ மற்றும் ஆ",
+          "en": "Both A and B"
+        }
+      ],
+      "ans": "C",
+      "expTa": "நிலைமம் என்பது பொருளின் நிறையை (Mass) மட்டுமே சார்ந்தது.",
+      "expEn": "Inertia is directly proportional to the mass of the object."
+    },
+    {
+      "id": "Q02",
+      "qNo": 2,
+      "sec": "A",
+      "type": "MCQ",
+      "marks": 1,
+      "ch": "Unit 2",
+      "chTa": "ஒளியியல்",
+      "chEn": "Optics",
+      "competency": "Application",
+      "ta": "கிட்டப்பார்வை (Myopia) குறைபாட்டைச் சரி செய்யப் பயன்படும் லென்ஸ் எது?",
+      "en": "Which lens is used to correct Myopia (short-sightedness)?",
+      "opts": [
+        {
+          "k": "A",
+          "ta": "குவிலென்ஸ் (Convex lens)",
+          "en": "Convex lens"
+        },
+        {
+          "k": "B",
+          "ta": "குழிலென்ஸ் (Concave lens)",
+          "en": "Concave lens"
+        },
+        {
+          "k": "C",
+          "ta": "இருகுவிய லென்ஸ்",
+          "en": "Bifocal lens"
+        },
+        {
+          "k": "D",
+          "ta": "உருளை லென்ஸ்",
+          "en": "Cylindrical lens"
+        }
+      ],
+      "ans": "B",
+      "expTa": "கிட்டப்பார்வை குறைபாட்டைத் தகுந்த குவியத் தொலைவு கொண்ட குழிலென்ஸ் (Concave lens) கொண்டு சரி செய்யலாம்.",
+      "expEn": "Myopia is corrected using a concave lens of suitable focal length."
+    },
+    {
+      "id": "Q03",
+      "qNo": 3,
+      "sec": "A",
+      "type": "MCQ",
+      "marks": 1,
+      "ch": "Unit 3",
+      "chTa": "வெப்ப இயற்பியல்",
+      "chEn": "Thermal Physics",
+      "competency": "Formula",
+      "ta": "அவகேட்ரோ எண்ணின் மதிப்பு ______.",
+      "en": "The value of Avogadro number is ______.",
+      "opts": [
+        {
+          "k": "A",
+          "ta": "6.023 × 10²³ / மோல்",
+          "en": "6.023 × 10²³ / mol"
+        },
+        {
+          "k": "B",
+          "ta": "6.023 × 10⁻²³ / மோல்",
+          "en": "6.023 × 10⁻²³ / mol"
+        },
+        {
+          "k": "C",
+          "ta": "3.0 × 10⁸ / மோல்",
+          "en": "3.0 × 10⁸ / mol"
+        },
+        {
+          "k": "D",
+          "ta": "1.6 × 10⁻¹⁹ / மோல்",
+          "en": "1.6 × 10⁻¹⁹ / mol"
+        }
+      ],
+      "ans": "A",
+      "expTa": "ஒரு மோல் பொருளில் உள்ள துகள்களின் எண்ணிக்கை (அவகேட்ரோ எண்) = 6.023 × 10²³ / மோல்.",
+      "expEn": "Avogadro number is 6.023 × 10²³ mol⁻¹."
+    },
+    {
+      "id": "Q04",
+      "qNo": 4,
+      "sec": "A",
+      "type": "MCQ",
+      "marks": 1,
+      "ch": "Unit 4",
+      "chTa": "மின்னோட்டவியல்",
+      "chEn": "Electricity",
+      "competency": "Units",
+      "ta": "மின்தடையின் SI அலகு எது?",
+      "en": "What is the SI unit of electrical resistance?",
+      "opts": [
+        {
+          "k": "A",
+          "ta": "ஆம்பியர் (Ampere)",
+          "en": "Ampere"
+        },
+        {
+          "k": "B",
+          "ta": "வோல்ட் (Volt)",
+          "en": "Volt"
+        },
+        {
+          "k": "C",
+          "ta": "ஓம் (Ohm)",
+          "en": "Ohm"
+        },
+        {
+          "k": "D",
+          "ta": "வாட் (Watt)",
+          "en": "Watt"
+        }
+      ],
+      "ans": "C",
+      "expTa": "மின்தடையின் SI அலகு ஓம் (Ω) ஆகும்.",
+      "expEn": "The SI unit of electrical resistance is Ohm (Ω)."
+    },
+    {
+      "id": "Q05",
+      "qNo": 5,
+      "sec": "A",
+      "type": "MCQ",
+      "marks": 1,
+      "ch": "Unit 6",
+      "chTa": "அணுக்கரு இயற்பியல்",
+      "chEn": "Nuclear Physics",
+      "competency": "Concept",
+      "ta": "செயற்கைக் கதிரியக்கத்தைக் கண்டறிந்தவர் யார்?",
+      "en": "Artificial radioactivity was discovered by:",
+      "opts": [
+        {
+          "k": "A",
+          "ta": "ஹென்றி பெக்கோரல்",
+          "en": "Henri Becquerel"
+        },
+        {
+          "k": "B",
+          "ta": "ஐரின் கியூரி & ஜோலியட்",
+          "en": "Irene Curie & F. Joliot"
+        },
+        {
+          "k": "C",
+          "ta": "ராண்ட்ஜன்",
+          "en": "Roentgen"
+        },
+        {
+          "k": "D",
+          "ta": "நீல்ஸ் போர்",
+          "en": "Niels Bohr"
+        }
+      ],
+      "ans": "B",
+      "expTa": "1934-இல் ஐரின் கியூரி மற்றும் எப். ஜோலியட் செயற்கைக் கதிரியக்கத்தைக் கண்டறிந்தனர்.",
+      "expEn": "Artificial radioactivity was discovered by Irene Curie and F. Joliot in 1934."
+    },
+    {
+      "id": "Q06",
+      "qNo": 6,
+      "sec": "A",
+      "type": "MCQ",
+      "marks": 1,
+      "ch": "Unit 7",
+      "chTa": "அணுக்களும் மூலக்கூறுகளும்",
+      "chEn": "Atoms and Molecules",
+      "competency": "Knowledge",
+      "ta": "கீழ்க்கண்டவற்றுள் எது மூவணு மூலக்கூறு (Triatomic molecule)?",
+      "en": "Which of the following is a triatomic molecule?",
+      "opts": [
+        {
+          "k": "A",
+          "ta": "குளுக்கோஸ்",
+          "en": "Glucose"
+        },
+        {
+          "k": "B",
+          "ta": "ஹீலியம்",
+          "en": "Helium"
+        },
+        {
+          "k": "C",
+          "ta": "கார்பன் டை ஆக்சைடு (CO₂)",
+          "en": "Carbon dioxide (CO₂)"
+        },
+        {
+          "k": "D",
+          "ta": "ஹைட்ரஜன் (H₂)",
+          "en": "Hydrogen (H₂)"
+        }
+      ],
+      "ans": "C",
+      "expTa": "CO₂ மூலக்கூறில் 1 கார்பன் + 2 ஆக்சிஜன் என மொத்தம் 3 அணுக்கள் உள்ளன.",
+      "expEn": "CO₂ contains 3 atoms (1 Carbon + 2 Oxygen), so it is a triatomic molecule."
+    },
+    {
+      "id": "Q07",
+      "qNo": 7,
+      "sec": "A",
+      "type": "MCQ",
+      "marks": 1,
+      "ch": "Unit 8",
+      "chTa": "தனிமங்களின் ஆவர்த்தன வகைப்பாடு",
+      "chEn": "Periodic Classification",
+      "competency": "Knowledge",
+      "ta": "நவீன ஆவர்த்தன அட்டவணையில் உள்ள தொடர்கள் மற்றும் தொகுதிகளின் எண்ணிக்கை:",
+      "en": "The number of periods and groups in the modern periodic table is:",
+      "opts": [
+        {
+          "k": "A",
+          "ta": "6, 16",
+          "en": "6, 16"
+        },
+        {
+          "k": "B",
+          "ta": "7, 17",
+          "en": "7, 17"
+        },
+        {
+          "k": "C",
+          "ta": "8, 18",
+          "en": "8, 18"
+        },
+        {
+          "k": "D",
+          "ta": "7, 18",
+          "en": "7, 18"
+        }
+      ],
+      "ans": "D",
+      "expTa": "நவீன ஆவர்த்தன அட்டவணையில் 7 தொடர்கள் (Periods) மற்றும் 18 தொகுதிகள் (Groups) உள்ளன.",
+      "expEn": "The modern periodic table has 7 periods and 18 groups."
+    },
+    {
+      "id": "Q08",
+      "qNo": 8,
+      "sec": "A",
+      "type": "MCQ",
+      "marks": 1,
+      "ch": "Unit 9",
+      "chTa": "கரைசல்கள்",
+      "chEn": "Solutions",
+      "competency": "Concept",
+      "ta": "நீரில் கரைக்கப்பட்ட சோடியம் குளோரைடு (NaCl) கரைசல் என்பது ______.",
+      "en": "A solution of Sodium Chloride (NaCl) in water is an example of ______.",
+      "opts": [
+        {
+          "k": "A",
+          "ta": "நீர்க்கரைசல் (Aqueous solution)",
+          "en": "Aqueous solution"
+        },
+        {
+          "k": "B",
+          "ta": "நீரற்ற கரைசல்",
+          "en": "Non-aqueous solution"
+        },
+        {
+          "k": "C",
+          "ta": "தொங்கல்",
+          "en": "Suspension"
+        },
+        {
+          "k": "D",
+          "ta": "கூழ்மம்",
+          "en": "Colloid"
+        }
+      ],
+      "ans": "A",
+      "expTa": "நீரைக் கரைப்பானாகக் கொண்ட கரைசல் நீர்க்கரைசல் (Aqueous solution) எனப்படும்.",
+      "expEn": "A solution in which water acts as the solvent is called an aqueous solution."
+    },
+    {
+      "id": "Q09",
+      "qNo": 9,
+      "sec": "A",
+      "type": "MCQ",
+      "marks": 1,
+      "ch": "Unit 10",
+      "chTa": "வேதிவினைகளின் வகைகள்",
+      "chEn": "Types of Chemical Reactions",
+      "competency": "Concept",
+      "ta": "தூய நீரின் pH மதிப்பு என்ன?",
+      "en": "What is the pH value of pure water?",
+      "opts": [
+        {
+          "k": "A",
+          "ta": "5",
+          "en": "5"
+        },
+        {
+          "k": "B",
+          "ta": "7",
+          "en": "7"
+        },
+        {
+          "k": "C",
+          "ta": "9",
+          "en": "9"
+        },
+        {
+          "k": "D",
+          "ta": "14",
+          "en": "14"
+        }
+      ],
+      "ans": "B",
+      "expTa": "தூய நீர் நடுநிலைத் தன்மை கொண்டதால் அதன் pH மதிப்பு 7 ஆகும்.",
+      "expEn": "Pure water is neutral, so its pH value is 7."
+    },
+    {
+      "id": "Q10",
+      "qNo": 10,
+      "sec": "A",
+      "type": "MCQ",
+      "marks": 1,
+      "ch": "Unit 12",
+      "chTa": "தாவர உள்ளமைப்பியல்",
+      "chEn": "Plant Anatomy",
+      "competency": "Knowledge",
+      "ta": "கிரப்ஸ் சுழற்சி (Krebs cycle) எங்கு நடைபெறுகிறது?",
+      "en": "Where does the Krebs cycle take place?",
+      "opts": [
+        {
+          "k": "A",
+          "ta": "பசுங்கணிகம்",
+          "en": "Chloroplast"
+        },
+        {
+          "k": "B",
+          "ta": "மைட்டோகாண்ட்ரியாவின் உட்கூழ்மம் (Matrix)",
+          "en": "Mitochondrial matrix"
+        },
+        {
+          "k": "C",
+          "ta": "இலைத்துளை",
+          "en": "Stomata"
+        },
+        {
+          "k": "D",
+          "ta": "ரைபோசோம்",
+          "en": "Ribosome"
+        }
+      ],
+      "ans": "B",
+      "expTa": "கிரப்ஸ் சுழற்சி மைட்டோகாண்ட்ரியாவின் மேட்ரிக்ஸ் (உட்கூழ்மம்) பகுதியில் நடைபெறுகிறது.",
+      "expEn": "Krebs cycle takes place in the mitochondrial matrix."
+    },
+    {
+      "id": "Q11",
+      "qNo": 11,
+      "sec": "A",
+      "type": "MCQ",
+      "marks": 1,
+      "ch": "Unit 14",
+      "chTa": "தாவரங்களின் கடத்துதல் & விலங்குகளின் சுற்றோட்டம்",
+      "chEn": "Circulation",
+      "competency": "Knowledge",
+      "ta": "இதயத்தின் இதயம் (Pacemaker of the heart) என அழைக்கப்படுவது எது?",
+      "en": "Which is called the 'Pacemaker of the heart'?",
+      "opts": [
+        {
+          "k": "A",
+          "ta": "SA கணு (Sino-atrial node)",
+          "en": "SA node (Sino-atrial node)"
+        },
+        {
+          "k": "B",
+          "ta": "AV கணு",
+          "en": "AV node"
+        },
+        {
+          "k": "C",
+          "ta": "பர்கின்ஜி இழைகள்",
+          "en": "Purkinje fibres"
+        },
+        {
+          "k": "D",
+          "ta": "ஹிஸ் கற்றை",
+          "en": "Bundle of His"
+        }
+      ],
+      "ans": "A",
+      "expTa": "SA கணு (சினோ ஏட்ரியல் கணு) இதயத் துடிப்பைத் தூண்டுவதால் 'இதயத்தின் இதயம்' எனப்படுகிறது.",
+      "expEn": "SA node initiates the impulse for heartbeat, so it is called the pacemaker of the heart."
+    },
+    {
+      "id": "Q12",
+      "qNo": 12,
+      "sec": "A",
+      "type": "MCQ",
+      "marks": 1,
+      "ch": "Unit 15",
+      "chTa": "நரம்பு மண்டலம்",
+      "chEn": "Nervous System",
+      "competency": "Knowledge",
+      "ta": "நரம்பு மண்டலத்தின் அமைப்பு மற்றும் செயல் அலகு எது?",
+      "en": "What is the structural and functional unit of the nervous system?",
+      "opts": [
+        {
+          "k": "A",
+          "ta": "நெஃப்ரான் (Nephron)",
+          "en": "Nephron"
+        },
+        {
+          "k": "B",
+          "ta": "நியூரான் (Neuron)",
+          "en": "Neuron"
+        },
+        {
+          "k": "C",
+          "ta": "சிறுநீரகம்",
+          "en": "Kidney"
+        },
+        {
+          "k": "D",
+          "ta": "நுரையீரல்",
+          "en": "Alveoli"
+        }
+      ],
+      "ans": "B",
+      "expTa": "நியூரான் (நரம்பு செல்) என்பது நரம்பு மண்டலத்தின் அமைப்பு மற்றும் செயல் அலகு ஆகும்.",
+      "expEn": "Neuron is the structural and functional unit of the nervous system."
+    },
+    {
+      "id": "Q13",
+      "qNo": 13,
+      "sec": "A",
+      "type": "MCQ",
+      "marks": 1,
+      "ch": "Unit 16",
+      "chTa": "தாவர & விலங்கு ஹார்மோன்கள்",
+      "chEn": "Hormones",
+      "competency": "Knowledge",
+      "ta": "தாவரங்களில் 'வாயு நிலை ஹார்மோன்' எனப்படுவது எது?",
+      "en": "Which one is referred to as the 'Gaseous plant hormone'?",
+      "opts": [
+        {
+          "k": "A",
+          "ta": "ஆக்சின்",
+          "en": "Auxin"
+        },
+        {
+          "k": "B",
+          "ta": "எத்திலின் (Ethylene)",
+          "en": "Ethylene"
+        },
+        {
+          "k": "C",
+          "ta": "ஜிப்ரலின்",
+          "en": "Gibberellin"
+        },
+        {
+          "k": "D",
+          "ta": "சைட்டோகைனின்",
+          "en": "Cytokinin"
+        }
+      ],
+      "ans": "B",
+      "expTa": "எத்திலின் ஒரு வாயு நிலை தாவர ஹார்மோன் ஆகும்; இது கனிகள் பழுக்க உதவுகிறது.",
+      "expEn": "Ethylene is a gaseous plant hormone responsible for fruit ripening."
+    },
+    {
+      "id": "Q14",
+      "qNo": 14,
+      "sec": "A",
+      "type": "MCQ",
+      "marks": 1,
+      "ch": "Unit 18",
+      "chTa": "மரபியல்",
+      "chEn": "Genetics",
+      "competency": "Knowledge",
+      "ta": "மரபியலின் தந்தை என அழைக்கப்படுபவர் யார்?",
+      "en": "Who is regarded as the 'Father of Genetics'?",
+      "opts": [
+        {
+          "k": "A",
+          "ta": "சார்லஸ் டார்வின்",
+          "en": "Charles Darwin"
+        },
+        {
+          "k": "B",
+          "ta": "கிரிகர் ஜோஹன் மெண்டல்",
+          "en": "Gregor Johann Mendel"
+        },
+        {
+          "k": "C",
+          "ta": "லாமார்க்",
+          "en": "Lamarck"
+        },
+        {
+          "k": "D",
+          "ta": "ஹியூகோ டி விரிஸ்",
+          "en": "Hugo de Vries"
+        }
+      ],
+      "ans": "B",
+      "expTa": "கிரிகர் ஜோஹன் மெண்டல் பட்டாணித் தாவர ஆய்வுகள் மூலம் மரபியல் விதிகளை வகுத்ததால் 'மரபியலின் தந்தை' எனப்படுகிறார்.",
+      "expEn": "Gregor Johann Mendel is known as the Father of Genetics."
+    },
+    {
+      "id": "Q15",
+      "qNo": 15,
+      "sec": "B",
+      "type": "SHORT",
+      "marks": 2,
+      "ch": "Unit 1",
+      "chTa": "இயக்க விதிகள்",
+      "chEn": "Laws of Motion",
+      "competency": "Law & Formula",
+      "ta": "நியூட்டனின் இரண்டாம் இயக்க விதியைக் கூறி, அதன் கணிதச் சமன்பாட்டை எழுதுக.",
+      "en": "State Newton's second law of motion and write its mathematical formula.",
+      "rubric": [
+        {
+          "step": 1,
+          "marks": 1,
+          "ta": "விதி: ஒரு பொருளின் மீது செயல்படும் விசையானது அப்பொருளின் உந்த மாறுபாட்டு வீதத்திற்கு நேர்தகவில் இருக்கும்; மேலும் இம்மாறுபாடு விசையின் திசையிலேயே அமையும்.",
+          "en": "Statement: Force acting on a body is directly proportional to the rate of change of linear momentum and takes place in the direction of force."
+        },
+        {
+          "step": 2,
+          "marks": 1,
+          "ta": "சமன்பாடு: F = m × a (விசை = நிறை × முடுக்கம்).",
+          "en": "Formula: F = m × a (Force = mass × acceleration)."
+        }
+      ]
+    },
+    {
+      "id": "Q16",
+      "qNo": 16,
+      "sec": "B",
+      "type": "SHORT",
+      "marks": 2,
+      "ch": "Unit 10",
+      "chTa": "வேதிவினைகளின் வகைகள்",
+      "chEn": "Types of Chemical Reactions",
+      "competency": "Equation",
+      "ta": "கூடுகை வினை (Combination reaction) என்றால் என்ன? ஒரு சமன்படுத்தப்பட்ட வேதிச் சமன்பாட்டுடன் எடுத்துக்காட்டு தருக.",
+      "en": "What is a combination reaction? Give one example with a balanced chemical equation.",
+      "rubric": [
+        {
+          "step": 1,
+          "marks": 1,
+          "ta": "வரையறை: இரண்டு அல்லது அதற்கு மேற்பட்ட வினைபடு பொருள்கள் இணைந்து ஒரே ஒரு வினைவிளை பொருளை உருவாக்கும் வினை கூடுகை வினை ஆகும்.",
+          "en": "Definition: A reaction in which two or more reactants combine to form a single product."
+        },
+        {
+          "step": 2,
+          "marks": 1,
+          "ta": "சமன்படுத்தப்பட்ட எடுத்துக்காட்டு: எ.கா. 2H₂ + O₂ → 2H₂O அல்லது C + O₂ → CO₂ அல்லது CaO + H₂O → Ca(OH)₂.",
+          "en": "Balanced equation example: e.g., 2H₂ + O₂ → 2H₂O or C + O₂ → CO₂ or CaO + H₂O → Ca(OH)₂."
+        }
+      ]
+    },
+    {
+      "id": "Q17",
+      "qNo": 17,
+      "sec": "B",
+      "type": "SHORT",
+      "marks": 2,
+      "ch": "Unit 12",
+      "chTa": "தாவர உள்ளமைப்பியல்",
+      "chEn": "Plant Anatomy",
+      "competency": "Diagram",
+      "ta": "மைட்டோகாண்ட்ரியாவின் அமைப்பைத் தெளிவான படம் வரைந்து ஏதேனும் இரண்டு பாகங்களைக் குறிக்கவும்.",
+      "en": "Draw a neat labelled diagram of Mitochondria and mark any two parts.",
+      "rubric": [
+        {
+          "step": 1,
+          "marks": 1,
+          "ta": "இரட்டைச் சவ்வு மற்றும் உட்புற மடிப்புகள் (கிரிஸ்டே) தெரியும்படி தெளிவான மைட்டோகாண்ட்ரியா படம் வரைதல்.",
+          "en": "Neat diagram of mitochondria showing outer membrane and inner folded cristae."
+        },
+        {
+          "step": 2,
+          "marks": 1,
+          "ta": "ஏதேனும் 2 சரியான பாகங்கள் குறித்தல் (வெளிச்சவ்வு, உட்சவ்வு, கிரிஸ்டே, மேட்ரிக்ஸ், DNA / F1 துகள்).",
+          "en": "Labelling any 2 correct parts (Outer membrane, Inner membrane, Cristae, Matrix, DNA / F1 particles)."
+        }
+      ]
+    },
+    {
+      "id": "Q18",
+      "qNo": 18,
+      "sec": "C",
+      "type": "LONG",
+      "marks": 5,
+      "ch": "Unit 15",
+      "chTa": "நரம்பு மண்டலம்",
+      "chEn": "Nervous System",
+      "competency": "Diagram & Explanation",
+      "ta": "நியூரானின் (நரம்பு செல்) அமைப்பைத் தெளிவான படம் வரைந்து, அதன் முக்கிய மூன்று பாகங்களை (சைட்டான், டென்ட்ரைட்டுகள், ஆக்சான்) விளக்குக.",
+      "en": "Draw a neat labelled diagram of a Neuron and explain its three main parts (Cyton, Dendrites, Axon).",
+      "rubric": [
+        {
+          "step": 1,
+          "marks": 2,
+          "ta": "நியூரானின் தெளிவான படம் வரைந்து குறைந்தது 4 பாகங்களைக் குறித்தல் (சைட்டான், உட்கரு, டென்ட்ரைட்டுகள், ஆக்சான், மையலின் உறை, ரேன்வீர் கணு).",
+          "en": "Neat diagram of Neuron with at least 4 correct labels (Cyton, Nucleus, Dendrites, Axon, Myelin sheath, Node of Ranvier)."
+        },
+        {
+          "step": 2,
+          "marks": 1,
+          "ta": "சைட்டான் (செல் உடலம்): உட்கரு மற்றும் நிசில் துகள்கள் கொண்ட முக்கியப் பகுதி.",
+          "en": "Cyton (Cell body): Contains central nucleus and Nissl's granules."
+        },
+        {
+          "step": 3,
+          "marks": 1,
+          "ta": "டென்ட்ரைட்டுகள்: கிளைத்த நீட்சிகள்; நரம்புத் தூண்டல்களை சைட்டானை நோக்கிக் கடத்துகின்றன.",
+          "en": "Dendrites: Branched projections that conduct nerve impulses towards the cyton."
+        },
+        {
+          "step": 4,
+          "marks": 1,
+          "ta": "ஆக்சான்: நீளமான ஒற்றை இழை; தூண்டல்களை சைட்டானிலிருந்து வெளியே கடத்துகிறது; மையலின் உறையால் பாதுகாக்கப்படுகிறது.",
+          "en": "Axon: Single long projection carrying impulses away from cyton, covered by myelin sheath."
+        }
+      ]
+    }
+  ]
+}
