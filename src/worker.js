@@ -538,7 +538,7 @@ async function handleEdescApi(request, env, path) {
     } catch (e) {}
     return jsonResponse({
       ok: true,
-      version: "v1.28-live",
+      version: "v1.29-live",
       r2_connected: Boolean(env.EDESC_R2),
       d1_connected: Boolean(env.DB),
       gemini_configured: Boolean(env.GEMINI_FREE_API_KEY || env.GEMINI_API_KEY || env.GEMINI_PAID_API_KEY),
@@ -1555,14 +1555,15 @@ async function handleEdescApi(request, env, path) {
   }
 
 
-const STATE_BOARD_MGMT_SET = new Set(["1G", "2A", "3P"]);
-const STATE_BOARD_LEVEL_SET = new Set(["HS", "HSS"]);
-
 function isStateBoardSchoolRow(scRow) {
   if (!scRow) return false;
   const mgmt = String(scRow.management || "").trim().toUpperCase();
+  if (mgmt === "6CB" || mgmt === "5IC" || mgmt === "4CG" || mgmt.includes("CBSE") || mgmt.includes("ICSE") || mgmt.includes("CENTRAL")) return false;
+  const nm = String(scRow.school_name_en || "").toUpperCase();
+  if (nm.includes("CBSE") || nm.includes("ICSE") || nm.includes("KENDRIYA VIDYALAYA") || nm.includes("JAWAHAR NAVODAYA")) return false;
   const lvl = String(scRow.level || "").trim().toUpperCase();
-  return STATE_BOARD_MGMT_SET.has(mgmt) && STATE_BOARD_LEVEL_SET.has(lvl);
+  if (lvl === "MS" || lvl === "PS" || lvl === "PRIMARY" || lvl === "MIDDLE" || lvl.includes("MIDDLE") || lvl.includes("PRIMARY")) return false;
+  return true;
 }
 
 function isClass10Value(rawCls) {
@@ -1577,8 +1578,8 @@ async function checkStateBoardSchool(db, udise) {
   const u = String(udise || "").trim();
   if (!u || !db) return { ok: false, school: null };
   const sc = await db.prepare(
-    "SELECT udise, school_name_en, management, level FROM schools WHERE udise = ? LIMIT 1"
-  ).bind(u).first().catch(() => null);
+    "SELECT udise, school_name_en, management, level FROM schools WHERE TRIM(udise) = ? OR TRIM(uno) = ? LIMIT 1"
+  ).bind(u, u).first().catch(() => null);
   return { ok: Boolean(sc && isStateBoardSchoolRow(sc)), school: sc || null };
 }
 
