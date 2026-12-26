@@ -2,8 +2,8 @@
   "exam_id": "SVG_10_MATH_PILOT_01",
   "title_ta": "10-ஆம் வகுப்பு கணிதம் — இயற்கணிதம் (Algebra) சோதனைத் தேர்வு",
   "title_en": "Class 10 Mathematics — Algebra Quick Assessment",
-  "total_questions": 19,
-  "total_marks": 31,
+  "total_questions": 18,
+  "total_marks": 25,
   "duration_min": 45,
   "questions": [
     {
@@ -543,31 +543,25 @@
       "qNo": 15,
       "sec": "B",
       "type": "SHORT",
-      "marks": 3,
+      "marks": 2,
       "ch": 3,
       "chTa": "இயற்கணிதம்",
       "chEn": "Algebra",
-      "competency": "Application",
-      "ta": "தீர்க்க: x + y + z = 5, 2x − y + z = 9, x − 2y + 3z = 16.",
-      "en": "Solve the system of linear equations: x + y + z = 5, 2x − y + z = 9, x − 2y + 3z = 16.",
+      "competency": "Understanding",
+      "ta": "சுருக்குக: (x² − 16) / (x² + 8x + 16).",
+      "en": "Simplify: (x² − 16) / (x² + 8x + 16).",
       "rubric": [
         {
           "step": 1,
           "marks": 1,
-          "ta": "y-ஐ நீக்கி x மற்றும் z-இல் இரு சமன்பாடுகள் பெறுதல் (3x + 2z = 14 மற்றும் 3x − z = 2)",
-          "en": "Eliminate y to form two linear equations in x and z (3x + 2z = 14 and 3x − z = 2)"
+          "ta": "தொகுதியை (x + 4)(x − 4) எனவும் பகுதியை (x + 4)² எனவும் காரணிப்படுத்துதல்",
+          "en": "Factorize numerator as (x + 4)(x − 4) and denominator as (x + 4)²"
         },
         {
           "step": 2,
           "marks": 1,
-          "ta": "சமன்பாடுகளைத் தீர்த்து z = 4 மற்றும் x = 2 எனக் காணுதல்",
-          "en": "Solve for z = 4 and x = 2"
-        },
-        {
-          "step": 3,
-          "marks": 1,
-          "ta": "பிரதியிட்டு y = −1 எனக் கண்டு தீர்வு (x = 2, y = −1, z = 4) எழுதுதல்",
-          "en": "Substitute to get y = −1 and state final solution (x = 2, y = −1, z = 4)"
+          "ta": "பொதுக் காரணி (x + 4)-ஐ நீக்கி (x − 4) / (x + 4) என இறுதி விடை எழுதுதல்",
+          "en": "Cancel common factor (x + 4) to obtain final simplified form (x − 4) / (x + 4)"
         }
       ]
     },
@@ -576,31 +570,25 @@
       "qNo": 16,
       "sec": "B",
       "type": "SHORT",
-      "marks": 3,
+      "marks": 2,
       "ch": 3,
       "chTa": "இயற்கணிதம்",
       "chEn": "Algebra",
       "competency": "Application",
-      "ta": "x³ + x² − x + 2 மற்றும் 2x³ − 5x² + 5x − 3 ஆகிய பல்லுறுப்புக் கோவைகளின் மீ.பொ.வ (GCD) காண்க.",
-      "en": "Find the GCD of the polynomials x³ + x² − x + 2 and 2x³ − 5x² + 5x − 3.",
+      "ta": "காரணிப்படுத்தல் முறையில் தீர்க்க: x² − 7x + 12 = 0.",
+      "en": "Solve by factorization method: x² − 7x + 12 = 0.",
       "rubric": [
         {
           "step": 1,
           "marks": 1,
-          "ta": "முதல் வகுத்தல் படிநிலையைச் சரியாகச் செய்தல் (மீதி −7x² + 7x − 7 ⇒ x² − x + 1)",
-          "en": "Perform first polynomial division step correctly (remainder reduces to x² − x + 1)"
+          "ta": "x² − 7x + 12 = (x − 3)(x − 4) = 0 எனச் சரியாகக் காரணிப்படுத்துதல்",
+          "en": "Factorize accurately as (x − 3)(x − 4) = 0"
         },
         {
           "step": 2,
           "marks": 1,
-          "ta": "x² − x + 1 கொண்டு x³ + x² − x + 2-ஐ வகுத்து மீதி 0 பெறுதல்",
-          "en": "Divide x³ + x² − x + 2 by x² − x + 1 to obtain zero remainder"
-        },
-        {
-          "step": 3,
-          "marks": 1,
-          "ta": "மீ.பொ.வ (GCD) = x² − x + 1 எனத் தெளிவாக எழுதுதல்",
-          "en": "State final GCD = x² − x + 1"
+          "ta": "x = 3 மற்றும் x = 4 எனத் தீர்வுகளைத் தெளிவாக எழுதுதல்",
+          "en": "Obtain and state roots x = 3 and x = 4"
         }
       ]
     },
@@ -609,70 +597,31 @@
       "qNo": 17,
       "sec": "B",
       "type": "SHORT",
-      "marks": 3,
+      "marks": 2,
       "ch": 3,
       "chTa": "இயற்கணிதம்",
       "chEn": "Algebra",
       "competency": "Application",
-      "ta": "காரணிப்படுத்தல் அல்லது சூத்திர முறையில் தீர்க்க: 2x² − 2√6x + 3 = 0.",
-      "en": "Solve by factorization or quadratic formula: 2x² − 2√6x + 3 = 0.",
+      "ta": "A = [[2, 5], [4, 3]] மற்றும் B = [[1, −3], [2, 5]] எனில், A + B மற்றும் A − B காண்க.",
+      "en": "If A = [[2, 5], [4, 3]] and B = [[1, −3], [2, 5]], find A + B and A − B.",
       "rubric": [
         {
           "step": 1,
           "marks": 1,
-          "ta": "நடு உறுப்பைப் பிரித்தல் (−√6x − √6x) அல்லது a = 2, b = −2√6, c = 3 எனக் குறித்தல்",
-          "en": "Split middle term (−√6x − √6x) or identify a = 2, b = −2√6, c = 3"
+          "ta": "ஒத்த உறுப்புகளைக் கூட்டி A + B = [[3, 2], [6, 8]] எனக் காணுதல்",
+          "en": "Add corresponding entries to find A + B = [[3, 2], [6, 8]]"
         },
         {
           "step": 2,
           "marks": 1,
-          "ta": "(√2x − √3)² = 0 எனக் காரணிப்படுத்துதல் (அல்லது Δ = 24 − 24 = 0 எனக் காணுதல்)",
-          "en": "Factor as (√2x − √3)² = 0 (or compute discriminant Δ = 24 − 24 = 0)"
-        },
-        {
-          "step": 3,
-          "marks": 1,
-          "ta": "சமமான மூலங்கள் x = √(3/2), √(3/2) (அல்லது √6 / 2) எனத் தீர்வு எழுதுதல்",
-          "en": "Obtain equal roots x = √(3/2), √(3/2) (or √6 / 2)"
+          "ta": "ஒத்த உறுப்புகளைக் கழித்து A − B = [[1, 8], [2, −2]] எனக் காணுதல்",
+          "en": "Subtract corresponding entries to find A − B = [[1, 8], [2, −2]]"
         }
       ]
     },
     {
       "id": "Q18",
       "qNo": 18,
-      "sec": "B",
-      "type": "SHORT",
-      "marks": 3,
-      "ch": 3,
-      "chTa": "இயற்கணிதம்",
-      "chEn": "Algebra",
-      "competency": "Application",
-      "ta": "A = [[1, 2], [1, 3]] மற்றும் B = [[4, 0], [1, 5]] எனில், (AB)ᵀ = Bᵀ Aᵀ என்பதைச் சரிபார்க்கவும்.",
-      "en": "If A = [[1, 2], [1, 3]] and B = [[4, 0], [1, 5]], verify that (AB)ᵀ = Bᵀ Aᵀ.",
-      "rubric": [
-        {
-          "step": 1,
-          "marks": 1,
-          "ta": "AB = [[6, 10], [7, 15]] மற்றும் (AB)ᵀ = [[6, 7], [10, 15]] எனக் காணுதல்",
-          "en": "Compute AB = [[6, 10], [7, 15]] and (AB)ᵀ = [[6, 7], [10, 15]]"
-        },
-        {
-          "step": 2,
-          "marks": 1,
-          "ta": "Bᵀ = [[4, 1], [0, 5]], Aᵀ = [[1, 1], [2, 3]] என எழுதி Bᵀ Aᵀ = [[6, 7], [10, 15]] எனக் காணுதல்",
-          "en": "Write Bᵀ, Aᵀ and compute Bᵀ Aᵀ = [[6, 7], [10, 15]]"
-        },
-        {
-          "step": 3,
-          "marks": 1,
-          "ta": "(AB)ᵀ = Bᵀ Aᵀ எனச் சரிபார்க்கப்பட்டது என்று முடிவெழுதுதல்",
-          "en": "Conclude LHS = RHS, hence (AB)ᵀ = Bᵀ Aᵀ is verified"
-        }
-      ]
-    },
-    {
-      "id": "Q19",
-      "qNo": 19,
       "sec": "C",
       "type": "LONG",
       "marks": 5,

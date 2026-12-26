@@ -538,7 +538,7 @@ async function handleEdescApi(request, env, path) {
     } catch (e) {}
     return jsonResponse({
       ok: true,
-      version: "v1.24-live",
+      version: "v1.25-live",
       r2_connected: Boolean(env.EDESC_R2),
       d1_connected: Boolean(env.DB),
       gemini_configured: Boolean(env.GEMINI_FREE_API_KEY || env.GEMINI_API_KEY || env.GEMINI_PAID_API_KEY),
@@ -1066,7 +1066,7 @@ async function handleEdescApi(request, env, path) {
 
     const bulkPrompt = [
       "You are a fast, experienced Tamil Nadu State Board Class 10 Mathematics examiner.",
-      section === "ALL" ? "The student uploaded a single combined handwritten answer booklet (PDF / scanned pages) containing ALL descriptive questions (both 3-mark and 5-mark, e.g. Q.15–Q.19)." : `The student uploaded handwritten answer sheet pages/PDF for Section ${section}.`,
+      section === "ALL" ? "The student uploaded a single combined handwritten answer booklet (PDF / scanned pages) containing ALL descriptive questions (2-mark, 5-mark, and any 8-mark questions)." : `The student uploaded handwritten answer sheet pages/PDF for Section ${section}.`,
       "Read ALL attached pages in order. Match handwritten question numbers (Q.15, 15, Q16, 19, etc.) to the Question list below.",
       "For EVERY question attempted (even if the written answer is wrong or unrelated to the prompt, award 0 marks with clear feedback), return step-by-step marks against the rubric and 1-based page_number. Keep OCR and notes concise.",
       "Questions & Rubrics:",
