@@ -696,8 +696,8 @@
 
       <div class="section-pills">
         <button class="sec-pill active" onclick="filterSection('A', this)" data-ta="பிரிவு A: ஒரு மதிப்பெண் (14×1 = 14)" data-en="Section A: MCQs (14×1 = 14)">பிரிவு A: ஒரு மதிப்பெண் (14×1 = 14)</button>
-        <button class="sec-pill" onclick="filterSection('B', this)" data-ta="பிரிவு B: 3 மதிப்பெண் வினாக்கள் (4×3 = 12)" data-en="Section B: 2-Mark Short (10×2 = 20)">பிரிவு B: 3 மதிப்பெண் வினாக்கள் (4×3 = 12)</button>
-        <button class="sec-pill" onclick="filterSection('C', this)" data-ta="பிரிவு C: 5 மதிப்பெண் வினா (1×5 = 5)" data-en="Section C: 5-Mark Long (10×5 = 50)">பிரிவு C: 5 மதிப்பெண் வினா (1×5 = 5)</button>
+        <button class="sec-pill" onclick="filterSection('B', this)" data-ta="பிரிவு B: 3 மதிப்பெண் வினாக்கள் (4×3 = 12)" data-en="Section B: 3-Mark Short (4×3 = 12)">பிரிவு B: 3 மதிப்பெண் வினாக்கள் (4×3 = 12)</button>
+        <button class="sec-pill" onclick="filterSection('C', this)" data-ta="பிரிவு C: 5 மதிப்பெண் வினா (1×5 = 5)" data-en="Section C: 5-Mark Long (1×5 = 5)">பிரிவு C: 5 மதிப்பெண் வினா (1×5 = 5)</button>
       </div>
 
       <div id="questionContainer"></div>
@@ -1017,131 +1017,685 @@ let viewerZoom = 1;
 // Authentic Class 10 TN Samacheer Kalvi Mathematics Pilot Blueprint
 // (Representative items across Section A 14x1, Section B 10x2, Section C 10x5 — 84 Marks total)
 let PILOT_QUESTIONS = [
-  // Section A — MCQs (showing 6 interactive sample questions representing 14x1 = 14 marks)
   {
-    id: 'Q01', qNo: 1, sec: 'A', type: 'MCQ', marks: 1, ch: 1,
-    chTa: 'உறவுகளும் சார்புகளும்', chEn: 'Relations & Functions', competency: 'Understanding',
-    ta: 'n(A × B) = 6 மற்றும் A = {1, 3} எனில், n(B) என்பது:',
-    en: 'If n(A × B) = 6 and A = {1, 3}, then n(B) is:',
-    opts: [
-      { k: 'A', ta: '1', en: '1' },
-      { k: 'B', ta: '2', en: '2' },
-      { k: 'C', ta: '3', en: '3' },
-      { k: 'D', ta: '6', en: '6' }
+    "id": "Q01",
+    "qNo": 1,
+    "sec": "A",
+    "type": "MCQ",
+    "marks": 1,
+    "ch": 3,
+    "chTa": "இயற்கணிதம்",
+    "chEn": "Algebra",
+    "competency": "Application",
+    "ta": "மூன்று மாறிகளில் அமைந்த நேரிய சமன்பாட்டுத் தொகுப்பு x + y − 3z = −6, −7y + 7z = 7, 3z = 9 என்பதன் தீர்வு:",
+    "en": "A system of three linear equations x + y − 3z = −6, −7y + 7z = 7, 3z = 9 has the solution:",
+    "opts": [
+      {
+        "k": "A",
+        "ta": "x = 1, y = 2, z = 3",
+        "en": "x = 1, y = 2, z = 3"
+      },
+      {
+        "k": "B",
+        "ta": "x = −1, y = 2, z = 3",
+        "en": "x = −1, y = 2, z = 3"
+      },
+      {
+        "k": "C",
+        "ta": "x = −1, y = −2, z = 3",
+        "en": "x = −1, y = −2, z = 3"
+      },
+      {
+        "k": "D",
+        "ta": "x = 1, y = −2, z = 3",
+        "en": "x = 1, y = −2, z = 3"
+      }
     ],
-    ans: 'C'
+    "ans": "A"
   },
   {
-    id: 'Q02', qNo: 2, sec: 'A', type: 'MCQ', marks: 1, ch: 2,
-    chTa: 'எண்களும் தொடர்வரிசைகளும்', chEn: 'Numbers & Sequences', competency: 'Application',
-    ta: '1729-ஐப் பகா காரணிப்படுத்தும் போது, அந்தப் பகா எண்களின் அடுக்குகளின் கூடுதல்:',
-    en: 'The sum of the exponents of the prime factors in the prime factorization of 1729 is:',
-    opts: [
-      { k: 'A', ta: '1', en: '1' },
-      { k: 'B', ta: '2', en: '2' },
-      { k: 'C', ta: '3', en: '3' },
-      { k: 'D', ta: '4', en: '4' }
+    "id": "Q02",
+    "qNo": 2,
+    "sec": "A",
+    "type": "MCQ",
+    "marks": 1,
+    "ch": 3,
+    "chTa": "இயற்கணிதம்",
+    "chEn": "Algebra",
+    "competency": "Understanding",
+    "ta": "x² − 2xy + y² மற்றும் x⁴ − y⁴ ஆகியவற்றின் மீ.பொ.வ (GCD):",
+    "en": "The GCD of x² − 2xy + y² and x⁴ − y⁴ is:",
+    "opts": [
+      {
+        "k": "A",
+        "ta": "1",
+        "en": "1"
+      },
+      {
+        "k": "B",
+        "ta": "x + y",
+        "en": "x + y"
+      },
+      {
+        "k": "C",
+        "ta": "x − y",
+        "en": "x − y"
+      },
+      {
+        "k": "D",
+        "ta": "x² − y²",
+        "en": "x² − y²"
+      }
     ],
-    ans: 'C'
+    "ans": "C"
   },
   {
-    id: 'Q03', qNo: 3, sec: 'A', type: 'MCQ', marks: 1, ch: 3,
-    chTa: 'இயற்கணிதம்', chEn: 'Algebra', competency: 'Knowledge',
-    ta: 'x² − 4x + 4 = 0 என்ற இருபடிச் சமன்பாட்டின் மூலங்களின் தன்மை:',
-    en: 'The nature of roots of the quadratic equation x² − 4x + 4 = 0 is:',
-    opts: [
-      { k: 'A', ta: 'மெய் மற்றும் சமமல்ல', en: 'Real and unequal' },
-      { k: 'B', ta: 'மெய் மற்றும் சமம்', en: 'Real and equal' },
-      { k: 'C', ta: 'மெய் மூலங்கள் இல்லை', en: 'No real roots' },
-      { k: 'D', ta: 'கற்பனை மூலங்கள்', en: 'Imaginary roots' }
+    "id": "Q03",
+    "qNo": 3,
+    "sec": "A",
+    "type": "MCQ",
+    "marks": 1,
+    "ch": 3,
+    "chTa": "இயற்கணிதம்",
+    "chEn": "Algebra",
+    "competency": "Application",
+    "ta": "((3y − 3) / y) ÷ ((7y − 7) / 3y²) என்பது:",
+    "en": "((3y − 3) / y) ÷ ((7y − 7) / 3y²) is:",
+    "opts": [
+      {
+        "k": "A",
+        "ta": "9y / 7",
+        "en": "9y / 7"
+      },
+      {
+        "k": "B",
+        "ta": "9y³ / (21y − 21)",
+        "en": "9y³ / (21y − 21)"
+      },
+      {
+        "k": "C",
+        "ta": "(21y² − 42y + 21) / 3y³",
+        "en": "(21y² − 42y + 21) / 3y³"
+      },
+      {
+        "k": "D",
+        "ta": "(7(y² − 2y + 1)) / y²",
+        "en": "(7(y² − 2y + 1)) / y²"
+      }
     ],
-    ans: 'B'
+    "ans": "A"
   },
   {
-    id: 'Q04', qNo: 4, sec: 'A', type: 'MCQ', marks: 1, ch: 5,
-    chTa: 'ஆயத்தொலை வடிவியல்', chEn: 'Coordinate Geometry', competency: 'Application',
-    ta: '(5, 7) மற்றும் (3, 1) என்ற புள்ளிகளை இணைக்கும் கோட்டின் சாய்வு:',
-    en: 'The slope of the line joining the points (5, 7) and (3, 1) is:',
-    opts: [
-      { k: 'A', ta: '2', en: '2' },
-      { k: 'B', ta: '3', en: '3' },
-      { k: 'C', ta: '-3', en: '-3' },
-      { k: 'D', ta: '1/3', en: '1/3' }
+    "id": "Q04",
+    "qNo": 4,
+    "sec": "A",
+    "type": "MCQ",
+    "marks": 1,
+    "ch": 3,
+    "chTa": "இயற்கணிதம்",
+    "chEn": "Algebra",
+    "competency": "Understanding",
+    "ta": "கீழ்க்கண்டவற்றுள் எது y² + (1 / y²)-க்குச் சமம் இல்லை?",
+    "en": "y² + (1 / y²) is NOT equal to:",
+    "opts": [
+      {
+        "k": "A",
+        "ta": "(y⁴ + 1) / y²",
+        "en": "(y⁴ + 1) / y²"
+      },
+      {
+        "k": "B",
+        "ta": "(y + 1/y)²",
+        "en": "(y + 1/y)²"
+      },
+      {
+        "k": "C",
+        "ta": "(y − 1/y)² + 2",
+        "en": "(y − 1/y)² + 2"
+      },
+      {
+        "k": "D",
+        "ta": "(y + 1/y)² − 2",
+        "en": "(y + 1/y)² − 2"
+      }
     ],
-    ans: 'B'
+    "ans": "B"
   },
   {
-    id: 'Q05', qNo: 5, sec: 'A', type: 'MCQ', marks: 1, ch: 6,
-    chTa: 'முக்கோணவியல்', chEn: 'Trigonometry', competency: 'Knowledge',
-    ta: 'sin²θ + 1 / (1 + tan²θ) இன் மதிப்பு:',
-    en: 'The value of sin²θ + 1 / (1 + tan²θ) is equal to:',
-    opts: [
-      { k: 'A', ta: 'tan²θ', en: 'tan²θ' },
-      { k: 'B', ta: '1', en: '1' },
-      { k: 'C', ta: 'cot²θ', en: 'cot²θ' },
-      { k: 'D', ta: '0', en: '0' }
+    "id": "Q05",
+    "qNo": 5,
+    "sec": "A",
+    "type": "MCQ",
+    "marks": 1,
+    "ch": 3,
+    "chTa": "இயற்கணிதம்",
+    "chEn": "Algebra",
+    "competency": "Application",
+    "ta": "(x / (x² − 25)) − (8 / (x² + 6x + 5)) என்பதன் சுருங்கிய வடிவம்:",
+    "en": "(x / (x² − 25)) − (8 / (x² + 6x + 5)) gives:",
+    "opts": [
+      {
+        "k": "A",
+        "ta": "(x² − 7x + 40) / ((x − 5)(x + 5)(x + 1))",
+        "en": "(x² − 7x + 40) / ((x − 5)(x + 5)(x + 1))"
+      },
+      {
+        "k": "B",
+        "ta": "(x² + 7x + 40) / ((x − 5)(x + 5)(x + 1))",
+        "en": "(x² + 7x + 40) / ((x − 5)(x + 5)(x + 1))"
+      },
+      {
+        "k": "C",
+        "ta": "(x² − 7x + 40) / ((x² − 25)(x + 1))",
+        "en": "(x² − 7x + 40) / ((x² − 25)(x + 1))"
+      },
+      {
+        "k": "D",
+        "ta": "(x² + 10) / ((x² − 25)(x + 1))",
+        "en": "(x² + 10) / ((x² − 25)(x + 1))"
+      }
     ],
-    ans: 'B'
+    "ans": "A"
   },
   {
-    id: 'Q06', qNo: 6, sec: 'A', type: 'MCQ', marks: 1, ch: 7,
-    chTa: 'அளவியல்', chEn: 'Mensuration', competency: 'Understanding',
-    ta: 'r அலகு ஆரமுள்ள ஒரு கோளத்தின் புறப்பரப்பு:',
-    en: 'The surface area of a sphere of radius r units is:',
-    opts: [
-      { k: 'A', ta: '2πr² ச.அ', en: '2πr² sq.units' },
-      { k: 'B', ta: '3πr² ச.அ', en: '3πr² sq.units' },
-      { k: 'C', ta: '4πr² ச.அ', en: '4πr² sq.units' },
-      { k: 'D', ta: '4/3 πr³ ச.அ', en: '4/3 πr³ sq.units' }
+    "id": "Q06",
+    "qNo": 6,
+    "sec": "A",
+    "type": "MCQ",
+    "marks": 1,
+    "ch": 3,
+    "chTa": "இயற்கணிதம்",
+    "chEn": "Algebra",
+    "competency": "Application",
+    "ta": "(256 x⁸ y⁴ z¹⁰) / (25 x⁶ y⁶ z⁶) என்பதன் வர்க்கமூலம்:",
+    "en": "The square root of (256 x⁸ y⁴ z¹⁰) / (25 x⁶ y⁶ z⁶) is equal to:",
+    "opts": [
+      {
+        "k": "A",
+        "ta": "(16 / 5) |x² z⁴ / y²|",
+        "en": "(16 / 5) |x² z⁴ / y²|"
+      },
+      {
+        "k": "B",
+        "ta": "16 |y² / (x² z⁴)|",
+        "en": "16 |y² / (x² z⁴)|"
+      },
+      {
+        "k": "C",
+        "ta": "(16 / 5) |y / (x z²)|",
+        "en": "(16 / 5) |y / (x z²)|"
+      },
+      {
+        "k": "D",
+        "ta": "(16 / 5) |x z² / y|",
+        "en": "(16 / 5) |x z² / y|"
+      }
     ],
-    ans: 'C'
+    "ans": "D"
   },
-
-  // Section B — 2-Mark Short Descriptive (representative items of 10x2 = 20 marks)
   {
-    id: 'Q15', qNo: 15, sec: 'B', type: 'SHORT', marks: 2, ch: 2,
-    chTa: 'எண்களும் தொடர்வரிசைகளும்', chEn: 'Numbers & Sequences', competency: 'Application',
-    ta: '3, 15, 27, 39, ... என்ற கூட்டுத் தொடர்வரிசையின் 15-வது உறுப்பைக் காண்க.',
-    en: 'Find the 15th term of the Arithmetic Progression 3, 15, 27, 39, ...',
-    rubric: [
-      { step: 1, ta: 'a = 3, d = 12 என அடையாளம் காணுதல் & tn சூத்திரம்', en: 'Identify a=3, d=12 & state tn = a + (n-1)d', marks: 1 },
-      { step: 2, ta: 'பிரதியிடுதல் மற்றும் இறுதி விடை (171)', en: 'Substitution & final answer t15 = 171', marks: 1 }
+    "id": "Q07",
+    "qNo": 7,
+    "sec": "A",
+    "type": "MCQ",
+    "marks": 1,
+    "ch": 3,
+    "chTa": "இயற்கணிதம்",
+    "chEn": "Algebra",
+    "competency": "Understanding",
+    "ta": "x⁴ + 64 முழு வர்க்கமாக மாற்ற அதனுடன் பின்வருவனவற்றுள் எதைக் கூட்ட வேண்டும்?",
+    "en": "Which of the following should be added to make x⁴ + 64 a perfect square?",
+    "opts": [
+      {
+        "k": "A",
+        "ta": "4x²",
+        "en": "4x²"
+      },
+      {
+        "k": "B",
+        "ta": "16x²",
+        "en": "16x²"
+      },
+      {
+        "k": "C",
+        "ta": "8x²",
+        "en": "8x²"
+      },
+      {
+        "k": "D",
+        "ta": "−8x²",
+        "en": "−8x²"
+      }
+    ],
+    "ans": "B"
+  },
+  {
+    "id": "Q08",
+    "qNo": 8,
+    "sec": "A",
+    "type": "MCQ",
+    "marks": 1,
+    "ch": 3,
+    "chTa": "இயற்கணிதம்",
+    "chEn": "Algebra",
+    "competency": "Application",
+    "ta": "(2x − 1)² = 9 என்பதன் தீர்வு:",
+    "en": "The solution of (2x − 1)² = 9 is equal to:",
+    "opts": [
+      {
+        "k": "A",
+        "ta": "−1",
+        "en": "−1"
+      },
+      {
+        "k": "B",
+        "ta": "2",
+        "en": "2"
+      },
+      {
+        "k": "C",
+        "ta": "−1, 2",
+        "en": "−1, 2"
+      },
+      {
+        "k": "D",
+        "ta": "இவற்றில் எதுவும் இல்லை",
+        "en": "None of these"
+      }
+    ],
+    "ans": "C"
+  },
+  {
+    "id": "Q09",
+    "qNo": 9,
+    "sec": "A",
+    "type": "MCQ",
+    "marks": 1,
+    "ch": 3,
+    "chTa": "இயற்கணிதம்",
+    "chEn": "Algebra",
+    "competency": "Application",
+    "ta": "4x⁴ − 24x³ + 76x² + ax + b ஒரு முழு வர்க்கம் எனில், a மற்றும் b-இன் மதிப்புகள்:",
+    "en": "The values of a and b if 4x⁴ − 24x³ + 76x² + ax + b is a perfect square are:",
+    "opts": [
+      {
+        "k": "A",
+        "ta": "100, 120",
+        "en": "100, 120"
+      },
+      {
+        "k": "B",
+        "ta": "10, 12",
+        "en": "10, 12"
+      },
+      {
+        "k": "C",
+        "ta": "−120, 100",
+        "en": "−120, 100"
+      },
+      {
+        "k": "D",
+        "ta": "12, 10",
+        "en": "12, 10"
+      }
+    ],
+    "ans": "C"
+  },
+  {
+    "id": "Q10",
+    "qNo": 10,
+    "sec": "A",
+    "type": "MCQ",
+    "marks": 1,
+    "ch": 3,
+    "chTa": "இயற்கணிதம்",
+    "chEn": "Algebra",
+    "competency": "Analysis",
+    "ta": "q²x² + p²x + r² = 0 என்ற சமன்பாட்டின் மூலங்களின் வர்க்கங்கள் qx² + px + r = 0 என்ற சமன்பாட்டின் மூலங்கள் எனில், q, p, r என்பன:",
+    "en": "If the roots of the equation q²x² + p²x + r² = 0 are the squares of the roots of the equation qx² + px + r = 0, then q, p, r are in:",
+    "opts": [
+      {
+        "k": "A",
+        "ta": "கூட்டுத் தொடர்வரிசை (A.P.)",
+        "en": "A.P."
+      },
+      {
+        "k": "B",
+        "ta": "பெருக்குத் தொடர்வரிசை (G.P.)",
+        "en": "G.P."
+      },
+      {
+        "k": "C",
+        "ta": "A.P. மற்றும் G.P. இரண்டும்",
+        "en": "Both A.P. and G.P."
+      },
+      {
+        "k": "D",
+        "ta": "இவற்றில் எதுவும் இல்லை",
+        "en": "None of these"
+      }
+    ],
+    "ans": "B"
+  },
+  {
+    "id": "Q11",
+    "qNo": 11,
+    "sec": "A",
+    "type": "MCQ",
+    "marks": 1,
+    "ch": 3,
+    "chTa": "இயற்கணிதம்",
+    "chEn": "Algebra",
+    "competency": "Knowledge",
+    "ta": "ஒரு நேரிய பல்லுறுப்புக் கோவையின் வரைபடம் ஒரு:",
+    "en": "Graph of a linear polynomial is a:",
+    "opts": [
+      {
+        "k": "A",
+        "ta": "நேர்க்கோடு",
+        "en": "Straight line"
+      },
+      {
+        "k": "B",
+        "ta": "வட்டம்",
+        "en": "Circle"
+      },
+      {
+        "k": "C",
+        "ta": "பரவளையம்",
+        "en": "Parabola"
+      },
+      {
+        "k": "D",
+        "ta": "அதிபரவளையம்",
+        "en": "Hyperbola"
+      }
+    ],
+    "ans": "A"
+  },
+  {
+    "id": "Q12",
+    "qNo": 12,
+    "sec": "A",
+    "type": "MCQ",
+    "marks": 1,
+    "ch": 3,
+    "chTa": "இயற்கணிதம்",
+    "chEn": "Algebra",
+    "competency": "Understanding",
+    "ta": "x² + 4x + 4 என்ற இருபடி பல்லுறுப்புக் கோவை X-அச்சோடு வெட்டும் புள்ளிகளின் எண்ணிக்கை:",
+    "en": "The number of points of intersection of the quadratic polynomial x² + 4x + 4 with the X-axis is:",
+    "opts": [
+      {
+        "k": "A",
+        "ta": "0",
+        "en": "0"
+      },
+      {
+        "k": "B",
+        "ta": "1",
+        "en": "1"
+      },
+      {
+        "k": "C",
+        "ta": "0 அல்லது 1",
+        "en": "0 or 1"
+      },
+      {
+        "k": "D",
+        "ta": "2",
+        "en": "2"
+      }
+    ],
+    "ans": "B"
+  },
+  {
+    "id": "Q13",
+    "qNo": 13,
+    "sec": "A",
+    "type": "MCQ",
+    "marks": 1,
+    "ch": 3,
+    "chTa": "இயற்கணிதம்",
+    "chEn": "Algebra",
+    "competency": "Knowledge",
+    "ta": "A என்ற அணியின் வரிசை 2 × 3 மற்றும் B என்ற அணியின் வரிசை 3 × 4 எனில், AB என்ற அணியின் நிரல்களின் எண்ணிக்கை:",
+    "en": "If A is a 2 × 3 matrix and B is a 3 × 4 matrix, how many columns does AB have?",
+    "opts": [
+      {
+        "k": "A",
+        "ta": "3",
+        "en": "3"
+      },
+      {
+        "k": "B",
+        "ta": "4",
+        "en": "4"
+      },
+      {
+        "k": "C",
+        "ta": "2",
+        "en": "2"
+      },
+      {
+        "k": "D",
+        "ta": "5",
+        "en": "5"
+      }
+    ],
+    "ans": "B"
+  },
+  {
+    "id": "Q14",
+    "qNo": 14,
+    "sec": "A",
+    "type": "MCQ",
+    "marks": 1,
+    "ch": 3,
+    "chTa": "இயற்கணிதம்",
+    "chEn": "Algebra",
+    "competency": "Knowledge",
+    "ta": "நிரல்கள் மற்றும் நிரைகள் சம எண்ணிக்கையில் இல்லாத அணி எவ்வாறு அழைக்கப்படும்?",
+    "en": "If number of columns and rows are not equal in a matrix, then it is said to be a:",
+    "opts": [
+      {
+        "k": "A",
+        "ta": "மூலைவிட்ட அணி",
+        "en": "Diagonal matrix"
+      },
+      {
+        "k": "B",
+        "ta": "செவ்வக அணி",
+        "en": "Rectangular matrix"
+      },
+      {
+        "k": "C",
+        "ta": "சதுர அணி",
+        "en": "Square matrix"
+      },
+      {
+        "k": "D",
+        "ta": "அலகு அணி",
+        "en": "Unit matrix"
+      }
+    ],
+    "ans": "B"
+  },
+  {
+    "id": "Q15",
+    "qNo": 15,
+    "sec": "B",
+    "type": "SHORT",
+    "marks": 3,
+    "ch": 3,
+    "chTa": "இயற்கணிதம்",
+    "chEn": "Algebra",
+    "competency": "Application",
+    "ta": "தீர்க்க: x + y + z = 5, 2x − y + z = 9, x − 2y + 3z = 16.",
+    "en": "Solve the system of linear equations: x + y + z = 5, 2x − y + z = 9, x − 2y + 3z = 16.",
+    "rubric": [
+      {
+        "step": 1,
+        "marks": 1,
+        "ta": "y-ஐ நீக்கி x மற்றும் z-இல் இரு சமன்பாடுகள் பெறுதல் (3x + 2z = 14 மற்றும் 3x − z = 2)",
+        "en": "Eliminate y to form two linear equations in x and z (3x + 2z = 14 and 3x − z = 2)"
+      },
+      {
+        "step": 2,
+        "marks": 1,
+        "ta": "சமன்பாடுகளைத் தீர்த்து z = 4 மற்றும் x = 2 எனக் காணுதல்",
+        "en": "Solve for z = 4 and x = 2"
+      },
+      {
+        "step": 3,
+        "marks": 1,
+        "ta": "பிரதியிட்டு y = −1 எனக் கண்டு தீர்வு (x = 2, y = −1, z = 4) எழுதுதல்",
+        "en": "Substitute to get y = −1 and state final solution (x = 2, y = −1, z = 4)"
+      }
     ]
   },
   {
-    id: 'Q16', qNo: 16, sec: 'B', type: 'SHORT', marks: 2, ch: 6,
-    chTa: 'முக்கோணவியல்', chEn: 'Trigonometry', competency: 'Application',
-    ta: 'நிரூபிக்கவும்: √((1 + sin θ) / (1 − sin θ)) = sec θ + tan θ',
-    en: 'Prove that √((1 + sin θ) / (1 − sin θ)) = sec θ + tan θ',
-    rubric: [
-      { step: 1, ta: 'இணை எண்ணால் (1 + sin θ) பெருக்குதல்', en: 'Multiply numerator & denominator by (1 + sin θ)', marks: 1 },
-      { step: 2, ta: '1 − sin²θ = cos²θ பயன்படுத்தி sec θ + tan θ என நிரூபித்தல்', en: 'Apply 1 − sin²θ = cos²θ and simplify to sec θ + tan θ', marks: 1 }
+    "id": "Q16",
+    "qNo": 16,
+    "sec": "B",
+    "type": "SHORT",
+    "marks": 3,
+    "ch": 3,
+    "chTa": "இயற்கணிதம்",
+    "chEn": "Algebra",
+    "competency": "Application",
+    "ta": "x³ + x² − x + 2 மற்றும் 2x³ − 5x² + 5x − 3 ஆகிய பல்லுறுப்புக் கோவைகளின் மீ.பொ.வ (GCD) காண்க.",
+    "en": "Find the GCD of the polynomials x³ + x² − x + 2 and 2x³ − 5x² + 5x − 3.",
+    "rubric": [
+      {
+        "step": 1,
+        "marks": 1,
+        "ta": "முதல் வகுத்தல் படிநிலையைச் சரியாகச் செய்தல் (மீதி −7x² + 7x − 7 ⇒ x² − x + 1)",
+        "en": "Perform first polynomial division step correctly (remainder reduces to x² − x + 1)"
+      },
+      {
+        "step": 2,
+        "marks": 1,
+        "ta": "x² − x + 1 கொண்டு x³ + x² − x + 2-ஐ வகுத்து மீதி 0 பெறுதல்",
+        "en": "Divide x³ + x² − x + 2 by x² − x + 1 to obtain zero remainder"
+      },
+      {
+        "step": 3,
+        "marks": 1,
+        "ta": "மீ.பொ.வ (GCD) = x² − x + 1 எனத் தெளிவாக எழுதுதல்",
+        "en": "State final GCD = x² − x + 1"
+      }
     ]
   },
-
-  // Section C — 5-Mark Long Descriptive (representative items of 10x5 = 50 marks)
   {
-    id: 'Q25', qNo: 25, sec: 'C', type: 'LONG', marks: 5, ch: 3,
-    chTa: 'இயற்கணிதம்', chEn: 'Algebra', competency: 'Problem Solving',
-    ta: 'வகுத்தல் படிமுறையைப் பயன்படுத்தி 6x³ − 30x² + 60x − 48 மற்றும் 3x³ − 12x² + 21x − 18 ஆகிய பல்லுறுப்புக் கோவைகளின் மீ.பொ.வ (GCD) காண்க.',
-    en: 'Find the GCD of the polynomials 6x³ − 30x² + 60x − 48 and 3x³ − 12x² + 21x − 18 using division algorithm.',
-    rubric: [
-      { step: 1, ta: 'பொதுக் காரணிகளைப் பிரித்தெடுத்தல் (6 மற்றும் 3; எண்களின் மீ.பொ.வ = 3)', en: 'Factor out constants 6 & 3; numeric GCD = 3', marks: 1 },
-      { step: 2, ta: 'முதல் பல்லுறுப்புக் கோவை வகுத்தல் படிநிலை', en: 'First polynomial long-division step', marks: 1.5 },
-      { step: 3, ta: 'இரண்டாம் வகுத்தல் படிநிலை (மீதி = 0)', en: 'Second division step reaching zero remainder', marks: 1.5 },
-      { step: 4, ta: 'இறுதி மீ.பொ.வ = 3(x − 2) என எழுதுதல்', en: 'Final GCD = 3(x − 2)', marks: 1 }
+    "id": "Q17",
+    "qNo": 17,
+    "sec": "B",
+    "type": "SHORT",
+    "marks": 3,
+    "ch": 3,
+    "chTa": "இயற்கணிதம்",
+    "chEn": "Algebra",
+    "competency": "Application",
+    "ta": "காரணிப்படுத்தல் அல்லது சூத்திர முறையில் தீர்க்க: 2x² − 2√6x + 3 = 0.",
+    "en": "Solve by factorization or quadratic formula: 2x² − 2√6x + 3 = 0.",
+    "rubric": [
+      {
+        "step": 1,
+        "marks": 1,
+        "ta": "நடு உறுப்பைப் பிரித்தல் (−√6x − √6x) அல்லது a = 2, b = −2√6, c = 3 எனக் குறித்தல்",
+        "en": "Split middle term (−√6x − √6x) or identify a = 2, b = −2√6, c = 3"
+      },
+      {
+        "step": 2,
+        "marks": 1,
+        "ta": "(√2x − √3)² = 0 எனக் காரணிப்படுத்துதல் (அல்லது Δ = 24 − 24 = 0 எனக் காணுதல்)",
+        "en": "Factor as (√2x − √3)² = 0 (or compute discriminant Δ = 24 − 24 = 0)"
+      },
+      {
+        "step": 3,
+        "marks": 1,
+        "ta": "சமமான மூலங்கள் x = √(3/2), √(3/2) (அல்லது √6 / 2) எனத் தீர்வு எழுதுதல்",
+        "en": "Obtain equal roots x = √(3/2), √(3/2) (or √6 / 2)"
+      }
     ]
   },
   {
-    id: 'Q26', qNo: 26, sec: 'C', type: 'LONG', marks: 5, ch: 7,
-    chTa: 'அளவியல்', chEn: 'Mensuration', competency: 'Problem Solving',
-    ta: 'ஆரம் 6 செ.மீ மற்றும் உயரம் 15 செ.மீ கொண்ட ஒரு நேர்வட்ட உருளை வடிவப் பாத்திரம் முழுவதும் பனிக்கூழ் உள்ளது. அதனை 12 செ.மீ உயரமும் 3 செ.மீ ஆரமும் கொண்ட கூம்பு வடிவக் குவளைகளில் (மேற்புறம் அரைக்கோளம்) நிரப்பினால் எத்தனை கூம்புகள் தேவைப்படும்?',
-    en: 'A cylindrical container of radius 6 cm and height 15 cm is full of ice cream. How many cones of height 12 cm and radius 3 cm topped with a hemisphere can be filled?',
-    rubric: [
-      { step: 1, ta: 'உருளையின் கன அளவு V1 = πr²h = 540π செ.மீ³', en: 'Volume of cylinder V1 = πr²h = 540π cm³', marks: 1.5 },
-      { step: 2, ta: 'கூம்பு + அரைக்கோளம் கன அளவு = (1/3)πr²h + (2/3)πr³', en: 'Volume of cone + hemisphere formula', marks: 1.5 },
-      { step: 3, ta: 'பிரதியிட்டு ஒரு கூம்பின் கன அளவு = 54π செ.மீ³ காணுதல்', en: 'Compute single ice-cream cone volume = 54π cm³', marks: 1 },
-      { step: 4, ta: 'கூம்புகளின் எண்ணிக்கை = 540π / 54π = 10 என முடிவு எழுதுதல்', en: 'Number of cones = 540π / 54π = 10', marks: 1 }
+    "id": "Q18",
+    "qNo": 18,
+    "sec": "B",
+    "type": "SHORT",
+    "marks": 3,
+    "ch": 3,
+    "chTa": "இயற்கணிதம்",
+    "chEn": "Algebra",
+    "competency": "Application",
+    "ta": "A = [[1, 2], [1, 3]] மற்றும் B = [[4, 0], [1, 5]] எனில், (AB)ᵀ = Bᵀ Aᵀ என்பதைச் சரிபார்க்கவும்.",
+    "en": "If A = [[1, 2], [1, 3]] and B = [[4, 0], [1, 5]], verify that (AB)ᵀ = Bᵀ Aᵀ.",
+    "rubric": [
+      {
+        "step": 1,
+        "marks": 1,
+        "ta": "AB = [[6, 10], [7, 15]] மற்றும் (AB)ᵀ = [[6, 7], [10, 15]] எனக் காணுதல்",
+        "en": "Compute AB = [[6, 10], [7, 15]] and (AB)ᵀ = [[6, 7], [10, 15]]"
+      },
+      {
+        "step": 2,
+        "marks": 1,
+        "ta": "Bᵀ = [[4, 1], [0, 5]], Aᵀ = [[1, 1], [2, 3]] என எழுதி Bᵀ Aᵀ = [[6, 7], [10, 15]] எனக் காணுதல்",
+        "en": "Write Bᵀ, Aᵀ and compute Bᵀ Aᵀ = [[6, 7], [10, 15]]"
+      },
+      {
+        "step": 3,
+        "marks": 1,
+        "ta": "(AB)ᵀ = Bᵀ Aᵀ எனச் சரிபார்க்கப்பட்டது என்று முடிவெழுதுதல்",
+        "en": "Conclude LHS = RHS, hence (AB)ᵀ = Bᵀ Aᵀ is verified"
+      }
+    ]
+  },
+  {
+    "id": "Q19",
+    "qNo": 19,
+    "sec": "C",
+    "type": "LONG",
+    "marks": 5,
+    "ch": 3,
+    "chTa": "இயற்கணிதம்",
+    "chEn": "Algebra",
+    "competency": "Analysis",
+    "ta": "36x⁴ − 60x³ + 61x² − mx + n என்பது ஒரு முழு வர்க்கம் எனில், m மற்றும் n ஆகியவற்றின் மதிப்புகளைக் காண்க.",
+    "en": "Find the values of m and n if the polynomial 36x⁴ − 60x³ + 61x² − mx + n is a perfect square.",
+    "rubric": [
+      {
+        "step": 1,
+        "marks": 1,
+        "ta": "நீள் வகுத்தல் முறையில் முதல் உறுப்பு 6x² மற்றும் மீதி −60x³ + 61x² காணுதல்",
+        "en": "Find first term 6x² in long division and bring down −60x³ + 61x²"
+      },
+      {
+        "step": 2,
+        "marks": 1,
+        "ta": "இரண்டாம் உறுப்பு −5x மற்றும் வகுத்தி 12x² − 5x கொண்டு பெருக்கி 36x² பெறுதல்",
+        "en": "Find second term −5x with divisor 12x² − 5x to get remainder 36x²"
+      },
+      {
+        "step": 3,
+        "marks": 1,
+        "ta": "மூன்றாம் உறுப்பு +3 மற்றும் வகுத்தி 12x² − 10x + 3 கொண்டு 36x² − 30x + 9 பெறுதல்",
+        "en": "Find third term +3 with divisor 12x² − 10x + 3 to get 36x² − 30x + 9"
+      },
+      {
+        "step": 4,
+        "marks": 1,
+        "ta": "முழு வர்க்கம் என்பதால் மீதி = 0: −m + 30 = 0 மற்றும் n − 9 = 0 எனச் சமப்படுத்துதல்",
+        "en": "Equate remainder to zero since it is a perfect square: −m + 30 = 0 and n − 9 = 0"
+      },
+      {
+        "step": 5,
+        "marks": 1,
+        "ta": "m = 30 மற்றும் n = 9 என இறுதி விடை எழுதுதல்",
+        "en": "Conclude m = 30 and n = 9"
+      }
     ]
   }
 ];
@@ -1151,10 +1705,16 @@ const state = {
   attemptId: 'ATT_' + Date.now().toString(36).toUpperCase() + '_' + Math.random().toString(36).slice(2, 5).toUpperCase(),
   mcq: {},        // { Q01: 'C' }
   uploads: {},    // { Q15: [{ dataUrl, origKb, compKb, rot, name }] }
+  bulkPages: { B: [], C: [] },
+  bulkDirectPdf: { B: null, C: null },
+  bulkPdfUrls: { B: '', C: '' },
+  bulkPdfKeys: { B: '', C: '' },
+  bulkEnhanceOn: true,
   aiEvals: {},    // { Q15: { ocr, steps, suggested, max, conf, flag, flagReason, fbTa, fbEn } }
   teacher: {},    // { Q15: { finalMarks, reason, remark, approved } }
   auditLogs: [],
-  published: false
+  published: false,
+  submitted: false
 };
 
 // Utility Toast
@@ -1307,7 +1867,7 @@ async function uploadPageToR2(qId, pageObj, pageOrder) {
         page_order: pageOrder,
         rotation_deg: pageObj.rot || 0,
         image_data_url: pageObj.dataUrl,
-        student_emis: document.getElementById('stuEmis')?.value || '',
+        student_emis: document.getElementById('stuEmis')?.value || activeUserEmis || '',
         student_name: document.getElementById('stuName')?.value || '',
         school_udise: document.getElementById('stuUdise')?.value || '',
         block_name: document.getElementById('stuBlock')?.value || ''
@@ -1665,12 +2225,16 @@ async function runBulkAiEvaluation(sectionsToGrade = null) {
   let totalGraded = 0;
   for (let sIdx = 0; sIdx < secs.length; sIdx++) {
     const sec = secs[sIdx];
-    const pages = state.bulkPages[sec] || [];
-    if (!pages.length) continue;
+    const pages = (state.bulkPages && state.bulkPages[sec]) || [];
+    const directPdf = (state.bulkDirectPdf && state.bulkDirectPdf[sec]) || null;
+    const pdfR2Key = (directPdf && directPdf.r2Key) || (state.bulkPdfKeys && state.bulkPdfKeys[sec]) || '';
+    const pdfDataUrl = (directPdf && directPdf.dataUrl && directPdf.dataUrl.startsWith('data:')) ? directPdf.dataUrl : '';
+    if (!pages.length && !pdfR2Key && !pdfDataUrl) continue;
     const secQs = PILOT_QUESTIONS.filter(q => q.sec === sec).map(q => ({
       id: q.id, qNo: q.qNo, text: currentLang === 'ta' ? q.ta : q.en, max_marks: q.marks, rubric: q.rubric || []
     }));
-    setAiProgress(true, `🤖 பிரிவு ${sec} (${pages.length} பக்கங்கள்) Gemini 3.8 Flash Vision மொத்தமாகத் திருத்துகிறது...`, Math.round(((sIdx + 0.3) / secs.length) * 100));
+    const srcDesc = pages.length ? `${pages.length} பக்கங்கள்` : 'PDF விடைத்தாள்';
+    setAiProgress(true, `🤖 பிரிவு ${sec} (${srcDesc}) Gemini 3.8 Flash Vision மொத்தமாகத் திருத்துகிறது...`, Math.round(((sIdx + 0.3) / secs.length) * 100));
     try {
       const resp = await fetch('/api/edesc/evaluate-ai-bulk', {
         method: 'POST',
@@ -1680,10 +2244,15 @@ async function runBulkAiEvaluation(sectionsToGrade = null) {
           section: sec,
           r2_keys: pages.map(p => p.r2Key || ''),
           pages_data_urls: pages.map(p => (p.dataUrl && p.dataUrl.startsWith('data:')) ? p.dataUrl : ''),
+          pdf_r2_key: pdfR2Key,
+          pdf_data_url: pdfDataUrl,
           questions: secQs
         })
       });
       const data = await resp.json().catch(() => ({}));
+      if (!resp.ok || !data.ok) {
+        if (data && data.error) showToast('⚠️ AI மதிப்பீடு பிழை (பிரிவு ' + sec + '): ' + data.error);
+      }
       if (resp.ok && data && data.ok && Array.isArray(data.evaluations)) {
         data.evaluations.forEach(ev => {
           const qId = String(ev.question_id || '').toUpperCase();
@@ -1743,8 +2312,23 @@ function renderQuestions() {
             🖼️ பல பக்கங்களைத் தேர்ந்தெடு (Select Multiple)
             <input type="file" accept="image/*" multiple style="display:none;" onchange="handleBulkScanInput('${activeSection}', this)" />
           </label>
+          <label class="btn btn-outline btn-sm" style="cursor:pointer; background:#fff; border-color:#0d9488; color:#0f766e; font-weight:800;">
+            📄 நேரடி PDF பதிவேற்று (Upload PDF)
+            <input type="file" accept="application/pdf,.pdf" style="display:none;" onchange="handleDirectPdfInput('${activeSection}', this)" />
+          </label>
           ${bPages.length > 0 ? `<button type="button" class="btn btn-outline btn-sm" style="background:#fff;" onclick="previewBulkPdf('${activeSection}')">📄 உருவாக்கப்பட்ட PDF பார் (${bPages.length} பக்கங்கள் • ~${totKb} KB)</button>` : ''}
         </div>
+        ${state.bulkDirectPdf && state.bulkDirectPdf[activeSection] ? `
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:10px 12px; margin-bottom:10px; background:#ecfdf5; border:1.5px solid #10b981; border-radius:10px;">
+            <div style="font-size:0.82rem; font-weight:800; color:#065f46;">
+              📄 நேரடி PDF தயார்: <span>${state.bulkDirectPdf[activeSection].name}</span> (${state.bulkDirectPdf[activeSection].sizeKb} KB)
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn btn-outline btn-sm" style="background:#fff;" onclick="previewDirectPdf('${activeSection}')">👁️ PDF பார்</button>
+              <button type="button" class="btn btn-outline btn-sm" style="background:#fff; color:#dc2626;" onclick="removeDirectPdf('${activeSection}')">🗑️ நீக்கு</button>
+            </div>
+          </div>
+        ` : ''}
         ${bPages.length > 0 ? `
           <div class="preview-strip">
             ${bPages.map((p, i) => `
@@ -1835,7 +2419,94 @@ function renderQuestions() {
         </div>`;
     }
   }).join('');
+  let bottomNavHtml = '';
+  if (activeSection === 'A') {
+    bottomNavHtml = `
+      <div style="display:flex; justify-content:flex-end; align-items:center; gap:10px; margin-top:16px; padding:14px; background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:12px;">
+        <button type="button" class="btn btn-primary" onclick="goToSection('B')" style="font-weight:800;">
+          ${currentLang === 'ta' ? 'பிரிவு 2 (B - 3 மதிப்பெண்)-க்கு செல்க →' : 'Go to Section B (3-Mark) →'}
+        </button>
+      </div>`;
+  } else if (activeSection === 'B') {
+    bottomNavHtml = `
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:16px; padding:14px; background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:12px;">
+        <button type="button" class="btn btn-outline" onclick="goToSection('A')" style="font-weight:800; background:#fff;">
+          ${currentLang === 'ta' ? '← பிரிவு 1 (A - 1 மதிப்பெண்)-க்கு செல்க' : '← Go to Section A (MCQs)'}
+        </button>
+        <button type="button" class="btn btn-primary" onclick="goToSection('C')" style="font-weight:800;">
+          ${currentLang === 'ta' ? 'பிரிவு 3 (C - 5 மதிப்பெண்)-க்கு செல்க →' : 'Go to Section C (5-Mark) →'}
+        </button>
+      </div>`;
+  } else if (activeSection === 'C') {
+    bottomNavHtml = `
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:16px; padding:14px; background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:12px;">
+        <button type="button" class="btn btn-outline" onclick="goToSection('A')" style="font-weight:800; background:#fff;">
+          ${currentLang === 'ta' ? '← பிரிவு 1 (A - 1 மதிப்பெண்)-க்கு செல்க' : '← Go to Section A (MCQs)'}
+        </button>
+        <button type="button" class="btn btn-outline" onclick="goToSection('B')" style="font-weight:800; background:#fff;">
+          ${currentLang === 'ta' ? '← பிரிவு 2 (B - 3 மதிப்பெண்)-க்கு செல்க' : '← Go to Section B (3-Mark)'}
+        </button>
+      </div>`;
+  }
+  wrap.innerHTML += bottomNavHtml;
   updateAttemptSummary();
+}
+
+function goToSection(sec) {
+  const pills = document.querySelectorAll('.sec-pill');
+  const idx = sec === 'A' ? 0 : (sec === 'B' ? 1 : 2);
+  filterSection(sec, pills[idx] || null);
+  const arena = document.getElementById('studentExamArena');
+  if (arena) arena.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  else window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function handleDirectPdfInput(sec, inputEl) {
+  const f = inputEl.files && inputEl.files[0];
+  inputEl.value = '';
+  if (!f) return;
+  if (f.type !== 'application/pdf' && !f.name.toLowerCase().endsWith('.pdf')) {
+    showToast('⚠️ தயவுசெய்து சரியான PDF கோப்பை (.pdf) மட்டும் தேர்ந்தெடுக்கவும்.');
+    return;
+  }
+  if (f.size > 12 * 1024 * 1024) {
+    showToast('⚠️ PDF கோப்பு 12 MB-க்கு மிகாமல் இருக்க வேண்டும்.');
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = () => {
+    if (!state.bulkDirectPdf) state.bulkDirectPdf = { B: null, C: null };
+    state.bulkDirectPdf[sec] = {
+      dataUrl: reader.result,
+      name: f.name,
+      sizeKb: Math.max(1, Math.round(f.size / 1024)),
+      r2Key: ''
+    };
+    renderQuestions();
+    showToast(`✅ பிரிவு ${sec} நேரடி PDF (${f.name}) சேர்க்கப்பட்டது!`);
+  };
+  reader.readAsDataURL(f);
+}
+
+function previewDirectPdf(sec) {
+  const obj = state.bulkDirectPdf && state.bulkDirectPdf[sec];
+  if (!obj || !obj.dataUrl) return;
+  try {
+    const b64 = obj.dataUrl.split(',')[1] || '';
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    const blob = new Blob([bytes], { type: 'application/pdf' });
+    const url = URL.createObjectURL(blob);
+    window.open(url, '_blank');
+  } catch (e) {
+    showToast('⚠️ PDF முன்னோட்டம் திறக்க இயலவில்லை.');
+  }
+}
+
+function removeDirectPdf(sec) {
+  if (state.bulkDirectPdf) state.bulkDirectPdf[sec] = null;
+  renderQuestions();
 }
 
 function selectMcq(qId, opt) {
@@ -1873,12 +2544,19 @@ function removeThumb(qId, idx) {
 }
 
 function updateAttemptSummary() {
+  const mcqTotal = PILOT_QUESTIONS.filter(q => q.type === 'MCQ').length;
   const mcqAnswered = Object.keys(state.mcq).length;
-  const descUploaded = Object.keys(state.uploads).filter(k => (state.uploads[k] || []).length > 0).length;
-  document.getElementById('attemptSummaryText').textContent =
-    currentLang === 'ta'
-      ? `பதிலளித்த MCQ: ${mcqAnswered}/${PILOT_QUESTIONS.filter(q=>q.type==='MCQ').length} • பதிவேற்றிய விரிவான விடைகள்: ${descUploaded}/${PILOT_QUESTIONS.filter(q=>q.type!=='MCQ').length}`
-      : `MCQs Answered: ${mcqAnswered}/${PILOT_QUESTIONS.filter(q=>q.type==='MCQ').length} • Descriptive Scripts Uploaded: ${descUploaded}/${PILOT_QUESTIONS.filter(q=>q.type!=='MCQ').length}`;
+  const bulkCount = ((state.bulkPages && state.bulkPages.B) ? state.bulkPages.B.length : 0) + ((state.bulkPages && state.bulkPages.C) ? state.bulkPages.C.length : 0);
+  const pdfCount = ((state.bulkDirectPdf && state.bulkDirectPdf.B) ? 1 : 0) + ((state.bulkDirectPdf && state.bulkDirectPdf.C) ? 1 : 0);
+  const indivCount = Object.keys(state.uploads).filter(k => (state.uploads[k] || []).length > 0).length;
+  const descLabelTa = pdfCount > 0 ? `${pdfCount} PDF` + (bulkCount ? ` + ${bulkCount} பக்கங்கள்` : '') : (bulkCount > 0 ? `${bulkCount} ஸ்கேன் பக்கங்கள்` : `${indivCount} வினாக்கள்`);
+  const descLabelEn = pdfCount > 0 ? `${pdfCount} PDF` + (bulkCount ? ` + ${bulkCount} pages` : '') : (bulkCount > 0 ? `${bulkCount} scanned pages` : `${indivCount} questions`);
+  const el = document.getElementById('attemptSummaryText');
+  if (el) {
+    el.textContent = currentLang === 'ta'
+      ? `பதிலளித்த MCQ: ${mcqAnswered}/${mcqTotal} • பதிவேற்றிய விரிவான விடைத்தாள்கள்: ${descLabelTa}`
+      : `MCQs Answered: ${mcqAnswered}/${mcqTotal} • Descriptive Uploads: ${descLabelEn}`;
+  }
 }
 
 function loadSampleDemoAttempt() {
@@ -1920,10 +2598,12 @@ function loadSampleDemoAttempt() {
 async function submitStudentAttempt() {
   const hasBulkB = (state.bulkPages.B || []).length > 0;
   const hasBulkC = (state.bulkPages.C || []).length > 0;
+  const hasPdfB = Boolean(state.bulkDirectPdf && state.bulkDirectPdf.B);
+  const hasPdfC = Boolean(state.bulkDirectPdf && state.bulkDirectPdf.C);
   const hasIndiv = Object.keys(state.uploads).length > 0;
   const hasMcq = Object.keys(state.mcq).length > 0;
-  if (!hasBulkB && !hasBulkC && !hasIndiv && !hasMcq) {
-    showToast('⚠️ முதலில் விடைகளைத் தேர்ந்தெடுக்கவும் அல்லது விடைத்தாள் பக்கங்களைப் பதிவேற்றவும்.'); return;
+  if (!hasBulkB && !hasBulkC && !hasPdfB && !hasPdfC && !hasIndiv && !hasMcq) {
+    showToast('⚠️ முதலில் விடைகளைத் தேர்ந்தெடுக்கவும் அல்லது விடைத்தாள் பக்கங்கள் / PDF பதிவேற்றவும்.'); return;
   }
   const mcqKey = {};
   let mcqScore = 0;
@@ -1932,8 +2612,19 @@ async function submitStudentAttempt() {
     if (state.mcq[q.id] === q.ans) mcqScore += q.marks;
   });
 
-  // Upload Bulk CamScanner pages + auto-compiled multi-page PDF to R2
+  // Upload Direct PDFs and/or Bulk CamScanner pages + auto-compiled multi-page PDF to R2
   for (const sec of ['B', 'C']) {
+    const directPdf = state.bulkDirectPdf && state.bulkDirectPdf[sec];
+    if (directPdf && !directPdf.r2Key) {
+      showToast(`📄 பிரிவு ${sec} நேரடி PDF கோப்பு பாதுகாப்பாகப் பதிவேற்றப்படுகிறது...`);
+      const upPdf = await uploadPageToR2('BOOKLET_PDF_' + sec, { dataUrl: directPdf.dataUrl, rot: 0 }, 1);
+      if (upPdf && upPdf.r2_key) {
+        directPdf.r2Key = upPdf.r2_key;
+        if (!state.bulkPdfKeys) state.bulkPdfKeys = { B: '', C: '' };
+        state.bulkPdfKeys[sec] = upPdf.r2_key;
+        state.bulkPdfUrls[sec] = upPdf.file_url || '';
+      }
+    }
     const bPages = state.bulkPages[sec] || [];
     if (!bPages.length) continue;
     showToast(`📄 பிரிவு ${sec} (${bPages.length} பக்கங்கள்) CamScanner PDF ஆக இணைத்துப் பதிவேற்றப்படுகிறது...`);
@@ -1943,7 +2634,12 @@ async function submitStudentAttempt() {
     try {
       const pdfBytes = buildMultiPagePdfFromJpegs(bPages);
       const pdfDataUrl = 'data:application/pdf;base64,' + uint8ToBase64(pdfBytes);
-      await uploadPageToR2('BOOKLET_PDF_' + sec, { dataUrl: pdfDataUrl, rot: 0 }, 1);
+      const upComp = await uploadPageToR2('BOOKLET_PDF_' + sec, { dataUrl: pdfDataUrl, rot: 0 }, 1);
+      if (upComp && upComp.r2_key) {
+        if (!state.bulkPdfKeys) state.bulkPdfKeys = { B: '', C: '' };
+        state.bulkPdfKeys[sec] = upComp.r2_key;
+        state.bulkPdfUrls[sec] = upComp.file_url || '';
+      }
     } catch (e) {}
   }
   // Upload any individual question pages to R2
@@ -1989,12 +2685,17 @@ async function submitStudentAttempt() {
   }
   if (activeUserRole === 'STUDENT') {
     examTimerRunning = false;
+    state.submitted = true;
     try { localStorage.removeItem(getPauseStorageKey('SVG_10_MATH_PILOT_01')); } catch(e){}
     const m = document.getElementById('examDoneModal');
     const s = document.getElementById('examDoneSummary');
     if (s) s.textContent = '🤖 உங்கள் விடைத்தாள்கள் AI மூலம் திருத்தப்பட்டு ஆசிரியருக்கு அனுப்பப்படுகின்றன... தயவுசெய்து சிறிது நேரம் காத்திருக்கவும்.';
     if (m) m.style.display = 'flex';
-    try { if ((state.bulkPages.B||[]).length || (state.bulkPages.C||[]).length) await runBulkAiEvaluation(); if (Object.keys(state.uploads).length) await runAiEvaluation(true); } catch (e) {}
+    try {
+      const anyBulk = hasBulkB || hasBulkC || hasPdfB || hasPdfC;
+      if (anyBulk) await runBulkAiEvaluation();
+      if (Object.keys(state.uploads).length) await runAiEvaluation(true);
+    } catch (e) {}
     if (s) s.textContent = `✅ தேர்வு வெற்றிகரமாகச் சமர்ப்பிக்கப்பட்டு AI திருத்தத்துடன் உங்கள் ஆசிரியருக்கு அனுப்பப்பட்டுவிட்டது! ஒரு மதிப்பெண் (MCQ): ${mcqScore} / 14. ஆசிரியர் ஒப்புதல் அளித்தவுடன் இறுதி மதிப்பெண் & Review உங்கள் மாணவர் முகப்பில் தோன்றும்.`;
     return;
   }
@@ -2288,7 +2989,11 @@ function renderTeacherScoreSummary() {
 }
 
 async function runTeacherAiOnPending() {
-  const hasBulk = (state.bulkPages.B && state.bulkPages.B.length) || (state.bulkPages.C && state.bulkPages.C.length);
+  const hasBulk = Boolean(
+    (state.bulkPages.B && state.bulkPages.B.length) ||
+    (state.bulkPages.C && state.bulkPages.C.length) ||
+    (state.bulkPdfKeys && (state.bulkPdfKeys.B || state.bulkPdfKeys.C))
+  );
   if (hasBulk) {
     await runBulkAiEvaluation();
   }
@@ -2297,11 +3002,29 @@ async function runTeacherAiOnPending() {
     await runAiEvaluation(true, pendingQs);
   } else if (!hasBulk) {
     const target = Object.keys(state.uploads);
-    if (!target.length) { showToast('⚠️ AI திருத்த விடைத்தாள் படங்கள் இல்லை.'); return; }
+    if (!target.length) { showToast('⚠️ AI திருத்த விடைத்தாள் படங்கள் அல்லது PDF இல்லை.'); return; }
     await runAiEvaluation(true, target);
   }
   renderTeacherScoreSummary();
   initTeacherPanel(true);
+  refreshD1Attempts(false);
+}
+
+async function runTeacherAiForQuestion(qId) {
+  if (state.uploads[qId] && state.uploads[qId].length) {
+    await runAiEvaluation(true, [qId]);
+  } else {
+    const q = PILOT_QUESTIONS.find(x => x.id === qId);
+    const sec = (q && q.sec) ? q.sec : (qId === 'Q19' ? 'C' : 'B');
+    const hasSecBulk = Boolean((state.bulkPages[sec] && state.bulkPages[sec].length) || (state.bulkPdfKeys && state.bulkPdfKeys[sec]));
+    if (hasSecBulk) {
+      await runBulkAiEvaluation([sec]);
+    } else {
+      await runTeacherAiOnPending();
+    }
+  }
+  renderTeacherScoreSummary();
+  renderTeacherQuestion();
   refreshD1Attempts(false);
 }
 
@@ -2455,7 +3178,7 @@ function renderTeacherQuestion() {
     <div class="q-card" style="margin-bottom:0;">
       <div style="font-weight:700; font-size:0.9rem; margin-bottom:8px;">${currentLang === 'ta' ? q.ta : q.en}</div>
       <div style="font-size:0.82rem; margin-bottom:10px; padding:8px; background:var(--surface-2); border-radius:8px;">
-        ${ev ? `<strong>AI பரிந்துரை:</strong> ${ev.suggested} / ${ev.max} (Confidence: ${Math.round(ev.conf*100)}%)${ev.flag ? `<div style="color:var(--danger); margin-top:4px;">⚠️ ${ev.flagReason}</div>` : ''}` : `<span>⏳ இந்த வினாவிற்கு AI மதிப்பீடு இன்னும் இயக்கப்படவில்லை.</span> <button type="button" class="btn btn-outline btn-sm" style="margin-left:6px;" onclick="runAiEvaluation(true, ['${qId}']).then(()=>renderTeacherQuestion())">🤖 AI மதிப்பீடு இயக்கு</button>`}
+        ${ev ? `<strong>AI பரிந்துரை:</strong> ${ev.suggested} / ${ev.max} (Confidence: ${Math.round(ev.conf*100)}%)${ev.flag ? `<div style="color:var(--danger); margin-top:4px;">⚠️ ${ev.flagReason}</div>` : ''}` : `<span>⏳ இந்த வினாவிற்கு AI மதிப்பீடு இன்னும் இயக்கப்படவில்லை.</span> <button type="button" class="btn btn-outline btn-sm" style="margin-left:6px;" onclick="runTeacherAiForQuestion('${qId}')">🤖 AI மதிப்பீடு இயக்கு</button>`}
       </div>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">
         <div class="field">
@@ -2534,15 +3257,19 @@ async function loadAttemptFromD1(attemptId) {
     state.loadedMcqResponses.forEach(r => { if (r.question_id && r.selected_option) state.mcq[r.question_id] = r.selected_option; });
     state.uploads = {};
     state.bulkPages = { B: [], C: [] };
+    state.bulkDirectPdf = { B: null, C: null };
     state.bulkPdfUrls = { B: '', C: '' };
+    state.bulkPdfKeys = { B: '', C: '' };
     (data.files || []).forEach(f => {
       const fUrl = '/api/edesc/file?key=' + encodeURIComponent(f.r2_key);
       if (f.question_id === 'BOOKLET_PDF_B' || (f.mime_type === 'application/pdf' && String(f.question_id).includes('_B'))) {
         state.bulkPdfUrls.B = fUrl;
+        state.bulkPdfKeys.B = f.r2_key;
         return;
       }
       if (f.question_id === 'BOOKLET_PDF_C' || (f.mime_type === 'application/pdf' && String(f.question_id).includes('_C'))) {
         state.bulkPdfUrls.C = fUrl;
+        state.bulkPdfKeys.C = f.r2_key;
         return;
       }
       if (f.question_id === 'BOOKLET_SEC_B') {
@@ -2837,34 +3564,11 @@ let _selectedLoginRole = 'STUDENT';
 
 async function loadFull34QuestionsAndD1() {
   try {
-    const r = await fetch('./class10_maths_pilot.json?v=1.15');
+    const r = await fetch('./class10_maths_pilot.json?v=1.16');
     if (r.ok) {
       const d = await r.json();
-      if (d && Array.isArray(d.questions) && d.questions.length >= 34) {
+      if (d && Array.isArray(d.questions) && d.questions.length >= 1) {
         PILOT_QUESTIONS = d.questions;
-      }
-    }
-  } catch (e) {}
-  try {
-    const r2 = await fetch('/api/edesc/questions?exam_id=SVG_10_MATH_PILOT_01');
-    if (r2.ok) {
-      const d2 = await r2.json();
-      if (d2 && d2.ok && Array.isArray(d2.questions)) {
-        d2.questions.forEach(dq => {
-          let opts = [], rubric = [];
-          try { opts = JSON.parse(dq.options_json || '[]'); } catch (e) {}
-          try { rubric = JSON.parse(dq.marking_scheme_json || '[]'); } catch (e) {}
-          const mapped = {
-            id: dq.question_id, qNo: dq.q_no, sec: dq.section, type: dq.q_type,
-            marks: Number(dq.max_marks), ch: dq.chapter_no || 1,
-            chTa: dq.chapter_name_ta || 'கணிதம்', chEn: dq.chapter_name_en || 'Mathematics',
-            competency: dq.competency || 'Application',
-            ta: dq.question_ta, en: dq.question_en, opts, ans: dq.correct_option || '', rubric
-          };
-          const idx = PILOT_QUESTIONS.findIndex(x => x.id === mapped.id);
-          if (idx >= 0) PILOT_QUESTIONS[idx] = mapped;
-          else PILOT_QUESTIONS.push(mapped);
-        });
       }
     }
   } catch (e) {}
@@ -2933,6 +3637,17 @@ function applyRolePermissions() {
           school_udise: activeUserSchoolUdise || '',
           block_name: activeUserBlock || ''
         })
+      }).then(r => r.json().then(d => ({ status: r.status, d }))).then(({ status, d }) => {
+        if (status === 409 || (d && d.already_submitted)) {
+          examTimerRunning = false;
+          state.submitted = true;
+          const m = document.getElementById('examDoneModal');
+          const s = document.getElementById('examDoneSummary');
+          if (s) s.textContent = (d && d.error) || 'இந்தத் தேர்வை நீங்கள் ஏற்கனவே சமர்ப்பித்துவிட்டீர்கள். ஆசிரியர் ஒப்புதல் அளித்தவுடன் உங்கள் மாணவர் முகப்பில் முடிவு தோன்றும்.';
+          if (m) m.style.display = 'flex';
+        } else if (d && d.ok && d.attempt_id) {
+          state.attemptId = d.attempt_id;
+        }
       }).catch(() => {});
     } catch (e) {}
     // Fetch real student profile silently to fill Name/UDISE/Block if missing
@@ -2967,8 +3682,23 @@ function getPauseStorageKey(examId) {
   return 'edesc_paused_' + (examId || 'SVG_10_MATH_PILOT_01') + '_' + emis;
 }
 
+function notifyLeaveAttempt(reason) {
+  if (activeUserRole !== 'STUDENT' || state.submitted || !state.attemptId) return;
+  const payload = JSON.stringify({ attempt_id: state.attemptId, reason: reason || 'leave' });
+  try {
+    if (navigator.sendBeacon) {
+      navigator.sendBeacon('/api/edesc/leave-attempt', new Blob([payload], { type: 'text/plain' }));
+      return;
+    }
+  } catch (e) {}
+  try { fetch('/api/edesc/leave-attempt', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload, keepalive: true }); } catch (e) {}
+}
+window.addEventListener('pagehide', () => notifyLeaveAttempt('pagehide'));
+window.addEventListener('beforeunload', () => notifyLeaveAttempt('beforeunload'));
+
 function pauseStudentExam() {
   examTimerRunning = false;
+  notifyLeaveAttempt('pause');
   try {
     localStorage.setItem(getPauseStorageKey('SVG_10_MATH_PILOT_01'), JSON.stringify({
       remSecs: typeof remSecs === 'number' ? remSecs : 2700,
@@ -2985,6 +3715,7 @@ function pauseStudentExam() {
 }
 
 function returnToStudentDash() {
+  notifyLeaveAttempt('back');
   if (isEmbeddedInCg()) {
     try { window.parent.postMessage({ type: 'EDESC_EMBED_ACTION', action: 'back' }, '*'); } catch (e) {}
     return;
@@ -3007,6 +3738,7 @@ function clearExamSessionAndReturn(targetUrl) {
 }
 
 function logoutExamPortal() {
+  notifyLeaveAttempt('logout');
   clearExamSessionAndReturn('https://cg.ceosvg.in/');
 }
 

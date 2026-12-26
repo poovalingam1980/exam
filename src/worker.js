@@ -513,7 +513,7 @@ async function handleEdescApi(request, env, path) {
     } catch (e) {}
     return jsonResponse({
       ok: true,
-      version: "v1.15-live",
+      version: "v1.16-live",
       r2_connected: Boolean(env.EDESC_R2),
       d1_connected: Boolean(env.DB),
       gemini_configured: Boolean(env.GEMINI_API_KEY),
@@ -558,13 +558,23 @@ async function handleEdescApi(request, env, path) {
       storedInR2 = true;
     }
 
+    const stuEmisUp = String(body.student_emis || "PILOT_STU").trim();
+    if (stuEmisUp && stuEmisUp !== "PILOT_STU") {
+      const doneRow = await env.DB.prepare(
+        `SELECT attempt_id FROM edesc_attempts WHERE exam_id = ? AND TRIM(student_emis) = ? AND status IN ('SUBMITTED','AI_EVALUATED','TEACHER_VERIFIED','PUBLISHED') LIMIT 1`
+      ).bind(examId, stuEmisUp).first().catch(() => null);
+      if (doneRow && doneRow.attempt_id) {
+        return jsonResponse({ ok: false, already_submitted: true, error: "இந்தத் தேர்வை நீங்கள் ஏற்கனவே சமர்ப்பித்துவிட்டீர்கள். ஆசிரியர் Reset செய்தால் மட்டுமே மீண்டும் பதிவேற்ற முடியும்." }, 409);
+      }
+    }
+
     // Ensure parent attempt row exists before FK insert
     await env.DB.prepare(
       `INSERT OR IGNORE INTO edesc_attempts (attempt_id, exam_id, student_emis, student_name, school_udise, block_name, status)
        VALUES (?, ?, ?, ?, ?, ?, 'IN_PROGRESS')`
     ).bind(
       attemptId, examId,
-      String(body.student_emis || "PILOT_STU").trim(),
+      stuEmisUp,
       String(body.student_name || "").trim(),
       String(body.school_udise || "").trim(),
       String(body.block_name || "").trim()
@@ -603,14 +613,38 @@ async function handleEdescApi(request, env, path) {
     return new Response(obj.body, { headers });
   }
 
-  // 2b) POST /api/edesc/start-attempt — Track live IN_PROGRESS exam students & start time
+  // 2b) POST /api/edesc/start-attempt — Track live IN_PROGRESS exam students, block re-entry if already submitted, reuse paused/active attempt
   if (path === "/api/edesc/start-attempt" && request.method === "POST") {
     let body = {};
     try { body = await request.json(); } catch (e) {}
     const examId = String(body.exam_id || "SVG_10_MATH_PILOT_01").trim();
-    const attemptId = String(body.attempt_id || "").trim();
+    let attemptId = String(body.attempt_id || "").trim();
     const emis = String(body.student_emis || "").trim();
     if (!attemptId || !emis) return jsonResponse({ ok: false, error: "attempt_id & student_emis required" }, 400);
+    const doneRow = await env.DB.prepare(
+      `SELECT attempt_id, status, mcq_score, total_score FROM edesc_attempts
+       WHERE exam_id = ? AND TRIM(student_emis) = ? AND status IN ('SUBMITTED', 'AI_EVALUATED', 'TEACHER_VERIFIED', 'PUBLISHED') LIMIT 1`
+    ).bind(examId, emis).first().catch(() => null);
+    if (doneRow && doneRow.attempt_id) {
+      return jsonResponse({
+        ok: false,
+        already_submitted: true,
+        attempt_id: doneRow.attempt_id,
+        status: doneRow.status,
+        error: "இந்தத் தேர்வை நீங்கள் ஏற்கனவே சமர்ப்பித்துவிட்டீர்கள். ஒரு மாணவர் ஒருமுறை மட்டுமே தேர்வெழுத முடியும்."
+      }, 409);
+    }
+    const existingOpen = await env.DB.prepare(
+      `SELECT attempt_id FROM edesc_attempts
+       WHERE exam_id = ? AND TRIM(student_emis) = ? AND status IN ('IN_PROGRESS', 'PAUSED') ORDER BY rowid DESC LIMIT 1`
+    ).bind(examId, emis).first().catch(() => null);
+    if (existingOpen && existingOpen.attempt_id) {
+      attemptId = existingOpen.attempt_id;
+      await env.DB.prepare(
+        `UPDATE edesc_attempts SET status = 'IN_PROGRESS', started_at = datetime('now') WHERE attempt_id = ?`
+      ).bind(attemptId).run().catch(() => {});
+      return jsonResponse({ ok: true, attempt_id: attemptId, status: "IN_PROGRESS", resumed: true });
+    }
     await env.DB.prepare(
       `INSERT OR IGNORE INTO edesc_attempts (attempt_id, exam_id, student_emis, student_name, school_udise, block_name, status, started_at)
        VALUES (?, ?, ?, ?, ?, ?, 'IN_PROGRESS', datetime('now'))`
@@ -682,7 +716,39 @@ async function handleEdescApi(request, env, path) {
       ).bind(attemptId, qId, String(opt || ""), isCorrect, isCorrect).run();
     }
 
+    // Remove any leftover ghost IN_PROGRESS / PAUSED attempts for this same student + exam
+    try {
+      await env.DB.prepare(
+        `DELETE FROM edesc_attempts WHERE exam_id = ? AND TRIM(student_emis) = ? AND attempt_id != ? AND status IN ('IN_PROGRESS', 'PAUSED')`
+      ).bind(examId, emis, attemptId).run();
+    } catch (e) {}
+
     return jsonResponse({ ok: true, attempt_id: attemptId, mcq_score: mcqScore, status: "SUBMITTED" });
+  }
+
+  // 3b) POST /api/edesc/leave-attempt — Mark IN_PROGRESS as PAUSED (or remove if empty) when student exits/pauses
+  if (path === "/api/edesc/leave-attempt" && request.method === "POST") {
+    let body = {};
+    try {
+      const raw = await request.text();
+      body = raw ? JSON.parse(raw) : {};
+    } catch (e) {}
+    const attemptId = String(body.attempt_id || "").trim();
+    if (attemptId) {
+      try {
+        const att = await env.DB.prepare(`SELECT attempt_id, status FROM edesc_attempts WHERE attempt_id = ? LIMIT 1`).bind(attemptId).first();
+        if (att && att.status === "IN_PROGRESS") {
+          const fc = await env.DB.prepare(`SELECT COUNT(*) AS c FROM edesc_answer_files WHERE attempt_id = ?`).bind(attemptId).first();
+          const rc = await env.DB.prepare(`SELECT COUNT(*) AS c FROM edesc_responses WHERE attempt_id = ?`).bind(attemptId).first();
+          if (Number(fc?.c || 0) === 0 && Number(rc?.c || 0) === 0) {
+            await env.DB.prepare(`DELETE FROM edesc_attempts WHERE attempt_id = ? AND status = 'IN_PROGRESS'`).bind(attemptId).run();
+          } else {
+            await env.DB.prepare(`UPDATE edesc_attempts SET status = 'PAUSED' WHERE attempt_id = ? AND status = 'IN_PROGRESS'`).bind(attemptId).run();
+          }
+        }
+      } catch (e) {}
+    }
+    return jsonResponse({ ok: true });
   }
 
   // 4) POST /api/edesc/evaluate-ai — Zero-PII Gemini 3.8 Flash Vision + Auto-Persist to D1
@@ -858,40 +924,61 @@ async function handleEdescApi(request, env, path) {
     const questions = Array.isArray(body.questions) ? body.questions : [];
     const r2Keys = Array.isArray(body.r2_keys) ? body.r2_keys : [];
     const inlineUrls = Array.isArray(body.pages_data_urls) ? body.pages_data_urls : [];
+    const pdfR2Key = String(body.pdf_r2_key || "").trim();
+    const pdfDataUrl = String(body.pdf_data_url || "").trim();
+
+    async function readR2AsInlinePart(key, defaultMime) {
+      if (!key || !key.startsWith("edesc/") || key.includes("..") || !env.EDESC_R2) return null;
+      const obj = await env.EDESC_R2.get(key);
+      if (!obj) return null;
+      const buf = await obj.arrayBuffer();
+      const bytes = new Uint8Array(buf);
+      let bin = "";
+      const chunk = 0x8000;
+      for (let j = 0; j < bytes.length; j += chunk) {
+        bin += String.fromCharCode.apply(null, bytes.subarray(j, j + chunk));
+      }
+      const b64 = btoa(bin);
+      const mime = (obj.httpMetadata && obj.httpMetadata.contentType) || defaultMime || "image/jpeg";
+      return { mime, b64 };
+    }
 
     const imgParts = [];
     for (let i = 0; i < Math.max(r2Keys.length, inlineUrls.length); i++) {
       let mime = "";
       let b64 = "";
       const rawUrl = String(inlineUrls[i] || "");
-      const mm = rawUrl.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/);
+      const mm = rawUrl.match(/^data:((?:image\/[a-zA-Z0-9.+-]+)|application\/pdf);base64,(.+)$/);
       if (mm) {
         mime = mm[1];
         b64 = mm[2];
       } else {
         const key = String(r2Keys[i] || "").trim();
-        if (key && key.startsWith("edesc/") && !key.includes("..") && env.EDESC_R2) {
-          const obj = await env.EDESC_R2.get(key);
-          if (obj) {
-            const buf = await obj.arrayBuffer();
-            const bytes = new Uint8Array(buf);
-            let bin = "";
-            const chunk = 0x8000;
-            for (let j = 0; j < bytes.length; j += chunk) {
-              bin += String.fromCharCode.apply(null, bytes.subarray(j, j + chunk));
-            }
-            b64 = btoa(bin);
-            mime = (obj.httpMetadata && obj.httpMetadata.contentType) || "image/jpeg";
-          }
-        }
+        const got = await readR2AsInlinePart(key, key.endsWith(".pdf") ? "application/pdf" : "image/jpeg");
+        if (got) { mime = got.mime; b64 = got.b64; }
       }
       if (mime && b64) {
-        imgParts.push({ text: `[Scanned Answer Sheet Page ${i + 1}]` });
+        imgParts.push({ text: mime === "application/pdf" ? `[Student Uploaded Answer Booklet PDF — Section ${section}]` : `[Scanned Answer Sheet Page ${i + 1}]` });
+        imgParts.push({ inline_data: { mime_type: mime, data: b64 } });
+      }
+    }
+    if (!imgParts.length && (pdfDataUrl || pdfR2Key)) {
+      let mime = "";
+      let b64 = "";
+      const pm = pdfDataUrl.match(/^data:(application\/pdf);base64,(.+)$/);
+      if (pm) {
+        mime = pm[1]; b64 = pm[2];
+      } else if (pdfR2Key) {
+        const got = await readR2AsInlinePart(pdfR2Key, "application/pdf");
+        if (got) { mime = got.mime; b64 = got.b64; }
+      }
+      if (mime && b64) {
+        imgParts.push({ text: `[Student Uploaded Answer Booklet PDF — Section ${section}]` });
         imgParts.push({ inline_data: { mime_type: mime, data: b64 } });
       }
     }
     if (!imgParts.length) {
-      return jsonResponse({ ok: false, error: "மதிப்பீடு செய்ய ஸ்கேன் செய்யப்பட்ட பக்கங்கள் எதுவும் இல்லை." }, 400);
+      return jsonResponse({ ok: false, error: "மதிப்பீடு செய்ய ஸ்கேன் செய்யப்பட்ட பக்கங்கள் அல்லது PDF கோப்பு எதுவும் இல்லை." }, 400);
     }
 
     const qListText = questions.map(q =>
@@ -1107,19 +1194,39 @@ async function handleEdescApi(request, env, path) {
     sql += ` ORDER BY a.rowid DESC LIMIT 100`;
     const stmt = env.DB.prepare(sql);
     const res = binds.length ? await stmt.bind(...binds).all() : await stmt.all();
-    const list = (res.results || []).map(row => {
-      let sec = Number(row.time_taken_sec || 0);
-      if (!sec && row.submitted_at && row.started_at) {
-        const t1 = Date.parse(String(row.started_at).replace(' ', 'T') + 'Z');
-        const t2 = Date.parse(String(row.submitted_at).replace(' ', 'T') + 'Z');
-        if (!isNaN(t1) && !isNaN(t2) && t2 > t1) sec = Math.floor((t2 - t1) / 1000);
-      }
-      return { ...row, computed_time_sec: sec };
-    });
+    const nowMs = Date.now();
+    const submittedKeys = new Set(
+      (res.results || [])
+        .filter(r => ['SUBMITTED', 'AI_EVALUATED', 'TEACHER_VERIFIED', 'PUBLISHED'].includes(r.status))
+        .map(r => `${r.exam_id}::${String(r.student_emis || '').trim()}`)
+    );
+    const list = (res.results || [])
+      .filter(row => {
+        // Hide stale/duplicate IN_PROGRESS or PAUSED rows if student already submitted this exam
+        const k = `${row.exam_id}::${String(row.student_emis || '').trim()}`;
+        if ((row.status === 'IN_PROGRESS' || row.status === 'PAUSED') && submittedKeys.has(k)) return false;
+        return true;
+      })
+      .map(row => {
+        let sec = Number(row.time_taken_sec || 0);
+        if (!sec && row.submitted_at && row.started_at) {
+          const t1 = Date.parse(String(row.started_at).replace(' ', 'T') + 'Z');
+          const t2 = Date.parse(String(row.submitted_at).replace(' ', 'T') + 'Z');
+          if (!isNaN(t1) && !isNaN(t2) && t2 > t1) sec = Math.floor((t2 - t1) / 1000);
+        }
+        let effStatus = row.status;
+        if (effStatus === 'IN_PROGRESS' && row.started_at) {
+          const tStart = Date.parse(String(row.started_at).replace(' ', 'T') + 'Z');
+          if (!isNaN(tStart) && (nowMs - tStart) > 60 * 60 * 1000) {
+            effStatus = 'PAUSED';
+          }
+        }
+        return { ...row, status: effStatus, computed_time_sec: sec };
+      });
     const summary = {
       live_writing: list.filter(x => x.status === 'IN_PROGRESS').length,
-      submitted_total: list.filter(x => x.status !== 'IN_PROGRESS').length,
-      ai_pending: list.filter(x => x.status === 'SUBMITTED' && Number(x.file_count || 0) > Number(x.eval_count || 0)).length,
+      submitted_total: list.filter(x => !['IN_PROGRESS', 'PAUSED'].includes(x.status)).length,
+      ai_pending: list.filter(x => x.status === 'SUBMITTED' && Number(x.file_count || 0) > 0 && Number(x.eval_count || 0) === 0).length,
       teacher_pending: list.filter(x => ['SUBMITTED', 'AI_EVALUATED', 'TEACHER_VERIFIED'].includes(x.status)).length,
       published: list.filter(x => x.status === 'PUBLISHED').length
     };
