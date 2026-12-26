@@ -2074,8 +2074,8 @@ async function captureCameraFrame() {
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(0, 0, w, h);
     ctx.drawImage(vid, 0, 0, w, h);
-    if (state.bulkEnhanceOn && typeof enhanceCanvasCamScanner === 'function') {
-      enhanceCanvasCamScanner(ctx, w, h);
+    if (state.bulkEnhanceOn && typeof enhanceCanvasAutoEnhance === 'function') {
+      enhanceCanvasAutoEnhance(ctx, w, h);
     }
     const dataUrl = c.toDataURL('image/jpeg', 0.82);
     const b64 = dataUrl.split(',')[1] || '';
@@ -2161,13 +2161,13 @@ function generateDemoHandwrittenPage(qId, lines) {
 }
 
 
-// ==================== CAMSCANNER AUTO-ENHANCE & MULTI-PAGE PDF ENGINE (v1.14-live) ====================
+// ==================== Auto-Enhance AUTO-ENHANCE & MULTI-PAGE PDF ENGINE (v1.14-live) ====================
 state.bulkPages = { ALL: [], B: [], C: [] }; // Each: { dataUrl, jpegBytesB64, width, height, origKb, compKb, rot, enhanced, r2Key }
 state.bulkPdfUrls = { ALL: '', B: '', C: '' };
 state.bulkEnhanceOn = true;
 let activeViewerPageIdx = 0;
 
-function enhanceCanvasCamScanner(ctx, w, h) {
+function enhanceCanvasAutoEnhance(ctx, w, h) {
   const imgData = ctx.getImageData(0, 0, w, h);
   const d = imgData.data;
   // Pass 1: Sample luminance percentiles for adaptive white-paper & dark-ink stretching
@@ -2180,7 +2180,7 @@ function enhanceCanvasCamScanner(ctx, w, h) {
   const low = Math.min(80, minL + 10);
   const high = Math.max(170, maxL - 12);
   const span = Math.max(40, high - low);
-  // Pass 2: CamScanner Magic Color (lift paper background to crisp white, deepen pen ink)
+  // Pass 2: Auto-Enhance Magic Color (lift paper background to crisp white, deepen pen ink)
   for (let i = 0; i < d.length; i += 4) {
     let r = ((d[i] - low) * 255) / span;
     let g = ((d[i + 1] - low) * 255) / span;
@@ -2222,7 +2222,7 @@ function processCamScanFile(file, useMagicEnhance) {
         ctx.fillStyle = '#ffffff';
         ctx.fillRect(0, 0, w, h);
         ctx.drawImage(img, 0, 0, w, h);
-        if (useMagicEnhance) enhanceCanvasCamScanner(ctx, w, h);
+        if (useMagicEnhance) enhanceCanvasAutoEnhance(ctx, w, h);
         const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
         const b64 = dataUrl.split(',')[1] || '';
         resolve({
@@ -2772,7 +2772,7 @@ async function submitStudentAttempt() {
     if (state.mcq[q.id] === q.ans) mcqScore += q.marks;
   });
 
-  // Upload Direct PDFs and/or Bulk CamScanner pages + auto-compiled multi-page PDF to R2 (Single Combined ALL + Legacy B/C)
+  // Upload Direct PDFs and/or Bulk Auto-Enhance pages + auto-compiled multi-page PDF to R2 (Single Combined ALL + Legacy B/C)
   for (const sec of ['ALL', 'B', 'C']) {
     const secLabel = sec === 'ALL' ? `முழு விரிவான விடைத்தாள் (${getActiveExamMeta().desc_range || 'Q.15–Q.18'})` : `பிரிவு ${sec}`;
     const directPdf = state.bulkDirectPdf && state.bulkDirectPdf[sec];
@@ -2857,7 +2857,7 @@ async function submitStudentAttempt() {
       if (anyBulk) await runBulkAiEvaluation();
       if (Object.keys(state.uploads).length) await runAiEvaluation(true);
     } catch (e) {}
-    if (s) s.textContent = `✅ தேர்வு வெற்றிகரமாகச் சமர்ப்பிக்கப்பட்டு AI திருத்தத்துடன் உங்கள் ஆசிரியருக்கு அனுப்பப்பட்டுவிட்டது! ஒரு மதிப்பெண் (MCQ): ${mcqScore} / 14. ஆசிரியர் ஒப்புதல் அளித்தவுடன் இறுதி மதிப்பெண் & Review உங்கள் மாணவர் முகப்பில் தோன்றும்.`;
+    await openStudentAiReviewInModal(state.attemptId, mcqScore);
     return;
   }
   switchRole('ai', document.querySelectorAll('.role-tab')[1]);
@@ -3250,7 +3250,7 @@ function renderTeacherAttemptsTable(list, summary) {
     live_writing: list.filter(x => x.status === 'IN_PROGRESS').length,
     submitted_total: list.filter(x => x.status !== 'IN_PROGRESS').length,
     ai_pending: list.filter(x => x.status === 'SUBMITTED' && Number(x.file_count || 0) > Number(x.eval_count || 0)).length,
-    teacher_pending: list.filter(x => ['SUBMITTED', 'AI_EVALUATED', 'TEACHER_VERIFIED'].includes(x.status)).length,
+    teacher_pending: list.filter(x => ['SUBMITTED', 'AI_EVALUATED', 'ESCALATED_TO_TEACHER', 'TEACHER_VERIFIED'].includes(x.status)).length,
     published: list.filter(x => x.status === 'PUBLISHED').length
   };
   if (document.getElementById('tkLiveWriting')) document.getElementById('tkLiveWriting').textContent = String(s.live_writing || 0);
@@ -3272,7 +3272,8 @@ function renderTeacherAttemptsTable(list, summary) {
     if (!stuAttemptsMap[k]) stuAttemptsMap[k] = [];
     stuAttemptsMap[k].push(x);
   });
-  tb.innerHTML = list.map(a => {
+  const sortedList = [...list].sort((x, y) => (y.status === 'ESCALATED_TO_TEACHER' ? 1 : 0) - (x.status === 'ESCALATED_TO_TEACHER' ? 1 : 0));
+  tb.innerHTML = sortedList.map(a => {
     const aMeta = getActiveExamMeta(a.exam_id);
     const mcq = Number(a.mcq_score || 0);
     const desc = a.status === 'PUBLISHED' ? Number(a.descriptive_final_score || 0) : Number(a.descriptive_final_score || a.descriptive_ai_score || 0);
@@ -3285,7 +3286,7 @@ function renderTeacherAttemptsTable(list, summary) {
     const stuAtts = stuAttemptsMap[stuKey] || [];
     const hasAttempt2 = stuAtts.some(x => Number(x.attempt_no || 1) >= 2 && !['IN_PROGRESS', 'PAUSED'].includes(x.status));
     const needsAi = !['IN_PROGRESS', 'PAUSED'].includes(a.status) && fc > 0 && ec === 0;
-    const canPublish = ['SUBMITTED', 'AI_EVALUATED', 'TEACHER_VERIFIED'].includes(a.status);
+    const canPublish = ['SUBMITTED', 'AI_EVALUATED', 'ESCALATED_TO_TEACHER', 'TEACHER_VERIFIED'].includes(a.status);
     const retakeSt = String(a.retake_status || '');
     let retakeBadge = '';
     let retakeBtns = '';
@@ -3305,7 +3306,8 @@ function renderTeacherAttemptsTable(list, summary) {
     if (a.status === 'PAUSED') stHtml = '<span class="tag tag-amber">⏸️ இடைநிறுத்தப்பட்டது</span>';
     else if (a.status === 'PUBLISHED') stHtml = '<span class="tag tag-green">✅ வெளியிடப்பட்டது</span>';
     else if (a.status === 'TEACHER_VERIFIED') stHtml = '<span class="tag tag-blue">👩‍🏫 சரிபார்க்கப்பட்டது</span>';
-    else if (a.status === 'AI_EVALUATED') stHtml = '<span class="tag tag-amber">⏳ AI முடிந்தது • ஒப்புதல் நிலுவை</span>';
+    else if (a.status === 'ESCALATED_TO_TEACHER') stHtml = '<span class="tag tag-red">🔔 மாணவர் மறுஆய்வு கோரிக்கை (Forwarded)</span>' + (a.escalation_reason ? `<div style="font-size:0.7rem;color:#991b1b;margin-top:3px;">${a.escalation_reason}</div>` : '');
+    else if (a.status === 'AI_EVALUATED') stHtml = '<span class="tag tag-amber">⏳ AI முடிந்தது • மாணவர்/ஆசிரியர் பரிசீலனை</span>';
     else if (a.status === 'SUBMITTED') stHtml = needsAi ? '<span class="tag tag-red">🤖 AI திருத்தம் நிலுவை</span>' : '<span class="tag tag-amber">📤 சமர்ப்பிக்கப்பட்டது</span>';
     const attPill = attNo >= 2
       ? '<span style="background:#7c3aed;color:#fff;padding:1px 7px;border-radius:999px;font-size:0.68rem;font-weight:800;margin-left:4px;">முயற்சி 2</span>'
@@ -4252,17 +4254,233 @@ window.addEventListener('keydown', (e) => {
 }, true);
 </script>
 
-<!-- POST-EXAM COMPLETION MODAL (v1.04-live) -->
-<div id="examDoneModal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,0.72);z-index:9999;align-items:center;justify-content:center;padding:16px;">
-  <div style="background:#fff;border-radius:18px;max-width:460px;width:100%;padding:24px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,0.3);">
-    <div style="font-size:2.4rem;margin-bottom:6px;">✅</div>
-    <h3 style="margin:0 0 8px;color:#0f766e;font-size:1.15rem;">தேர்வு வெற்றிகரமாகச் சமர்ப்பிக்கப்பட்டது!</h3>
-    <p id="examDoneSummary" style="margin:0 0 16px;font-size:0.86rem;color:#334155;line-height:1.5;">உங்கள் விடைத்தாள்கள் பாதுகாப்பாகப் பதிவேற்றப்பட்டன. ஆசிரியர் சரிபார்த்தவுடன் இறுதி மதிப்பெண் உங்கள் மாணவர் முகப்பில் தோன்றும்.</p>
-    <div style="display:flex;flex-direction:column;gap:9px;">
-      <button type="button" class="btn btn-primary" style="width:100%;padding:11px;" onclick="clearExamSessionAndReturn('https://cg.ceosvg.in/student-dashboard.html')">👨‍🎓 எனது மாணவர் முகப்பு (Student Dashboard)</button>
-      <button type="button" class="btn btn-outline" style="width:100%;padding:10px;border-color:#dc2626;color:#dc2626;" onclick="logoutExamPortal()">🚪 வெளியேறு &amp; cg.ceosvg.in திரும்பு (Close &amp; Return)</button>
+<!-- POST-EXAM 3-TIER AI REVIEW, CHAT & TEACHER FORWARD MODAL (v1.30-live) -->
+<div id="examDoneModal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,0.78);z-index:9999;align-items:center;justify-content:center;padding:14px;">
+  <div style="background:#fff;border-radius:18px;max-width:780px;width:100%;max-height:92vh;overflow-y:auto;padding:22px;text-align:left;box-shadow:0 24px 60px rgba(0,0,0,0.35);">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1.5px solid #e2e8f0;padding-bottom:10px;margin-bottom:12px;">
+      <div>
+        <h3 style="margin:0;color:#0f766e;font-size:1.12rem;">🤖 உடனடி AI விடைத்தாள் மதிப்பீடு &amp; உரையாடல்</h3>
+        <div style="font-size:0.78rem;color:#64748b;margin-top:2px;">படிநிலை மதிப்பெண்ணைச் சரிபார்க்கவும் • சந்தேகம் இருந்தால் AI-உடன் உரையாடலாம் • திருப்தி இல்லையென்றால் ஆசிரியருக்கு Forward செய்யலாம்</div>
+      </div>
+      <span id="stuAiScorePill" style="background:#eff6ff;color:#1e3a8a;border:1.5px solid #93c5fd;padding:6px 12px;border-radius:999px;font-weight:900;font-size:0.86rem;">⏳ மதிப்பீடு நடக்கிறது...</span>
+    </div>
+
+    <p id="examDoneSummary" style="margin:0 0 12px;font-size:0.86rem;color:#334155;line-height:1.55;background:#f8fafc;padding:10px 12px;border-radius:10px;border:1px solid #e2e8f0;">
+      உங்கள் விடைத்தாள்கள் பாதுகாப்பாகப் பதிவேற்றப்பட்டன. AI திருத்தம் தயாராகிறது...
+    </p>
+
+    <div id="stuAiReviewCards" style="display:flex;flex-direction:column;gap:12px;margin-bottom:14px;"></div>
+
+    <div id="stuAiDecisionBar" style="display:none;background:#f0fdf4;border:1.5px solid #86efac;border-radius:12px;padding:12px;margin-bottom:12px;">
+      <div style="font-size:0.82rem;font-weight:800;color:#166534;margin-bottom:8px;">இந்த AI மதிப்பீட்டில் உங்கள் முடிவைத் தேர்ந்தெடுக்கவும்:</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <button type="button" id="btnAcceptAiScore" class="btn btn-primary" style="flex:1;min-width:210px;background:#059669;padding:11px;" onclick="acceptStudentAiResult()">✅ AI மதிப்பீட்டில் திருப்தி — முடிவை ஏற்றுக்கொள்</button>
+        <button type="button" id="btnForwardTeacher" class="btn btn-outline" style="flex:1;min-width:210px;border-color:#d97706;color:#b45309;background:#fffbeb;padding:11px;font-weight:800;" onclick="escalateStudentToTeacher()">👩‍🏫 திருப்தி இல்லை — கணித ஆசிரியருக்கு அனுப்பு (Forward)</button>
+      </div>
+    </div>
+
+    <div id="stuAiDoneActions" style="display:flex;flex-wrap:wrap;gap:9px;">
+      <button type="button" class="btn btn-primary" style="flex:1;min-width:200px;padding:10px;" onclick="clearExamSessionAndReturn('https://cg.ceosvg.in/student-dashboard.html')">👨‍🎓 எனது மாணவர் முகப்பு (Student Dashboard)</button>
+      <button type="button" class="btn btn-outline" style="flex:1;min-width:200px;padding:10px;border-color:#dc2626;color:#dc2626;" onclick="logoutExamPortal()">🚪 வெளியேறு &amp; cg.ceosvg.in திரும்பு</button>
     </div>
   </div>
 </div>
+
+<script>
+let _stuReviewState = { attemptId: '', mcqScore: 0, descScore: 0, totalMarks: 25, descMax: 11, evalsByQ: {}, chatsByQ: {} };
+
+function escHtmlLocal(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+}
+
+async function openStudentAiReviewInModal(attemptId, mcqScore) {
+  const meta = typeof getActiveExamMeta === 'function' ? getActiveExamMeta() : { total_marks: 25, mcq_marks: 14, desc_marks: 11 };
+  _stuReviewState = { attemptId, mcqScore: Number(mcqScore || 0), descScore: 0, totalMarks: meta.total_marks || 25, descMax: meta.desc_marks || 11, evalsByQ: {}, chatsByQ: {} };
+
+  const sumEl = document.getElementById('examDoneSummary');
+  const cardsEl = document.getElementById('stuAiReviewCards');
+  const pillEl = document.getElementById('stuAiScorePill');
+  const decBar = document.getElementById('stuAiDecisionBar');
+
+  try {
+    const r = await fetch('/api/edesc/attempt-detail?attempt_id=' + encodeURIComponent(attemptId));
+    const d = await r.json();
+    const evals = (d && Array.isArray(d.evaluations)) ? d.evaluations : [];
+    const chats = (d && Array.isArray(d.ai_chats)) ? d.ai_chats : [];
+    evals.forEach(ev => { _stuReviewState.evalsByQ[ev.question_id] = ev; });
+    chats.forEach(ch => {
+      if (!_stuReviewState.chatsByQ[ch.question_id]) _stuReviewState.chatsByQ[ch.question_id] = [];
+      _stuReviewState.chatsByQ[ch.question_id].push(ch);
+    });
+    _stuReviewState.descScore = Math.round(evals.reduce((s, e) => s + Number(e.ai_suggested_marks || 0), 0) * 10) / 10;
+    const tot = Math.round((_stuReviewState.mcqScore + _stuReviewState.descScore) * 10) / 10;
+
+    if (pillEl) pillEl.textContent = `MCQ: ${_stuReviewState.mcqScore}/${meta.mcq_marks || 14} + AI: ${_stuReviewState.descScore}/${_stuReviewState.descMax} = ${tot}/${_stuReviewState.totalMarks}`;
+    if (sumEl) {
+      sumEl.innerHTML = evals.length
+        ? `✅ <strong>AI திருத்தம் நிறைவடைந்தது!</strong> கீழே ஒவ்வொரு 2 &amp; 5 மதிப்பெண் வினாவிற்கான AI மதிப்பீட்டைப் பார்க்கவும். ஏதேனும் வினாவில் சந்தேகம் இருந்தால் <strong>💬 AI-உடன் உரையாடு</strong> பகுதியில் கேட்கலாம் (மதிப்பெண் உயர்ந்தால் உடனடியாகச் சேமிக்கப்படும்).`
+        : `✅ <strong>தேர்வு சமர்ப்பிக்கப்பட்டது!</strong> ஒரு மதிப்பெண் (MCQ): <strong>${_stuReviewState.mcqScore} / ${meta.mcq_marks || 14}</strong>. விரிவுரை விடைத்தாள்கள் பதிவேற்றப்படவில்லை அல்லது AI மதிப்பீட்டில் நிலுவையில் உள்ளன.`;
+    }
+    renderStudentAiReviewCards();
+    if (decBar) decBar.style.display = 'block';
+  } catch (e) {
+    if (sumEl) sumEl.textContent = `✅ தேர்வு சமர்ப்பிக்கப்பட்டது! MCQ: ${mcqScore}. AI மதிப்பீட்டை ஏற்றுவதில் தற்காலிகப் பிழை — ஆசிரியர் மறுஆய்விற்கு அனுப்பலாம்.`;
+    if (decBar) decBar.style.display = 'block';
+  }
+}
+
+function renderStudentAiReviewCards() {
+  const wrap = document.getElementById('stuAiReviewCards');
+  if (!wrap) return;
+  const descQs = (typeof PILOT_QUESTIONS !== 'undefined' ? PILOT_QUESTIONS : []).filter(q => q.section === 'B' || q.section === 'C');
+  if (!descQs.length) { wrap.innerHTML = ''; return; }
+
+  wrap.innerHTML = descQs.map(q => {
+    const ev = _stuReviewState.evalsByQ[q.id] || null;
+    const chats = _stuReviewState.chatsByQ[q.id] || [];
+    const marks = ev ? Number(ev.ai_suggested_marks || 0) : 0;
+    const fb = ev ? (ev.feedback_ta || ev.feedback_en || 'மதிப்பீடு செய்யப்பட்டது.') : 'இவ்வினாவிற்கு விடைத்தாள் / AI மதிப்பீடு இல்லை.';
+    const rem = Math.max(0, 2 - chats.length);
+    const chatHtml = chats.map(c => `
+      <div style="margin-top:6px;padding:8px 10px;border-radius:8px;background:#fff;border:1px solid #cbd5e1;font-size:0.8rem;">
+        <div style="color:#1e40af;font-weight:700;">👨‍🎓 நீங்கள்: ${escHtmlLocal(c.student_message)}</div>
+        <div style="color:#0f172a;margin-top:4px;line-height:1.45;">🤖 <strong>AI:</strong> ${escHtmlLocal(c.ai_reply_ta)}</div>
+        ${Number(c.score_upgraded) === 1 ? `<div style="margin-top:4px;display:inline-block;background:#dcfce7;color:#166534;padding:2px 8px;border-radius:999px;font-weight:800;font-size:0.75rem;">🎉 மதிப்பெண் உயர்த்தப்பட்டு உடனே சேமிக்கப்பட்டது: ${c.prev_marks} → ${c.new_marks} / ${q.marks}</div>` : ''}
+      </div>`).join('');
+
+    return `
+      <div id="stuAiCard_${q.id}" style="border:1.5px solid #cbd5e1;border-radius:12px;padding:12px 14px;background:#f8fafc;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div style="font-weight:900;color:#0f172a;font-size:0.88rem;">Q.${q.qNo} (${q.marks} மதிப்பெண்) — ${escHtmlLocal((q.ta || q.en || '').slice(0, 95))}</div>
+          <span id="stuAiMark_${q.id}" style="background:#dbeafe;color:#1e3a8a;padding:3px 10px;border-radius:999px;font-weight:900;font-size:0.82rem;">AI மதிப்பெண்: ${marks} / ${q.marks}</span>
+        </div>
+        <div style="font-size:0.81rem;color:#334155;margin-top:6px;line-height:1.5;white-space:pre-line;">📝 ${escHtmlLocal(fb)}</div>
+        <div id="stuAiChatLog_${q.id}">${chatHtml}</div>
+        ${rem > 0 ? `
+          <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;">
+            <input type="text" id="stuAiIn_${q.id}" maxlength="350" placeholder="💬 சந்தேகம் / மறுஆய்வு கேட்கவும் (எ.கா: சூத்திரம் சரியாக எழுதியுள்ளேன்)..." style="flex:1;min-width:200px;padding:7px 10px;border:1px solid #94a3b8;border-radius:8px;font-size:0.8rem;"/>
+            <button type="button" id="stuAiBtn_${q.id}" class="btn btn-primary btn-sm" style="background:#0f766e;padding:7px 12px;" onclick="sendStudentAiChat('${q.id}')">💬 AI-உடன் கேள் (${rem}/2)</button>
+          </div>` : `<div style="margin-top:6px;font-size:0.75rem;color:#b45309;font-weight:700;">ℹ️ இவ்வினாவின் 2 AI உரையாடல் வாய்ப்புகள் நிறைவடைந்தன. இன்னும் திருப்தி இல்லையென்றால் கீழே 'ஆசிரியருக்கு அனுப்பு' அழுத்தவும்.</div>`}
+      </div>`;
+  }).join('');
+}
+
+async function sendStudentAiChat(qId) {
+  const inp = document.getElementById('stuAiIn_' + qId);
+  const btn = document.getElementById('stuAiBtn_' + qId);
+  const msg = inp ? inp.value.trim() : '';
+  if (msg.length < 2) { showToast('⚠️ உங்கள் சந்தேகத்தை சுருக்கமாகத் தட்டச்சு செய்யவும்.'); return; }
+  const qObj = (typeof PILOT_QUESTIONS !== 'undefined' ? PILOT_QUESTIONS : []).find(q => q.id === qId);
+  if (!qObj) return;
+  if (btn) { btn.disabled = true; btn.textContent = '⏳ AI சரிபார்க்கிறது...'; }
+  try {
+    const r = await fetch('/api/edesc/student-ai-chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        attempt_id: _stuReviewState.attemptId,
+        question_id: qId,
+        student_message: msg,
+        question_text: qObj.ta || qObj.en || '',
+        max_marks: qObj.marks || 2,
+        rubric: qObj.rubric || []
+      })
+    });
+    const d = await r.json();
+    if (!r.ok || !d || !d.ok) {
+      showToast('⚠️ ' + ((d && d.error) || 'AI உரையாடல் பிழை.'));
+      if (btn) { btn.disabled = false; btn.textContent = '💬 AI-உடன் கேள்'; }
+      return;
+    }
+    if (!_stuReviewState.chatsByQ[qId]) _stuReviewState.chatsByQ[qId] = [];
+    _stuReviewState.chatsByQ[qId].push({
+      turn_no: d.turn_no,
+      student_message: msg,
+      ai_reply_ta: d.reply_ta,
+      prev_marks: d.prev_marks,
+      new_marks: d.new_marks,
+      score_upgraded: d.score_upgraded ? 1 : 0
+    });
+    if (d.score_upgraded) {
+      if (!_stuReviewState.evalsByQ[qId]) _stuReviewState.evalsByQ[qId] = { question_id: qId };
+      _stuReviewState.evalsByQ[qId].ai_suggested_marks = d.new_marks;
+      _stuReviewState.descScore = Number(d.updated_desc_score || _stuReviewState.descScore);
+      const pillEl = document.getElementById('stuAiScorePill');
+      if (pillEl) pillEl.textContent = `MCQ: ${_stuReviewState.mcqScore}/14 + AI: ${_stuReviewState.descScore}/${_stuReviewState.descMax} = ${d.updated_total_score}/${_stuReviewState.totalMarks}`;
+      showToast(`🎉 Q.${qObj.qNo} மதிப்பெண் ${d.prev_marks} → ${d.new_marks} என உயர்த்தப்பட்டு உடனடியாகச் சேமிக்கப்பட்டது!`);
+    } else {
+      showToast('🤖 AI விளக்கம் வழங்கப்பட்டது.');
+    }
+    renderStudentAiReviewCards();
+  } catch (e) {
+    showToast('⚠️ இணையப் பிழை. மீண்டும் முயற்சிக்கவும்.');
+    if (btn) { btn.disabled = false; btn.textContent = '💬 AI-உடன் கேள்'; }
+  }
+}
+
+async function acceptStudentAiResult() {
+  const b1 = document.getElementById('btnAcceptAiScore');
+  const b2 = document.getElementById('btnForwardTeacher');
+  if (b1) { b1.disabled = true; b1.textContent = '⏳ சேமிக்கப்படுகிறது...'; }
+  if (b2) b2.disabled = true;
+  try {
+    const r = await fetch('/api/edesc/student-accept-ai', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ attempt_id: _stuReviewState.attemptId })
+    });
+    const d = await r.json();
+    if (r.ok && d && d.ok) {
+      const decBar = document.getElementById('stuAiDecisionBar');
+      if (decBar) {
+        decBar.innerHTML = `<div style="font-weight:900;color:#047857;font-size:0.9rem;">✅ AI மதிப்பீடு ஏற்றுக்கொள்ளப்பட்டு இறுதி மதிப்பெண் (${d.total_score} / ${_stuReviewState.totalMarks}) உங்கள் மாணவர் முகப்பில் உடனடியாக வெளியிடப்பட்டது!</div>`;
+      }
+      showToast('✅ மதிப்பெண் வெற்றிகரமாக வெளியிடப்பட்டது!');
+      return;
+    }
+    showToast('⚠️ ' + ((d && d.error) || 'சேமிப்பதில் பிழை.'));
+  } catch (e) {
+    showToast('⚠️ இணையப் பிழை.');
+  }
+  if (b1) { b1.disabled = false; b1.textContent = '✅ AI மதிப்பீட்டில் திருப்தி — முடிவை ஏற்றுக்கொள்'; }
+  if (b2) b2.disabled = false;
+}
+
+async function escalateStudentToTeacher() {
+  const totalChats = Object.values(_stuReviewState.chatsByQ).reduce((s, arr) => s + (arr ? arr.length : 0), 0);
+  if (totalChats === 0) {
+    const proceed = window.confirm('முதலில் எந்த வினாவில் சந்தேகம் உள்ளதோ அதில் "💬 AI-உடன் கேள்" மூலம் விளக்கம் பெறலாம். ஆனாலும் நேரடியாக ஆசிரியருக்கு அனுப்ப வேண்டுமா?');
+    if (!proceed) return;
+  }
+  const reason = window.prompt('கணித ஆசிரியருக்கான சுருக்கமான குறிப்பு (எந்த வினாவை மறுஆய்வு செய்ய வேண்டும்?):', '') || '';
+  const b1 = document.getElementById('btnAcceptAiScore');
+  const b2 = document.getElementById('btnForwardTeacher');
+  if (b1) b1.disabled = true;
+  if (b2) { b2.disabled = true; b2.textContent = '⏳ ஆசிரியருக்கு அனுப்பப்படுகிறது...'; }
+  try {
+    const r = await fetch('/api/edesc/escalate-teacher', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ attempt_id: _stuReviewState.attemptId, reason })
+    });
+    const d = await r.json();
+    if (r.ok && d && d.ok) {
+      const decBar = document.getElementById('stuAiDecisionBar');
+      if (decBar) {
+        decBar.style.background = '#fffbeb';
+        decBar.style.borderColor = '#f59e0b';
+        decBar.innerHTML = `<div style="font-weight:900;color:#92400e;font-size:0.9rem;">👩‍🏫 உங்கள் விடைத்தாள் மற்றும் AI உரையாடல் பதிவு உங்கள் கணித ஆசிரியரின் மறுஆய்விற்கு அனுப்பப்பட்டுவிட்டது! ஆசிரியர் சரிபார்த்தவுடன் இறுதி மதிப்பெண் மாணவர் முகப்பில் தோன்றும்.</div>`;
+      }
+      showToast('👩‍🏫 கணித ஆசிரியருக்கு Forward செய்யப்பட்டது!');
+      return;
+    }
+    showToast('⚠️ ' + ((d && d.error) || 'அனுப்புவதில் பிழை.'));
+  } catch (e) {
+    showToast('⚠️ இணையப் பிழை.');
+  }
+  if (b1) b1.disabled = false;
+  if (b2) { b2.disabled = false; b2.textContent = '👩‍🏫 திருப்தி இல்லை — கணித ஆசிரியருக்கு அனுப்பு (Forward)'; }
+}
+</script>
 </body>
 </html>

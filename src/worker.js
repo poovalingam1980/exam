@@ -460,6 +460,20 @@ async function ensureEdescSchema(db) {
       approved_at TEXT NOT NULL DEFAULT (datetime('now')),
       UNIQUE(attempt_id, question_id)
     )`,
+    `CREATE TABLE IF NOT EXISTS edesc_ai_chats (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      attempt_id TEXT NOT NULL,
+      question_id TEXT NOT NULL,
+      turn_no INTEGER NOT NULL DEFAULT 1,
+      student_message TEXT NOT NULL,
+      ai_reply_ta TEXT NOT NULL,
+      prev_marks REAL DEFAULT 0,
+      new_marks REAL DEFAULT 0,
+      score_upgraded INTEGER DEFAULT 0,
+      created_at TEXT NOT NULL DEFAULT (datetime('now'))
+    )`,
+    `ALTER TABLE edesc_attempts ADD COLUMN student_review_status TEXT DEFAULT ''`,
+    `ALTER TABLE edesc_attempts ADD COLUMN escalation_reason TEXT DEFAULT ''`,
     `CREATE TABLE IF NOT EXISTS edesc_audit_logs (
       log_id INTEGER PRIMARY KEY AUTOINCREMENT,
       actor_role TEXT NOT NULL,
@@ -538,7 +552,7 @@ async function handleEdescApi(request, env, path) {
     } catch (e) {}
     return jsonResponse({
       ok: true,
-      version: "v1.29-live",
+      version: "v1.30-live",
       r2_connected: Boolean(env.EDESC_R2),
       d1_connected: Boolean(env.DB),
       gemini_configured: Boolean(env.GEMINI_FREE_API_KEY || env.GEMINI_API_KEY || env.GEMINI_PAID_API_KEY),
@@ -1175,6 +1189,320 @@ async function handleEdescApi(request, env, path) {
   }
 
   // 5) POST /api/edesc/teacher-verify — Save mandatory teacher approval, override & immutable D1 audit log
+  // 4C) POST /api/edesc/student-ai-chat — Student-First Bounded AI Re-Check Chat (Max 2 turns/Q, Auto-Saves Upgraded Score)
+  if (path === "/api/edesc/student-ai-chat" && request.method === "POST") {
+    let body = {};
+    try { body = await request.json(); } catch (e) {
+      return jsonResponse({ ok: false, error: "Invalid JSON body." }, 400);
+    }
+    const attemptId = String(body.attempt_id || "").trim();
+    const questionId = String(body.question_id || "").trim();
+    const stuMsg = String(body.student_message || "").replace(/\s+/g, " ").trim().slice(0, 400);
+    const questionText = String(body.question_text || "").slice(0, 1500);
+    const maxMarks = Math.max(1, Number(body.max_marks || 2));
+    const rubric = Array.isArray(body.rubric) ? body.rubric : [];
+
+    if (!attemptId || !questionId || stuMsg.length < 2) {
+      return jsonResponse({ ok: false, error: "வினா மற்றும் உங்கள் சந்தேகக் குறிப்பு அவசியம்." }, 400);
+    }
+
+    const attRow = await env.DB.prepare("SELECT * FROM edesc_attempts WHERE attempt_id = ? LIMIT 1").bind(attemptId).first().catch(() => null);
+    if (!attRow) return jsonResponse({ ok: false, error: "தேர்வுப் பதிவு கிடைக்கவில்லை." }, 404);
+
+    const prevChats = (await env.DB.prepare(
+      "SELECT id, turn_no, student_message, ai_reply_ta, prev_marks, new_marks, score_upgraded, created_at FROM edesc_ai_chats WHERE attempt_id = ? AND question_id = ? ORDER BY turn_no ASC"
+    ).bind(attemptId, questionId).all().catch(() => ({ results: [] }))).results || [];
+
+    if (prevChats.length >= 2) {
+      return jsonResponse({
+        ok: false,
+        limit_reached: true,
+        error: "இந்த வினாவிற்கான 2 AI உரையாடல் வாய்ப்புகளும் நிறைவடைந்துவிட்டன. இன்னும் திருப்தி இல்லையென்றால் 'கணித ஆசிரியருக்கு அனுப்பு (Forward)' பொத்தானை அழுத்தவும்."
+      }, 429);
+    }
+
+    const evalRow = await env.DB.prepare(
+      "SELECT * FROM edesc_ai_evaluations WHERE attempt_id = ? AND question_id = ? LIMIT 1"
+    ).bind(attemptId, questionId).first().catch(() => null);
+
+    const prevMarks = evalRow ? Number(evalRow.ai_suggested_marks || 0) : 0;
+    const prevOcr = evalRow ? String(evalRow.ocr_extracted_text || "") : "";
+    const prevFb = evalRow ? String(evalRow.feedback_ta || "") : "";
+    const prevSteps = evalRow ? String(evalRow.step_breakdown_json || "[]") : "[]";
+
+    const parts = [];
+    let scriptMime = "";
+    let scriptB64 = "";
+    try {
+      const fileRow = await env.DB.prepare(
+        `SELECT r2_key, mime_type FROM edesc_answer_files
+         WHERE attempt_id = ? AND question_id IN (?, 'BULK_ALL', 'BULK_B', 'BULK_C')
+         ORDER BY CASE WHEN question_id = ? THEN 0 ELSE 1 END, page_order ASC LIMIT 1`
+      ).bind(attemptId, questionId, questionId).first().catch(() => null);
+
+      if (fileRow && fileRow.r2_key && env.EDESC_R2) {
+        const obj = await env.EDESC_R2.get(fileRow.r2_key);
+        if (obj) {
+          const buf = await obj.arrayBuffer();
+          const bytes = new Uint8Array(buf);
+          let bin = "";
+          const chunk = 0x8000;
+          for (let i = 0; i < bytes.length; i += chunk) {
+            bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+          }
+          scriptB64 = btoa(bin);
+          scriptMime = (obj.httpMetadata && obj.httpMetadata.contentType) || fileRow.mime_type || "image/webp";
+        }
+      }
+    } catch (e) {}
+
+    const keyChain = buildGeminiKeyChain(env);
+    if (!keyChain.length) {
+      return jsonResponse({ ok: false, error: "Gemini API key is not configured." }, 503);
+    }
+
+    const chatHistoryTxt = prevChats.map(c => `Turn ${c.turn_no} Student: ${c.student_message}\nTurn ${c.turn_no} Examiner: ${c.ai_reply_ta} (Marks: ${c.new_marks}/${maxMarks})`).join("\n");
+
+    const recheckPrompt = [
+      "You are a fair, strict Tamil Nadu State Board Class 10 Mathematics examiner conducting a student-requested re-evaluation chat.",
+      "CRITICAL INTEGRITY RULES:",
+      "1. Re-examine the attached handwritten answer script carefully against the official Marking Scheme and the student's message.",
+      "2. NEVER increase marks merely because the student asks, pleads, or demands more marks without mathematical proof in the script.",
+      "3. ONLY increase revised_marks if you genuinely verify valid mathematical steps, formulas, or answers visibly written in the handwritten script that were missed or misread during initial grading.",
+      `4. NEVER decrease marks below the previous awarded marks (${prevMarks}). revised_marks MUST satisfy: ${prevMarks} <= revised_marks <= ${maxMarks} (in 0.5 increments).`,
+      "5. Reply warmly, clearly, and concisely in Tamil (3-5 sentences) explaining step-by-step why marks were kept or upgraded.",
+      `Question (${questionId}): ${questionText}`,
+      `Max Marks: ${maxMarks}`,
+      `Official Rubric: ${JSON.stringify(rubric)}`,
+      `Previous AI Marks: ${prevMarks} / ${maxMarks}`,
+      `Previous AI Feedback: ${prevFb}`,
+      `Previous OCR Summary: ${prevOcr.slice(0, 600)}`,
+      `Previous Step Breakdown: ${prevSteps.slice(0, 800)}`,
+      chatHistoryTxt ? `Prior Chat:\n${chatHistoryTxt}` : "",
+      `Student's Current Question / Claim: "${stuMsg}"`,
+      "Respond STRICTLY as valid JSON matching this schema:",
+      '{"reply_ta":"string","revised_marks":0,"score_upgraded":false,"upgrade_reason":"string","steps":[{"step":1,"awarded":0,"max":1,"note":"string"}]}'
+    ].filter(Boolean).join("\n");
+
+    parts.push({ text: recheckPrompt });
+    if (scriptMime && scriptB64) {
+      parts.push({ inline_data: { mime_type: scriptMime, data: scriptB64 } });
+    }
+
+    const primaryModel = env.GEMINI_MODEL || "gemini-3.8-flash";
+    const candidateModels = [primaryModel, "gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3.5-flash"].filter((v, i, a) => v && a.indexOf(v) === i);
+    const reqPayload = JSON.stringify({
+      contents: [{ parts }],
+      generationConfig: { temperature: 0.1, responseMimeType: "application/json" }
+    });
+
+    let parsed = null;
+    let usedModel = "";
+    let lastErr = "AI மறுஆய்வு தோல்வி.";
+    for (const keyItem of keyChain) {
+      let switchKey = false;
+      for (const mdl of candidateModels) {
+        try {
+          const gUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(mdl)}:generateContent?key=${encodeURIComponent(keyItem.key)}`;
+          const gResp = await fetch(gUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: reqPayload,
+            signal: AbortSignal.timeout(keyItem.tier === "FREE" && keyChain.length > 1 ? 15000 : 25000)
+          });
+          if (gResp.ok) {
+            const gJson = await gResp.json();
+            const rawText = gJson?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
+            try { parsed = JSON.parse(rawText); } catch { parsed = { reply_ta: rawText, revised_marks: prevMarks, score_upgraded: false }; }
+            usedModel = mdl;
+            break;
+          } else {
+            lastErr = `[${keyItem.tier}] ${mdl} HTTP ${gResp.status}`;
+            if ((gResp.status === 429 || gResp.status === 403 || gResp.status >= 500) && keyItem.tier === "FREE" && keyChain.length > 1) {
+              switchKey = true;
+              break;
+            }
+          }
+        } catch (tErr) {
+          lastErr = String(tErr && tErr.message ? tErr.message : tErr);
+          if (keyItem.tier === "FREE" && keyChain.length > 1) { switchKey = true; break; }
+        }
+      }
+      if (parsed) break;
+      if (switchKey) continue;
+    }
+
+    if (!parsed) {
+      return jsonResponse({ ok: false, error: "AI மறுஆய்வு இணைப்பில் தற்காலிகப் பிழை. சிறிது நேரம் கழித்து மீண்டும் முயற்சிக்கவும்.", details: lastErr }, 502);
+    }
+
+    let rawRev = Number(parsed.revised_marks);
+    if (!Number.isFinite(rawRev)) rawRev = prevMarks;
+    rawRev = Math.round(rawRev * 2) / 2;
+    const newMarks = Math.max(prevMarks, Math.min(maxMarks, rawRev));
+    const upgraded = newMarks > prevMarks;
+    const replyTa = String(parsed.reply_ta || (upgraded ? "உங்கள் விடைத்தாளை மீண்டும் சரிபார்த்ததில் கூடுதல் படிநிலை மதிப்பெண் வழங்கப்பட்டு உடனடியாகச் சேமிக்கப்பட்டுள்ளது." : "விடைத்தாளை மீண்டும் சரிபார்த்ததில் தற்போதைய மதிப்பெண்ணே சரியானதாக உள்ளது.")).trim();
+    const upgradeReason = String(parsed.upgrade_reason || "").trim();
+    const turnNo = prevChats.length + 1;
+
+    await env.DB.prepare(
+      `INSERT INTO edesc_ai_chats (attempt_id, question_id, turn_no, student_message, ai_reply_ta, prev_marks, new_marks, score_upgraded, created_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, datetime('now'))`
+    ).bind(attemptId, questionId, turnNo, stuMsg, replyTa, prevMarks, newMarks, upgraded ? 1 : 0).run();
+
+    let updatedDescScore = Number(attRow.descriptive_ai_score || 0);
+    let updatedTotalScore = Number(attRow.total_score || attRow.mcq_score || 0);
+
+    // IMMEDIATELY SAVE UPGRADED SCORE TO D1
+    if (upgraded) {
+      const stepsJson = Array.isArray(parsed.steps) && parsed.steps.length ? JSON.stringify(parsed.steps) : prevSteps;
+      const mergedFb = prevFb ? `${prevFb}\n[AI மறுஆய்வு]: ${replyTa}` : replyTa;
+      if (evalRow) {
+        await env.DB.prepare(
+          `UPDATE edesc_ai_evaluations
+           SET ai_suggested_marks = ?, step_breakdown_json = ?, feedback_ta = ?, evaluated_at = datetime('now')
+           WHERE attempt_id = ? AND question_id = ?`
+        ).bind(newMarks, stepsJson, mergedFb, attemptId, questionId).run();
+      } else {
+        await env.DB.prepare(
+          `INSERT INTO edesc_ai_evaluations (attempt_id, question_id, model_version, ocr_extracted_text, step_breakdown_json, ai_suggested_marks, confidence_score, uncertainty_flag, uncertainty_reason, feedback_ta, evaluated_at)
+           VALUES (?, ?, ?, '', ?, ?, 0.9, 0, '', ?, datetime('now'))`
+        ).bind(attemptId, questionId, usedModel, stepsJson, newMarks, mergedFb).run();
+      }
+
+      const sumRow = await env.DB.prepare(
+        "SELECT COALESCE(SUM(ai_suggested_marks), 0) AS s FROM edesc_ai_evaluations WHERE attempt_id = ?"
+      ).bind(attemptId).first().catch(() => ({ s: newMarks }));
+      updatedDescScore = Math.round(Number((sumRow && sumRow.s) || 0) * 10) / 10;
+      const mcqSc = Number(attRow.mcq_score || 0);
+      updatedTotalScore = Math.round((mcqSc + updatedDescScore) * 10) / 10;
+
+      await env.DB.prepare(
+        `UPDATE edesc_attempts
+         SET descriptive_ai_score = ?, descriptive_final_score = ?, total_score = ?
+         WHERE attempt_id = ?`
+      ).bind(updatedDescScore, updatedDescScore, updatedTotalScore, attemptId).run();
+
+      await env.DB.prepare(
+        `INSERT INTO edesc_audit_logs (actor_role, actor_id, action, target_type, target_id, old_val_json, new_val_json, created_at)
+         VALUES ('AI_RECHECK', ?, 'AI_CHAT_UPGRADE', 'QUESTION', ?, ?, ?, datetime('now'))`
+      ).bind(
+        attRow.student_emis || "STUDENT",
+        `${attemptId}:${questionId}`,
+        JSON.stringify({ prev_marks: prevMarks }),
+        JSON.stringify({ new_marks: newMarks, reason: upgradeReason, turn_no: turnNo })
+      ).run();
+    }
+
+    return jsonResponse({
+      ok: true,
+      attempt_id: attemptId,
+      question_id: questionId,
+      turn_no: turnNo,
+      turns_remaining: Math.max(0, 2 - turnNo),
+      reply_ta: replyTa,
+      prev_marks: prevMarks,
+      new_marks: newMarks,
+      score_upgraded: upgraded,
+      upgrade_reason: upgradeReason,
+      updated_desc_score: updatedDescScore,
+      updated_total_score: updatedTotalScore
+    });
+  }
+
+  // 4D) POST /api/edesc/student-accept-ai — Student accepts AI evaluation -> Immediately Publish as AI-Verified
+  if (path === "/api/edesc/student-accept-ai" && request.method === "POST") {
+    let body = {};
+    try { body = await request.json(); } catch {}
+    const attemptId = String(body.attempt_id || "").trim();
+    if (!attemptId) return jsonResponse({ ok: false, error: "attempt_id required." }, 400);
+
+    const attRow = await env.DB.prepare("SELECT * FROM edesc_attempts WHERE attempt_id = ? LIMIT 1").bind(attemptId).first().catch(() => null);
+    if (!attRow) return jsonResponse({ ok: false, error: "தேர்வுப் பதிவு கிடைக்கவில்லை." }, 404);
+
+    const evals = (await env.DB.prepare(
+      "SELECT question_id, ai_suggested_marks, feedback_ta FROM edesc_ai_evaluations WHERE attempt_id = ?"
+    ).bind(attemptId).all().catch(() => ({ results: [] }))).results || [];
+
+    const descScore = Math.round(evals.reduce((s, e) => s + Number(e.ai_suggested_marks || 0), 0) * 10) / 10;
+    const mcqScore = Number(attRow.mcq_score || 0);
+    const totalScore = Math.round((mcqScore + descScore) * 10) / 10;
+
+    const stmts = [];
+    for (const ev of evals) {
+      stmts.push(
+        env.DB.prepare(
+          `INSERT INTO edesc_teacher_approvals (attempt_id, question_id, teacher_id, teacher_name, ai_marks, final_marks, override_reason, teacher_remark, approved_at)
+           VALUES (?, ?, 'AI-Verified', 'AI-Verified (மாணவர் ஏற்பு)', ?, ?, 'AI-Verified (Student Accepted)', ?, datetime('now'))
+           ON CONFLICT(attempt_id, question_id) DO UPDATE SET
+             final_marks = excluded.final_marks,
+             ai_marks = excluded.ai_marks,
+             override_reason = excluded.override_reason,
+             teacher_remark = excluded.teacher_remark,
+             approved_at = datetime('now')`
+        ).bind(attemptId, ev.question_id, Number(ev.ai_suggested_marks || 0), Number(ev.ai_suggested_marks || 0), String(ev.feedback_ta || ""))
+      );
+    }
+    stmts.push(
+      env.DB.prepare(
+        `UPDATE edesc_attempts
+         SET descriptive_ai_score = ?, descriptive_final_score = ?, total_score = ?,
+             status = 'PUBLISHED', student_review_status = 'STUDENT_ACCEPTED',
+             verified_by = 'AI-Verified (மாணவர் ஏற்பு)', published_at = datetime('now')
+         WHERE attempt_id = ?`
+      ).bind(descScore, descScore, totalScore, attemptId)
+    );
+    stmts.push(
+      env.DB.prepare(
+        `INSERT INTO edesc_audit_logs (actor_role, actor_id, action, target_type, target_id, old_val_json, new_val_json, created_at)
+         VALUES ('STUDENT', ?, 'STUDENT_ACCEPT_AI', 'ATTEMPT', ?, '{}', ?, datetime('now'))`
+      ).bind(attRow.student_emis || "STUDENT", attemptId, JSON.stringify({ mcq_score: mcqScore, desc_score: descScore, total_score: totalScore }))
+    );
+    await env.DB.batch(stmts);
+
+    return jsonResponse({
+      ok: true,
+      attempt_id: attemptId,
+      status: "PUBLISHED",
+      student_review_status: "STUDENT_ACCEPTED",
+      mcq_score: mcqScore,
+      descriptive_final_score: descScore,
+      total_score: totalScore
+    });
+  }
+
+  // 4E) POST /api/edesc/escalate-teacher — Forward to Maths Teacher ONLY when still unsatisfied after AI
+  if (path === "/api/edesc/escalate-teacher" && request.method === "POST") {
+    let body = {};
+    try { body = await request.json(); } catch {}
+    const attemptId = String(body.attempt_id || "").trim();
+    const reason = String(body.reason || "").trim().slice(0, 400);
+    if (!attemptId) return jsonResponse({ ok: false, error: "attempt_id required." }, 400);
+
+    const attRow = await env.DB.prepare("SELECT * FROM edesc_attempts WHERE attempt_id = ? LIMIT 1").bind(attemptId).first().catch(() => null);
+    if (!attRow) return jsonResponse({ ok: false, error: "தேர்வுப் பதிவு கிடைக்கவில்லை." }, 404);
+
+    await env.DB.batch([
+      env.DB.prepare(
+        `UPDATE edesc_attempts
+         SET status = 'ESCALATED_TO_TEACHER', student_review_status = 'ESCALATED_TO_TEACHER',
+             escalation_reason = ?
+         WHERE attempt_id = ?`
+      ).bind(reason || "AI மதிப்பீட்டில் கூடுதல் தெளிவுக்காக ஆசிரியர் மறுஆய்வு கோரப்பட்டது.", attemptId),
+      env.DB.prepare(
+        `INSERT INTO edesc_audit_logs (actor_role, actor_id, action, target_type, target_id, old_val_json, new_val_json, created_at)
+         VALUES ('STUDENT', ?, 'ESCALATE_TO_TEACHER', 'ATTEMPT', ?, '{}', ?, datetime('now'))`
+      ).bind(attRow.student_emis || "STUDENT", attemptId, JSON.stringify({ reason }))
+    ]);
+
+    return jsonResponse({
+      ok: true,
+      attempt_id: attemptId,
+      status: "ESCALATED_TO_TEACHER",
+      message: "உங்கள் விடைத்தாள் மற்றும் AI உரையாடல் பதிவு உங்கள் கணித ஆசிரியரின் மறுஆய்விற்கு அனுப்பப்பட்டுள்ளது."
+    });
+  }
+
   if (path === "/api/edesc/teacher-verify" && request.method === "POST") {
     let body = {};
     try { body = await request.json(); } catch (e) {
@@ -1471,6 +1799,7 @@ async function handleEdescApi(request, env, path) {
       files: files.results || [],
       evaluations: evals.results || [],
       approvals: approvals.results || [],
+      ai_chats: ((await env.DB.prepare("SELECT * FROM edesc_ai_chats WHERE attempt_id = ? ORDER BY question_id ASC, turn_no ASC").bind(attemptId).all().catch(() => ({ results: [] }))).results || []),
       audit_logs: logs.results || []
     });
   }
