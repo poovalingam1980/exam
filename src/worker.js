@@ -510,6 +510,20 @@ function base64ToUint8Array(b64) {
   return bytes;
 }
 
+function buildGeminiKeyChain(env) {
+  const freeKey = String((env && env.GEMINI_FREE_API_KEY) || "").trim();
+  const paidKey = String((env && (env.GEMINI_API_KEY || env.GEMINI_PAID_API_KEY)) || "").trim();
+  const chain = [];
+  if (freeKey) chain.push({ tier: "FREE", key: freeKey });
+  if (paidKey && paidKey !== freeKey) chain.push({ tier: "PAID", key: paidKey });
+  return chain;
+}
+function isQuotaOrKeyFailure(status, msg) {
+  const s = Number(status || 0);
+  const m = String(msg || "").toLowerCase();
+  return s === 429 || s === 402 || s === 403 || m.includes("quota") || m.includes("rate limit") || m.includes("resource_exhausted") || m.includes("billing");
+}
+
 async function handleEdescApi(request, env, path) {
   if (request.method === "OPTIONS") return new Response(null, { status: 204 });
   await ensureEdescSchema(env.DB);
@@ -524,10 +538,13 @@ async function handleEdescApi(request, env, path) {
     } catch (e) {}
     return jsonResponse({
       ok: true,
-      version: "v1.22-live",
+      version: "v1.23-live",
       r2_connected: Boolean(env.EDESC_R2),
       d1_connected: Boolean(env.DB),
-      gemini_configured: Boolean(env.GEMINI_API_KEY),
+      gemini_configured: Boolean(env.GEMINI_FREE_API_KEY || env.GEMINI_API_KEY || env.GEMINI_PAID_API_KEY),
+      gemini_free_configured: Boolean(env.GEMINI_FREE_API_KEY),
+      gemini_paid_configured: Boolean(env.GEMINI_API_KEY || env.GEMINI_PAID_API_KEY),
+      auto_fallback_ready: Boolean(env.GEMINI_FREE_API_KEY && (env.GEMINI_API_KEY || env.GEMINI_PAID_API_KEY)),
       stored_files_count: r2Count
     });
   }
@@ -811,12 +828,12 @@ async function handleEdescApi(request, env, path) {
     try { body = await request.json(); } catch (e) {
       return jsonResponse({ ok: false, error: "Invalid JSON body." }, 400);
     }
-    const apiKey = env.GEMINI_API_KEY || "";
-    if (!apiKey) {
+    const keyChain = buildGeminiKeyChain(env);
+    if (!keyChain.length) {
       return jsonResponse({
         ok: false,
         configured: false,
-        error: "GEMINI_API_KEY secret is not configured yet."
+        error: "GEMINI_API_KEY / GEMINI_FREE_API_KEY secret is not configured yet."
       }, 200);
     }
     const primaryModel = env.GEMINI_MODEL || "gemini-3.8-flash";
@@ -887,7 +904,10 @@ async function handleEdescApi(request, env, path) {
     });
 
     let lastErr = "No Gemini model succeeded.";
-    for (const mdl of candidateModels) {
+    for (const keyItem of keyChain) {
+      const apiKey = keyItem.key;
+      let switchToNextKey = false;
+      for (const mdl of candidateModels) {
       const gUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(mdl)}:generateContent?key=${encodeURIComponent(apiKey)}`;
       let gResp;
       try {
@@ -895,10 +915,11 @@ async function handleEdescApi(request, env, path) {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: reqPayload,
-          signal: AbortSignal.timeout(22000)
+          signal: AbortSignal.timeout(keyItem.tier === "FREE" && keyChain.length > 1 ? 14000 : 24000)
         });
       } catch (tErr) {
-        lastErr = `${mdl} timeout/network: ${tErr && tErr.message ? tErr.message : String(tErr)}`;
+        lastErr = `[${keyItem.tier}] ${mdl} timeout/network: ${tErr && tErr.message ? tErr.message : String(tErr)}`;
+        if (keyItem.tier === "FREE" && keyChain.length > 1) { switchToNextKey = true; break; }
         continue;
       }
       if (gResp.ok) {
@@ -944,7 +965,7 @@ async function handleEdescApi(request, env, path) {
             const descAi = sumRow ? Number(sumRow.s || 0) : aiMarks;
             await env.DB.prepare(
               `UPDATE edesc_attempts SET descriptive_ai_score = ?, total_score = CASE WHEN status = 'PUBLISHED' THEN total_score ELSE mcq_score + ? END, status = CASE WHEN status IN ('IN_PROGRESS','SUBMITTED') THEN 'AI_EVALUATED' ELSE status END WHERE attempt_id = ?`
-            ).bind(descAi, attemptId).run();
+            ).bind(descAi, descAi, attemptId).run();
 
             await env.DB.prepare(
               `INSERT INTO edesc_audit_logs (actor_role, actor_id, action, target_type, target_id, new_val_json)
@@ -953,13 +974,16 @@ async function handleEdescApi(request, env, path) {
             savedToD1 = true;
           } catch (dbErr) {}
         }
-        return jsonResponse({ ok: true, model: mdl, saved_to_d1: savedToD1, evaluation: parsed });
+        return jsonResponse({ ok: true, model: mdl, key_tier_used: keyItem.tier, saved_to_d1: savedToD1, evaluation: parsed });
       }
       const errTxt = await gResp.text();
-      lastErr = `${mdl} (${gResp.status}): ${errTxt.slice(0, 220)}`;
-      if (gResp.status === 429) {
-        return jsonResponse({ ok: false, error: "Gemini Rate Limit (429): 15 வினாடிகள் கழித்து மீண்டும் முயலவும். " + lastErr }, 200);
+      lastErr = `[${keyItem.tier}] ${mdl} (${gResp.status}): ${errTxt.slice(0, 220)}`;
+      if (isQuotaOrKeyFailure(gResp.status, errTxt)) {
+        switchToNextKey = true;
+        break;
       }
+      }
+      if (!switchToNextKey && keyChain.length === 1) break;
     }
     return jsonResponse({ ok: false, error: "Gemini API error: " + lastErr }, 200);
   }
@@ -970,8 +994,8 @@ async function handleEdescApi(request, env, path) {
     try { body = await request.json(); } catch (e) {
       return jsonResponse({ ok: false, error: "Invalid JSON body." }, 400);
     }
-    const apiKey = env.GEMINI_API_KEY || "";
-    if (!apiKey) return jsonResponse({ ok: false, configured: false, error: "GEMINI_API_KEY not configured." }, 200);
+    const keyChain = buildGeminiKeyChain(env);
+    if (!keyChain.length) return jsonResponse({ ok: false, configured: false, error: "GEMINI_API_KEY / GEMINI_FREE_API_KEY not configured." }, 200);
 
     const attemptId = String(body.attempt_id || "").trim();
     const section = String(body.section || "B").trim().toUpperCase();
@@ -1061,20 +1085,24 @@ async function handleEdescApi(request, env, path) {
 
     const errList = [];
     let lastErr = "No Gemini model succeeded.";
-    for (const mdl of candidateModels) {
+    for (const keyItem of keyChain) {
+      const apiKey = keyItem.key;
+      let jumpToPaidKey = false;
+      for (const mdl of candidateModels) {
       const gUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(mdl)}:generateContent?key=${encodeURIComponent(apiKey)}`;
       try {
         const gResp = await fetch(gUrl, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: reqPayload,
-          signal: AbortSignal.timeout(28000)
+          signal: AbortSignal.timeout(keyItem.tier === "FREE" && keyChain.length > 1 ? 15000 : 28000)
         });
         const gJson = await gResp.json().catch(() => null);
         if (!gResp.ok || !gJson) {
           const msg = (gJson && gJson.error && gJson.error.message) || `HTTP ${gResp.status}`;
-          errList.push(`${mdl}: ${msg}`);
+          errList.push(`[${keyItem.tier}] ${mdl}: ${msg}`);
           lastErr = errList.join(" | ");
+          if (isQuotaOrKeyFailure(gResp.status, msg)) { jumpToPaidKey = true; break; }
           continue;
         }
         const rawTxt = gJson.candidates?.[0]?.content?.parts?.[0]?.text || "";
@@ -1134,10 +1162,14 @@ async function handleEdescApi(request, env, path) {
           ).bind(aiSum, aiSum, attemptId).run().catch(() => {});
         }
 
-        return jsonResponse({ ok: true, model: mdl, section, count: evalList.length, evaluations: evalList });
+        return jsonResponse({ ok: true, model: mdl, key_tier_used: keyItem.tier, section, count: evalList.length, evaluations: evalList });
       } catch (e) {
-        lastErr = String(e && e.message || e);
+        errList.push(`[${keyItem.tier}] ${mdl}: ${String(e && e.message || e)}`);
+        lastErr = errList.join(" | ");
+        if (keyItem.tier === "FREE" && keyChain.length > 1) { jumpToPaidKey = true; break; }
       }
+      }
+      if (!jumpToPaidKey && keyChain.length === 1) break;
     }
     return jsonResponse({ ok: false, error: "Bulk Gemini Vision AI failed: " + lastErr }, 502);
   }
