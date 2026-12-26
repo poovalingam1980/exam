@@ -512,7 +512,7 @@ async function handleEdescApi(request, env, path) {
     } catch (e) {}
     return jsonResponse({
       ok: true,
-      version: "v1.09-live",
+      version: "v1.10-live",
       r2_connected: Boolean(env.EDESC_R2),
       d1_connected: Boolean(env.DB),
       gemini_configured: Boolean(env.GEMINI_API_KEY),
@@ -954,6 +954,7 @@ async function handleEdescApi(request, env, path) {
     const attemptId = String(url.searchParams.get("attempt_id") || "").trim();
     if (!attemptId) return jsonResponse({ ok: false, error: "attempt_id required." }, 400);
     const attempt = await env.DB.prepare(`SELECT * FROM edesc_attempts WHERE attempt_id = ?`).bind(attemptId).first();
+    const responses = await env.DB.prepare(`SELECT question_id, selected_option, is_mcq_correct, mcq_marks FROM edesc_responses WHERE attempt_id = ? ORDER BY question_id`).bind(attemptId).all();
     const files = await env.DB.prepare(`SELECT * FROM edesc_answer_files WHERE attempt_id = ? ORDER BY question_id, page_order`).bind(attemptId).all();
     const evals = await env.DB.prepare(`SELECT * FROM edesc_ai_evaluations WHERE attempt_id = ?`).bind(attemptId).all();
     const approvals = await env.DB.prepare(`SELECT * FROM edesc_teacher_approvals WHERE attempt_id = ?`).bind(attemptId).all();
@@ -961,6 +962,7 @@ async function handleEdescApi(request, env, path) {
     return jsonResponse({
       ok: true,
       attempt: attempt || null,
+      responses: responses.results || [],
       files: files.results || [],
       evaluations: evals.results || [],
       approvals: approvals.results || [],

@@ -726,10 +726,6 @@
         </div>
       </div>
 
-      <div class="notice-box notice-amber" data-ta="⚙️ $0 இலவசத் திட்ட Rate-Limit பாதுகாப்பு: D1-இல் உள்ள edesc_ai_queue வழியாக 12 வினாடிகளுக்கு 1 விடைத்தாள் (5 RPM) என்ற வேகத்தில் வரிசைப்படுத்தப்பட்டு Gemini 2.5 Flash / Flash-Lite மூலம் திருத்தப்படும். 80%-க்கும் குறைவான நம்பகத்தன்மை (Confidence) இருந்தால் தானாக ⚠️ ஆசிரியர் கவனத்திற்குக் குறிக்கப்படும்." data-en="⚙️ $0 Free-Tier Rate-Limit Guard: Scripts are queued in D1 (edesc_ai_queue) at 5 RPM (1 call / 12s) for Gemini Flash / Flash-Lite. Any answer with <80% confidence is automatically flagged ⚠️ for priority teacher review.">
-        ⚙️ $0 இலவசத் திட்ட Rate-Limit பாதுகாப்பு: D1-இல் உள்ள <code>edesc_ai_queue</code> வழியாக 12 வினாடிகளுக்கு 1 விடைத்தாள் (5 RPM) என்ற வேகத்தில் வரிசைப்படுத்தப்பட்டு Gemini Flash / Flash-Lite மூலம் திருத்தப்படும். 80%-க்கும் குறைவான நம்பகத்தன்மை (Confidence) இருந்தால் தானாக ⚠️ ஆசிரியர் கவனத்திற்குக் குறிக்கப்படும்.
-      </div>
-
       
       <div id="aiProgressBox" class="ai-progress-box">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
@@ -756,7 +752,6 @@
   <section id="panel-teacher" class="panel">
     <div class="card">
       <div class="card-header">
-        <div style="background:#eff6ff;border:1.5px solid #93c5fd;color:#1e3a8a;padding:9px 12px;border-radius:10px;font-size:0.8rem;font-weight:800;margin-bottom:12px;">🔒 ஆசிரியர் சரிபார்ப்பு (View-Only Mode): கீழுள்ள பட்டியலில் மாணவர் சமர்ப்பித்த AI திருத்திய விடைத்தாள்களைத் தேர்ந்தெடுக்கவும் → 1) விடைத்தாளைப் பார்வையிடவும் (மாற்ற இயலாது) → 2) AI படிநிலை மதிப்பெண்ணைச் சரிபார்க்கவும் → 3) ✅ சரிபார்த்து முடிவை வெளியிடு (Publish) கிளிக் செய்தவுடன் பள்ளி, CEO &amp; நிர்வாகி முகப்புகளில் உடனடியாகப் பிரதிபலிக்கும்.</div>
         <h2 class="card-title" data-ta="👩‍🏫 ஆசிரியர் சரிபார்ப்பு & கட்டாய ஒப்புதல் (Mandatory Teacher Verification)" data-en="👩‍🏫 Teacher Verification & Mandatory Approval Workbench">👩‍🏫 ஆசிரியர் சரிபார்ப்பு & கட்டாய ஒப்புதல் (Mandatory Teacher Verification)</h2>
         <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
           <span class="tag tag-amber" id="publishLockBadge">🔒 ஒப்புதல் நிலுவையில் (Pending Approval)</span>
@@ -805,6 +800,28 @@
             <select id="teacherQSelect" class="input-sm" onchange="renderTeacherQuestion()"></select>
           </div>
           <div id="teacherVerifyBox"></div>
+        </div>
+      </div>
+
+      <!-- Student MCQ Answers Review (View-Only for Teachers) -->
+      <div id="teacherMcqReviewCard" style="display:none; margin-top:18px; padding-top:14px; border-top:1px solid var(--border);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <h3 style="margin:0; font-size:0.95rem; color:var(--primary-dark);">📋 மாணவர் சமர்ப்பித்த MCQ வினாக்கள் &amp; விடைகள் (View-Only • 14 × 1 = 14)</h3>
+          <span class="tag tag-blue" id="teacherMcqScoreBadge">MCQ: 0 / 14</span>
+        </div>
+        <div style="overflow-x:auto; border:1px solid var(--border); border-radius:10px; background:#fff;">
+          <table class="step-table" style="width:100%; margin:0;">
+            <thead>
+              <tr>
+                <th style="width:60px;">வினா</th>
+                <th>வினா விவரம்</th>
+                <th style="width:180px;">மாணவர் விடை</th>
+                <th style="width:180px;">சரியான விடை</th>
+                <th style="width:95px;">மதிப்பெண்</th>
+              </tr>
+            </thead>
+            <tbody id="teacherMcqReviewBody"></tbody>
+          </table>
         </div>
       </div>
 
@@ -1816,6 +1833,51 @@ function initTeacherPanel(skipRefresh = false) {
   renderAuditLogs();
 }
 
+
+function renderTeacherMcqReview() {
+  const card = document.getElementById('teacherMcqReviewCard');
+  const tbody = document.getElementById('teacherMcqReviewBody');
+  const badge = document.getElementById('teacherMcqScoreBadge');
+  if (!card || !tbody) return;
+  const mcqs = PILOT_QUESTIONS.filter(q => q.type === 'MCQ');
+  const respMap = {};
+  (state.loadedMcqResponses || []).forEach(r => { respMap[r.question_id] = r; });
+  const hasAny = (state.loadedMcqResponses && state.loadedMcqResponses.length > 0) || (state.loadedAttempt && state.loadedAttempt.mcq_score != null);
+  if (!hasAny) {
+    card.style.display = 'none';
+    return;
+  }
+  card.style.display = 'block';
+  let totalCorrect = 0;
+  tbody.innerHTML = mcqs.map(q => {
+    const r = respMap[q.id];
+    const sel = r ? String(r.selected_option || '').trim() : '';
+    const corr = String(q.ans || '').trim();
+    const isOk = r ? (Number(r.is_mcq_correct || 0) === 1 || (sel && sel === corr)) : false;
+    if (isOk) totalCorrect += Number(q.marks || 1);
+    const optText = (letter) => {
+      if (!letter || !q.opts) return letter || '—';
+      const idx = ['A','B','C','D'].indexOf(letter.toUpperCase());
+      const txt = idx >= 0 && q.opts[idx] ? q.opts[idx] : '';
+      return txt ? `<strong>(${letter})</strong> ${txt}` : `<strong>(${letter})</strong>`;
+    };
+    const statusHtml = !sel
+      ? '<span class="tag" style="background:#f1f5f9;color:#64748b;">— இல்லை</span>'
+      : (isOk
+        ? '<span class="tag tag-green">✅ 1 / 1</span>'
+        : '<span class="tag tag-red">❌ 0 / 1</span>');
+    return `<tr>
+      <td><strong>Q.${q.qNo}</strong></td>
+      <td style="font-size:0.82rem;">${currentLang === 'ta' ? q.ta : q.en}</td>
+      <td style="font-size:0.8rem;">${sel ? optText(sel) : '<span style="color:#94a3b8;">பதிலளிக்கவில்லை</span>'}</td>
+      <td style="font-size:0.8rem;color:#0f766e;">${optText(corr)}</td>
+      <td>${statusHtml}</td>
+    </tr>`;
+  }).join('');
+  const shownScore = (state.loadedAttempt && state.loadedAttempt.mcq_score != null) ? Number(state.loadedAttempt.mcq_score) : totalCorrect;
+  if (badge) badge.textContent = `MCQ: ${shownScore} / ${mcqs.length}`;
+}
+
 function renderTeacherQuestion() {
   const sel = document.getElementById('teacherQSelect');
   if (!sel || !sel.value) return;
@@ -1914,6 +1976,8 @@ async function loadAttemptFromD1(attemptId) {
     const data = await resp.json();
     if (!data.ok || !data.attempt) return;
     state.attemptId = attemptId;
+    state.loadedAttempt = data.attempt || null;
+    state.loadedMcqResponses = Array.isArray(data.responses) ? data.responses : [];
     state.uploads = {};
     (data.files || []).forEach(f => {
       if (!state.uploads[f.question_id]) state.uploads[f.question_id] = [];
@@ -1951,6 +2015,7 @@ async function loadAttemptFromD1(attemptId) {
       if (el) el.value = attemptId;
     });
     renderAiPanel();
+    renderTeacherMcqReview();
     initTeacherPanel(true);
     showToast(`☁️ D1 & R2-இலிருந்து ${data.attempt.student_name || attemptId} (${(data.files || []).length} விடைத்தாள்கள்) ஏற்றப்பட்டது!`);
   } catch (e) {}
@@ -2181,7 +2246,7 @@ function applyRolePermissions() {
   const tabs = document.querySelectorAll('.role-tab');
   const icon = activeUserRole === 'STUDENT' ? '👨‍🎓' : (activeUserRole === 'TEACHER' ? '👩‍🏫' : (activeUserRole === 'SCHOOL' ? '🏫' : (activeUserRole === 'CEO' ? '🏛️' : '🔒')));
   if (badge) badge.textContent = activeUserRole ? `${icon} ${activeUserRole}: ${activeUserName}` : '🔒 உள்நுழைவு அவசியம்';
-  if (qbBtn) qbBtn.style.display = (activeUserRole === 'TEACHER' || activeUserRole === 'SCHOOL' || activeUserRole === 'CEO') ? 'inline-flex' : 'none';
+  if (qbBtn) qbBtn.style.display = 'none';
 
   if (activeUserSchoolUdise && document.getElementById('stuUdise')) document.getElementById('stuUdise').value = activeUserSchoolUdise;
   if (activeUserBlock && document.getElementById('stuBlock')) document.getElementById('stuBlock').value = activeUserBlock;
@@ -2190,11 +2255,12 @@ function applyRolePermissions() {
     if (activeUserName && document.getElementById('stuName')) document.getElementById('stuName').value = activeUserName;
   }
 
+  const isTchOrSch = (activeUserRole === 'TEACHER' || activeUserRole === 'SCHOOL');
   tabs.forEach((t, idx) => {
     let locked = !activeUserRole;
     if (activeUserRole === 'STUDENT' && idx > 0) locked = true;
-    if ((activeUserRole === 'TEACHER' || activeUserRole === 'SCHOOL') && (idx === 0 || idx === 3)) locked = true;
-    t.style.display = ((activeUserRole === 'TEACHER' || activeUserRole === 'SCHOOL') && idx === 0) ? 'none' : '';
+    if (isTchOrSch && (idx === 0 || idx === 3)) locked = true;
+    t.style.display = (isTchOrSch && (idx === 0 || idx === 3)) ? 'none' : '';
     t.style.opacity = locked ? '0.4' : '1';
     t.style.pointerEvents = locked ? 'none' : 'auto';
   });
@@ -2202,7 +2268,7 @@ function applyRolePermissions() {
   const hb = document.getElementById('systemHealthBar');
   const rtb = document.getElementById('roleTabsBar');
   const srBtn = document.getElementById('btnSwitchRoleTop');
-  if (hb) hb.style.display = isStu ? 'none' : '';
+  if (hb) hb.style.display = (isStu || isTchOrSch) ? 'none' : '';
   if (rtb) rtb.style.display = isStu ? 'none' : '';
   if (srBtn) srBtn.style.display = isStu ? 'none' : '';
 
