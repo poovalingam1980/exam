@@ -538,7 +538,7 @@ async function handleEdescApi(request, env, path) {
     } catch (e) {}
     return jsonResponse({
       ok: true,
-      version: "v1.27-live",
+      version: "v1.28-live",
       r2_connected: Boolean(env.EDESC_R2),
       d1_connected: Boolean(env.DB),
       gemini_configured: Boolean(env.GEMINI_FREE_API_KEY || env.GEMINI_API_KEY || env.GEMINI_PAID_API_KEY),
@@ -1554,6 +1554,34 @@ async function handleEdescApi(request, env, path) {
     return jsonResponse({ ok: true, question_id: qId, message: "Question saved to D1 Question Bank." });
   }
 
+
+const STATE_BOARD_MGMT_SET = new Set(["1G", "2A", "3P"]);
+const STATE_BOARD_LEVEL_SET = new Set(["HS", "HSS"]);
+
+function isStateBoardSchoolRow(scRow) {
+  if (!scRow) return false;
+  const mgmt = String(scRow.management || "").trim().toUpperCase();
+  const lvl = String(scRow.level || "").trim().toUpperCase();
+  return STATE_BOARD_MGMT_SET.has(mgmt) && STATE_BOARD_LEVEL_SET.has(lvl);
+}
+
+function isClass10Value(rawCls) {
+  const s = String(rawCls || "").trim().toUpperCase();
+  if (!s) return false;
+  if (/\b(12|11|9|8|7|6|XII|XI|IX|\+2|\+1)\b/.test(s)) return false;
+  if (/^(12|11|9|8|7|6)/.test(s)) return false;
+  return /(^|\b|CLASS\s*|STD\s*)(10|10TH|X|SSLC)(\b|\s|[-_A-Z]|$)/.test(s);
+}
+
+async function checkStateBoardSchool(db, udise) {
+  const u = String(udise || "").trim();
+  if (!u || !db) return { ok: false, school: null };
+  const sc = await db.prepare(
+    "SELECT udise, school_name_en, management, level FROM schools WHERE udise = ? LIMIT 1"
+  ).bind(u).first().catch(() => null);
+  return { ok: Boolean(sc && isStateBoardSchoolRow(sc)), school: sc || null };
+}
+
   // 11) POST /api/edesc/role-login — Real D1 Student (EMIS+PIN) & Teacher (Mobile+PIN) + CEO Auth
   if (path === "/api/edesc/role-login" && request.method === "POST") {
     let body = {};
@@ -1618,7 +1646,8 @@ async function handleEdescApi(request, env, path) {
             if (sc) { scUdise = sc.udise || ""; scName = sc.school_name_en || ""; scBlk = sc.block_name || ""; }
           }
           const sName = String(foundStuObj.hit.nameEn ?? foundStuObj.hit.name ?? foundStuObj.hit.studentName ?? "Student").trim();
-          stu = { emis_id: emis, name: sName, school_udise: scUdise, school_name: scName, block_name: scBlk };
+          const sCls = String(foundStuObj.hit.className ?? foundStuObj.hit.class ?? foundStuObj.hit.std ?? foundStuObj.hit.class_group ?? "").trim();
+          stu = { emis_id: emis, name: sName, school_udise: scUdise, school_name: scName, block_name: scBlk, class_group: sCls };
         }
       }
 
@@ -1628,6 +1657,24 @@ async function handleEdescApi(request, env, path) {
           if (!safeEqual(chk, stu.pin_hash)) {
             return jsonResponse({ ok: false, error: "தவறான கடவுச்சொல் / PIN. EMIS கடைசி 4 இலக்கம்@பிறந்த வருடம் அல்லது 4-இலக்க PIN உள்ளிடவும்." }, 401);
           }
+        }
+        // v1.28-live: Enforce State Board HS/HSS + Class 10 eligibility
+        const sbStu = await checkStateBoardSchool(env.DB, stu.school_udise || "");
+        if (!sbStu.ok) {
+          return jsonResponse({
+            ok: false,
+            edesc_ineligible: true,
+            error: "ℹ️ E-Descriptive (மின்-விரிவுரைத் தேர்வு) தற்போது சிவகங்கை மாவட்டத்தில் தமிழ்நாடு மாநிலப் பாடத்திட்டத்தின் கீழ் பட்டியலிடப்பட்டுள்ள உயர்நிலை / மேல்நிலைப்பள்ளிகளின் (State Board HS/HSS) 10-ஆம் வகுப்பு மாணவர்கள் மற்றும் ஆசிரியர்களுக்கு மட்டுமே அனுமதிக்கப்பட்டுள்ளது."
+          }, 403);
+        }
+        const stuCls = String(stu.class_group || "").trim();
+        if (!isClass10Value(stuCls)) {
+          const clsNote = stuCls ? ` (உங்கள் வகுப்பு: ${stuCls})` : "";
+          return jsonResponse({
+            ok: false,
+            edesc_ineligible: true,
+            error: `ℹ️ E-Descriptive (மின்-விரிவுரைத் தேர்வு) தற்போது தமிழ்நாடு மாநிலப் பாடத்திட்டப் பள்ளிகளின் 10-ஆம் வகுப்பு (SSLC) மாணவர்களுக்கு மட்டுமே திறக்கப்பட்டுள்ளது${clsNote}. மற்ற வகுப்பு மாணவர்கள் cg.ceosvg.in தளத்தின் Student Profile, MCQ பயிற்சி மற்றும் உயர்கல்வி வழிகாட்டுதல் பகுதியைப் பயன்படுத்தலாம்.`
+          }, 403);
         }
         const token = await createSessionToken({ role: "STUDENT", emis: stu.emis_id, name: stu.name, udise: stu.school_udise || "", block: stu.block_name || "" }, secret);
         return jsonResponse({
@@ -1647,6 +1694,14 @@ async function handleEdescApi(request, env, path) {
       const portalOk = await verifySchoolViaDirectPortalDb(env.PORTAL_DB, env.DB, rawSid, pwd).catch(() => null);
       if (portalOk && portalOk.ok) {
         const sc = portalOk.school || {};
+        const sbSc = await checkStateBoardSchool(env.DB, sc.udiseNo || "");
+        if (!sbSc.ok) {
+          return jsonResponse({
+            ok: false,
+            edesc_ineligible: true,
+            error: "ℹ️ E-Descriptive (மின்-விரிவுரைத் தேர்வு) தற்போது சிவகங்கை மாவட்ட மாநிலப் பாடத்திட்ட உயர்நிலை / மேல்நிலைப்பள்ளிகளுக்கு (State Board HS/HSS) மட்டுமே அனுமதிக்கப்பட்டுள்ளது."
+          }, 403);
+        }
         const token = await createSessionToken({ role: "SCHOOL", display_name: sc.nameEn || sc.nameTa || rawSid, udise: sc.udiseNo || "", school_name: sc.nameEn || "", block_name: sc.block || "" }, secret);
         return jsonResponse({ ok: true, role: "SCHOOL", verified_from_d1: true, display_name: sc.nameEn || sc.nameTa || rawSid, school_udise: sc.udiseNo || "", school_name: sc.nameEn || "", block_name: sc.block || "", token });
       }
@@ -1663,6 +1718,14 @@ async function handleEdescApi(request, env, path) {
       if (rawId) {
         const ptRes = await verifyPortalTeacherCredentials(env, rawId, pin);
         if (ptRes && ptRes.ok) {
+          const sbTch = await checkStateBoardSchool(env.DB, ptRes.school_udise || "");
+          if (!sbTch.ok) {
+            return jsonResponse({
+              ok: false,
+              edesc_ineligible: true,
+              error: "ℹ️ E-Descriptive விடைத்தாள் மதிப்பீட்டுத் தளம் சிவகங்கை மாவட்ட மாநிலப் பாடத்திட்டப் பள்ளிகளில் (State Board HS/HSS) பட்டியலிடப்பட்டுள்ள ஆசிரியர்களுக்கு மட்டுமே அனுமதிக்கப்பட்டுள்ளது."
+            }, 403);
+          }
           const token = await createSessionToken({
             role: "TEACHER",
             emis: ptRes.emis_id,
@@ -1692,6 +1755,14 @@ async function handleEdescApi(request, env, path) {
           const chk = await hashPin(pin, tch.pin_salt);
           if (!safeEqual(chk, tch.pin_hash)) {
             return jsonResponse({ ok: false, error: "தவறான ஆசிரியர் 4-இலக்க PIN." }, 401);
+          }
+          const sbTch2 = await checkStateBoardSchool(env.DB, tch.school_udise || "");
+          if (!sbTch2.ok) {
+            return jsonResponse({
+              ok: false,
+              edesc_ineligible: true,
+              error: "ℹ️ E-Descriptive விடைத்தாள் மதிப்பீட்டுத் தளம் சிவகங்கை மாவட்ட மாநிலப் பாடத்திட்டப் பள்ளிகளில் (State Board HS/HSS) பட்டியலிடப்பட்டுள்ள ஆசிரியர்களுக்கு மட்டுமே அனுமதிக்கப்பட்டுள்ளது."
+            }, 403);
           }
           const token = await createSessionToken({ role: "TEACHER", user_id: tch.id, name: tch.display_name, udise: tch.school_udise || "", subject: tch.subject || "" }, secret);
           return jsonResponse({
