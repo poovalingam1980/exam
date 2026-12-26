@@ -480,6 +480,13 @@ async function ensureEdescSchema(db) {
     `INSERT OR IGNORE INTO edesc_questions (question_id, exam_id, q_no, section, q_type, max_marks, question_ta, question_en) VALUES ('Q01','SVG_10_MATH_PILOT_01',1,'A','MCQ',1,'Q01','Q01'),('Q02','SVG_10_MATH_PILOT_01',2,'A','MCQ',1,'Q02','Q02'),('Q03','SVG_10_MATH_PILOT_01',3,'A','MCQ',1,'Q03','Q03'),('Q04','SVG_10_MATH_PILOT_01',4,'A','MCQ',1,'Q04','Q04'),('Q05','SVG_10_MATH_PILOT_01',5,'A','MCQ',1,'Q05','Q05'),('Q06','SVG_10_MATH_PILOT_01',6,'A','MCQ',1,'Q06','Q06'),('Q07','SVG_10_MATH_PILOT_01',7,'A','MCQ',1,'Q07','Q07'),('Q08','SVG_10_MATH_PILOT_01',8,'A','MCQ',1,'Q08','Q08'),('Q09','SVG_10_MATH_PILOT_01',9,'A','MCQ',1,'Q09','Q09'),('Q10','SVG_10_MATH_PILOT_01',10,'A','MCQ',1,'Q10','Q10'),('Q11','SVG_10_MATH_PILOT_01',11,'A','MCQ',1,'Q11','Q11'),('Q12','SVG_10_MATH_PILOT_01',12,'A','MCQ',1,'Q12','Q12'),('Q13','SVG_10_MATH_PILOT_01',13,'A','MCQ',1,'Q13','Q13'),('Q14','SVG_10_MATH_PILOT_01',14,'A','MCQ',1,'Q14','Q14'),('Q15','SVG_10_MATH_PILOT_01',15,'B','SHORT',2,'Q15','Q15'),('Q16','SVG_10_MATH_PILOT_01',16,'B','SHORT',2,'Q16','Q16'),('Q17','SVG_10_MATH_PILOT_01',17,'B','SHORT',2,'Q17','Q17'),('Q18','SVG_10_MATH_PILOT_01',18,'B','SHORT',2,'Q18','Q18'),('Q19','SVG_10_MATH_PILOT_01',19,'B','SHORT',2,'Q19','Q19'),('Q20','SVG_10_MATH_PILOT_01',20,'B','SHORT',2,'Q20','Q20'),('Q21','SVG_10_MATH_PILOT_01',21,'B','SHORT',2,'Q21','Q21'),('Q22','SVG_10_MATH_PILOT_01',22,'B','SHORT',2,'Q22','Q22'),('Q23','SVG_10_MATH_PILOT_01',23,'B','SHORT',2,'Q23','Q23'),('Q24','SVG_10_MATH_PILOT_01',24,'B','SHORT',2,'Q24','Q24'),('Q25','SVG_10_MATH_PILOT_01',25,'C','LONG',5,'Q25','Q25'),('Q26','SVG_10_MATH_PILOT_01',26,'C','LONG',5,'Q26','Q26'),('Q27','SVG_10_MATH_PILOT_01',27,'C','LONG',5,'Q27','Q27'),('Q28','SVG_10_MATH_PILOT_01',28,'C','LONG',5,'Q28','Q28'),('Q29','SVG_10_MATH_PILOT_01',29,'C','LONG',5,'Q29','Q29'),('Q30','SVG_10_MATH_PILOT_01',30,'C','LONG',5,'Q30','Q30'),('Q31','SVG_10_MATH_PILOT_01',31,'C','LONG',5,'Q31','Q31'),('Q32','SVG_10_MATH_PILOT_01',32,'C','LONG',5,'Q32','Q32'),('Q33','SVG_10_MATH_PILOT_01',33,'C','LONG',5,'Q33','Q33'),('Q34','SVG_10_MATH_PILOT_01',34,'C','LONG',5,'Q34','Q34')`
   ];
   for (const ss of seedStmts) { try { await db.prepare(ss).run(); } catch (e) {} }
+  for (const colSql of [
+    "ALTER TABLE edesc_attempts ADD COLUMN school_name TEXT NOT NULL DEFAULT ''",
+    "ALTER TABLE edesc_attempts ADD COLUMN published_at TEXT DEFAULT ''",
+    "ALTER TABLE edesc_attempts ADD COLUMN verified_at TEXT DEFAULT ''"
+  ]) {
+    try { await env.DB.prepare(colSql).run(); } catch (e) {}
+  }
   _edescSchemaReady = true;
 }
 
@@ -505,7 +512,7 @@ async function handleEdescApi(request, env, path) {
     } catch (e) {}
     return jsonResponse({
       ok: true,
-      version: "v1.08-live",
+      version: "v1.09-live",
       r2_connected: Boolean(env.EDESC_R2),
       d1_connected: Boolean(env.DB),
       gemini_configured: Boolean(env.GEMINI_API_KEY),
@@ -881,11 +888,11 @@ async function handleEdescApi(request, env, path) {
   if (path === "/api/edesc/attempts" && request.method === "GET") {
     const schoolUdise = String(url.searchParams.get("school_udise") || "").trim();
     const publishedOnly = url.searchParams.get("published_only") === "1";
-    let sql = `SELECT attempt_id, exam_id, student_emis, student_name, school_udise, school_name, block_name, mcq_score, descriptive_ai_score, descriptive_final_score, total_score, status, verified_by, submitted_at, published_at FROM edesc_attempts WHERE 1=1`;
+    let sql = `SELECT a.*, (SELECT COUNT(*) FROM edesc_answer_files f WHERE f.attempt_id = a.attempt_id) AS file_count FROM edesc_attempts a WHERE 1=1`;
     const binds = [];
-    if (schoolUdise) { sql += ` AND school_udise = ?`; binds.push(schoolUdise); }
-    if (publishedOnly) { sql += ` AND status IN ('TEACHER_VERIFIED','PUBLISHED')`; }
-    sql += ` ORDER BY rowid DESC LIMIT 100`;
+    if (schoolUdise) { sql += ` AND a.school_udise = ?`; binds.push(schoolUdise); }
+    if (publishedOnly) { sql += ` AND a.status IN ('TEACHER_VERIFIED','PUBLISHED')`; }
+    sql += ` ORDER BY a.rowid DESC LIMIT 100`;
     const stmt = env.DB.prepare(sql);
     const res = binds.length ? await stmt.bind(...binds).all() : await stmt.all();
     return jsonResponse({ ok: true, attempts: res.results || [] });

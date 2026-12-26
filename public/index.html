@@ -563,7 +563,6 @@
       <span class="pill-badge" id="activeRoleBadge" style="background:rgba(16,185,129,0.28); border-color:rgba(16,185,129,0.5);">🔐 உள்நுழைக</span>
       <button class="btn btn-ghost btn-sm" id="btnSwitchRoleTop" onclick="openRoleModal()">🔄 Role மாற்று</button>
       <button class="btn btn-ghost btn-sm" id="qbOpenBtn" style="display:none;" onclick="openQbModal()">➕ வினா வங்கி</button>
-      <button class="btn btn-ghost btn-sm" id="btnExamFs" onclick="toggleExamFullscreen()">⛶ முழுத்திரை</button>
       <button class="btn btn-ghost btn-sm" id="langToggleBtn" onclick="toggleLang()">🌐 English / தமிழ்</button>
       <a class="btn btn-ghost btn-sm" href="https://cg.ceosvg.in/" style="text-decoration:none;">🏠 cg.ceosvg.in</a>
       <button class="btn btn-ghost btn-sm" id="topLogoutBtn" onclick="logoutExamPortal()" style="background:rgba(239,68,68,0.28); border-color:rgba(248,113,113,0.6);">🚪 வெளியேறு</button>
@@ -1893,15 +1892,19 @@ async function refreshD1Attempts(autoLoadFirst = false) {
       list = (data && data.ok && Array.isArray(data.attempts)) ? data.attempts : [];
     }
     const optsHtml = (list.length ? '' : `<option value="">— சமர்ப்பித்த விடைத்தாள்கள் இல்லை —</option>`) +
-      list.map(a => `<option value="${a.attempt_id}">${a.student_name || a.student_emis} (${a.student_emis || ''}) • [${a.status}] • ${a.total_score || a.mcq_score || 0}/84</option>`).join('');
+      list.map(a => `<option value="${a.attempt_id}">${a.student_name || a.student_emis} (${a.student_emis || ''}) • ${a.file_count ? (a.file_count + ' தாள்கள் • ') : ''}[${a.status}] • ${a.total_score || a.mcq_score || 0}/84</option>`).join('');
     ['d1AttemptSelect', 'aiD1AttemptSelect'].forEach(id => {
       const el = document.getElementById(id);
       if (el) el.innerHTML = optsHtml;
     });
     if (autoLoadFirst && list.length > 0) {
       await loadAttemptFromD1(list[0].attempt_id);
+    } else if (data && !data.ok && data.error) {
+      showToast('⚠️ D1 பிழை: ' + data.error);
     }
-  } catch (e) {}
+  } catch (e) {
+    showToast('⚠️ D1 விடைத்தாள் பட்டியலை ஏற்றுவதில் பிழை.');
+  }
 }
 
 async function loadAttemptFromD1(attemptId) {
@@ -2468,6 +2471,19 @@ checkSystemHealth();
     }
   } catch (e) {}
 })();
+
+// Student-only anti-new-window & right-click guard while writing exam
+window.addEventListener('contextmenu', (e) => {
+  if (activeUserRole === 'STUDENT') e.preventDefault();
+});
+window.addEventListener('keydown', (e) => {
+  if (activeUserRole !== 'STUDENT') return;
+  const k = (e.key || '').toLowerCase();
+  if ((e.ctrlKey && ['t','n','w','u','p'].includes(k)) || e.key === 'F12' || (e.ctrlKey && e.shiftKey && ['i','j','c'].includes(k))) {
+    e.preventDefault();
+    showToast('🔒 தேர்வெழுதும் போது பிற சாளரங்களைத் திறக்க அனுமதி இல்லை.');
+  }
+}, true);
 </script>
 
 <!-- POST-EXAM COMPLETION MODAL (v1.04-live) -->
