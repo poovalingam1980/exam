@@ -482,9 +482,16 @@ async function ensureEdescSchema(db) {
   for (const ss of seedStmts) { try { await db.prepare(ss).run(); } catch (e) {} }
   for (const colSql of [
     "ALTER TABLE edesc_attempts ADD COLUMN school_name TEXT NOT NULL DEFAULT ''",
+    "ALTER TABLE edesc_attempts ADD COLUMN verified_by TEXT DEFAULT ''",
     "ALTER TABLE edesc_attempts ADD COLUMN published_at TEXT DEFAULT ''",
     "ALTER TABLE edesc_attempts ADD COLUMN verified_at TEXT DEFAULT ''",
-    "ALTER TABLE edesc_attempts ADD COLUMN time_taken_sec INTEGER DEFAULT 0"
+    "ALTER TABLE edesc_attempts ADD COLUMN time_taken_sec INTEGER DEFAULT 0",
+    "ALTER TABLE edesc_attempts ADD COLUMN descriptive_ai_score REAL NOT NULL DEFAULT 0",
+    "ALTER TABLE edesc_attempts ADD COLUMN descriptive_final_score REAL NOT NULL DEFAULT 0",
+    "ALTER TABLE edesc_attempts ADD COLUMN total_score REAL NOT NULL DEFAULT 0",
+    "ALTER TABLE edesc_attempts ADD COLUMN mcq_score REAL NOT NULL DEFAULT 0",
+    "ALTER TABLE edesc_attempts ADD COLUMN submitted_at TEXT DEFAULT ''",
+    "ALTER TABLE edesc_attempts ADD COLUMN started_at TEXT DEFAULT ''"
   ]) {
     try { await db.prepare(colSql).run(); } catch (e) {}
   }
@@ -513,7 +520,7 @@ async function handleEdescApi(request, env, path) {
     } catch (e) {}
     return jsonResponse({
       ok: true,
-      version: "v1.16-live",
+      version: "v1.17-live",
       r2_connected: Boolean(env.EDESC_R2),
       d1_connected: Boolean(env.DB),
       gemini_configured: Boolean(env.GEMINI_API_KEY),
@@ -1109,6 +1116,25 @@ async function handleEdescApi(request, env, path) {
         JSON.stringify({ ai_marks: aiMarks }),
         JSON.stringify({ final_marks: finalMarks, reason })
       ).run();
+    }
+
+    // When publishing directly, auto-carry forward any AI-graded questions not yet manually saved by teacher
+    if (publishNow) {
+      try {
+        const aiRows = (await env.DB.prepare(
+          `SELECT question_id, ai_suggested_marks, feedback_ta FROM edesc_ai_evaluations WHERE attempt_id = ?`
+        ).bind(attemptId).all()).results || [];
+        for (const ar of aiRows) {
+          await env.DB.prepare(
+            `INSERT OR IGNORE INTO edesc_teacher_approvals (attempt_id, question_id, teacher_id, teacher_name, ai_marks, final_marks, override_reason, teacher_remark, approved_at)
+             VALUES (?, ?, ?, ?, ?, ?, '', ?, datetime('now'))`
+          ).bind(
+            attemptId, ar.question_id, teacherId, teacherName,
+            Number(ar.ai_suggested_marks || 0), Number(ar.ai_suggested_marks || 0),
+            String(ar.feedback_ta || "")
+          ).run();
+        }
+      } catch (e) {}
     }
 
     const finSum = await env.DB.prepare(

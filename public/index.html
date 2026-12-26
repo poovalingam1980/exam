@@ -2913,16 +2913,51 @@ function renderAiPanel() {
 function initTeacherPanel(skipRefresh = false) {
   if (!skipRefresh) refreshD1Attempts(Object.keys(state.uploads).length === 0 && Object.keys(state.aiEvals).length === 0);
   const bulkSeedQs = [];
-  if ((state.bulkPages.B || []).length && !Object.keys(state.aiEvals).some(k => k.startsWith('Q1') || k.startsWith('Q2'))) bulkSeedQs.push('Q15');
-  if ((state.bulkPages.C || []).length && !Object.keys(state.aiEvals).some(k => k === 'Q19')) bulkSeedQs.push('Q19');
+  const hasSecB = Boolean((state.bulkPages && state.bulkPages.B && state.bulkPages.B.length) || (state.bulkPdfUrls && state.bulkPdfUrls.B) || (state.bulkPdfKeys && state.bulkPdfKeys.B));
+  const hasSecC = Boolean((state.bulkPages && state.bulkPages.C && state.bulkPages.C.length) || (state.bulkPdfUrls && state.bulkPdfUrls.C) || (state.bulkPdfKeys && state.bulkPdfKeys.C));
+  if (hasSecB) bulkSeedQs.push('Q15', 'Q16', 'Q17', 'Q18');
+  if (hasSecC) bulkSeedQs.push('Q19');
   const allQIds = Array.from(new Set([...Object.keys(state.uploads), ...Object.keys(state.aiEvals), ...bulkSeedQs]));
   const sel = document.getElementById('teacherQSelect');
   if (!allQIds.length) {
-    sel.innerHTML = '<option value="">— விடைத்தாள் எதுவும் ஏற்றப்படவில்லை —</option>';
+    const att = state.loadedAttempt;
+    sel.innerHTML = att
+      ? '<option value="">— MCQ மட்டும் சமர்ப்பிக்கப்பட்டது (விரிவான விடைத்தாள் இல்லை) —</option>'
+      : '<option value="">— விடைத்தாள் எதுவும் ஏற்றப்படவில்லை —</option>';
     const cw = document.getElementById('sheetCanvasWrap');
-    if (cw) cw.innerHTML = '<div style="color:#94a3b8;padding:24px;text-align:center;">மேலே உள்ள பட்டியலில் மாணவர் விடைத்தாளைத் தேர்ந்தெடுக்கவும்.</div>';
     const tb = document.getElementById('teacherVerifyBox');
-    if (tb) tb.innerHTML = '<div class="notice-box">மாணவர் சமர்ப்பித்த விடைத்தாள் பட்டியலிலிருந்து தேர்ந்தெடுக்கப்பட்டவுடன் இங்கு தோன்றும்.</div>';
+    if (att) {
+      const mcqSc = Number(att.mcq_score || 0);
+      const isPub = att.status === 'PUBLISHED';
+      const pct = Math.round((mcqSc / 31) * 1000) / 10;
+      if (cw) {
+        cw.innerHTML = `<div style="color:#e2e8f0;padding:28px 18px;text-align:center;line-height:1.6;">
+          <div style="font-size:2rem;margin-bottom:8px;">📝</div>
+          <div style="font-weight:800;font-size:0.95rem;color:#fff;">விரிவான விடைத்தாள் பதிவேற்றப்படவில்லை</div>
+          <div style="font-size:0.82rem;color:#cbd5e1;margin-top:6px;">இந்த மாணவர் ஒரு மதிப்பெண் (MCQ) வினாக்கள் மட்டும் சமர்ப்பித்துள்ளார். கீழுள்ள MCQ வினா-விடை பட்டியலைப் பார்வையிட்டு ஒப்புதல் அளிக்கலாம்.</div>
+        </div>`;
+      }
+      if (tb) {
+        tb.innerHTML = `<div class="q-card" style="margin-bottom:0;border:2px solid ${isPub ? '#10b981' : '#f59e0b'};background:${isPub ? '#ecfdf5' : '#fffbeb'};">
+          <div style="font-weight:900;font-size:0.95rem;color:#0f172a;margin-bottom:6px;">👨‍🎓 ${att.student_name || 'மாணவர்'} (${att.student_emis || ''})</div>
+          <div style="font-size:0.84rem;color:#334155;margin-bottom:10px;line-height:1.6;">
+            • <strong>ஒரு மதிப்பெண் (MCQ):</strong> ${mcqSc} / 14<br/>
+            • <strong>விரிவான விடைத்தாள் (3m + 5m):</strong> 0 / 17 (பதிவேற்றப்படவில்லை)<br/>
+            • <strong>மொத்த மதிப்பெண்:</strong> <strong style="color:#1e3a8a;">${mcqSc} / 31 (${pct}%)</strong>
+          </div>
+          ${isPub
+            ? `<div style="padding:8px 12px;border-radius:8px;background:#d1fae5;color:#065f46;font-weight:800;font-size:0.84rem;">✅ ஆசிரியர் ஒப்புதல் அளிக்கப்பட்டு முடிவு வெளியிடப்பட்டது!</div>`
+            : `<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+                <button type="button" class="btn btn-accent" onclick="approveAndPublish('${att.attempt_id}')" style="font-weight:800;">✅ சரிபார்த்து முடிவை வெளியிடு (Approve &amp; Publish)</button>
+                <button type="button" class="btn btn-outline btn-sm" style="border-color:#dc2626;color:#dc2626;background:#fff;" onclick="resetStudentAttempt('${att.attempt_id}', '${(att.student_name || att.student_emis || '').replace(/'/g, '')}')">🔄 மறுதேர்வு Reset</button>
+              </div>`
+          }
+        </div>`;
+      }
+    } else {
+      if (cw) cw.innerHTML = '<div style="color:#94a3b8;padding:24px;text-align:center;">மேலே உள்ள பட்டியலில் மாணவர் விடைத்தாளைத் தேர்ந்தெடுக்கவும்.</div>';
+      if (tb) tb.innerHTML = '<div class="notice-box">மாணவர் சமர்ப்பித்த விடைத்தாள் பட்டியலிலிருந்து தேர்ந்தெடுக்கப்பட்டவுடன் இங்கு தோன்றும்.</div>';
+    }
     renderAuditLogs();
     return;
   }
@@ -3060,9 +3095,11 @@ function renderTeacherAttemptsTable(list, summary) {
     const pct = Math.round((tot / 31) * 1000) / 10;
     const fc = Number(a.file_count || 0);
     const ec = Number(a.eval_count || 0);
-    const needsAi = a.status !== 'IN_PROGRESS' && fc > ec;
+    const needsAi = !['IN_PROGRESS', 'PAUSED'].includes(a.status) && fc > 0 && ec === 0;
+    const canPublish = ['SUBMITTED', 'AI_EVALUATED', 'TEACHER_VERIFIED'].includes(a.status);
     let stHtml = '<span class="tag tag-blue">🟢 தேர்வெழுதுகிறார்</span>';
-    if (a.status === 'PUBLISHED') stHtml = '<span class="tag tag-green">✅ வெளியிடப்பட்டது</span>';
+    if (a.status === 'PAUSED') stHtml = '<span class="tag tag-amber">⏸️ இடைநிறுத்தப்பட்டது</span>';
+    else if (a.status === 'PUBLISHED') stHtml = '<span class="tag tag-green">✅ வெளியிடப்பட்டது</span>';
     else if (a.status === 'TEACHER_VERIFIED') stHtml = '<span class="tag tag-blue">👩‍🏫 சரிபார்க்கப்பட்டது</span>';
     else if (a.status === 'AI_EVALUATED') stHtml = '<span class="tag tag-amber">⏳ AI முடிந்தது • ஒப்புதல் நிலுவை</span>';
     else if (a.status === 'SUBMITTED') stHtml = needsAi ? '<span class="tag tag-red">🤖 AI திருத்தம் நிலுவை</span>' : '<span class="tag tag-amber">📤 சமர்ப்பிக்கப்பட்டது</span>';
@@ -3078,6 +3115,7 @@ function renderTeacherAttemptsTable(list, summary) {
       <td style="white-space:nowrap;">
         <button type="button" class="btn btn-outline btn-sm" onclick="loadAttemptFromD1('${a.attempt_id}')">👁️ சரிபார்</button>
         ${needsAi ? `<button type="button" class="btn btn-primary btn-sm" style="margin-left:4px;" onclick="triggerTeacherAiForAttempt('${a.attempt_id}')">🤖 AI திருத்து</button>` : ''}
+        ${canPublish ? `<button type="button" class="btn btn-accent btn-sm" style="margin-left:4px;" onclick="approveAndPublish('${a.attempt_id}')">✅ ஒப்புதல்</button>` : ''}
         <button type="button" class="btn btn-outline btn-sm" style="margin-left:4px;border-color:#dc2626;color:#dc2626;" onclick="resetStudentAttempt('${a.attempt_id}', '${(a.student_name || a.student_emis || '').replace(/'/g, '')}')">🔄 Reset</button>
       </td>
     </tr>`;
@@ -3166,7 +3204,12 @@ function renderTeacherQuestion() {
       canvasWrap.innerHTML = `<div style="width:100%;text-align:center;">${navHtml}<img id="activeSheetImg" src="${pg.dataUrl}" alt="${qId}" /></div>`;
       document.getElementById('viewerCompressionInfo').textContent = `${pg.compKb || 0} KB • பக்கம் ${activeViewerPageIdx + 1}/${pages.length} (View-Only)`;
     } else if (pdfUrl) {
-      canvasWrap.innerHTML = `<div style="padding:20px;text-align:center;"><a href="${pdfUrl}" target="_blank" class="btn btn-accent">📄 முழு CamScanner PDF விடைத்தாள் பார்வையிடு</a></div>`;
+      canvasWrap.innerHTML = `<div style="width:100%;text-align:center;">
+        <div style="margin-bottom:8px;"><a href="${pdfUrl}" target="_blank" class="btn btn-accent btn-sm" style="text-decoration:none;">📄 முழு PDF புதிய சாளரத்தில் பார்</a></div>
+        <iframe src="${pdfUrl}" style="width:100%;height:420px;border:none;border-radius:8px;background:#fff;"></iframe>
+      </div>`;
+      const vc = document.getElementById('viewerCompressionInfo');
+      if (vc) vc.textContent = 'PDF விடைத்தாள் (View-Only)';
     } else {
       canvasWrap.innerHTML = `<div style="color:#94a3b8;">விடைத்தாள் படம் இல்லை</div>`;
     }
@@ -3405,31 +3448,35 @@ async function resetStudentAttempt(attemptId, stuLabel) {
   }
 }
 
-async function approveAndPublish() {
-  if (!state.attemptId) { showToast('⚠️ முதலில் மாணவர் விடைத்தாளைத் தேர்ந்தெடுக்கவும்.'); return; }
+async function approveAndPublish(targetAttemptId) {
+  const attId = String(targetAttemptId || state.attemptId || (document.getElementById('d1AttemptSelect') && document.getElementById('d1AttemptSelect').value) || '').trim();
+  if (!attId) { showToast('⚠️ முதலில் மாணவர் விடைத்தாளைத் தேர்ந்தெடுக்கவும்.'); return; }
+  showToast('⏳ ஆசிரியர் ஒப்புதல் பதிவு செய்து முடிவு வெளியிடப்படுகிறது...');
   try {
     const resp = await fetch('/api/edesc/teacher-verify', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ attempt_id: state.attemptId, teacher_id: activeUserName, teacher_name: activeUserName, publish: true })
+      body: JSON.stringify({ attempt_id: attId, teacher_id: activeUserName || 'TEACHER', teacher_name: activeUserName || 'TEACHER', publish: true })
     });
     const d = await resp.json().catch(() => ({}));
     if (!resp.ok || !d.ok) {
-      showToast('⚠️ வெளியீடு தோல்வி: ' + (d.error || 'D1 பிழை'));
+      showToast('⚠️ வெளியீடு தோல்வி: ' + (d.error || ('HTTP ' + resp.status)));
       return;
     }
-    if (state.loadedAttempt) state.loadedAttempt.status = 'PUBLISHED';
+    state.attemptId = attId;
+    if (state.loadedAttempt && state.loadedAttempt.attempt_id === attId) state.loadedAttempt.status = 'PUBLISHED';
     updatePublishBadge('PUBLISHED');
     state.auditLogs.unshift({
       time: new Date().toLocaleTimeString(),
       actor: activeUserName || 'TEACHER',
       action: 'PUBLISH_RESULT',
-      detail: `Attempt ${state.attemptId} verified & published in D1`
+      detail: `Attempt ${attId} verified & published in D1`
     });
     renderAuditLogs();
     renderTeacherScoreSummary();
+    initTeacherPanel(true);
     await refreshD1Attempts(false);
-    showToast('🎉 ஆசிரியர் ஒப்புதலுடன் முடிவுகள் வெளியிடப்பட்டு அனைத்து முகப்புகளிலும் புதுப்பிக்கப்பட்டன!');
+    showToast('🎉 ஆசிரியர் ஒப்புதலுடன் முடிவுகள் வெளியிடப்பட்டு மாணவர் & பள்ளி முகப்புகளில் உடனடியாகப் புதுப்பிக்கப்பட்டன!');
   } catch (e) {
     showToast('⚠️ வெளியீடு இணையப் பிழை. மீண்டும் முயற்சிக்கவும்.');
   }
