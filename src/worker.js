@@ -538,7 +538,7 @@ async function handleEdescApi(request, env, path) {
     } catch (e) {}
     return jsonResponse({
       ok: true,
-      version: "v1.25-live",
+      version: "v1.26-live",
       r2_connected: Boolean(env.EDESC_R2),
       d1_connected: Boolean(env.DB),
       gemini_configured: Boolean(env.GEMINI_FREE_API_KEY || env.GEMINI_API_KEY || env.GEMINI_PAID_API_KEY),
@@ -1563,15 +1563,65 @@ async function handleEdescApi(request, env, path) {
       const pin = String(body.pin || "").trim();
       if (!emis) return jsonResponse({ ok: false, error: "மாணவர் EMIS எண் அவசியம்." }, 400);
 
-      const stu = await env.DB.prepare(
-        "SELECT id, emis_id, name, school_udise, school_name, block_name, class_group, pin_hash, pin_salt FROM students WHERE emis_id = ?"
-      ).bind(emis).first().catch(() => null);
+      let stu = await env.DB.prepare(
+        "SELECT id, emis_id, name, school_udise, school_name, block_name, class_group, pin_hash, pin_salt FROM students WHERE emis_id = ? OR mobile = ?"
+      ).bind(emis, emis).first().catch(() => null);
+
+      let verifiedByPortalDob = false;
+      if (/^\d{4}@(19|20)\d{2}$/.test(pin) && env.PORTAL_DB) {
+        const expPre = emis.slice(-4);
+        if (pin.slice(0, 4) !== expPre) {
+          return jsonResponse({ ok: false, error: "கடவுச்சொல்லின் முதல் 4 இலக்கம் உங்கள் EMIS கடைசி 4 இலக்கமாக (" + expPre + "@YYYY) இருக்க வேண்டும்." }, 401);
+        }
+        const enteredYear = pin.slice(5, 9);
+        const likePat = "%" + emis + "%";
+        const hits = await env.PORTAL_DB.prepare(
+          "SELECT k, v FROM portal_kv_store WHERE k >= ? AND k < ? AND v LIKE ? LIMIT 8"
+        ).bind("ceosvg_live/ra_split/", "ceosvg_live/ra_split0", likePat).all().catch(() => ({ results: [] }));
+        let foundStuObj = null;
+        let foundUno = "";
+        for (const r of ((hits && hits.results) || [])) {
+          const fullV = await resolvePortalChunkedVal(env.PORTAL_DB, r.k, r.v);
+          let parsed = null;
+          try { parsed = JSON.parse(fullV); } catch {}
+          if (!parsed || typeof parsed !== "object") continue;
+          const col = parsed.students || parsed.roster || parsed.list;
+          const arr = Array.isArray(col) ? col : (col && typeof col === "object" ? Object.values(col) : []);
+          const hit = arr.find(s => s && String(s.emisId ?? s.emis ?? s.emis_id ?? s.EMIS_ID ?? s.studentEmis ?? "").replace(/\D/g, "") === emis);
+          if (hit) {
+            const rawDob = hit.dob ?? hit.DOB ?? hit.dateOfBirth ?? hit.date_of_birth ?? hit.birthDate ?? hit.stuDob ?? "";
+            const mYr = String(rawDob).match(/(19\d{2}|20\d{2})/);
+            if (mYr && mYr[1]) {
+              foundStuObj = { hit, yr: mYr[1] };
+              const mu = String(r.k || "").match(/^ceosvg_live\/ra_split\/([^/#]+)\//);
+              if (mu) foundUno = mu[1];
+              break;
+            }
+          }
+        }
+        if (!foundStuObj) {
+          return jsonResponse({ ok: false, error: "portal.ceosvg.in தரவில் இந்த EMIS எண்ணிற்கான பிறந்த தேதி கிடைக்கவில்லை. 4-இலக்க PIN கொண்டு உள்நுழையவும்." }, 401);
+        }
+        if (foundStuObj.yr !== enteredYear) {
+          return jsonResponse({ ok: false, error: "பிறந்த வருடம் (Year of Birth) தவறானது." }, 401);
+        }
+        verifiedByPortalDob = true;
+        if (!stu) {
+          let scName = "", scUdise = "", scBlk = "";
+          if (foundUno) {
+            const sc = await env.DB.prepare("SELECT udise, school_name_en, block_name FROM schools WHERE uno = ? LIMIT 1").bind(foundUno).first().catch(() => null);
+            if (sc) { scUdise = sc.udise || ""; scName = sc.school_name_en || ""; scBlk = sc.block_name || ""; }
+          }
+          const sName = String(foundStuObj.hit.nameEn ?? foundStuObj.hit.name ?? foundStuObj.hit.studentName ?? "Student").trim();
+          stu = { emis_id: emis, name: sName, school_udise: scUdise, school_name: scName, block_name: scBlk };
+        }
+      }
 
       if (stu) {
-        if (pin && stu.pin_hash && stu.pin_salt) {
+        if (!verifiedByPortalDob && pin && stu.pin_hash && stu.pin_salt) {
           const chk = await hashPin(pin, stu.pin_salt);
           if (!safeEqual(chk, stu.pin_hash)) {
-            return jsonResponse({ ok: false, error: "தவறான மாணவர் 4-இலக்க PIN." }, 401);
+            return jsonResponse({ ok: false, error: "தவறான கடவுச்சொல் / PIN. EMIS கடைசி 4 இலக்கம்@பிறந்த வருடம் அல்லது 4-இலக்க PIN உள்ளிடவும்." }, 401);
           }
         }
         const token = await createSessionToken({ role: "STUDENT", emis: stu.emis_id, name: stu.name, udise: stu.school_udise || "", block: stu.block_name || "" }, secret);
@@ -1582,7 +1632,7 @@ async function handleEdescApi(request, env, path) {
           token
         });
       }
-      return jsonResponse({ ok: false, error: "இந்த EMIS எண் பள்ளியில் பதிவு செய்யப்படவில்லை. முதலில் உங்கள் பள்ளி உள்நுழைவில் மாணவரைப் பதிவு செய்யவும்." }, 404);
+      return jsonResponse({ ok: false, error: "இந்த EMIS எண் பதிவு செய்யப்படவில்லை. EMIS கடைசி 4 இலக்கம்@பிறந்த வருடம் (எ.கா: " + emis.slice(-4) + "@2011) கொண்டு உள்நுழையவும்." }, 404);
     }
 
     if (role === "SCHOOL") {

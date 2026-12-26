@@ -4081,7 +4081,7 @@ function selectLoginRole(role) {
   if (role === 'STUDENT') {
     box.innerHTML = `
       <div class="field" style="margin-bottom:8px;"><label>மாணவர் 10-இலக்க EMIS எண்</label><input id="rlEmis" class="input-sm" value="${document.getElementById('stuEmis')?.value || ''}" placeholder="10-இலக்க EMIS எண்" /></div>
-      <div class="field" style="margin-bottom:8px;"><label>மாணவர் 4-இலக்க PIN</label><input id="rlStuPin" type="password" maxlength="4" class="input-sm" placeholder="பள்ளியில் வழங்கிய 4-இலக்க PIN" /></div>
+      <div class="field" style="margin-bottom:8px;"><label>கடவுச்சொல் (EMIS கடைசி 4 இலக்கம்@பிறந்த வருடம் — எ.கா: 7890@2011) அல்லது 4-இலக்க PIN</label><input id="rlStuPin" type="password" maxlength="16" class="input-sm" placeholder="7890@2011 அல்லது 4-இலக்க PIN" /></div>
       <div style="font-size:0.75rem; color:var(--muted);">மாணவர் தேர்வு முடித்தவுடன் பள்ளி ஆசிரியர் முகப்பில் உடனடியாகப் பிரதிபலிக்கும்.</div>`;
   } else if (role === 'TEACHER') {
     box.innerHTML = `
