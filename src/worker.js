@@ -524,7 +524,7 @@ async function handleEdescApi(request, env, path) {
     } catch (e) {}
     return jsonResponse({
       ok: true,
-      version: "v1.20-live",
+      version: "v1.21-live",
       r2_connected: Boolean(env.EDESC_R2),
       d1_connected: Boolean(env.DB),
       gemini_configured: Boolean(env.GEMINI_API_KEY),
@@ -1042,7 +1042,7 @@ async function handleEdescApi(request, env, path) {
 
     const bulkPrompt = [
       "You are a fast, experienced Tamil Nadu State Board Class 10 Mathematics examiner.",
-      `The student uploaded handwritten answer sheet pages/PDF for Section ${section}.`,
+      section === "ALL" ? "The student uploaded a single combined handwritten answer booklet (PDF / scanned pages) containing ALL descriptive questions (both 3-mark and 5-mark, e.g. Q.15–Q.19)." : `The student uploaded handwritten answer sheet pages/PDF for Section ${section}.`,
       "Read ALL attached pages in order. Match handwritten question numbers (Q.15, 15, Q16, 19, etc.) to the Question list below.",
       "For EVERY question attempted (even if the written answer is wrong or unrelated to the prompt, award 0 marks with clear feedback), return step-by-step marks against the rubric and 1-based page_number. Keep OCR and notes concise.",
       "Questions & Rubrics:",
@@ -1056,7 +1056,7 @@ async function handleEdescApi(request, env, path) {
 
     const reqPayload = JSON.stringify({
       contents: [{ parts: [{ text: bulkPrompt }, ...imgParts] }],
-      generationConfig: { temperature: 0.1, maxOutputTokens: 1600, responseMimeType: "application/json" }
+      generationConfig: { temperature: 0.1, maxOutputTokens: section === "ALL" ? 2200 : 1600, responseMimeType: "application/json" }
     });
 
     const errList = [];

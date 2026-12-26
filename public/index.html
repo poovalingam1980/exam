@@ -1705,10 +1705,10 @@ const state = {
   attemptId: 'ATT_' + Date.now().toString(36).toUpperCase() + '_' + Math.random().toString(36).slice(2, 5).toUpperCase(),
   mcq: {},        // { Q01: 'C' }
   uploads: {},    // { Q15: [{ dataUrl, origKb, compKb, rot, name }] }
-  bulkPages: { B: [], C: [] },
-  bulkDirectPdf: { B: null, C: null },
-  bulkPdfUrls: { B: '', C: '' },
-  bulkPdfKeys: { B: '', C: '' },
+  bulkPages: { ALL: [], B: [], C: [] },
+  bulkDirectPdf: { ALL: null, B: null, C: null },
+  bulkPdfUrls: { ALL: '', B: '', C: '' },
+  bulkPdfKeys: { ALL: '', B: '', C: '' },
   bulkEnhanceOn: true,
   aiEvals: {},    // { Q15: { ocr, steps, suggested, max, conf, flag, flagReason, fbTa, fbEn } }
   teacher: {},    // { Q15: { finalMarks, reason, remark, approved } }
@@ -2003,8 +2003,8 @@ function generateDemoHandwrittenPage(qId, lines) {
 
 
 // ==================== CAMSCANNER AUTO-ENHANCE & MULTI-PAGE PDF ENGINE (v1.14-live) ====================
-state.bulkPages = { B: [], C: [] }; // Each: { dataUrl, jpegBytesB64, width, height, origKb, compKb, rot, enhanced, r2Key }
-state.bulkPdfUrls = { B: '', C: '' };
+state.bulkPages = { ALL: [], B: [], C: [] }; // Each: { dataUrl, jpegBytesB64, width, height, origKb, compKb, rot, enhanced, r2Key }
+state.bulkPdfUrls = { ALL: '', B: '', C: '' };
 state.bulkEnhanceOn = true;
 let activeViewerPageIdx = 0;
 
@@ -2171,11 +2171,13 @@ async function handleBulkScanInput(sec, inputEl) {
   for (const f of files) {
     try {
       const pg = await processCamScanFile(f, state.bulkEnhanceOn);
+      if (!state.bulkPages[sec]) state.bulkPages[sec] = [];
       state.bulkPages[sec].push(pg);
     } catch (e) {}
   }
   renderQuestions();
-  showToast(`✅ பிரிவு ${sec}: மொத்தம் ${state.bulkPages[sec].length} பக்கங்கள் தெளிவான PDF-க்குத் தயார்!`);
+  const secLbl = sec === 'ALL' ? 'முழு விரிவான விடைத்தாள் (Q.15–Q.19)' : `பிரிவு ${sec}`;
+  showToast(`✅ ${secLbl}: மொத்தம் ${(state.bulkPages[sec] || []).length} பக்கங்கள் தெளிவான PDF-க்குத் தயார்!`);
 }
 
 async function rotateBulkPage(sec, idx) {
@@ -2221,7 +2223,7 @@ function previewBulkPdf(sec) {
 }
 
 async function runBulkAiEvaluation(sectionsToGrade = null) {
-  const secs = sectionsToGrade || ['B', 'C'];
+  const secs = sectionsToGrade || ['ALL', 'B', 'C'];
   let totalGraded = 0;
   for (let sIdx = 0; sIdx < secs.length; sIdx++) {
     const sec = secs[sIdx];
@@ -2230,11 +2232,15 @@ async function runBulkAiEvaluation(sectionsToGrade = null) {
     const pdfR2Key = (directPdf && directPdf.r2Key) || (state.bulkPdfKeys && state.bulkPdfKeys[sec]) || '';
     const pdfDataUrl = (directPdf && directPdf.dataUrl && directPdf.dataUrl.startsWith('data:')) ? directPdf.dataUrl : '';
     if (!pages.length && !pdfR2Key && !pdfDataUrl) continue;
-    const secQs = PILOT_QUESTIONS.filter(q => q.sec === sec).map(q => ({
+    const secQs = (sec === 'ALL'
+      ? PILOT_QUESTIONS.filter(q => q.type !== 'MCQ')
+      : PILOT_QUESTIONS.filter(q => q.sec === sec)
+    ).map(q => ({
       id: q.id, qNo: q.qNo, text: currentLang === 'ta' ? q.ta : q.en, max_marks: q.marks, rubric: q.rubric || []
     }));
     const srcDesc = pages.length ? `${pages.length} பக்கங்கள்` : 'PDF விடைத்தாள்';
-    setAiProgress(true, `🤖 பிரிவு ${sec} (${srcDesc}) Gemini 3.8 Flash Vision மொத்தமாகத் திருத்துகிறது...`, Math.round(((sIdx + 0.3) / secs.length) * 100));
+    const secDesc = sec === 'ALL' ? 'முழு விரிவான விடைத்தாள் (Q.15–Q.19)' : `பிரிவு ${sec}`;
+    setAiProgress(true, `🤖 ${secDesc} (${srcDesc}) Gemini 3.8 Flash Vision தானாகப் பிரித்துத் திருத்துகிறது...`, Math.round(((sIdx + 0.3) / secs.length) * 100));
     try {
       const resp = await fetch('/api/edesc/evaluate-ai-bulk', {
         method: 'POST',
@@ -2288,15 +2294,16 @@ function renderQuestions() {
   const list = PILOT_QUESTIONS.filter(q => q.sec === activeSection);
   let bulkHeaderHtml = '';
   if (activeSection === 'B' || activeSection === 'C') {
-    const bPages = state.bulkPages[activeSection] || [];
+    const bulkKey = 'ALL';
+    const bPages = (state.bulkPages && state.bulkPages[bulkKey]) || [];
     const totKb = bPages.reduce((s, p) => s + (p.compKb || 0), 0);
-    const secTitle = activeSection === 'B' ? 'பிரிவு B — 3 மதிப்பெண் வினாக்கள் (Q.15 – Q.18)' : 'பிரிவு C — 5 மதிப்பெண் வினா (Q.19)';
+    const hasDirPdf = Boolean(state.bulkDirectPdf && state.bulkDirectPdf[bulkKey]);
     bulkHeaderHtml = `
       <div class="q-card" style="border:2px solid #0d9488; background:linear-gradient(135deg,#f0fdfa 0%,#eff6ff 100%);">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
           <div>
-            <div style="font-size:1rem; font-weight:900; color:#0f766e;">📸 CamScanner மொத்த விடைத்தாள் பதிவேற்றம் &amp; Auto-PDF</div>
-            <div style="font-size:0.8rem; color:#334155; margin-top:2px;"><strong>${secTitle}</strong> — நோட்டுத் தாளில் வினா எண்ணை (<code>Q.15</code>, <code>Q.25</code>...) தெளிவாக எழுதி அனைத்துப் பக்கங்களையும் ஒரே முறையில் படம் எடுக்கவும். தானாக CamScanner தெளிவுடன் ஒரே PDF கோப்பாக இணைக்கப்படும்.</div>
+            <div style="font-size:1rem; font-weight:900; color:#0f766e;">📸 ஒரே தடவையில் முழு விரிவான விடைத்தாள் பதிவேற்றம் &amp; Auto-PDF (Q.15 – Q.19)</div>
+            <div style="font-size:0.8rem; color:#334155; margin-top:2px;"><strong>பிரிவு B (3 மதிப்பெண்: Q.15–Q.18) + பிரிவு C (5 மதிப்பெண்: Q.19) அனைத்தும் ஒன்றாக!</strong> — தாளில் வினா எண்ணை (<code>Q.15</code>, <code>Q.16</code> ... <code>Q.19</code>) தெளிவாக எழுதி அனைத்துப் பக்கங்களையும் ஒரே முறையில் படம் எடுக்கவும் அல்லது ஒரே PDF கோப்பாகப் பதிவேற்றவும். Gemini AI தானாகப் பிரித்துத் திருத்தும்.</div>
           </div>
           <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.78rem; font-weight:800; color:#1e3a8a; background:#fff; padding:6px 10px; border-radius:8px; border:1px solid #bfdbfe; cursor:pointer;">
             <input type="checkbox" ${state.bulkEnhanceOn ? 'checked' : ''} onchange="state.bulkEnhanceOn=this.checked;" />
@@ -2306,26 +2313,26 @@ function renderQuestions() {
         <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:10px;">
           <label class="btn btn-accent btn-sm" style="cursor:pointer;">
             📷 கேமராவில் அடுத்த பக்கம் எடு (Scan Page)
-            <input type="file" accept="image/*" capture="environment" style="display:none;" onchange="handleBulkScanInput('${activeSection}', this)" />
+            <input type="file" accept="image/*" capture="environment" style="display:none;" onchange="handleBulkScanInput('${bulkKey}', this)" />
           </label>
           <label class="btn btn-primary btn-sm" style="cursor:pointer;">
             🖼️ பல பக்கங்களைத் தேர்ந்தெடு (Select Multiple)
-            <input type="file" accept="image/*" multiple style="display:none;" onchange="handleBulkScanInput('${activeSection}', this)" />
+            <input type="file" accept="image/*" multiple style="display:none;" onchange="handleBulkScanInput('${bulkKey}', this)" />
           </label>
           <label class="btn btn-outline btn-sm" style="cursor:pointer; background:#fff; border-color:#0d9488; color:#0f766e; font-weight:800;">
-            📄 நேரடி PDF பதிவேற்று (Upload PDF)
-            <input type="file" accept="application/pdf,.pdf" style="display:none;" onchange="handleDirectPdfInput('${activeSection}', this)" />
+            📄 நேரடி முழு PDF பதிவேற்று (Upload Single PDF)
+            <input type="file" accept="application/pdf,.pdf" style="display:none;" onchange="handleDirectPdfInput('${bulkKey}', this)" />
           </label>
-          ${bPages.length > 0 ? `<button type="button" class="btn btn-outline btn-sm" style="background:#fff;" onclick="previewBulkPdf('${activeSection}')">📄 உருவாக்கப்பட்ட PDF பார் (${bPages.length} பக்கங்கள் • ~${totKb} KB)</button>` : ''}
+          ${bPages.length > 0 ? `<button type="button" class="btn btn-outline btn-sm" style="background:#fff;" onclick="previewBulkPdf('${bulkKey}')">📄 உருவாக்கப்பட்ட PDF பார் (${bPages.length} பக்கங்கள் • ~${totKb} KB)</button>` : ''}
         </div>
-        ${state.bulkDirectPdf && state.bulkDirectPdf[activeSection] ? `
+        ${hasDirPdf ? `
           <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:10px 12px; margin-bottom:10px; background:#ecfdf5; border:1.5px solid #10b981; border-radius:10px;">
             <div style="font-size:0.82rem; font-weight:800; color:#065f46;">
-              📄 நேரடி PDF தயார்: <span>${state.bulkDirectPdf[activeSection].name}</span> (${state.bulkDirectPdf[activeSection].sizeKb} KB)
+              📄 முழு விரிவான விடைத்தாள் PDF தயார் (Q.15–Q.19): <span>${state.bulkDirectPdf[bulkKey].name}</span> (${state.bulkDirectPdf[bulkKey].sizeKb} KB)
             </div>
             <div style="display:flex; gap:6px;">
-              <button type="button" class="btn btn-outline btn-sm" style="background:#fff;" onclick="previewDirectPdf('${activeSection}')">👁️ PDF பார்</button>
-              <button type="button" class="btn btn-outline btn-sm" style="background:#fff; color:#dc2626;" onclick="removeDirectPdf('${activeSection}')">🗑️ நீக்கு</button>
+              <button type="button" class="btn btn-outline btn-sm" style="background:#fff;" onclick="previewDirectPdf('${bulkKey}')">👁️ PDF பார்</button>
+              <button type="button" class="btn btn-outline btn-sm" style="background:#fff; color:#dc2626;" onclick="removeDirectPdf('${bulkKey}')">🗑️ நீக்கு</button>
             </div>
           </div>
         ` : ''}
@@ -2336,15 +2343,15 @@ function renderQuestions() {
                 <img src="${p.dataUrl}" alt="Page ${i + 1}" />
                 <div class="thumb-meta"><strong>பக்கம் ${i + 1}</strong> • ${p.compKb} KB ${p.enhanced ? '✨' : ''}</div>
                 <div class="thumb-actions">
-                  <button type="button" class="btn btn-outline btn-sm" onclick="moveBulkPage('${activeSection}',${i},-1)" title="முன் நகர்த்து">◀</button>
-                  <button type="button" class="btn btn-outline btn-sm" onclick="rotateBulkPage('${activeSection}',${i})" title="சுழற்று">↻</button>
-                  <button type="button" class="btn btn-outline btn-sm" onclick="moveBulkPage('${activeSection}',${i},1)" title="பின் நகர்த்து">▶</button>
-                  <button type="button" class="btn btn-outline btn-sm" onclick="removeBulkPage('${activeSection}',${i})" title="நீக்கு">🗑️</button>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="moveBulkPage('${bulkKey}',${i},-1)" title="முன் நகர்த்து">◀</button>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="rotateBulkPage('${bulkKey}',${i})" title="சுழற்று">↻</button>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="moveBulkPage('${bulkKey}',${i},1)" title="பின் நகர்த்து">▶</button>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="removeBulkPage('${bulkKey}',${i})" title="நீக்கு">🗑️</button>
                 </div>
               </div>
             `).join('')}
           </div>
-        ` : `<div style="font-size:0.78rem; color:#475569; background:rgba(255,255,255,0.75); padding:8px 12px; border-radius:8px; border:1px dashed #94a3b8;">💡 இன்னும் பக்கங்கள் ஸ்கேன் செய்யப்படவில்லை. கீழுள்ள வினாக்களைப் படித்துத் தாளில் விடை எழுதி, மேலுள்ள <strong>📷 கேமராவில் அடுத்த பக்கம் எடு</strong> பொத்தான் மூலம் வரிசையாகப் படம் எடுக்கவும்.</div>`}
+        ` : (!hasDirPdf ? `<div style="font-size:0.78rem; color:#475569; background:rgba(255,255,255,0.75); padding:8px 12px; border-radius:8px; border:1px dashed #94a3b8;">💡 பிரிவு B மற்றும் C வினாக்கள் அனைத்திற்கும் ஒரே தாளில் விடை எழுதி, <strong>📷 கேமராவில் அடுத்த பக்கம் எடு</strong> அல்லது <strong>📄 நேரடி முழு PDF பதிவேற்று</strong> மூலம் ஒரே தடவையில் பதிவேற்றலாம் (பிரிவு B, C எனத் தனித்தனியாகப் பதிவேற்றத் தேவையில்லை).</div>` : '')}
       </div>`;
   }
   wrap.innerHTML = bulkHeaderHtml + list.map(q => {
@@ -2475,7 +2482,7 @@ function handleDirectPdfInput(sec, inputEl) {
   }
   const reader = new FileReader();
   reader.onload = () => {
-    if (!state.bulkDirectPdf) state.bulkDirectPdf = { B: null, C: null };
+    if (!state.bulkDirectPdf) state.bulkDirectPdf = { ALL: null, B: null, C: null };
     state.bulkDirectPdf[sec] = {
       dataUrl: reader.result,
       name: f.name,
@@ -2546,8 +2553,8 @@ function removeThumb(qId, idx) {
 function updateAttemptSummary() {
   const mcqTotal = PILOT_QUESTIONS.filter(q => q.type === 'MCQ').length;
   const mcqAnswered = Object.keys(state.mcq).length;
-  const bulkCount = ((state.bulkPages && state.bulkPages.B) ? state.bulkPages.B.length : 0) + ((state.bulkPages && state.bulkPages.C) ? state.bulkPages.C.length : 0);
-  const pdfCount = ((state.bulkDirectPdf && state.bulkDirectPdf.B) ? 1 : 0) + ((state.bulkDirectPdf && state.bulkDirectPdf.C) ? 1 : 0);
+  const bulkCount = ((state.bulkPages && state.bulkPages.ALL) ? state.bulkPages.ALL.length : 0) + ((state.bulkPages && state.bulkPages.B) ? state.bulkPages.B.length : 0) + ((state.bulkPages && state.bulkPages.C) ? state.bulkPages.C.length : 0);
+  const pdfCount = ((state.bulkDirectPdf && state.bulkDirectPdf.ALL) ? 1 : 0) + ((state.bulkDirectPdf && state.bulkDirectPdf.B) ? 1 : 0) + ((state.bulkDirectPdf && state.bulkDirectPdf.C) ? 1 : 0);
   const indivCount = Object.keys(state.uploads).filter(k => (state.uploads[k] || []).length > 0).length;
   const descLabelTa = pdfCount > 0 ? `${pdfCount} PDF` + (bulkCount ? ` + ${bulkCount} பக்கங்கள்` : '') : (bulkCount > 0 ? `${bulkCount} ஸ்கேன் பக்கங்கள்` : `${indivCount} வினாக்கள்`);
   const descLabelEn = pdfCount > 0 ? `${pdfCount} PDF` + (bulkCount ? ` + ${bulkCount} pages` : '') : (bulkCount > 0 ? `${bulkCount} scanned pages` : `${indivCount} questions`);
@@ -2596,13 +2603,15 @@ function loadSampleDemoAttempt() {
 }
 
 async function submitStudentAttempt() {
+  const hasBulkAll = (state.bulkPages.ALL || []).length > 0;
+  const hasPdfAll = Boolean(state.bulkDirectPdf && state.bulkDirectPdf.ALL);
   const hasBulkB = (state.bulkPages.B || []).length > 0;
   const hasBulkC = (state.bulkPages.C || []).length > 0;
   const hasPdfB = Boolean(state.bulkDirectPdf && state.bulkDirectPdf.B);
   const hasPdfC = Boolean(state.bulkDirectPdf && state.bulkDirectPdf.C);
   const hasIndiv = Object.keys(state.uploads).length > 0;
   const hasMcq = Object.keys(state.mcq).length > 0;
-  if (!hasBulkB && !hasBulkC && !hasPdfB && !hasPdfC && !hasIndiv && !hasMcq) {
+  if (!hasBulkAll && !hasPdfAll && !hasBulkB && !hasBulkC && !hasPdfB && !hasPdfC && !hasIndiv && !hasMcq) {
     showToast('⚠️ முதலில் விடைகளைத் தேர்ந்தெடுக்கவும் அல்லது விடைத்தாள் பக்கங்கள் / PDF பதிவேற்றவும்.'); return;
   }
   const mcqKey = {};
@@ -2612,22 +2621,23 @@ async function submitStudentAttempt() {
     if (state.mcq[q.id] === q.ans) mcqScore += q.marks;
   });
 
-  // Upload Direct PDFs and/or Bulk CamScanner pages + auto-compiled multi-page PDF to R2
-  for (const sec of ['B', 'C']) {
+  // Upload Direct PDFs and/or Bulk CamScanner pages + auto-compiled multi-page PDF to R2 (Single Combined ALL + Legacy B/C)
+  for (const sec of ['ALL', 'B', 'C']) {
+    const secLabel = sec === 'ALL' ? 'முழு விரிவான விடைத்தாள் (Q.15–Q.19)' : `பிரிவு ${sec}`;
     const directPdf = state.bulkDirectPdf && state.bulkDirectPdf[sec];
     if (directPdf && !directPdf.r2Key) {
-      showToast(`📄 பிரிவு ${sec} நேரடி PDF கோப்பு பாதுகாப்பாகப் பதிவேற்றப்படுகிறது...`);
+      showToast(`📄 ${secLabel} நேரடி PDF கோப்பு பாதுகாப்பாகப் பதிவேற்றப்படுகிறது...`);
       const upPdf = await uploadPageToR2('BOOKLET_PDF_' + sec, { dataUrl: directPdf.dataUrl, rot: 0 }, 1);
       if (upPdf && upPdf.r2_key) {
         directPdf.r2Key = upPdf.r2_key;
-        if (!state.bulkPdfKeys) state.bulkPdfKeys = { B: '', C: '' };
+        if (!state.bulkPdfKeys) state.bulkPdfKeys = { ALL: '', B: '', C: '' };
         state.bulkPdfKeys[sec] = upPdf.r2_key;
         state.bulkPdfUrls[sec] = upPdf.file_url || '';
       }
     }
     const bPages = state.bulkPages[sec] || [];
     if (!bPages.length) continue;
-    showToast(`📄 பிரிவு ${sec} (${bPages.length} பக்கங்கள்) CamScanner PDF ஆக இணைத்துப் பதிவேற்றப்படுகிறது...`);
+    showToast(`📄 ${secLabel} (${bPages.length} பக்கங்கள்) CamScanner PDF ஆக இணைத்துப் பதிவேற்றப்படுகிறது...`);
     for (let i = 0; i < bPages.length; i++) {
       if (!bPages[i].r2Key) await uploadPageToR2('BOOKLET_SEC_' + sec, bPages[i], i + 1);
     }
@@ -2636,7 +2646,7 @@ async function submitStudentAttempt() {
       const pdfDataUrl = 'data:application/pdf;base64,' + uint8ToBase64(pdfBytes);
       const upComp = await uploadPageToR2('BOOKLET_PDF_' + sec, { dataUrl: pdfDataUrl, rot: 0 }, 1);
       if (upComp && upComp.r2_key) {
-        if (!state.bulkPdfKeys) state.bulkPdfKeys = { B: '', C: '' };
+        if (!state.bulkPdfKeys) state.bulkPdfKeys = { ALL: '', B: '', C: '' };
         state.bulkPdfKeys[sec] = upComp.r2_key;
         state.bulkPdfUrls[sec] = upComp.file_url || '';
       }
@@ -2692,7 +2702,7 @@ async function submitStudentAttempt() {
     if (s) s.textContent = '🤖 உங்கள் விடைத்தாள்கள் AI மூலம் திருத்தப்பட்டு ஆசிரியருக்கு அனுப்பப்படுகின்றன... தயவுசெய்து சிறிது நேரம் காத்திருக்கவும்.';
     if (m) m.style.display = 'flex';
     try {
-      const anyBulk = hasBulkB || hasBulkC || hasPdfB || hasPdfC;
+      const anyBulk = hasBulkAll || hasPdfAll || hasBulkB || hasBulkC || hasPdfB || hasPdfC;
       if (anyBulk) await runBulkAiEvaluation();
       if (Object.keys(state.uploads).length) await runAiEvaluation(true);
     } catch (e) {}
@@ -2913,8 +2923,10 @@ function renderAiPanel() {
 function initTeacherPanel(skipRefresh = false) {
   if (!skipRefresh) refreshD1Attempts(Object.keys(state.uploads).length === 0 && Object.keys(state.aiEvals).length === 0);
   const bulkSeedQs = [];
+  const hasSecAll = Boolean((state.bulkPages && state.bulkPages.ALL && state.bulkPages.ALL.length) || (state.bulkPdfUrls && state.bulkPdfUrls.ALL) || (state.bulkPdfKeys && state.bulkPdfKeys.ALL));
   const hasSecB = Boolean((state.bulkPages && state.bulkPages.B && state.bulkPages.B.length) || (state.bulkPdfUrls && state.bulkPdfUrls.B) || (state.bulkPdfKeys && state.bulkPdfKeys.B));
   const hasSecC = Boolean((state.bulkPages && state.bulkPages.C && state.bulkPages.C.length) || (state.bulkPdfUrls && state.bulkPdfUrls.C) || (state.bulkPdfKeys && state.bulkPdfKeys.C));
+  if (hasSecAll) bulkSeedQs.push('Q15', 'Q16', 'Q17', 'Q18', 'Q19');
   if (hasSecB) bulkSeedQs.push('Q15', 'Q16', 'Q17', 'Q18');
   if (hasSecC) bulkSeedQs.push('Q19');
   const allQIds = Array.from(new Set([...Object.keys(state.uploads), ...Object.keys(state.aiEvals), ...bulkSeedQs]));
@@ -3016,18 +3028,20 @@ function renderTeacherScoreSummary() {
       </div>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+      ${state.bulkPdfUrls && state.bulkPdfUrls.ALL ? `<a href="${state.bulkPdfUrls.ALL}" target="_blank" class="btn btn-outline btn-sm" style="background:#fff;text-decoration:none;border-color:#0d9488;color:#0f766e;font-weight:800;">📄 முழு விடைத்தாள் PDF (Q.15–Q.19)</a>` : ''}
       ${state.bulkPdfUrls && state.bulkPdfUrls.B ? `<a href="${state.bulkPdfUrls.B}" target="_blank" class="btn btn-outline btn-sm" style="background:#fff;text-decoration:none;">📄 பிரிவு B PDF</a>` : ''}
       ${state.bulkPdfUrls && state.bulkPdfUrls.C ? `<a href="${state.bulkPdfUrls.C}" target="_blank" class="btn btn-outline btn-sm" style="background:#fff;text-decoration:none;">📄 பிரிவு C PDF</a>` : ''}
-      ${(unEvalCount > 0 || (((state.bulkPages.B||[]).length + (state.bulkPages.C||[]).length) > 0 && Object.keys(state.aiEvals).length === 0)) ? `<button type="button" class="btn btn-primary btn-sm" onclick="runTeacherAiOnPending()">🤖 AI திருத்து</button>` : '<span class="tag tag-green">🤖 AI திருத்தம் முடிந்தது</span>'}
+      ${(unEvalCount > 0 || (((state.bulkPages.ALL||[]).length + (state.bulkPages.B||[]).length + (state.bulkPages.C||[]).length + (state.bulkPdfKeys && (state.bulkPdfKeys.ALL || state.bulkPdfKeys.B || state.bulkPdfKeys.C) ? 1 : 0)) > 0 && Object.keys(state.aiEvals).length === 0)) ? `<button type="button" class="btn btn-primary btn-sm" onclick="runTeacherAiOnPending()">🤖 AI திருத்து</button>` : '<span class="tag tag-green">🤖 AI திருத்தம் முடிந்தது</span>'}
     </div>
   </div>`;
 }
 
 async function runTeacherAiOnPending() {
   const hasBulk = Boolean(
+    (state.bulkPages.ALL && state.bulkPages.ALL.length) ||
     (state.bulkPages.B && state.bulkPages.B.length) ||
     (state.bulkPages.C && state.bulkPages.C.length) ||
-    (state.bulkPdfKeys && (state.bulkPdfKeys.B || state.bulkPdfKeys.C))
+    (state.bulkPdfKeys && (state.bulkPdfKeys.ALL || state.bulkPdfKeys.B || state.bulkPdfKeys.C))
   );
   if (hasBulk) {
     await runBulkAiEvaluation();
@@ -3051,8 +3065,11 @@ async function runTeacherAiForQuestion(qId) {
   } else {
     const q = PILOT_QUESTIONS.find(x => x.id === qId);
     const sec = (q && q.sec) ? q.sec : (qId === 'Q19' ? 'C' : 'B');
+    const hasAllBulk = Boolean((state.bulkPages.ALL && state.bulkPages.ALL.length) || (state.bulkPdfKeys && state.bulkPdfKeys.ALL));
     const hasSecBulk = Boolean((state.bulkPages[sec] && state.bulkPages[sec].length) || (state.bulkPdfKeys && state.bulkPdfKeys[sec]));
-    if (hasSecBulk) {
+    if (hasAllBulk) {
+      await runBulkAiEvaluation(['ALL']);
+    } else if (hasSecBulk) {
       await runBulkAiEvaluation([sec]);
     } else {
       await runTeacherAiOnPending();
@@ -3209,8 +3226,8 @@ function renderTeacherQuestion() {
   }
   const tr = state.teacher[qId];
   const sec = (q && q.sec) ? q.sec : (Number(q.marks) >= 5 ? 'C' : 'B');
-  const pages = (state.uploads[qId] && state.uploads[qId].length) ? state.uploads[qId] : (state.bulkPages[sec] || []);
-  const pdfUrl = state.bulkPdfUrls[sec] || state.bulkPdfUrls.B || state.bulkPdfUrls.C || '';
+  const pages = (state.uploads[qId] && state.uploads[qId].length) ? state.uploads[qId] : ((state.bulkPages.ALL && state.bulkPages.ALL.length) ? state.bulkPages.ALL : (state.bulkPages[sec] || []));
+  const pdfUrl = state.bulkPdfUrls.ALL || state.bulkPdfUrls[sec] || state.bulkPdfUrls.B || state.bulkPdfUrls.C || '';
   viewerRotation = 0; viewerZoom = 1;
   let startIdx = 0;
   if (ev && ev.ocr) {
@@ -3329,12 +3346,17 @@ async function loadAttemptFromD1(attemptId) {
     state.mcq = {};
     state.loadedMcqResponses.forEach(r => { if (r.question_id && r.selected_option) state.mcq[r.question_id] = r.selected_option; });
     state.uploads = {};
-    state.bulkPages = { B: [], C: [] };
-    state.bulkDirectPdf = { B: null, C: null };
-    state.bulkPdfUrls = { B: '', C: '' };
-    state.bulkPdfKeys = { B: '', C: '' };
+    state.bulkPages = { ALL: [], B: [], C: [] };
+    state.bulkDirectPdf = { ALL: null, B: null, C: null };
+    state.bulkPdfUrls = { ALL: '', B: '', C: '' };
+    state.bulkPdfKeys = { ALL: '', B: '', C: '' };
     (data.files || []).forEach(f => {
       const fUrl = '/api/edesc/file?key=' + encodeURIComponent(f.r2_key);
+      if (f.question_id === 'BOOKLET_PDF_ALL' || (f.mime_type === 'application/pdf' && String(f.question_id).includes('_ALL'))) {
+        state.bulkPdfUrls.ALL = fUrl;
+        state.bulkPdfKeys.ALL = f.r2_key;
+        return;
+      }
       if (f.question_id === 'BOOKLET_PDF_B' || (f.mime_type === 'application/pdf' && String(f.question_id).includes('_B'))) {
         state.bulkPdfUrls.B = fUrl;
         state.bulkPdfKeys.B = f.r2_key;
@@ -3343,6 +3365,10 @@ async function loadAttemptFromD1(attemptId) {
       if (f.question_id === 'BOOKLET_PDF_C' || (f.mime_type === 'application/pdf' && String(f.question_id).includes('_C'))) {
         state.bulkPdfUrls.C = fUrl;
         state.bulkPdfKeys.C = f.r2_key;
+        return;
+      }
+      if (f.question_id === 'BOOKLET_SEC_ALL') {
+        state.bulkPages.ALL.push({ dataUrl: fUrl, r2Key: f.r2_key, compKb: Math.round((f.size_bytes || 0) / 1024), rot: f.rotation_deg || 0 });
         return;
       }
       if (f.question_id === 'BOOKLET_SEC_B') {
