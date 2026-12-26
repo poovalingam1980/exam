@@ -992,11 +992,12 @@
       <video id="camVideo" autoplay playsinline muted></video>
       <div class="cam-guide"></div>
     </div>
-    <div class="cam-footer">
-      <span style="font-size:0.76rem; color:#94a3b8;">🔒 பெயர்/EMIS இல்லாமல் விடைப் பகுதியை மட்டும் நீலக் கோட்டிற்குள் வைத்துப் படம் எடுக்கவும்.</span>
-      <div style="display:flex; gap:8px;">
-        <button class="btn btn-ghost btn-sm" onclick="switchCameraFacing()">🔄 கேமரா மாற்று</button>
-        <button class="btn btn-accent" onclick="captureCameraFrame()">📸 படம் எடு & R2-இல் சேமி</button>
+    <div class="cam-footer" style="flex-wrap:wrap; gap:8px;">
+      <span id="camBulkStatus" style="font-size:0.78rem; color:#94a3b8; font-weight:700;">🔒 பெயர்/EMIS இல்லாமல் விடைப் பகுதியை மட்டும் நீலக் கோட்டிற்குள் வைத்துப் படம் எடுக்கவும்.</span>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-ghost btn-sm" onclick="switchCameraFacing()">🔄 கேமரா மாற்று</button>
+        <button type="button" id="camCaptureBtn" class="btn btn-accent" onclick="captureCameraFrame()">📸 படம் எடு &amp; சேமி</button>
+        <button type="button" id="camDoneBtn" class="btn btn-primary btn-sm" style="display:none;" onclick="closeCameraModal()">✅ முடிந்தது</button>
       </div>
     </div>
   </div>
@@ -1954,9 +1955,65 @@ async function uploadPageToR2(qId, pageObj, pageOrder) {
 
 let _camStream = null;
 let _camTargetQ = null;
+let _camMode = 'SINGLE';
+let _camBulkSec = 'ALL';
 let _camFacing = 'environment';
 
+function notifyParentFilePickerStart(reason) {
+  try {
+    if (isEmbeddedInCg()) {
+      window.parent.postMessage({ type: 'EDESC_EMBED_ACTION', action: 'file_picker_start', reason: reason || 'upload' }, '*');
+    }
+  } catch (e) {}
+}
+
+function notifyParentFilePickerDone() {
+  try {
+    if (isEmbeddedInCg()) {
+      window.parent.postMessage({ type: 'EDESC_EMBED_ACTION', action: 'file_picker_done' }, '*');
+    }
+  } catch (e) {}
+}
+
+function updateCamBulkFooterUi() {
+  const statusEl = document.getElementById('camBulkStatus');
+  const capBtn = document.getElementById('camCaptureBtn');
+  const doneBtn = document.getElementById('camDoneBtn');
+  if (_camMode === 'BULK') {
+    const cnt = (state.bulkPages && state.bulkPages[_camBulkSec] ? state.bulkPages[_camBulkSec].length : 0);
+    if (statusEl) statusEl.innerHTML = cnt > 0
+      ? `<span style="color:#4ade80;">✅ எடுக்கப்பட்ட பக்கங்கள்: ${cnt}</span> • அடுத்த பக்கத்தைக் காட்டி படம் எடுக்கலாம் அல்லது "முடிந்தது" அழுத்தவும்.`
+      : '🔒 முழுத்திரையை விட்டு வெளியேறாமல் விடைத்தாள் பக்கங்களை ஒன்றன்பின் ஒன்றாகப் படம் எடுக்கவும்.';
+    if (capBtn) capBtn.textContent = cnt > 0 ? `📸 அடுத்த பக்கம் எடு (பக்கம் ${cnt + 1})` : '📸 முதல் பக்கம் எடு (பக்கம் 1)';
+    if (doneBtn) {
+      doneBtn.style.display = 'inline-flex';
+      doneBtn.textContent = cnt > 0 ? `✅ முடிந்தது (${cnt} பக்கங்கள்)` : '✕ மூடு';
+    }
+  } else {
+    if (statusEl) statusEl.textContent = '🔒 பெயர்/EMIS இல்லாமல் விடைப் பகுதியை மட்டும் நீலக் கோட்டிற்குள் வைத்துப் படம் எடுக்கவும்.';
+    if (capBtn) capBtn.textContent = '📸 படம் எடு & R2-இல் சேமி';
+    if (doneBtn) doneBtn.style.display = 'none';
+  }
+}
+
+async function openBulkCameraModal(sec) {
+  _camMode = 'BULK';
+  _camBulkSec = sec || 'ALL';
+  _camTargetQ = null;
+  const meta = getActiveExamMeta();
+  const rangeTxt = meta.desc_range || 'Q.15 – Q.19';
+  document.getElementById('camModalTitle').textContent = `📸 நேரடி கேமரா — விடைத்தாள் பக்கங்கள் (${rangeTxt})`;
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    showToast('⚠️ இந்த உலாவியில் நேரடி கேமரா ஆதரவு இல்லை. "📄 நேரடி முழு PDF பதிவேற்று" அல்லது "🖼️ கேலரி படங்கள்" பயன்படுத்தவும்.');
+    return;
+  }
+  updateCamBulkFooterUi();
+  document.getElementById('cameraModal').classList.add('open');
+  await startCameraStream();
+}
+
 async function openCameraModal(qId) {
+  _camMode = 'SINGLE';
   _camTargetQ = qId;
   const qObj = PILOT_QUESTIONS.find(q => q.id === qId);
   document.getElementById('camModalTitle').textContent = `📸 Q.${qObj ? qObj.qNo : qId} — நேரடி கேமரா படம் பிடி`;
@@ -1964,6 +2021,7 @@ async function openCameraModal(qId) {
     showToast('⚠️ இந்த உலாவியில் நேரடி கேமரா ஆதரவு இல்லை. "📁 கோப்பு பதிவேற்று" பயன்படுத்தவும்.');
     return;
   }
+  updateCamBulkFooterUi();
   document.getElementById('cameraModal').classList.add('open');
   await startCameraStream();
 }
@@ -2002,7 +2060,43 @@ async function switchCameraFacing() {
 
 async function captureCameraFrame() {
   const vid = document.getElementById('camVideo');
-  if (!vid || !vid.videoWidth || !_camTargetQ) return;
+  if (!vid || !vid.videoWidth) return;
+  if (_camMode === 'BULK') {
+    const maxW = 1240;
+    const sc = Math.min(1, maxW / vid.videoWidth);
+    const w = Math.max(1, Math.round(vid.videoWidth * sc));
+    const h = Math.max(1, Math.round(vid.videoHeight * sc));
+    const c = document.createElement('canvas');
+    c.width = w;
+    c.height = h;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, w, h);
+    ctx.drawImage(vid, 0, 0, w, h);
+    if (state.bulkEnhanceOn && typeof enhanceCanvasCamScanner === 'function') {
+      enhanceCanvasCamScanner(ctx, w, h);
+    }
+    const dataUrl = c.toDataURL('image/jpeg', 0.82);
+    const b64 = dataUrl.split(',')[1] || '';
+    const compKb = Math.max(1, Math.round((b64.length * 3) / 4096));
+    const sec = _camBulkSec || 'ALL';
+    if (!state.bulkPages[sec]) state.bulkPages[sec] = [];
+    const pgNo = state.bulkPages[sec].length + 1;
+    state.bulkPages[sec].push({
+      dataUrl,
+      b64,
+      compKb,
+      enhanced: Boolean(state.bulkEnhanceOn),
+      w,
+      h,
+      name: `live_cam_p${pgNo}.jpg`
+    });
+    renderQuestions();
+    updateCamBulkFooterUi();
+    showToast(`📸 பக்கம் ${pgNo} சேர்க்கப்பட்டது (${compKb} KB) — அடுத்த பக்கத்தை எடுக்கலாம்!`);
+    return;
+  }
+  if (!_camTargetQ) return;
   const maxW = 1280;
   const sc = Math.min(1, maxW / vid.videoWidth);
   const c = document.createElement('canvas');
@@ -2228,10 +2322,11 @@ function uint8ToBase64(u8) {
 }
 
 async function handleBulkScanInput(sec, inputEl) {
+  notifyParentFilePickerDone();
   const files = Array.from(inputEl.files || []);
   inputEl.value = '';
   if (!files.length) return;
-  showToast(`✨ ${files.length} பக்கம்(கள்) CamScanner தெளிவுடன் செயலாக்கப்படுகிறது...`);
+  showToast(`✨ ${files.length} பக்கம்(கள்) தானியங்கித் தெளிவுடன் செயலாக்கப்படுகிறது...`);
   for (const f of files) {
     try {
       const pg = await processCamScanFile(f, state.bulkEnhanceOn);
@@ -2377,20 +2472,19 @@ function renderQuestions() {
           </div>
           <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.78rem; font-weight:800; color:#1e3a8a; background:#fff; padding:6px 10px; border-radius:8px; border:1px solid #bfdbfe; cursor:pointer;">
             <input type="checkbox" ${state.bulkEnhanceOn ? 'checked' : ''} onchange="state.bulkEnhanceOn=this.checked;" />
-            ✨ CamScanner தெளிவு (Magic Color)
+            ✨ தானியங்கித் தெளிவு (Auto-Enhance)
           </label>
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:10px;">
-          <label class="btn btn-accent btn-sm" style="cursor:pointer;">
-            📷 கேமராவில் அடுத்த பக்கம் எடு (Scan Page)
-            <input type="file" accept="image/*" capture="environment" style="display:none;" onchange="handleBulkScanInput('${bulkKey}', this)" />
-          </label>
-          <label class="btn btn-primary btn-sm" style="cursor:pointer;">
-            🖼️ பல பக்கங்களைத் தேர்ந்தெடு (Select Multiple)
+          <button type="button" class="btn btn-accent btn-sm" style="font-weight:800;" onclick="openBulkCameraModal('${bulkKey}')">
+            📸 நேரடி கேமராவில் பக்கங்கள் எடு (முழுத்திரை உடையாது)
+          </button>
+          <label class="btn btn-primary btn-sm" style="cursor:pointer;" onclick="notifyParentFilePickerStart('gallery')">
+            🖼️ கேலரி படங்கள் தேர்ந்தெடு (Multiple)
             <input type="file" accept="image/*" multiple style="display:none;" onchange="handleBulkScanInput('${bulkKey}', this)" />
           </label>
-          <label class="btn btn-outline btn-sm" style="cursor:pointer; background:#fff; border-color:#0d9488; color:#0f766e; font-weight:800;">
-            📄 நேரடி முழு PDF பதிவேற்று (Upload Single PDF)
+          <label class="btn btn-outline btn-sm" style="cursor:pointer; background:#fff; border-color:#0d9488; color:#0f766e; font-weight:800;" onclick="notifyParentFilePickerStart('pdf')">
+            📄 நேரடி முழு PDF பதிவேற்று (Upload PDF)
             <input type="file" accept="application/pdf,.pdf" style="display:none;" onchange="handleDirectPdfInput('${bulkKey}', this)" />
           </label>
           ${bPages.length > 0 ? `<button type="button" class="btn btn-outline btn-sm" style="background:#fff;" onclick="previewBulkPdf('${bulkKey}')">📄 உருவாக்கப்பட்ட PDF பார் (${bPages.length} பக்கங்கள் • ~${totKb} KB)</button>` : ''}
@@ -2398,7 +2492,7 @@ function renderQuestions() {
         ${hasDirPdf ? `
           <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:10px 12px; margin-bottom:10px; background:#ecfdf5; border:1.5px solid #10b981; border-radius:10px;">
             <div style="font-size:0.82rem; font-weight:800; color:#065f46;">
-              📄 முழு விரிவான விடைத்தாள் PDF தயார் (Q.15–Q.19): <span>${state.bulkDirectPdf[bulkKey].name}</span> (${state.bulkDirectPdf[bulkKey].sizeKb} KB)
+              📄 முழு விரிவான விடைத்தாள் PDF தயார் (${rangeTxt}): <span>${state.bulkDirectPdf[bulkKey].name}</span> (${state.bulkDirectPdf[bulkKey].sizeKb} KB)
             </div>
             <div style="display:flex; gap:6px;">
               <button type="button" class="btn btn-outline btn-sm" style="background:#fff;" onclick="previewDirectPdf('${bulkKey}')">👁️ PDF பார்</button>
@@ -2421,7 +2515,7 @@ function renderQuestions() {
               </div>
             `).join('')}
           </div>
-        ` : (!hasDirPdf ? `<div style="font-size:0.78rem; color:#475569; background:rgba(255,255,255,0.75); padding:8px 12px; border-radius:8px; border:1px dashed #94a3b8;">💡 பிரிவு B மற்றும் C வினாக்கள் அனைத்திற்கும் ஒரே தாளில் விடை எழுதி, <strong>📷 கேமராவில் அடுத்த பக்கம் எடு</strong> அல்லது <strong>📄 நேரடி முழு PDF பதிவேற்று</strong> மூலம் ஒரே தடவையில் பதிவேற்றலாம் (பிரிவு B, C எனத் தனித்தனியாகப் பதிவேற்றத் தேவையில்லை).</div>` : '')}
+        ` : (!hasDirPdf ? `<div style="font-size:0.78rem; color:#475569; background:rgba(255,255,255,0.75); padding:8px 12px; border-radius:8px; border:1px dashed #94a3b8;">💡 <strong>📸 நேரடி கேமராவில் பக்கங்கள் எடு</strong> பயன்படுத்தினால் முழுத்திரை உடையாமலேயே அனைத்துப் பக்கங்களையும் ஒன்றன்பின் ஒன்றாகப் படம் எடுக்கலாம்; அல்லது ஏற்கனவே உள்ள PDF கோப்பை <strong>📄 நேரடி முழு PDF பதிவேற்று</strong> மூலம் எச்சரிக்கையின்றி இணைக்கலாம்.</div>` : '')}
       </div>`;
   }
   wrap.innerHTML = bulkHeaderHtml + list.map(q => {
@@ -2468,7 +2562,7 @@ function renderQuestions() {
               <button class="btn btn-accent btn-sm" type="button" onclick="openCameraModal('${q.id}')">
                 📸 ${currentLang === 'ta' ? 'நேரடி கேமராவில் படம் பிடி' : 'Capture via Live Camera'}
               </button>
-              <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+              <label class="btn btn-outline btn-sm" style="cursor:pointer;" onclick="notifyParentFilePickerStart('single_img')">
                 📁 ${currentLang === 'ta' ? 'கோப்பு பதிவேற்று (Auto WebP)' : 'Upload Image File (Auto WebP)'}
                 <input type="file" accept="image/*" style="display:none;" onchange="handleFileUpload('${q.id}', this)" />
               </label>
@@ -2523,6 +2617,7 @@ function goToSection(sec) {
 }
 
 function handleDirectPdfInput(sec, inputEl) {
+  notifyParentFilePickerDone();
   const f = inputEl.files && inputEl.files[0];
   inputEl.value = '';
   if (!f) return;
@@ -2576,6 +2671,7 @@ function selectMcq(qId, opt) {
 }
 
 async function handleFileUpload(qId, input) {
+  notifyParentFilePickerDone();
   const file = input.files && input.files[0];
   if (!file) return;
   try {
@@ -2691,7 +2787,7 @@ async function submitStudentAttempt() {
     }
     const bPages = state.bulkPages[sec] || [];
     if (!bPages.length) continue;
-    showToast(`📄 ${secLabel} (${bPages.length} பக்கங்கள்) CamScanner PDF ஆக இணைத்துப் பதிவேற்றப்படுகிறது...`);
+    showToast(`📄 ${secLabel} (${bPages.length} பக்கங்கள்) தெளிவான PDF ஆக இணைத்துப் பதிவேற்றப்படுகிறது...`);
     for (let i = 0; i < bPages.length; i++) {
       if (!bPages[i].r2Key) await uploadPageToR2('BOOKLET_SEC_' + sec, bPages[i], i + 1);
     }
@@ -3303,7 +3399,7 @@ function renderTeacherQuestion() {
             <button type="button" class="btn btn-ghost btn-sm" onclick="activeViewerPageIdx=Math.min(${pages.length - 1},activeViewerPageIdx+1);renderActiveViewerPage()">அடுத்த பக்கம் ▶</button>
             ${pdfUrl ? `<a href="${pdfUrl}" target="_blank" class="btn btn-accent btn-sm" style="text-decoration:none;">📄 முழு PDF பார்</a>` : ''}
           </div>`
-        : (pdfUrl ? `<div style="margin-bottom:8px;text-align:center;"><a href="${pdfUrl}" target="_blank" class="btn btn-accent btn-sm" style="text-decoration:none;">📄 முழு CamScanner PDF பார்</a></div>` : '');
+        : (pdfUrl ? `<div style="margin-bottom:8px;text-align:center;"><a href="${pdfUrl}" target="_blank" class="btn btn-accent btn-sm" style="text-decoration:none;">📄 முழு விடைத்தாள் PDF பார்</a></div>` : '');
       canvasWrap.innerHTML = `<div style="width:100%;text-align:center;">${navHtml}<img id="activeSheetImg" src="${pg.dataUrl}" alt="${qId}" /></div>`;
       document.getElementById('viewerCompressionInfo').textContent = `${pg.compKb || 0} KB • பக்கம் ${activeViewerPageIdx + 1}/${pages.length} (View-Only)`;
     } else if (pdfUrl) {
