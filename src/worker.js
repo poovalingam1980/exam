@@ -538,7 +538,7 @@ async function handleEdescApi(request, env, path) {
     } catch (e) {}
     return jsonResponse({
       ok: true,
-      version: "v1.26-live",
+      version: "v1.27-live",
       r2_connected: Boolean(env.EDESC_R2),
       d1_connected: Boolean(env.DB),
       gemini_configured: Boolean(env.GEMINI_FREE_API_KEY || env.GEMINI_API_KEY || env.GEMINI_PAID_API_KEY),
@@ -1341,10 +1341,15 @@ async function handleEdescApi(request, env, path) {
     const schoolUdise = String(url.searchParams.get("school_udise") || "").trim();
     const publishedOnly = url.searchParams.get("published_only") === "1";
     let sql = `SELECT a.*,
+      COALESCE(NULLIF(sc.school_name_en, ''), NULLIF(sc.school_name_ta, ''), NULLIF(st.school_name, ''), a.school_udise, '') AS school_name,
+      COALESCE(NULLIF(a.block_name, ''), NULLIF(sc.block_name, ''), '') AS resolved_block,
       (SELECT COUNT(DISTINCT f.question_id) FROM edesc_answer_files f WHERE f.attempt_id = a.attempt_id) AS file_count,
       (SELECT COUNT(DISTINCT e.question_id) FROM edesc_ai_evaluations e WHERE e.attempt_id = a.attempt_id) AS eval_count,
       (SELECT COUNT(DISTINCT p.question_id) FROM edesc_teacher_approvals p WHERE p.attempt_id = a.attempt_id) AS approval_count
-      FROM edesc_attempts a WHERE 1=1`;
+      FROM edesc_attempts a
+      LEFT JOIN schools sc ON sc.udise = a.school_udise
+      LEFT JOIN students st ON st.emis_id = a.student_emis
+      WHERE 1=1`;
     const binds = [];
     if (schoolUdise) { sql += ` AND a.school_udise = ?`; binds.push(schoolUdise); }
     if (publishedOnly) { sql += ` AND a.status IN ('TEACHER_VERIFIED','PUBLISHED')`; }
