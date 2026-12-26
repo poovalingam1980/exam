@@ -520,7 +520,7 @@ async function handleEdescApi(request, env, path) {
     } catch (e) {}
     return jsonResponse({
       ok: true,
-      version: "v1.17-live",
+      version: "v1.18-live",
       r2_connected: Boolean(env.EDESC_R2),
       d1_connected: Boolean(env.DB),
       gemini_configured: Boolean(env.GEMINI_API_KEY),
@@ -772,8 +772,8 @@ async function handleEdescApi(request, env, path) {
         error: "GEMINI_API_KEY secret is not configured yet."
       }, 200);
     }
-    const primaryModel = env.GEMINI_MODEL || "gemini-3.8-flash";
-    const candidateModels = [primaryModel, "gemini-3.5-flash-lite", "gemini-3.5-flash"].filter((v, i, a) => a.indexOf(v) === i);
+    const primaryModel = env.GEMINI_MODEL || "gemini-2.5-flash";
+    const candidateModels = [primaryModel, "gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"].filter((v, i, a) => v && a.indexOf(v) === i);
     const attemptId = String(body.attempt_id || "").trim();
     const questionId = String(body.question_id || "Q15").trim();
     const questionText = String(body.question_text || "").slice(0, 1500);
@@ -993,33 +993,36 @@ async function handleEdescApi(request, env, path) {
     ).join("\n");
 
     const bulkPrompt = [
-      "You are an experienced Tamil Nadu State Board Class 10 Mathematics examiner.",
-      `The student has uploaded scanned handwritten answer booklet pages for Section ${section}.`,
-      "Carefully read ALL attached pages in order. Students write question numbers like Q.15, 15, Q16, 25, etc. An answer may continue across consecutive pages.",
-      "Identify EVERY question from the list below that the student attempted on these pages, award fair step-by-step marks against the rubric (including valid alternate methods), and note which 1-based page_number the answer starts on.",
-      "Do NOT invent evaluations for questions the student did not attempt.",
+      "You are a fast, experienced Tamil Nadu State Board Class 10 Mathematics examiner.",
+      `The student uploaded handwritten answer sheet pages/PDF for Section ${section}.`,
+      "Read ALL attached pages in order. Match handwritten question numbers (Q.15, 15, Q16, 19, etc.) to the Question list below.",
+      "For EVERY question attempted (even if the written answer is wrong or unrelated to the prompt, award 0 marks with clear feedback), return step-by-step marks against the rubric and 1-based page_number. Keep OCR and notes concise.",
       "Questions & Rubrics:",
       qListText,
       "Respond STRICTLY as valid JSON matching this schema:",
-      '{"evaluations":[{"question_id":"Q15","page_number":1,"ocr_extracted_text":"string","steps":[{"step":1,"awarded":1,"max":1,"note":"string"}],"ai_suggested_marks":1.5,"confidence_score":0.92,"uncertainty_flag":false,"uncertainty_reason":"","feedback_ta":"string","feedback_en":"string"}]}'
+      '{"evaluations":[{"question_id":"Q15","page_number":1,"ocr_extracted_text":"short summary","steps":[{"step":1,"awarded":1,"max":1,"note":"short note"}],"ai_suggested_marks":1.5,"confidence_score":0.92,"uncertainty_flag":false,"uncertainty_reason":"","feedback_ta":"தமிழ் பின்னூட்டம்","feedback_en":"English feedback"}]}'
     ].join("\n");
 
-    const primaryModel = env.GEMINI_MODEL || "gemini-3.8-flash";
-    const candidateModels = [primaryModel, "gemini-3.5-flash-lite", "gemini-3.5-flash"].filter((v, i, a) => a.indexOf(v) === i);
-    const reqPayload = JSON.stringify({
-      contents: [{ parts: [{ text: bulkPrompt }, ...imgParts] }],
-      generationConfig: { temperature: 0.1, responseMimeType: "application/json" }
-    });
+    const primaryModel = env.GEMINI_MODEL || "gemini-2.5-flash";
+    const candidateModels = [primaryModel, "gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"].filter((v, i, a) => v && a.indexOf(v) === i);
 
     let lastErr = "No Gemini model succeeded.";
     for (const mdl of candidateModels) {
       const gUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(mdl)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const genCfg = { temperature: 0.1, maxOutputTokens: 2048, responseMimeType: "application/json" };
+      if (/gemini-2\.5|gemini-3/i.test(mdl)) {
+        genCfg.thinkingConfig = { thinkingBudget: 0 };
+      }
+      const reqPayload = JSON.stringify({
+        contents: [{ parts: [{ text: bulkPrompt }, ...imgParts] }],
+        generationConfig: genCfg
+      });
       try {
         const gResp = await fetch(gUrl, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: reqPayload,
-          signal: AbortSignal.timeout(45000)
+          signal: AbortSignal.timeout(22000)
         });
         const gJson = await gResp.json().catch(() => null);
         if (!gResp.ok || !gJson) {
@@ -1029,7 +1032,24 @@ async function handleEdescApi(request, env, path) {
         const rawTxt = gJson.candidates?.[0]?.content?.parts?.[0]?.text || "";
         const cleaned = rawTxt.replace(/^```json\s*/i, "").replace(/```\s*$/, "").trim();
         const parsed = JSON.parse(cleaned);
-        const evalList = Array.isArray(parsed.evaluations) ? parsed.evaluations : [];
+        let evalList = Array.isArray(parsed.evaluations) ? parsed.evaluations : [];
+
+        // If student uploaded a sheet with unrelated/unmatched answers, record a 0-mark flagged review item so status advances cleanly
+        if (evalList.length === 0 && questions.length > 0) {
+          const firstQ = questions[0];
+          evalList = [{
+            question_id: firstQ.id,
+            page_number: 1,
+            ocr_extracted_text: "பதிவேற்றிய விடைத்தாளில் இந்தப் பிரிவின் வினாக்களுக்குப் பொருத்தமான விடை கண்டறியப்படவில்லை.",
+            steps: [{ step: 1, awarded: 0, max: Number(firstQ.max_marks || 3), note: "வினாத்தாளுக்குப் பொருத்தமற்ற / வெற்று விடை" }],
+            ai_suggested_marks: 0,
+            confidence_score: 0.5,
+            uncertainty_flag: true,
+            uncertainty_reason: "பதிவேற்றிய விடைத்தாள் இந்தப் பிரிவின் வினாக்களுடன் பொருந்தவில்லை; ஆசிரியர் நேரடியாகச் சரிபார்க்கவும்.",
+            feedback_ta: "பதிவேற்றிய விடைத்தாள் இந்தப் பிரிவின் வினாக்களுடன் பொருந்தவில்லை. ஆசிரியர் சரிபார்ப்பு அவசியம்.",
+            feedback_en: "Uploaded answer sheet did not match the questions in this section; teacher review required."
+          }];
+        }
 
         // Persist each detected question evaluation to D1
         if (attemptId && evalList.length) {

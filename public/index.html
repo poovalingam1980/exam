@@ -2276,8 +2276,8 @@ async function runBulkAiEvaluation(sectionsToGrade = null) {
     } catch (e) {}
   }
   setAiProgress(false);
+  renderAiPanel();
   if (totalGraded > 0) {
-    renderAiPanel();
     showToast(`✅ மொத்த விடைத்தாளில் ${totalGraded} வினாக்கள் Live Gemini Vision AI மூலம் திருத்தப்பட்டன!`);
   }
   return totalGraded;
