@@ -628,7 +628,7 @@ async function handleEdescApi(request, env, path) {
     } catch (e) {}
     return jsonResponse({
       ok: true,
-      version: "v1.38-live",
+      version: "v1.39-live",
       r2_connected: Boolean(env.EDESC_R2),
       d1_connected: Boolean(env.DB),
       gemini_configured: Boolean(env.GEMINI_FREE_API_KEY || env.GEMINI_API_KEY || env.GEMINI_PAID_API_KEY),
@@ -1162,8 +1162,8 @@ async function handleEdescApi(request, env, path) {
     }
 
     const qListText = questions.map(q => {
-      const rubShort = Array.isArray(q.rubric) ? q.rubric.map(r => `S${r.step}(${r.marks}m):${String(r.en || r.ta || '').slice(0, 60)}`).join("; ") : "";
-      return `- ${q.id} (Q.${q.qNo}, ${q.max_marks}m): ${String(q.text || "").slice(0, 180)}${rubShort ? " | " + rubShort : ""}`;
+      const rubShort = Array.isArray(q.rubric) ? q.rubric.map(r => `S${r.step}(${r.marks}m):${String(r.en || r.ta || '').slice(0, 140)}`).join("; ") : "";
+      return `- ${q.id} (Q.${q.qNo}, ${q.max_marks}m): ${String(q.text || "").slice(0, 260)}${rubShort ? " | " + rubShort : ""}`;
     }).join("\n");
 
     let bulkExamId = String(body.exam_id || "").trim();
