@@ -2438,8 +2438,82 @@ function previewBulkPdf(sec) {
   window.open(url, '_blank');
 }
 
+function normalizeClientQId(rawId) {
+  const s = String(rawId || '').trim().toUpperCase();
+  if (!s) return '';
+  if (PILOT_QUESTIONS.some(x => x.id === s)) return s;
+  const m = s.match(/(\d{1,2})/);
+  if (m) {
+    const num = Number(m[1]);
+    const cand = 'Q' + (num < 10 ? '0' + num : String(num));
+    if (PILOT_QUESTIONS.some(x => x.id === cand)) return cand;
+  }
+  return s;
+}
+
+function computeCappedDescriptiveClient(marksByQ) {
+  const meta = getActiveExamMeta();
+  const is100 = meta.exam_id === 'SVG_10_MATH_TEST_02' || (meta.total_marks || 25) >= 100;
+  const countedIds = new Set();
+  const extraIds = new Set();
+  let sec2 = 0, sec5 = 0, sec8 = 0;
+
+  if (is100) {
+    const secBOpt = [];
+    for (let n = 15; n <= 27; n++) {
+      const k = 'Q' + n;
+      if (marksByQ[k] != null) secBOpt.push({ id: k, m: Math.min(2, Number(marksByQ[k] || 0)) });
+    }
+    secBOpt.sort((a, b) => b.m - a.m);
+    secBOpt.forEach((it, idx) => {
+      if (idx < 9) { countedIds.add(it.id); sec2 += it.m; }
+      else extraIds.add(it.id);
+    });
+    if (marksByQ['Q28'] != null) {
+      countedIds.add('Q28');
+      sec2 += Math.min(2, Number(marksByQ['Q28'] || 0));
+    }
+    sec2 = Math.min(20, Math.round(sec2 * 10) / 10);
+
+    const secCOpt = [];
+    for (let n = 29; n <= 41; n++) {
+      const k = 'Q' + n;
+      if (marksByQ[k] != null) secCOpt.push({ id: k, m: Math.min(5, Number(marksByQ[k] || 0)) });
+    }
+    secCOpt.sort((a, b) => b.m - a.m);
+    secCOpt.forEach((it, idx) => {
+      if (idx < 9) { countedIds.add(it.id); sec5 += it.m; }
+      else extraIds.add(it.id);
+    });
+    if (marksByQ['Q42'] != null) {
+      countedIds.add('Q42');
+      sec5 += Math.min(5, Number(marksByQ['Q42'] || 0));
+    }
+    sec5 = Math.min(50, Math.round(sec5 * 10) / 10);
+
+    for (const k of ['Q43', 'Q44']) {
+      if (marksByQ[k] != null) {
+        countedIds.add(k);
+        sec8 += Math.min(8, Number(marksByQ[k] || 0));
+      }
+    }
+    sec8 = Math.min(16, Math.round(sec8 * 10) / 10);
+    return { total: Math.min(86, Math.round((sec2 + sec5 + sec8) * 10) / 10), sec2, sec5, sec8, countedIds, extraIds, is100: true };
+  }
+
+  let total = 0;
+  Object.keys(marksByQ || {}).forEach(k => {
+    const n = Number(k.replace(/^Q/, ''));
+    const v = Number(marksByQ[k] || 0);
+    if (n >= 15 && n <= 17) { const mv = Math.min(2, v); sec2 += mv; total += mv; countedIds.add(k); }
+    else if (n === 18) { const mv = Math.min(5, v); sec5 += mv; total += mv; countedIds.add(k); }
+    else if (n >= 19) extraIds.add(k);
+  });
+  return { total: Math.min(11, Math.round(total * 10) / 10), sec2: Math.round(sec2 * 10) / 10, sec5: Math.round(sec5 * 10) / 10, sec8: 0, countedIds, extraIds, is100: false };
+}
+
 async function runBulkAiEvaluation(sectionsToGrade = null) {
-  const secs = sectionsToGrade || ['ALL', 'B', 'C'];
+  const secs = sectionsToGrade || ['ALL', 'B', 'C', 'D'];
   let totalGraded = 0;
   for (let sIdx = 0; sIdx < secs.length; sIdx++) {
     const sec = secs[sIdx];
@@ -2448,55 +2522,73 @@ async function runBulkAiEvaluation(sectionsToGrade = null) {
     const pdfR2Key = (directPdf && directPdf.r2Key) || (state.bulkPdfKeys && state.bulkPdfKeys[sec]) || '';
     const pdfDataUrl = (directPdf && directPdf.dataUrl && directPdf.dataUrl.startsWith('data:')) ? directPdf.dataUrl : '';
     if (!pages.length && !pdfR2Key && !pdfDataUrl) continue;
-    const secQs = (sec === 'ALL'
+
+    const allDescQs = (sec === 'ALL'
       ? PILOT_QUESTIONS.filter(q => q.type !== 'MCQ')
       : PILOT_QUESTIONS.filter(q => q.sec === sec)
     ).map(q => ({
-      id: q.id, qNo: q.qNo, text: currentLang === 'ta' ? q.ta : q.en, max_marks: q.marks, rubric: q.rubric || []
+      id: q.id, qNo: q.qNo, sec: q.sec, text: currentLang === 'ta' ? q.ta : q.en, max_marks: q.marks, rubric: q.rubric || []
     }));
-    const srcDesc = pages.length ? `${pages.length} பக்கங்கள்` : 'PDF விடைத்தாள்';
-    const secDesc = sec === 'ALL' ? `முழு விரிவான விடைத்தாள் (${getActiveExamMeta().desc_range || 'Q.15–Q.18'})` : `பிரிவு ${sec}`;
-    setAiProgress(true, `🤖 ${secDesc} (${srcDesc}) Gemini 3.8 Flash Vision தானாகப் பிரித்துத் திருத்துகிறது...`, Math.round(((sIdx + 0.3) / secs.length) * 100));
-    try {
-      const resp = await fetch('/api/edesc/evaluate-ai-bulk', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          attempt_id: state.attemptId,
-          exam_id: ACTIVE_EXAM_ID,
-          section: sec,
-          r2_keys: pages.map(p => p.r2Key || ''),
-          pages_data_urls: pages.map(p => (!p.r2Key && p.dataUrl && p.dataUrl.startsWith('data:')) ? p.dataUrl : ''),
-          pdf_r2_key: pdfR2Key,
-          pdf_data_url: (!pdfR2Key && pdfDataUrl) ? pdfDataUrl : '',
-          questions: secQs
-        })
-      });
-      const data = await resp.json().catch(() => ({}));
-      if (!resp.ok || !data.ok) {
-        if (data && data.error) showToast('⚠️ AI மதிப்பீடு பிழை (பிரிவு ' + sec + '): ' + data.error);
-      }
-      if (resp.ok && data && data.ok && Array.isArray(data.evaluations)) {
-        data.evaluations.forEach(ev => {
-          const qId = String(ev.question_id || '').toUpperCase();
-          const qObj = PILOT_QUESTIONS.find(x => x.id === qId);
-          if (!qObj) return;
-          state.aiEvals[qId] = {
-            live: true, model: data.model || 'gemini-3.8-flash',
-            pageNumber: Number(ev.page_number || 1),
-            ocr: `[Page ${Number(ev.page_number || 1)}] ${ev.ocr_extracted_text || ''}`,
-            steps: Array.isArray(ev.steps) && ev.steps.length ? ev.steps : [{ step: 1, awarded: ev.ai_suggested_marks || 0, max: qObj.marks, note: 'Bulk Vision AI' }],
-            suggested: Number(ev.ai_suggested_marks || 0), max: qObj.marks,
-            conf: Number(ev.confidence_score ?? 0.9), flag: Boolean(ev.uncertainty_flag),
-            flagReason: ev.uncertainty_reason || '', fbTa: ev.feedback_ta || '', fbEn: ev.feedback_en || ''
-          };
-          if (!state.teacher[qId]) {
-            state.teacher[qId] = { finalMarks: state.aiEvals[qId].suggested, reason: '', remark: state.aiEvals[qId].fbTa, approved: false };
-          }
-          totalGraded++;
+
+    // v1.40-live: For 100-mark exams (with Section D Geometry & Graph), run Part II+III first and Part IV (Q43 & Q44) in a dedicated focused call on the same PDF
+    const batches = [];
+    const hasPartD = sec === 'ALL' && allDescQs.some(q => q.sec === 'D');
+    if (hasPartD) {
+      const bcQs = allDescQs.filter(q => q.sec !== 'D');
+      const dQs = allDescQs.filter(q => q.sec === 'D');
+      if (bcQs.length) batches.push({ reqSec: 'ALL', label: 'பகுதி II (2m) & பகுதி III (5m)', qs: bcQs });
+      if (dQs.length) batches.push({ reqSec: 'D', label: 'பகுதி IV — செய்முறை வடிவியல் (Q.43) & வரைபடம் (Q.44)', qs: dQs });
+    } else {
+      const secDesc = sec === 'ALL' ? `முழு விரிவான விடைத்தாள் (${getActiveExamMeta().desc_range || 'Q.15–Q.18'})` : `பிரிவு ${sec}`;
+      batches.push({ reqSec: sec, label: secDesc, qs: allDescQs });
+    }
+
+    const srcDesc = pdfR2Key ? 'PDF விடைத்தாள்' : (pages.length ? `${pages.length} பக்கங்கள்` : 'PDF விடைத்தாள்');
+    for (let bIdx = 0; bIdx < batches.length; bIdx++) {
+      const batch = batches[bIdx];
+      const pct = Math.min(95, Math.round((((sIdx + (bIdx + 0.3) / batches.length)) / secs.length) * 100));
+      setAiProgress(true, `🤖 ${batch.label} (${srcDesc}) Gemini 3.8 Flash Vision திருத்துகிறது...`, pct);
+      try {
+        const resp = await fetch('/api/edesc/evaluate-ai-bulk', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            attempt_id: state.attemptId,
+            exam_id: ACTIVE_EXAM_ID,
+            section: batch.reqSec,
+            r2_keys: pages.map(p => p.r2Key || ''),
+            pages_data_urls: pages.map(p => (!p.r2Key && p.dataUrl && p.dataUrl.startsWith('data:')) ? p.dataUrl : ''),
+            pdf_r2_key: pdfR2Key,
+            pdf_data_url: (!pdfR2Key && pdfDataUrl) ? pdfDataUrl : '',
+            questions: batch.qs
+          })
         });
-      }
-    } catch (e) {}
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok || !data.ok) {
+          if (data && data.error) showToast('⚠️ AI மதிப்பீடு பிழை (' + batch.label + '): ' + data.error);
+        }
+        if (resp.ok && data && data.ok && Array.isArray(data.evaluations)) {
+          data.evaluations.forEach(ev => {
+            const qId = normalizeClientQId(ev.question_id);
+            const qObj = PILOT_QUESTIONS.find(x => x.id === qId);
+            if (!qObj) return;
+            state.aiEvals[qId] = {
+              live: true, model: data.model || 'gemini-3.8-flash',
+              pageNumber: Number(ev.page_number || 1),
+              ocr: `[Page ${Number(ev.page_number || 1)}] ${ev.ocr_extracted_text || ''}`,
+              steps: Array.isArray(ev.steps) && ev.steps.length ? ev.steps : [{ step: 1, awarded: ev.ai_suggested_marks || 0, max: qObj.marks, note: 'Bulk Vision AI' }],
+              suggested: Number(ev.ai_suggested_marks || 0), max: qObj.marks,
+              conf: Number(ev.confidence_score ?? 0.9), flag: Boolean(ev.uncertainty_flag),
+              flagReason: ev.uncertainty_reason || '', fbTa: ev.feedback_ta || '', fbEn: ev.feedback_en || ''
+            };
+            if (!state.teacher[qId]) {
+              state.teacher[qId] = { finalMarks: state.aiEvals[qId].suggested, reason: '', remark: state.aiEvals[qId].fbTa, approved: false };
+            }
+            totalGraded++;
+          });
+        }
+      } catch (e) {}
+    }
   }
   setAiProgress(false);
   renderAiPanel();
@@ -3097,35 +3189,43 @@ function renderAiPanel() {
     }
     return;
   }
-  const aiDesc = evalKeys.reduce((a, k) => a + state.aiEvals[k].suggested, 0);
-  const aiMax = evalKeys.reduce((a, k) => a + state.aiEvals[k].max, 0);
+  const marksMap = {};
+  evalKeys.forEach(k => { marksMap[k] = state.aiEvals[k].suggested; });
+  const cappedAi = computeCappedDescriptiveClient(marksMap);
+  const aiDesc = cappedAi.total;
   const flagged = evalKeys.filter(k => state.aiEvals[k].flag).length;
 
   const _m = getActiveExamMeta();
   const _totMax = _m.total_marks || 25;
   const _descMax = _m.desc_marks || 11;
-  const sec2Ai = evalKeys.filter(k => { const q = PILOT_QUESTIONS.find(x => x.id === k); return q && q.marks === 2; }).reduce((a, k) => a + state.aiEvals[k].suggested, 0);
-  const sec5Ai = evalKeys.filter(k => { const q = PILOT_QUESTIONS.find(x => x.id === k); return q && q.marks === 5; }).reduce((a, k) => a + state.aiEvals[k].suggested, 0);
-  const sec2Max = _m.exam_id === 'SVG_10_MATH_TEST_02' ? 20 : 6;
-  const sec5Max = _m.exam_id === 'SVG_10_MATH_TEST_02' ? 50 : 5;
-  const grandTotal = Math.round((mcqTotal + aiDesc) * 10) / 10;
+  const sec2Ai = cappedAi.sec2;
+  const sec5Ai = cappedAi.sec5;
+  const sec8Ai = cappedAi.sec8;
+  const sec2Max = cappedAi.is100 ? 20 : 6;
+  const sec5Max = cappedAi.is100 ? 50 : 5;
+  const grandTotal = Math.min(_totMax, Math.round((mcqTotal + aiDesc) * 10) / 10);
   const grandPct = Math.round((grandTotal / _totMax) * 1000) / 10;
+  const descBreakdown = cappedAi.is100
+    ? `2m: ${sec2Ai}/20 • 5m: ${sec5Ai}/50 • 8m: ${sec8Ai}/16`
+    : `2m: ${sec2Ai}/${sec2Max} • 5m: ${sec5Ai}/${sec5Max}`;
   kpiEl.innerHTML = `
-    <div class="kpi" style="border-top:4px solid #1e3a8a;"><div class="k-label">🏆 மொத்த மதிப்பெண் (Total)</div><div class="k-val" style="color:#1e3a8a;">${grandTotal} / ${_totMax}</div><div class="k-sub">${grandPct}% • MCQ + 2m + 5m</div></div>
+    <div class="kpi" style="border-top:4px solid #1e3a8a;"><div class="k-label">🏆 மொத்த மதிப்பெண் (Total)</div><div class="k-val" style="color:#1e3a8a;">${grandTotal} / ${_totMax}</div><div class="k-sub">${grandPct}% • ${cappedAi.is100 ? 'MCQ + 2m + 5m + 8m' : 'MCQ + 2m + 5m'}</div></div>
     <div class="kpi"><div class="k-label">MCQ தானியங்கி மதிப்பெண்</div><div class="k-val">${mcqTotal} / 14</div><div class="k-sub">பிரிவு A (14 × 1)</div></div>
-    <div class="kpi"><div class="k-label">AI விரிவுரை (2m: ${sec2Ai}/${sec2Max} • 5m: ${sec5Ai}/${sec5Max})</div><div class="k-val">${aiDesc} / ${_descMax}</div><div class="k-sub">மதிப்பிட்ட வினாக்கள்: ${evalKeys.length}</div></div>
+    <div class="kpi"><div class="k-label">AI விரிவுரை (${descBreakdown})</div><div class="k-val">${aiDesc} / ${_descMax}</div><div class="k-sub">மதிப்பிட்டவை: ${evalKeys.length}${cappedAi.extraIds.size ? ` • கூடுதல்: ${cappedAi.extraIds.size}` : ''}</div></div>
     <div class="kpi"><div class="k-label">⚠️ ஆசிரியர் கவனக் குறியீடு</div><div class="k-val" style="color:${flagged ? 'var(--danger)' : 'var(--accent)'};">${flagged}</div><div class="k-sub">Confidence &lt; 80%</div></div>
   `;
 
   listEl.innerHTML = evalKeys.map(qId => {
     const q = PILOT_QUESTIONS.find(x => x.id === qId);
+    if (!q) return '';
     const ev = state.aiEvals[qId];
+    const isExtra = cappedAi.extraIds.has(qId);
     return `
-      <div class="q-card" style="${ev.flag ? 'border-color:#fca5a5; background:#fffafa;' : ''}">
+      <div class="q-card" style="${ev.flag ? 'border-color:#fca5a5; background:#fffafa;' : (isExtra ? 'border-color:#fcd34d; background:#fffbeb;' : '')}">
         <div class="q-meta">
           <span class="tag tag-blue">Q.${q.qNo} (${q.marks}m)</span>
           <span class="tag ${ev.flag ? 'tag-red' : 'tag-green'}">${ev.flag ? '⚠️ Uncertainty Flag — Review Needed' : '✅ High Confidence (' + Math.round(ev.conf*100) + '%)'}</span>
-          <span class="tag tag-amber">AI பரிந்துரை: ${ev.suggested} / ${ev.max}</span>${ev.live ? `<span class="tag tag-green">🟢 LIVE ${ev.model || "Gemini Vision"}</span>` : ""}
+          <span class="tag tag-amber">AI பரிந்துரை: ${ev.suggested} / ${ev.max}</span>${isExtra ? `<span class="tag tag-red">⚠️ கூடுதல் வினா — மொத்தத்தில் சேர்க்கப்படவில்லை</span>` : ''}${ev.live ? `<span class="tag tag-green">🟢 LIVE ${ev.model || "Gemini Vision"}</span>` : ""}
         </div>
         <div style="font-size:0.84rem; margin-bottom:8px;"><strong>OCR படித்தது:</strong> <code>${ev.ocr}</code></div>
         ${ev.flag ? `<div class="notice-box notice-amber" style="margin-bottom:8px;">⚠️ <strong>AI எச்சரிக்கை:</strong> ${ev.flagReason}</div>` : ''}
@@ -3148,8 +3248,10 @@ function initTeacherPanel(skipRefresh = false) {
   const hasSecB = Boolean((state.bulkPages && state.bulkPages.B && state.bulkPages.B.length) || (state.bulkPdfUrls && state.bulkPdfUrls.B) || (state.bulkPdfKeys && state.bulkPdfKeys.B));
   const hasSecC = Boolean((state.bulkPages && state.bulkPages.C && state.bulkPages.C.length) || (state.bulkPdfUrls && state.bulkPdfUrls.C) || (state.bulkPdfKeys && state.bulkPdfKeys.C));
   if (hasSecAll) PILOT_QUESTIONS.filter(q => q.type !== 'MCQ').forEach(q => bulkSeedQs.push(q.id));
+  const hasSecD = Boolean((state.bulkPages && state.bulkPages.D && state.bulkPages.D.length) || (state.bulkPdfUrls && state.bulkPdfUrls.D) || (state.bulkPdfKeys && state.bulkPdfKeys.D));
   if (hasSecB) PILOT_QUESTIONS.filter(q => q.sec === 'B').forEach(q => bulkSeedQs.push(q.id));
   if (hasSecC) PILOT_QUESTIONS.filter(q => q.sec === 'C').forEach(q => bulkSeedQs.push(q.id));
+  if (hasSecD) PILOT_QUESTIONS.filter(q => q.sec === 'D').forEach(q => bulkSeedQs.push(q.id));
   const allQIds = Array.from(new Set([...Object.keys(state.uploads), ...Object.keys(state.aiEvals), ...bulkSeedQs]));
   const sel = document.getElementById('teacherQSelect');
   if (!allQIds.length) {
@@ -4535,13 +4637,20 @@ async function retryStudentAiEvaluation() {
 function renderStudentAiReviewCards() {
   const wrap = document.getElementById('stuAiReviewCards');
   if (!wrap) return;
-  const descQs = (typeof PILOT_QUESTIONS !== 'undefined' ? PILOT_QUESTIONS : []).filter(q => q.sec === 'B' || q.sec === 'C' || q.section === 'B' || q.section === 'C');
+  const descQs = (typeof PILOT_QUESTIONS !== 'undefined' ? PILOT_QUESTIONS : []).filter(q => q.sec === 'B' || q.sec === 'C' || q.sec === 'D' || q.section === 'B' || q.section === 'C' || q.section === 'D');
   if (!descQs.length) { wrap.innerHTML = ''; return; }
+  const stuMarksMap = {};
+  Object.keys(_stuReviewState.evalsByQ || {}).forEach(k => {
+    const eObj = _stuReviewState.evalsByQ[k];
+    if (eObj) stuMarksMap[normalizeClientQId(k)] = Number(eObj.ai_suggested_marks || 0);
+  });
+  const stuCapped = computeCappedDescriptiveClient(stuMarksMap);
 
   wrap.innerHTML = descQs.map(q => {
     const ev = _stuReviewState.evalsByQ[q.id] || null;
     const chats = _stuReviewState.chatsByQ[q.id] || [];
     const marks = ev ? Number(ev.ai_suggested_marks || 0) : 0;
+    const isExtraQ = stuCapped.extraIds.has(q.id);
     const fb = ev ? (ev.feedback_ta || ev.feedback_en || 'மதிப்பீடு செய்யப்பட்டது.') : 'இவ்வினாவிற்கு விடைத்தாள் / AI மதிப்பீடு இல்லை.';
     const rem = Math.max(0, 2 - chats.length);
     const chatHtml = chats.map(c => `
@@ -4555,7 +4664,7 @@ function renderStudentAiReviewCards() {
       <div id="stuAiCard_${q.id}" style="border:1.5px solid #cbd5e1;border-radius:12px;padding:12px 14px;background:#f8fafc;">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
           <div style="font-weight:900;color:#0f172a;font-size:0.88rem;">Q.${q.qNo} (${q.marks} மதிப்பெண்) — ${escHtmlLocal((q.ta || q.en || '').slice(0, 95))}</div>
-          <span id="stuAiMark_${q.id}" style="background:#dbeafe;color:#1e3a8a;padding:3px 10px;border-radius:999px;font-weight:900;font-size:0.82rem;">AI மதிப்பெண்: ${marks} / ${q.marks}</span>
+          <span id="stuAiMark_${q.id}" style="background:${isExtraQ ? '#fef3c7' : '#dbeafe'};color:${isExtraQ ? '#92400e' : '#1e3a8a'};padding:3px 10px;border-radius:999px;font-weight:900;font-size:0.82rem;">AI மதிப்பெண்: ${marks} / ${q.marks}${isExtraQ ? ' • கூடுதல் வினா (சேர்க்கப்படவில்லை)' : ''}</span>
         </div>
         <div style="font-size:0.81rem;color:#334155;margin-top:6px;line-height:1.5;white-space:pre-line;">📝 ${escHtmlLocal(fb)}</div>
         <div id="stuAiChatLog_${q.id}">${chatHtml}</div>

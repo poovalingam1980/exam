@@ -558,6 +558,127 @@ const BLIND_EVAL_RULE =
   "NEVER anchor to, copy, or be influenced by any existing marks or ticks on the page. Evaluate ONLY the student's own original handwritten work (typically in blue/black ink or pencil) independently from scratch against the official rubric. " +
   "Only if heavy teacher markings physically obscure the student's handwriting so it cannot be read, set uncertainty_flag to true and explain briefly in Tamil.";
 
+function normalizeQuestionId(rawId, validIds = null) {
+  const s = String(rawId || "").trim().toUpperCase();
+  if (!s) return "";
+  if (validIds && validIds.has(s)) return s;
+  const m = s.match(/(\d{1,2})/);
+  if (m) {
+    const num = Number(m[1]);
+    const cand = "Q" + (num < 10 ? "0" + num : String(num));
+    if (!validIds || validIds.has(cand)) return cand;
+    const candPlain = "Q" + num;
+    if (validIds.has(candPlain)) return candPlain;
+  }
+  return s.replace(/[^A-Z0-9]/g, "");
+}
+
+function computeCappedDescriptiveScore(examId, rows) {
+  const e = String(examId || "").toUpperCase();
+  const byQ = new Map();
+  for (const r of (rows || [])) {
+    const qId = normalizeQuestionId(r.question_id);
+    if (!qId) continue;
+    const val = Math.max(0, Number(r.marks ?? r.ai_suggested_marks ?? r.final_marks ?? 0));
+    if (!byQ.has(qId) || val > byQ.get(qId)) byQ.set(qId, val);
+  }
+  const hasHighQ = Array.from(byQ.keys()).some(k => {
+    const n = Number(k.replace(/^Q/, ""));
+    return n >= 20;
+  });
+  const is100Mark = e.includes("TEST_02") || e.includes("MODEL_02") || e.includes("_100") || hasHighQ;
+
+  const countedIds = new Set();
+  const extraIds = new Set();
+  let sec2 = 0, sec5 = 0, sec8 = 0;
+
+  if (is100Mark) {
+    // Part II (2 Marks: Q15-Q28) — Q28 compulsory + Best 9 from Q15-Q27 (Max 10 Qs = 20m)
+    const secBOpt = [];
+    for (let n = 15; n <= 27; n++) {
+      const k = "Q" + n;
+      if (byQ.has(k)) secBOpt.push({ id: k, m: Math.min(2, byQ.get(k)) });
+    }
+    secBOpt.sort((a, b) => b.m - a.m);
+    secBOpt.forEach((it, idx) => {
+      if (idx < 9) { countedIds.add(it.id); sec2 += it.m; }
+      else { extraIds.add(it.id); }
+    });
+    if (byQ.has("Q28")) {
+      const m28 = Math.min(2, byQ.get("Q28"));
+      countedIds.add("Q28");
+      sec2 += m28;
+    }
+    sec2 = Math.min(20, Math.round(sec2 * 10) / 10);
+
+    // Part III (5 Marks: Q29-Q42) — Q42 compulsory + Best 9 from Q29-Q41 (Max 10 Qs = 50m)
+    const secCOpt = [];
+    for (let n = 29; n <= 41; n++) {
+      const k = "Q" + n;
+      if (byQ.has(k)) secCOpt.push({ id: k, m: Math.min(5, byQ.get(k)) });
+    }
+    secCOpt.sort((a, b) => b.m - a.m);
+    secCOpt.forEach((it, idx) => {
+      if (idx < 9) { countedIds.add(it.id); sec5 += it.m; }
+      else { extraIds.add(it.id); }
+    });
+    if (byQ.has("Q42")) {
+      const m42 = Math.min(5, byQ.get("Q42"));
+      countedIds.add("Q42");
+      sec5 += m42;
+    }
+    sec5 = Math.min(50, Math.round(sec5 * 10) / 10);
+
+    // Part IV (8 Marks: Q43 Geometry, Q44 Graph — Max 2 Qs = 16m)
+    for (const k of ["Q43", "Q44"]) {
+      if (byQ.has(k)) {
+        const m8 = Math.min(8, byQ.get(k));
+        countedIds.add(k);
+        sec8 += m8;
+      }
+    }
+    sec8 = Math.min(16, Math.round(sec8 * 10) / 10);
+
+    const total = Math.min(86, Math.round((sec2 + sec5 + sec8) * 10) / 10);
+    return { total, sec2, sec5, sec8, countedIds, extraIds, is100Mark: true };
+  }
+
+  // 25-Mark Pilot Exams (Q15-Q17: 2m each = 6m, Q18: 5m = 5m -> Max 11m)
+  let total = 0;
+  for (const [k, v] of byQ.entries()) {
+    const n = Number(k.replace(/^Q/, ""));
+    if (n >= 15 && n <= 17) { const mv = Math.min(2, v); sec2 += mv; total += mv; countedIds.add(k); }
+    else if (n === 18) { const mv = Math.min(5, v); sec5 += mv; total += mv; countedIds.add(k); }
+    else if (n >= 19) { extraIds.add(k); }
+  }
+  total = Math.min(11, Math.round(total * 10) / 10);
+  return { total, sec2: Math.round(sec2 * 10) / 10, sec5: Math.round(sec5 * 10) / 10, sec8: 0, countedIds, extraIds, is100Mark: false };
+}
+
+async function recomputeAttemptAiScore(db, attemptId, examId = "") {
+  let exId = String(examId || "").trim();
+  if (!exId && attemptId) {
+    const r = await db.prepare("SELECT exam_id FROM edesc_attempts WHERE attempt_id = ? LIMIT 1").bind(attemptId).first().catch(() => null);
+    if (r && r.exam_id) exId = String(r.exam_id);
+  }
+  const rows = (await db.prepare(
+    "SELECT question_id, ai_suggested_marks AS marks FROM edesc_ai_evaluations WHERE attempt_id = ?"
+  ).bind(attemptId).all().catch(() => ({ results: [] }))).results || [];
+  return computeCappedDescriptiveScore(exId, rows);
+}
+
+async function recomputeAttemptFinalScore(db, attemptId, examId = "") {
+  let exId = String(examId || "").trim();
+  if (!exId && attemptId) {
+    const r = await db.prepare("SELECT exam_id FROM edesc_attempts WHERE attempt_id = ? LIMIT 1").bind(attemptId).first().catch(() => null);
+    if (r && r.exam_id) exId = String(r.exam_id);
+  }
+  const rows = (await db.prepare(
+    "SELECT question_id, final_marks AS marks FROM edesc_teacher_approvals WHERE attempt_id = ?"
+  ).bind(attemptId).all().catch(() => ({ results: [] }))).results || [];
+  return computeCappedDescriptiveScore(exId, rows);
+}
+
 function getSubjectProfileForExam(examId) {
   const e = String(examId || "").toUpperCase();
   if (e.includes("_SCI_") || e.includes("SCIENCE")) {
@@ -628,7 +749,7 @@ async function handleEdescApi(request, env, path) {
     } catch (e) {}
     return jsonResponse({
       ok: true,
-      version: "v1.39-live",
+      version: "v1.40-live",
       r2_connected: Boolean(env.EDESC_R2),
       d1_connected: Boolean(env.DB),
       gemini_configured: Boolean(env.GEMINI_FREE_API_KEY || env.GEMINI_API_KEY || env.GEMINI_PAID_API_KEY),
@@ -1057,10 +1178,8 @@ async function handleEdescApi(request, env, path) {
               String(parsed.feedback_en || "")
             ).run();
 
-            const sumRow = await env.DB.prepare(
-              `SELECT COALESCE(SUM(ai_suggested_marks), 0) AS s FROM edesc_ai_evaluations WHERE attempt_id = ?`
-            ).bind(attemptId).first();
-            const descAi = sumRow ? Number(sumRow.s || 0) : aiMarks;
+            const cappedSingle = await recomputeAttemptAiScore(env.DB, attemptId, evalExamId);
+            const descAi = cappedSingle.total;
             await env.DB.prepare(
               `UPDATE edesc_attempts SET descriptive_ai_score = ?, total_score = CASE WHEN status = 'PUBLISHED' THEN total_score ELSE mcq_score + ? END, status = CASE WHEN status IN ('IN_PROGRESS','SUBMITTED') THEN 'AI_EVALUATED' ELSE status END WHERE attempt_id = ?`
             ).bind(descAi, descAi, attemptId).run();
@@ -1175,7 +1294,12 @@ async function handleEdescApi(request, env, path) {
 
     const bulkPrompt = [
       `You are a fast, experienced Tamil Nadu State Board Class 10 ${bulkSubjProf.nameEn} examiner.`,
-      section === "ALL" ? "The student uploaded a single combined handwritten answer booklet (PDF / scanned pages) containing ALL descriptive questions (2-mark, 5-mark, and any 8-mark questions)." : `The student uploaded handwritten answer sheet pages/PDF for Section ${section}.`,
+      section === "ALL"
+        ? "The student uploaded a single combined handwritten answer booklet (PDF / scanned pages) containing ALL descriptive questions (2-mark, 5-mark, and any 8-mark questions)."
+        : (section === "D"
+          ? "FOCUS EXCLUSIVELY ON PART IV — 8-MARK PRACTICAL GEOMETRY (Q.43) AND GRAPH (Q.44). Carefully scan EVERY SINGLE PAGE of the uploaded PDF/images for hand-drawn geometric constructions (triangles, tangents, rough diagrams, compass arcs, construction steps) and graph sheets (tables of values, X/Y axes, plotted parabolas or curves, solutions). Students may write 43(a), 43(b), 43a, 44(a), 44(b), or omit the number on the graph sheet — detect them visually from the diagram/graph!"
+          : `The student uploaded handwritten answer sheet pages/PDF for Section ${section}.`),
+      "CRITICAL QUESTION ID RULE: Always return the exact canonical question_id from the Question list below (e.g., \"Q15\", \"Q28\", \"Q42\", \"Q43\", \"Q44\"). NEVER append sub-option letters like \"Q43(a)\", \"Q43a\", or \"Q44(b)\". For internal-choice questions (Q43 a/b or Q44 a/b), if a student attempted both (a) and (b), evaluate both mentally and return the higher-scoring one under \"Q43\" or \"Q44\".",
       "Read ALL attached pages carefully in order. Match handwritten question numbers in Tamil or English (e.g., Q.15, Q15, 15, 15., (15), வி.15, 16, 17, 18, etc.) to the Question list below. If a student forgot to write a question number, match the written solution to the corresponding question by its mathematical/scientific/historical content.",
       BLIND_EVAL_RULE,
       bulkSubjProf.gradingRules,
@@ -1238,14 +1362,28 @@ async function handleEdescApi(request, env, path) {
           }];
         }
 
-        // Persist each detected question evaluation to D1
+        // Normalize question IDs (e.g., Q43(a) -> Q43) and deduplicate keeping higher-scoring option
+        const validQIds = new Set(questions.map(q => String(q.id || "").toUpperCase()));
+        const qMaxMap = {};
+        questions.forEach(q => { qMaxMap[String(q.id || "").toUpperCase()] = Number(q.max_marks || 2); });
+        const dedupMap = new Map();
+        for (const ev of evalList) {
+          const normId = normalizeQuestionId(ev.question_id, validQIds);
+          if (!normId || (validQIds.size > 0 && !validQIds.has(normId))) continue;
+          const maxM = qMaxMap[normId] || (section === "D" ? 8 : (section === "C" ? 5 : 2));
+          const sug = Math.min(maxM, Math.max(0, Number(ev.ai_suggested_marks || 0)));
+          const cleanedEv = { ...ev, question_id: normId, ai_suggested_marks: sug };
+          if (!dedupMap.has(normId) || sug > Number(dedupMap.get(normId).ai_suggested_marks || 0)) {
+            dedupMap.set(normId, cleanedEv);
+          }
+        }
+        evalList = Array.from(dedupMap.values());
+
+        // Persist each detected question evaluation to D1 and recompute Choice-Capped AI total
         if (attemptId && evalList.length) {
-          const qMaxMap = {};
-          questions.forEach(q => { qMaxMap[q.id] = Number(q.max_marks || 2); });
           for (const ev of evalList) {
-            const qId = String(ev.question_id || "").trim().toUpperCase();
-            if (!qId) continue;
-            const maxM = qMaxMap[qId] || (section === "C" ? 5 : 2);
+            const qId = ev.question_id;
+            const maxM = qMaxMap[qId] || (section === "D" ? 8 : (section === "C" ? 5 : 2));
             const sug = Math.min(maxM, Math.max(0, Number(ev.ai_suggested_marks || 0)));
             const conf = Math.min(1, Math.max(0, Number(ev.confidence_score ?? 0.9)));
             const unc = ev.uncertainty_flag ? 1 : (conf < 0.8 ? 1 : 0);
@@ -1257,17 +1395,17 @@ async function handleEdescApi(request, env, path) {
                ON CONFLICT(attempt_id, question_id) DO UPDATE SET
                  model_name=excluded.model_name, ocr_extracted_text=excluded.ocr_extracted_text,
                  step_breakdown_json=excluded.step_breakdown_json, ai_suggested_marks=excluded.ai_suggested_marks,
-                 confidence_score=excluded.confidence_score, uncertainty_flag=excluded.uncertainty_flag,
-                 uncertainty_reason=excluded.uncertainty_reason, feedback_ta=excluded.feedback_ta,
-                 feedback_en=excluded.feedback_en, evaluated_at=datetime('now')`
+                 max_marks=excluded.max_marks, confidence_score=excluded.confidence_score,
+                 uncertainty_flag=excluded.uncertainty_flag, uncertainty_reason=excluded.uncertainty_reason,
+                 feedback_ta=excluded.feedback_ta, feedback_en=excluded.feedback_en, evaluated_at=datetime('now')`
             ).bind(
               attemptId, qId, mdl, ocrWithPage, JSON.stringify(stepsWithPage),
               sug, maxM, conf, unc, String(ev.uncertainty_reason || ""),
               String(ev.feedback_ta || ""), String(ev.feedback_en || "")
             ).run().catch(() => {});
           }
-          const sumRow = await env.DB.prepare(`SELECT COALESCE(SUM(ai_suggested_marks), 0) AS s FROM edesc_ai_evaluations WHERE attempt_id = ?`).bind(attemptId).first().catch(() => null);
-          const aiSum = sumRow ? Number(sumRow.s || 0) : 0;
+          const capped = await recomputeAttemptAiScore(env.DB, attemptId, bulkExamId);
+          const aiSum = capped.total;
           await env.DB.prepare(
             `UPDATE edesc_attempts SET descriptive_ai_score = ?, total_score = CASE WHEN status = 'PUBLISHED' THEN total_score ELSE mcq_score + ? END, status = CASE WHEN status IN ('IN_PROGRESS','SUBMITTED') THEN 'AI_EVALUATED' ELSE status END WHERE attempt_id = ?`
           ).bind(aiSum, aiSum, attemptId).run().catch(() => {});
@@ -1488,10 +1626,8 @@ async function handleEdescApi(request, env, path) {
         ).bind(attemptId, questionId, usedModel, stepsJson, newMarks, maxMarks, mergedFb).run();
       }
 
-      const sumRow = await env.DB.prepare(
-        "SELECT COALESCE(SUM(ai_suggested_marks), 0) AS s FROM edesc_ai_evaluations WHERE attempt_id = ?"
-      ).bind(attemptId).first().catch(() => ({ s: newMarks }));
-      updatedDescScore = Math.round(Number((sumRow && sumRow.s) || 0) * 10) / 10;
+      const cappedChat = await recomputeAttemptAiScore(env.DB, attemptId, body.exam_id || (attRow && attRow.exam_id) || "");
+      updatedDescScore = cappedChat.total;
       const mcqSc = Number(attRow.mcq_score || 0);
       updatedTotalScore = Math.round((mcqSc + updatedDescScore) * 10) / 10;
 
@@ -1703,10 +1839,8 @@ async function handleEdescApi(request, env, path) {
       } catch (e) {}
     }
 
-    const finSum = await env.DB.prepare(
-      `SELECT COALESCE(SUM(final_marks), 0) AS s FROM edesc_teacher_approvals WHERE attempt_id = ?`
-    ).bind(attemptId).first();
-    const descFinal = finSum ? Number(finSum.s || 0) : 0;
+    const cappedFin = await recomputeAttemptFinalScore(env.DB, attemptId);
+    const descFinal = cappedFin.total;
 
     if (publishNow) {
       await env.DB.prepare(
