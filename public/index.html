@@ -3212,7 +3212,7 @@ function renderAiPanel() {
     <div class="kpi" style="border-top:4px solid #1e3a8a;"><div class="k-label">🏆 மொத்த மதிப்பெண் (Total)</div><div class="k-val" style="color:#1e3a8a;">${grandTotal} / ${_totMax}</div><div class="k-sub">${grandPct}% • ${cappedAi.is100 ? 'MCQ + 2m + 5m + 8m' : 'MCQ + 2m + 5m'}</div></div>
     <div class="kpi"><div class="k-label">MCQ தானியங்கி மதிப்பெண்</div><div class="k-val">${mcqTotal} / 14</div><div class="k-sub">பிரிவு A (14 × 1)</div></div>
     <div class="kpi"><div class="k-label">AI விரிவுரை (${descBreakdown})</div><div class="k-val">${aiDesc} / ${_descMax}</div><div class="k-sub">மதிப்பிட்டவை: ${evalKeys.length}${cappedAi.extraIds.size ? ` • கூடுதல்: ${cappedAi.extraIds.size}` : ''}</div></div>
-    <div class="kpi"><div class="k-label">⚠️ ஆசிரியர் கவனக் குறியீடு</div><div class="k-val" style="color:${flagged ? 'var(--danger)' : 'var(--accent)'};">${flagged}</div><div class="k-sub">Confidence &lt; 80%</div></div>
+    <div class="kpi"><div class="k-label">⚠️ ஆசிரியர் கவனக் குறியீடு</div><div class="k-val" style="color:${flagged ? 'var(--danger)' : 'var(--accent)'};">${flagged}</div><div class="k-sub"><button type="button" class="btn btn-primary btn-sm" style="margin-top:4px;background:#047857;padding:4px 10px;font-size:0.74rem;" onclick="downloadStepWiseReportPdf(false)">📥 Step-Wise PDF பதிவிறக்கு</button></div></div>
   `;
 
   listEl.innerHTML = evalKeys.map(qId => {
@@ -4523,6 +4523,11 @@ window.addEventListener('keydown', (e) => {
       உங்கள் விடைத்தாள்கள் பாதுகாப்பாகப் பதிவேற்றப்பட்டன. AI திருத்தம் தயாராகிறது...
     </p>
 
+    <div id="stuPdfDownloadBar" style="display:none;margin-bottom:12px;background:#ecfdf5;border:1.5px solid #6ee7b7;border-radius:12px;padding:10px 12px;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+      <div style="font-size:0.81rem;color:#065f46;font-weight:700;">📄 உங்கள் விடைகள் &amp; படிநிலை மதிப்பெண் (Step-Wise Marks) PDF கோப்பாகத் தயாராக உள்ளது</div>
+      <button type="button" id="btnDownloadStepPdf" class="btn btn-primary btn-sm" style="background:#047857;padding:8px 14px;font-weight:800;" onclick="downloadStepWiseReportPdf(false)">📥 படிநிலை மதிப்பெண் PDF பதிவிறக்கு</button>
+    </div>
+
     <div id="stuAiReviewCards" style="display:flex;flex-direction:column;gap:12px;margin-bottom:14px;"></div>
 
     <div id="stuAiDecisionBar" style="display:none;background:#f0fdf4;border:1.5px solid #86efac;border-radius:12px;padding:12px;margin-bottom:12px;">
@@ -4545,6 +4550,336 @@ let _stuReviewState = { attemptId: '', mcqScore: 0, descScore: 0, totalMarks: 25
 
 function escHtmlLocal(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+}
+
+
+// ==================== DIRECT AUTO-DOWNLOAD STEP-WISE MARK PDF (ZERO PRINT DIALOG, FULL TAMIL UNICODE) ====================
+function _pdfWrapLines(ctx, text, maxW) {
+  const raw = String(text || '').replace(/\r/g, '');
+  const paragraphs = raw.split('\n');
+  const lines = [];
+  for (const para of paragraphs) {
+    const words = para.split(/\s+/).filter(Boolean);
+    if (!words.length) { lines.push(''); continue; }
+    let line = words[0];
+    for (let i = 1; i < words.length; i++) {
+      const test = line + ' ' + words[i];
+      if (ctx.measureText(test).width <= maxW) {
+        line = test;
+      } else {
+        lines.push(line);
+        line = words[i];
+      }
+    }
+    lines.push(line);
+  }
+  return lines;
+}
+
+function _pdfRoundRect(ctx, x, y, w, h, r, fillStyle, strokeStyle) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+  if (fillStyle) { ctx.fillStyle = fillStyle; ctx.fill(); }
+  if (strokeStyle) { ctx.strokeStyle = strokeStyle; ctx.lineWidth = 1.5; ctx.stroke(); }
+}
+
+async function downloadStepWiseReportPdf(autoTriggered = false) {
+  const btn = document.getElementById('btnDownloadStepPdf');
+  const origTxt = btn ? btn.textContent : '';
+  if (btn && !autoTriggered) { btn.disabled = true; btn.textContent = '⏳ PDF உருவாக்கப்படுகிறது...'; }
+
+  try {
+    const meta = typeof getActiveExamMeta === 'function' ? getActiveExamMeta() : { exam_id: ACTIVE_EXAM_ID, title_ta: '10-ஆம் வகுப்பு தேர்வு', total_marks: 25, mcq_marks: 14, desc_marks: 11 };
+    const att = state.loadedAttempt || {};
+    const stuName = (document.getElementById('stuName') && document.getElementById('stuName').value) || att.student_name || 'மாணவர்';
+    const stuEmis = (document.getElementById('stuEmis') && document.getElementById('stuEmis').value) || att.student_emis || '';
+    const dateStr = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+
+    // Merge evaluations from _stuReviewState (modal) or state.aiEvals (AI panel)
+    const evalsMap = {};
+    if (_stuReviewState && _stuReviewState.evalsByQ && Object.keys(_stuReviewState.evalsByQ).length) {
+      Object.keys(_stuReviewState.evalsByQ).forEach(k => {
+        const ev = _stuReviewState.evalsByQ[k];
+        if (!ev) return;
+        let steps = [];
+        try { steps = Array.isArray(ev.steps) ? ev.steps : JSON.parse(ev.step_breakdown_json || '[]'); } catch (e) { steps = []; }
+        evalsMap[normalizeClientQId(k)] = {
+          marks: Number(ev.ai_suggested_marks || 0),
+          ocr: String(ev.ocr_extracted_text || ''),
+          steps: Array.isArray(steps) ? steps : [],
+          fb: String(ev.feedback_ta || ev.feedback_en || '')
+        };
+      });
+    } else if (state.aiEvals && Object.keys(state.aiEvals).length) {
+      Object.keys(state.aiEvals).forEach(k => {
+        const ev = state.aiEvals[k];
+        if (!ev) return;
+        evalsMap[normalizeClientQId(k)] = {
+          marks: Number(ev.suggested || 0),
+          ocr: String(ev.ocr || ''),
+          steps: Array.isArray(ev.steps) ? ev.steps : [],
+          fb: String(ev.fbTa || ev.fbEn || '')
+        };
+      });
+    }
+
+    const marksOnly = {};
+    Object.keys(evalsMap).forEach(k => { marksOnly[k] = evalsMap[k].marks; });
+    const capped = computeCappedDescriptiveClient(marksOnly);
+    const mcqQs = PILOT_QUESTIONS.filter(q => q.type === 'MCQ');
+    const mcqScore = (att && att.mcq_score != null)
+      ? Number(att.mcq_score)
+      : (_stuReviewState && _stuReviewState.attemptId ? Number(_stuReviewState.mcqScore || 0) : mcqQs.reduce((a, q) => a + (state.mcq[q.id] === q.ans ? q.marks : 0), 0));
+    const totalMarks = meta.total_marks || 25;
+    const descMax = meta.desc_marks || 11;
+    const grandTotal = Math.min(totalMarks, Math.round((mcqScore + capped.total) * 10) / 10);
+    const pct = Math.round((grandTotal / totalMarks) * 1000) / 10;
+
+    // A4 150 DPI Canvas Builder
+    const W = 1240, H = 1754, M = 60, CW = W - M * 2;
+    const FONT = '"Noto Sans Tamil", "Latha", system-ui, -apple-system, sans-serif';
+    const renderedCanvases = [];
+    let canvas, ctx, y = M;
+
+    const newPage = (isFirst) => {
+      canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = H;
+      ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, W, H);
+      renderedCanvases.push(canvas);
+      if (isFirst) {
+        // Header Banner
+        const grad = ctx.createLinearGradient(M, M, W - M, M + 128);
+        grad.addColorStop(0, '#1e3a8a');
+        grad.addColorStop(1, '#0f766e');
+        _pdfRoundRect(ctx, M, M, CW, 128, 16, grad, null);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 28px ' + FONT;
+        ctx.fillText('சிவகங்கை மாவட்டம் — முதன்மைக் கல்வி அலுவலகம்', M + 28, M + 48);
+        ctx.font = 'bold 22px ' + FONT;
+        ctx.fillStyle = '#e0f2fe';
+        ctx.fillText('மின்-விரிவுரைத் தேர்வு (E-Descriptive) • படிநிலை மதிப்பெண் அறிக்கை', M + 28, M + 84);
+        ctx.font = '18px ' + FONT;
+        ctx.fillStyle = '#cbd5e1';
+        ctx.fillText((meta.title_ta || meta.title_en || ACTIVE_EXAM_ID) + '  |  தேதி: ' + dateStr, M + 28, M + 112);
+        y = M + 148;
+      } else {
+        ctx.fillStyle = '#1e3a8a';
+        ctx.font = 'bold 18px ' + FONT;
+        ctx.fillText(`படிநிலை மதிப்பெண் அறிக்கை — ${stuName} (${stuEmis})`, M, M + 22);
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(M, M + 34); ctx.lineTo(W - M, M + 34); ctx.stroke();
+        y = M + 54;
+      }
+    };
+
+    const ensureSpace = (needed) => {
+      if (y + needed > H - 86) newPage(false);
+    };
+
+    newPage(true);
+
+    // Student & Score Summary Box
+    _pdfRoundRect(ctx, M, y, CW, 134, 14, '#f8fafc', '#cbd5e1');
+    ctx.fillStyle = '#0f172a';
+    ctx.font = 'bold 22px ' + FONT;
+    ctx.fillText(`மாணவர்: ${stuName}`, M + 24, y + 36);
+    ctx.font = '19px ' + FONT;
+    ctx.fillStyle = '#334155';
+    ctx.fillText(`EMIS ID: ${stuEmis || '—'}   |   தேர்வுக் குறியீடு: ${ACTIVE_EXAM_ID}`, M + 24, y + 66);
+
+    const breakdownTxt = capped.is100
+      ? `MCQ: ${mcqScore}/14   •   2m: ${capped.sec2}/20   •   5m: ${capped.sec5}/50   •   8m: ${capped.sec8}/16`
+      : `MCQ: ${mcqScore}/14   •   2m: ${capped.sec2}/6   •   5m: ${capped.sec5}/5`;
+    ctx.font = 'bold 20px ' + FONT;
+    ctx.fillStyle = '#0f766e';
+    ctx.fillText(breakdownTxt, M + 24, y + 106);
+
+    // Right Total Score Badge
+    _pdfRoundRect(ctx, W - M - 260, y + 18, 236, 98, 12, '#dbeafe', '#3b82f6');
+    ctx.fillStyle = '#1e3a8a';
+    ctx.font = 'bold 18px ' + FONT;
+    ctx.fillText('மொத்த மதிப்பெண்', W - M - 238, y + 48);
+    ctx.font = 'bold 34px ' + FONT;
+    ctx.fillText(`${grandTotal} / ${totalMarks}`, W - M - 238, y + 86);
+    ctx.font = 'bold 17px ' + FONT;
+    ctx.fillStyle = '#1d4ed8';
+    ctx.fillText(`${pct}%`, W - M - 90, y + 86);
+    y += 156;
+
+    // Part I: MCQ Summary Grid (if MCQs exist)
+    if (mcqQs.length) {
+      ensureSpace(136);
+      ctx.fillStyle = '#1e3a8a';
+      ctx.font = 'bold 21px ' + FONT;
+      ctx.fillText(`பகுதி I — ஒரு மதிப்பெண் வினாக்கள் (MCQ: ${mcqScore} / ${mcqQs.length})`, M, y + 22);
+      y += 34;
+      const cols = 7, cellW = Math.floor(CW / cols), cellH = 44;
+      mcqQs.forEach((q, idx) => {
+        const col = idx % cols;
+        const row = Math.floor(idx / cols);
+        const cx = M + col * cellW;
+        const cy = y + row * (cellH + 6);
+        const sel = state.mcq && state.mcq[q.id];
+        const ok = sel && sel === q.ans;
+        const bg = !sel ? '#f1f5f9' : (ok ? '#dcfce7' : '#fee2e2');
+        const bd = !sel ? '#cbd5e1' : (ok ? '#86efac' : '#fca5a5');
+        _pdfRoundRect(ctx, cx + 2, cy, cellW - 6, cellH, 8, bg, bd);
+        ctx.fillStyle = '#0f172a';
+        ctx.font = 'bold 16px ' + FONT;
+        const sym = !sel ? '—' : (ok ? '✓' : '✗');
+        ctx.fillText(`Q.${q.qNo}: ${sel || '—'} ${sym}`, cx + 10, cy + 28);
+      });
+      y += Math.ceil(mcqQs.length / cols) * (cellH + 6) + 18;
+    }
+
+    // Descriptive Questions Section Title
+    ensureSpace(50);
+    ctx.fillStyle = '#1e3a8a';
+    ctx.font = 'bold 22px ' + FONT;
+    ctx.fillText(`விரிவான வினாக்கள் — படிநிலை மதிப்பெண் விவரம் (AI: ${capped.total} / ${descMax})`, M, y + 24);
+    y += 40;
+
+    const descQs = PILOT_QUESTIONS.filter(q => q.type !== 'MCQ');
+    const gradedQs = descQs.filter(q => evalsMap[q.id]);
+    const listToPrint = gradedQs.length ? gradedQs : descQs;
+
+    for (const q of listToPrint) {
+      const ev = evalsMap[q.id] || null;
+      const isExtra = capped.extraIds.has(q.id);
+      const steps = (ev && Array.isArray(ev.steps)) ? ev.steps : [];
+      const ocrLines = ev && ev.ocr ? _pdfWrapLines(ctx, 'மாணவர் விடை (OCR): ' + ev.ocr, CW - 44).slice(0, 5) : [];
+      const fbLines = ev && ev.fb ? _pdfWrapLines(ctx, 'AI பின்னூட்டம்: ' + ev.fb, CW - 44).slice(0, 4) : [];
+
+      // Estimate card height accurately
+      ctx.font = '17px ' + FONT;
+      let stepHeight = 0;
+      const renderedSteps = steps.map(s => {
+        const noteLines = _pdfWrapLines(ctx, String(s.note || ''), CW - 260).slice(0, 3);
+        const rowH = Math.max(30, noteLines.length * 22 + 10);
+        stepHeight += rowH;
+        return { step: s.step, awarded: s.awarded, max: s.max, noteLines, rowH };
+      });
+      const qTitleLines = _pdfWrapLines(ctx, `Q.${q.qNo} (${q.marks} மதிப்பெண்): ${(q.ta || q.en || '').slice(0, 140)}`, CW - 290).slice(0, 2);
+      const cardH = 38 + qTitleLines.length * 24
+        + (ocrLines.length ? ocrLines.length * 22 + 12 : 0)
+        + (renderedSteps.length ? 32 + stepHeight + 10 : 28)
+        + (fbLines.length ? fbLines.length * 22 + 14 : 0) + 14;
+
+      ensureSpace(cardH + 14);
+      const cardY = y;
+      _pdfRoundRect(ctx, M, cardY, CW, cardH, 12, isExtra ? '#fffbeb' : '#ffffff', isExtra ? '#f59e0b' : '#cbd5e1');
+
+      // Card Header Strip
+      const hdrH = 18 + qTitleLines.length * 24;
+      _pdfRoundRect(ctx, M, cardY, CW, hdrH, 12, isExtra ? '#fef3c7' : '#eff6ff', null);
+      ctx.fillStyle = '#0f172a';
+      ctx.font = 'bold 18px ' + FONT;
+      qTitleLines.forEach((ln, li) => ctx.fillText(ln, M + 18, cardY + 26 + li * 24));
+
+      // Score Pill
+      const markStr = ev ? `${ev.marks} / ${q.marks}` : `0 / ${q.marks}`;
+      _pdfRoundRect(ctx, W - M - 245, cardY + 8, 228, 34, 10, isExtra ? '#fde68a' : '#dbeafe', isExtra ? '#d97706' : '#3b82f6');
+      ctx.fillStyle = isExtra ? '#92400e' : '#1e3a8a';
+      ctx.font = 'bold 17px ' + FONT;
+      ctx.fillText(isExtra ? `${markStr} (கூடுதல்)` : `மதிப்பெண்: ${markStr}`, W - M - 232, cardY + 31);
+
+      let cy = cardY + hdrH + 14;
+
+      if (ocrLines.length) {
+        ctx.fillStyle = '#334155';
+        ctx.font = '16px ' + FONT;
+        ocrLines.forEach(ln => { ctx.fillText(ln, M + 20, cy + 16); cy += 22; });
+        cy += 8;
+      }
+
+      if (renderedSteps.length) {
+        // Table Header
+        ctx.fillStyle = '#f1f5f9';
+        ctx.fillRect(M + 18, cy, CW - 36, 28);
+        ctx.fillStyle = '#1e293b';
+        ctx.font = 'bold 16px ' + FONT;
+        ctx.fillText('படிநிலை', M + 28, cy + 20);
+        ctx.fillText('மதிப்பெண்', M + 135, cy + 20);
+        ctx.fillText('மதிப்பீட்டுக் குறிப்பு', M + 250, cy + 20);
+        cy += 30;
+        for (const st of renderedSteps) {
+          ctx.strokeStyle = '#e2e8f0';
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(M + 18, cy + st.rowH); ctx.lineTo(W - M - 18, cy + st.rowH); ctx.stroke();
+          ctx.fillStyle = '#0f172a';
+          ctx.font = 'bold 16px ' + FONT;
+          ctx.fillText(`Step ${st.step}`, M + 28, cy + 20);
+          ctx.fillStyle = Number(st.awarded) > 0 ? '#047857' : '#b91c1c';
+          ctx.fillText(`${st.awarded} / ${st.max}`, M + 135, cy + 20);
+          ctx.fillStyle = '#334155';
+          ctx.font = '16px ' + FONT;
+          st.noteLines.forEach((nl, nli) => ctx.fillText(nl, M + 250, cy + 20 + nli * 22));
+          cy += st.rowH;
+        }
+        cy += 8;
+      } else {
+        ctx.fillStyle = '#64748b';
+        ctx.font = '16px ' + FONT;
+        ctx.fillText('இவ்வினாவிற்கு விடைத்தாள் / படிநிலை மதிப்பீடு இல்லை.', M + 20, cy + 16);
+        cy += 26;
+      }
+
+      if (fbLines.length) {
+        ctx.fillStyle = '#0f766e';
+        ctx.font = 'bold 16px ' + FONT;
+        fbLines.forEach(ln => { ctx.fillText(ln, M + 20, cy + 16); cy += 22; });
+      }
+
+      y = cardY + cardH + 14;
+    }
+
+    // Add Page Footers & Encode JPEG Pages
+    const totalPages = renderedCanvases.length;
+    const pdfPages = renderedCanvases.map((c, idx) => {
+      const fctx = c.getContext('2d');
+      fctx.strokeStyle = '#e2e8f0';
+      fctx.lineWidth = 1.5;
+      fctx.beginPath(); fctx.moveTo(M, H - 56); fctx.lineTo(W - M, H - 56); fctx.stroke();
+      fctx.fillStyle = '#64748b';
+      fctx.font = '16px ' + FONT;
+      fctx.fillText('exam.ceosvg.in • முதன்மைக் கல்வி அலுவலகம், சிவகங்கை (AI Step-Wise Evaluation)', M, H - 30);
+      fctx.fillText(`பக்கம் ${idx + 1} / ${totalPages}`, W - M - 120, H - 30);
+      return { dataUrl: c.toDataURL('image/jpeg', 0.9), width: W, height: H };
+    });
+
+    const pdfBytes = buildMultiPagePdfFromJpegs(pdfPages);
+    const blob = new Blob([pdfBytes], { type: 'application/pdf' });
+    const url = URL.createObjectURL(blob);
+    const safeEmis = String(stuEmis || 'Student').replace(/[^a-zA-Z0-9_-]/g, '');
+    const safeExam = String(ACTIVE_EXAM_ID || 'Exam').replace(/[^a-zA-Z0-9_-]/g, '');
+    const fileName = `${safeEmis}_${safeExam}_StepMarks.pdf`;
+
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = fileName;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => {
+      try { document.body.removeChild(a); URL.revokeObjectURL(url); } catch (e) {}
+    }, 1500);
+
+    showToast(autoTriggered
+      ? `📥 உங்கள் படிநிலை மதிப்பெண் PDF (${totalPages} பக்கங்கள்) தானியங்கியாகப் பதிவிறக்கப்பட்டது!`
+      : `✅ ${fileName} (${totalPages} பக்கங்கள்) PDF பதிவிறக்கப்பட்டது!`);
+  } catch (e) {
+    if (!autoTriggered) showToast('⚠️ PDF உருவாக்குவதில் பிழை: ' + (e && e.message || e));
+  } finally {
+    if (btn && !autoTriggered) { btn.disabled = false; btn.textContent = origTxt || '📥 படிநிலை மதிப்பெண் PDF பதிவிறக்கு'; }
+  }
 }
 
 function openSubmitConfirmModal() {
@@ -4597,8 +4932,11 @@ async function openStudentAiReviewInModal(attemptId, mcqScore) {
       if (!_stuReviewState.chatsByQ[ch.question_id]) _stuReviewState.chatsByQ[ch.question_id] = [];
       _stuReviewState.chatsByQ[ch.question_id].push(ch);
     });
-    _stuReviewState.descScore = Math.round(evals.reduce((s, e) => s + Number(e.ai_suggested_marks || 0), 0) * 10) / 10;
-    const tot = Math.round((_stuReviewState.mcqScore + _stuReviewState.descScore) * 10) / 10;
+    const _mMap = {};
+    evals.forEach(e => { _mMap[normalizeClientQId(e.question_id)] = Number(e.ai_suggested_marks || 0); });
+    const _capRes = computeCappedDescriptiveClient(_mMap);
+    _stuReviewState.descScore = _capRes.total;
+    const tot = Math.min(_stuReviewState.totalMarks, Math.round((_stuReviewState.mcqScore + _stuReviewState.descScore) * 10) / 10);
 
     if (pillEl) pillEl.textContent = `MCQ: ${_stuReviewState.mcqScore}/${meta.mcq_marks || 14} + AI: ${_stuReviewState.descScore}/${_stuReviewState.descMax} = ${tot}/${_stuReviewState.totalMarks}`;
     const hasUploadedFiles = Boolean(d && Array.isArray(d.files) && d.files.length > 0);
@@ -4611,7 +4949,13 @@ async function openStudentAiReviewInModal(attemptId, mcqScore) {
         : `✅ <strong>தேர்வு சமர்ப்பிக்கப்பட்டது!</strong> ஒரு மதிப்பெண் (MCQ): <strong>${_stuReviewState.mcqScore} / ${meta.mcq_marks || 14}</strong>. ${hasUploadedFiles ? 'AI மதிப்பீட்டில் தற்காலிகத் தாமதம் ஏற்பட்டுள்ளது — கீழே உள்ள பொத்தானை அழுத்தி உடனே மீண்டும் AI திருத்தத்தை இயக்கலாம்.' : 'விரிவுரை விடைத்தாள்கள் பதிவேற்றப்படவில்லை.'}${retryBtnHtml}`;
     }
     renderStudentAiReviewCards();
+    const pdfBar = document.getElementById('stuPdfDownloadBar');
+    if (pdfBar) pdfBar.style.display = 'flex';
     if (decBar) decBar.style.display = 'block';
+    if (evals.length > 0 && !_stuReviewState._autoPdfTriggered) {
+      _stuReviewState._autoPdfTriggered = true;
+      setTimeout(() => { try { downloadStepWiseReportPdf(true); } catch (e) {} }, 600);
+    }
   } catch (e) {
     if (sumEl) sumEl.textContent = `✅ தேர்வு சமர்ப்பிக்கப்பட்டது! MCQ: ${mcqScore}. AI மதிப்பீட்டை ஏற்றுவதில் தற்காலிகப் பிழை — ஆசிரியர் மறுஆய்விற்கு அனுப்பலாம்.`;
     if (decBar) decBar.style.display = 'block';
