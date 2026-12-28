@@ -3977,11 +3977,14 @@ function applyRolePermissions() {
   }
 
   const isTchOrSch = (activeUserRole === 'TEACHER' || activeUserRole === 'SCHOOL');
+  const isCeo = (activeUserRole === 'CEO');
   tabs.forEach((t, idx) => {
     let locked = !activeUserRole;
     if (activeUserRole === 'STUDENT' && idx > 0) locked = true;
     if (isTchOrSch && (idx === 0 || idx === 3)) locked = true;
-    t.style.display = (isTchOrSch && (idx === 0 || idx === 3)) ? 'none' : '';
+    if (isCeo && idx === 0) locked = true;
+    const hideTab = (isTchOrSch && (idx === 0 || idx === 3)) || (isCeo && idx === 0);
+    t.style.display = hideTab ? 'none' : '';
     t.style.opacity = locked ? '0.4' : '1';
     t.style.pointerEvents = locked ? 'none' : 'auto';
   });
@@ -3991,9 +3994,11 @@ function applyRolePermissions() {
   const srBtn = document.getElementById('btnSwitchRoleTop');
   const cgHome = document.getElementById('topCgHomeLink');
   const embClose = document.getElementById('topEmbedCloseBtn');
+  const tbTimer = document.getElementById('timerBadge');
   if (hb) hb.style.display = (isStu || isTchOrSch) ? 'none' : '';
   if (rtb) rtb.style.display = isStu ? 'none' : '';
-  if (srBtn) srBtn.style.display = isStu ? 'none' : '';
+  if (srBtn) srBtn.style.display = (isStu || isEmbeddedInCg()) ? 'none' : '';
+  if (tbTimer) tbTimer.style.display = isStu ? '' : 'none';
   if (isEmbeddedInCg()) {
     if (cgHome) cgHome.style.display = 'none';
     if (embClose && !isStu) embClose.style.display = '';
@@ -4051,6 +4056,7 @@ function applyRolePermissions() {
     switchRole('teacher', tabs[2]);
     refreshD1Attempts(true);
   } else if (activeUserRole === 'CEO') {
+    switchRole('analytics', tabs[3]);
     refreshD1Attempts(true);
   }
 }

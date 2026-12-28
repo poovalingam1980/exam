@@ -622,7 +622,7 @@ async function handleEdescApi(request, env, path) {
     } catch (e) {}
     return jsonResponse({
       ok: true,
-      version: "v1.34-live",
+      version: "v1.35-live",
       r2_connected: Boolean(env.EDESC_R2),
       d1_connected: Boolean(env.DB),
       gemini_configured: Boolean(env.GEMINI_FREE_API_KEY || env.GEMINI_API_KEY || env.GEMINI_PAID_API_KEY),
@@ -1814,7 +1814,7 @@ async function handleEdescApi(request, env, path) {
     const stmt = env.DB.prepare(sql);
     const res = binds.length ? await stmt.bind(...binds).all() : await stmt.all();
 
-    // v1.34-live: Strict Multi-Subject Section-Teacher Isolation via section_subject_teachers
+    // v1.35-live: Strict Multi-Subject Section-Teacher Isolation via section_subject_teachers
     const sstMap = new Map();
     if (schoolUdise) {
       const sstRows = (await env.DB.prepare(
