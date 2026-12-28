@@ -628,7 +628,7 @@ async function handleEdescApi(request, env, path) {
     } catch (e) {}
     return jsonResponse({
       ok: true,
-      version: "v1.37-live",
+      version: "v1.38-live",
       r2_connected: Boolean(env.EDESC_R2),
       d1_connected: Boolean(env.DB),
       gemini_configured: Boolean(env.GEMINI_FREE_API_KEY || env.GEMINI_API_KEY || env.GEMINI_PAID_API_KEY),
@@ -1120,25 +1120,8 @@ async function handleEdescApi(request, env, path) {
     }
 
     const imgParts = [];
-    for (let i = 0; i < Math.max(r2Keys.length, inlineUrls.length); i++) {
-      let mime = "";
-      let b64 = "";
-      const rawUrl = String(inlineUrls[i] || "");
-      const mm = rawUrl.match(/^data:((?:image\/[a-zA-Z0-9.+-]+)|application\/pdf);base64,(.+)$/);
-      if (mm) {
-        mime = mm[1];
-        b64 = mm[2];
-      } else {
-        const key = String(r2Keys[i] || "").trim();
-        const got = await readR2AsInlinePart(key, key.endsWith(".pdf") ? "application/pdf" : "image/jpeg");
-        if (got) { mime = got.mime; b64 = got.b64; }
-      }
-      if (mime && b64) {
-        imgParts.push({ text: mime === "application/pdf" ? `[Student Uploaded Answer Booklet PDF — Section ${section}]` : `[Scanned Answer Sheet Page ${i + 1}]` });
-        imgParts.push({ inline_data: { mime_type: mime, data: b64 } });
-      }
-    }
-    if (!imgParts.length && (pdfDataUrl || pdfR2Key)) {
+    // v1.38-live PDF-First: Prefer the single compiled multi-page PDF booklet (1 fast R2 read, reads 100% of all pages)
+    if (pdfDataUrl || pdfR2Key) {
       let mime = "";
       let b64 = "";
       const pm = pdfDataUrl.match(/^data:(application\/pdf);base64,(.+)$/);
@@ -1149,8 +1132,29 @@ async function handleEdescApi(request, env, path) {
         if (got) { mime = got.mime; b64 = got.b64; }
       }
       if (mime && b64) {
-        imgParts.push({ text: `[Student Uploaded Answer Booklet PDF — Section ${section}]` });
+        imgParts.push({ text: `[Student Uploaded Complete Multi-Page Answer Booklet PDF — Section ${section}]` });
         imgParts.push({ inline_data: { mime_type: mime, data: b64 } });
+      }
+    }
+    // Fallback to individual scanned JPEG pages only if no compiled PDF is available
+    if (!imgParts.length) {
+      for (let i = 0; i < Math.max(r2Keys.length, inlineUrls.length); i++) {
+        let mime = "";
+        let b64 = "";
+        const rawUrl = String(inlineUrls[i] || "");
+        const mm = rawUrl.match(/^data:((?:image\/[a-zA-Z0-9.+-]+)|application\/pdf);base64,(.+)$/);
+        if (mm) {
+          mime = mm[1];
+          b64 = mm[2];
+        } else {
+          const key = String(r2Keys[i] || "").trim();
+          const got = await readR2AsInlinePart(key, key.endsWith(".pdf") ? "application/pdf" : "image/jpeg");
+          if (got) { mime = got.mime; b64 = got.b64; }
+        }
+        if (mime && b64) {
+          imgParts.push({ text: mime === "application/pdf" ? `[Student Uploaded Answer Booklet PDF — Section ${section}]` : `[Scanned Answer Sheet Page ${i + 1}]` });
+          imgParts.push({ inline_data: { mime_type: mime, data: b64 } });
+        }
       }
     }
     if (!imgParts.length) {
@@ -1202,7 +1206,7 @@ async function handleEdescApi(request, env, path) {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: reqPayload,
-          signal: AbortSignal.timeout(keyItem.tier === "FREE" && keyChain.length > 1 ? (imgParts.length >= 16 || questions.length > 10 ? 32000 : 22000) : (imgParts.length >= 16 || questions.length > 10 ? 55000 : 38000))
+          signal: AbortSignal.timeout(keyItem.tier === "FREE" && keyChain.length > 1 ? (imgParts.length >= 16 || r2Keys.length >= 8 || questions.length > 10 ? 32000 : 22000) : (imgParts.length >= 16 || r2Keys.length >= 8 || questions.length > 10 ? 55000 : 38000))
         });
         const gJson = await gResp.json().catch(() => null);
         if (!gResp.ok || !gJson) {
@@ -1336,10 +1340,11 @@ async function handleEdescApi(request, env, path) {
       const secBookletImgs = allFiles.filter(f => /^BOOKLET_SEC_|^BULK_/i.test(String(f.question_id || "")) && !String(f.mime_type || "").includes("pdf"));
       const pdfBooklets = allFiles.filter(f => /^BOOKLET_PDF_/i.test(String(f.question_id || "")) || String(f.mime_type || "").includes("pdf"));
 
+      // v1.38-live PDF-First: Prefer compiled multi-page PDF booklet so ALL pages are read in 1 fast R2 read
       let targetFiles = [];
       if (exactFiles.length) targetFiles = exactFiles.slice(0, 12);
-      else if (secBookletImgs.length) targetFiles = secBookletImgs.slice(0, 25);
       else if (pdfBooklets.length) targetFiles = pdfBooklets.slice(0, 4);
+      else if (secBookletImgs.length) targetFiles = secBookletImgs.slice(0, 25);
       else targetFiles = allFiles.slice(0, 25);
 
       if (env.EDESC_R2 && targetFiles.length) {
@@ -1415,7 +1420,7 @@ async function handleEdescApi(request, env, path) {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: reqPayload,
-            signal: AbortSignal.timeout(keyItem.tier === "FREE" && keyChain.length > 1 ? (scriptParts.length >= 10 ? 22000 : 15000) : (scriptParts.length >= 10 ? 38000 : 25000))
+            signal: AbortSignal.timeout(keyItem.tier === "FREE" && keyChain.length > 1 ? (scriptParts.length >= 10 || scriptParts.some(p => p.inline_data && p.inline_data.mime_type === "application/pdf") ? 25000 : 15000) : (scriptParts.length >= 10 || scriptParts.some(p => p.inline_data && p.inline_data.mime_type === "application/pdf") ? 40000 : 25000))
           });
           if (gResp.ok) {
             const gJson = await gResp.json();
