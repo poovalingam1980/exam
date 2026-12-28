@@ -1,8 +1,0 @@
-# robots.txt for cg.ceosvg.in — Chief Educational Office, Sivagangai
-User-agent: *
-Allow: /
-Disallow: /admin.html
-Disallow: /api/
-Disallow: /sw.js
-
-Sitemap: https://cg.ceosvg.in/sitemap.xml
