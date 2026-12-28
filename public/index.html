@@ -2443,11 +2443,12 @@ async function runBulkAiEvaluation(sectionsToGrade = null) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           attempt_id: state.attemptId,
+          exam_id: ACTIVE_EXAM_ID,
           section: sec,
           r2_keys: pages.map(p => p.r2Key || ''),
-          pages_data_urls: pages.map(p => (p.dataUrl && p.dataUrl.startsWith('data:')) ? p.dataUrl : ''),
+          pages_data_urls: pages.map(p => (!p.r2Key && p.dataUrl && p.dataUrl.startsWith('data:')) ? p.dataUrl : ''),
           pdf_r2_key: pdfR2Key,
-          pdf_data_url: pdfDataUrl,
+          pdf_data_url: (!pdfR2Key && pdfDataUrl) ? pdfDataUrl : '',
           questions: secQs
         })
       });
@@ -2890,7 +2891,13 @@ async function submitStudentAttempt() {
     if (m) m.style.display = 'flex';
     try {
       const anyBulk = hasBulkAll || hasPdfAll || hasBulkB || hasBulkC || hasPdfB || hasPdfC;
-      if (anyBulk) await runBulkAiEvaluation();
+      if (anyBulk) {
+        let graded = await runBulkAiEvaluation();
+        if (!graded) {
+          if (s) s.textContent = '🔄 AI விடைத்தாளை மீண்டும் துல்லியமாகப் படித்துத் திருத்துகிறது... சிறிது காத்திருக்கவும்.';
+          graded = await runBulkAiEvaluation();
+        }
+      }
       if (Object.keys(state.uploads).length) await runAiEvaluation(true);
     } catch (e) {}
     await openStudentAiReviewInModal(state.attemptId, mcqScore);
@@ -2937,11 +2944,12 @@ async function runAiEvaluation(tryLiveApi, targetQIds = null) {
           signal: window._aiAbortCtrl.signal,
           body: JSON.stringify({
             attempt_id: state.attemptId,
+            exam_id: ACTIVE_EXAM_ID,
             question_id: qId,
             question_text: currentLang === 'ta' ? qObj.ta : qObj.en,
             max_marks: qObj.marks,
             rubric: qObj.rubric || [],
-            image_data_url: imgUrl,
+            image_data_url: (state.uploads[qId] && state.uploads[qId][0] && state.uploads[qId][0].r2Key) ? '' : imgUrl,
             r2_key: (state.uploads[qId] && state.uploads[qId][0] && state.uploads[qId][0].r2Key) || ''
           })
         });
@@ -4356,10 +4364,14 @@ async function openStudentAiReviewInModal(attemptId, mcqScore) {
     const tot = Math.round((_stuReviewState.mcqScore + _stuReviewState.descScore) * 10) / 10;
 
     if (pillEl) pillEl.textContent = `MCQ: ${_stuReviewState.mcqScore}/${meta.mcq_marks || 14} + AI: ${_stuReviewState.descScore}/${_stuReviewState.descMax} = ${tot}/${_stuReviewState.totalMarks}`;
+    const hasUploadedFiles = Boolean(d && Array.isArray(d.files) && d.files.length > 0);
+    const retryBtnHtml = (hasUploadedFiles && (!evals.length || _stuReviewState.descScore === 0))
+      ? `<div style="margin-top:8px;"><button type="button" id="btnStuRetryAi" class="btn btn-primary btn-sm" style="background:#0f766e;" onclick="retryStudentAiEvaluation()">🔄 AI திருத்தத்தை மீண்டும் இயக்கு (Re-Evaluate Answer Sheet)</button></div>`
+      : '';
     if (sumEl) {
       sumEl.innerHTML = evals.length
-        ? `✅ <strong>AI திருத்தம் நிறைவடைந்தது!</strong> கீழே ஒவ்வொரு 2 &amp; 5 மதிப்பெண் வினாவிற்கான AI மதிப்பீட்டைப் பார்க்கவும். ஏதேனும் வினாவில் சந்தேகம் இருந்தால் <strong>💬 AI-உடன் உரையாடு</strong> பகுதியில் கேட்கலாம் (மதிப்பெண் உயர்ந்தால் உடனடியாகச் சேமிக்கப்படும்).`
-        : `✅ <strong>தேர்வு சமர்ப்பிக்கப்பட்டது!</strong> ஒரு மதிப்பெண் (MCQ): <strong>${_stuReviewState.mcqScore} / ${meta.mcq_marks || 14}</strong>. விரிவுரை விடைத்தாள்கள் பதிவேற்றப்படவில்லை அல்லது AI மதிப்பீட்டில் நிலுவையில் உள்ளன.`;
+        ? `✅ <strong>AI திருத்தம் நிறைவடைந்தது!</strong> கீழே ஒவ்வொரு 2 &amp; 5 மதிப்பெண் வினாவிற்கான AI மதிப்பீட்டைப் பார்க்கவும். ஏதேனும் வினாவில் சந்தேகம் இருந்தால் <strong>💬 AI-உடன் உரையாடு</strong> பகுதியில் கேட்கலாம் (மதிப்பெண் உயர்ந்தால் உடனடியாகச் சேமிக்கப்படும்).${retryBtnHtml}`
+        : `✅ <strong>தேர்வு சமர்ப்பிக்கப்பட்டது!</strong> ஒரு மதிப்பெண் (MCQ): <strong>${_stuReviewState.mcqScore} / ${meta.mcq_marks || 14}</strong>. ${hasUploadedFiles ? 'AI மதிப்பீட்டில் தற்காலிகத் தாமதம் ஏற்பட்டுள்ளது — கீழே உள்ள பொத்தானை அழுத்தி உடனே மீண்டும் AI திருத்தத்தை இயக்கலாம்.' : 'விரிவுரை விடைத்தாள்கள் பதிவேற்றப்படவில்லை.'}${retryBtnHtml}`;
     }
     renderStudentAiReviewCards();
     if (decBar) decBar.style.display = 'block';
@@ -4367,6 +4379,22 @@ async function openStudentAiReviewInModal(attemptId, mcqScore) {
     if (sumEl) sumEl.textContent = `✅ தேர்வு சமர்ப்பிக்கப்பட்டது! MCQ: ${mcqScore}. AI மதிப்பீட்டை ஏற்றுவதில் தற்காலிகப் பிழை — ஆசிரியர் மறுஆய்விற்கு அனுப்பலாம்.`;
     if (decBar) decBar.style.display = 'block';
   }
+}
+
+async function retryStudentAiEvaluation() {
+  const btn = document.getElementById('btnStuRetryAi');
+  const sumEl = document.getElementById('examDoneSummary');
+  if (btn) { btn.disabled = true; btn.textContent = '⏳ AI மீண்டும் திருத்துகிறது...'; }
+  if (sumEl) sumEl.textContent = '🤖 உங்கள் விடைத்தாள் R2-இலிருந்து நேரடியாகப் படிக்கப்பட்டு மீண்டும் AI திருத்தம் செய்யப்படுகிறது...';
+  try {
+    const hasBulk = Boolean(
+      (state.bulkPages && ((state.bulkPages.ALL||[]).length || (state.bulkPages.B||[]).length || (state.bulkPages.C||[]).length)) ||
+      (state.bulkPdfKeys && (state.bulkPdfKeys.ALL || state.bulkPdfKeys.B || state.bulkPdfKeys.C))
+    );
+    if (hasBulk) await runBulkAiEvaluation();
+    if (Object.keys(state.uploads || {}).length) await runAiEvaluation(true);
+  } catch (e) {}
+  await openStudentAiReviewInModal(_stuReviewState.attemptId || state.attemptId, _stuReviewState.mcqScore);
 }
 
 function renderStudentAiReviewCards() {
@@ -4447,7 +4475,7 @@ async function sendStudentAiChat(qId) {
       _stuReviewState.evalsByQ[qId].ai_suggested_marks = d.new_marks;
       _stuReviewState.descScore = Number(d.updated_desc_score || _stuReviewState.descScore);
       const pillEl = document.getElementById('stuAiScorePill');
-      if (pillEl) pillEl.textContent = `MCQ: ${_stuReviewState.mcqScore}/14 + AI: ${_stuReviewState.descScore}/${_stuReviewState.descMax} = ${d.updated_total_score}/${_stuReviewState.totalMarks}`;
+      const _mMeta = typeof getActiveExamMeta === 'function' ? getActiveExamMeta() : { mcq_marks: 14 }; if (pillEl) pillEl.textContent = `MCQ: ${_stuReviewState.mcqScore}/${_mMeta.mcq_marks || 14} + AI: ${_stuReviewState.descScore}/${_stuReviewState.descMax} = ${d.updated_total_score}/${_stuReviewState.totalMarks}`;
       showToast(`🎉 Q.${qObj.qNo} மதிப்பெண் ${d.prev_marks} → ${d.new_marks} என உயர்த்தப்பட்டு உடனடியாகச் சேமிக்கப்பட்டது!`);
     } else {
       showToast('🤖 AI விளக்கம் வழங்கப்பட்டது.');

@@ -622,7 +622,7 @@ async function handleEdescApi(request, env, path) {
     } catch (e) {}
     return jsonResponse({
       ok: true,
-      version: "v1.32-live",
+      version: "v1.33-live",
       r2_connected: Boolean(env.EDESC_R2),
       d1_connected: Boolean(env.DB),
       gemini_configured: Boolean(env.GEMINI_FREE_API_KEY || env.GEMINI_API_KEY || env.GEMINI_PAID_API_KEY),
@@ -1165,7 +1165,7 @@ async function handleEdescApi(request, env, path) {
     const bulkPrompt = [
       `You are a fast, experienced Tamil Nadu State Board Class 10 ${bulkSubjProf.nameEn} examiner.`,
       section === "ALL" ? "The student uploaded a single combined handwritten answer booklet (PDF / scanned pages) containing ALL descriptive questions (2-mark, 5-mark, and any 8-mark questions)." : `The student uploaded handwritten answer sheet pages/PDF for Section ${section}.`,
-      "Read ALL attached pages in order. Match handwritten question numbers (Q.15, 15, Q16, 19, etc.) to the Question list below.",
+      "Read ALL attached pages carefully in order. Match handwritten question numbers in Tamil or English (e.g., Q.15, Q15, 15, 15., (15), வி.15, 16, 17, 18, etc.) to the Question list below. If a student forgot to write a question number, match the written solution to the corresponding question by its mathematical/scientific/historical content.",
       bulkSubjProf.gradingRules,
       "For EVERY question attempted (even if the written answer is wrong or unrelated to the prompt, award 0 marks with clear feedback), return step-by-step marks against the rubric and 1-based page_number. Keep OCR and notes concise.",
       "Questions & Rubrics:",
@@ -1194,7 +1194,7 @@ async function handleEdescApi(request, env, path) {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: reqPayload,
-          signal: AbortSignal.timeout(keyItem.tier === "FREE" && keyChain.length > 1 ? 15000 : 28000)
+          signal: AbortSignal.timeout(keyItem.tier === "FREE" && keyChain.length > 1 ? 22000 : 35000)
         });
         const gJson = await gResp.json().catch(() => null);
         if (!gResp.ok || !gJson) {
@@ -1316,18 +1316,30 @@ async function handleEdescApi(request, env, path) {
     const prevSteps = evalRow ? String(evalRow.step_breakdown_json || "[]") : "[]";
 
     const parts = [];
-    let scriptMime = "";
-    let scriptB64 = "";
+    const scriptParts = [];
     try {
-      const fileRow = await env.DB.prepare(
-        `SELECT r2_key, mime_type FROM edesc_answer_files
-         WHERE attempt_id = ? AND question_id IN (?, 'BULK_ALL', 'BULK_B', 'BULK_C')
-         ORDER BY CASE WHEN question_id = ? THEN 0 ELSE 1 END, page_order ASC LIMIT 1`
-      ).bind(attemptId, questionId, questionId).first().catch(() => null);
+      const allFiles = (await env.DB.prepare(
+        `SELECT question_id, page_order, r2_key, mime_type FROM edesc_answer_files
+         WHERE attempt_id = ?
+         ORDER BY page_order ASC, rowid ASC`
+      ).bind(attemptId).all().catch(() => ({ results: [] }))).results || [];
 
-      if (fileRow && fileRow.r2_key && env.EDESC_R2) {
-        const obj = await env.EDESC_R2.get(fileRow.r2_key);
-        if (obj) {
+      const exactFiles = allFiles.filter(f => String(f.question_id || "").toUpperCase() === questionId.toUpperCase());
+      const secBookletImgs = allFiles.filter(f => /^BOOKLET_SEC_|^BULK_/i.test(String(f.question_id || "")) && !String(f.mime_type || "").includes("pdf"));
+      const pdfBooklets = allFiles.filter(f => /^BOOKLET_PDF_/i.test(String(f.question_id || "")) || String(f.mime_type || "").includes("pdf"));
+
+      let targetFiles = [];
+      if (exactFiles.length) targetFiles = exactFiles.slice(0, 6);
+      else if (secBookletImgs.length) targetFiles = secBookletImgs.slice(0, 10);
+      else if (pdfBooklets.length) targetFiles = pdfBooklets.slice(0, 2);
+      else targetFiles = allFiles.slice(0, 6);
+
+      if (env.EDESC_R2 && targetFiles.length) {
+        for (let fi = 0; fi < targetFiles.length; fi++) {
+          const fr = targetFiles[fi];
+          if (!fr || !fr.r2_key) continue;
+          const obj = await env.EDESC_R2.get(fr.r2_key);
+          if (!obj) continue;
           const buf = await obj.arrayBuffer();
           const bytes = new Uint8Array(buf);
           let bin = "";
@@ -1335,8 +1347,10 @@ async function handleEdescApi(request, env, path) {
           for (let i = 0; i < bytes.length; i += chunk) {
             bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
           }
-          scriptB64 = btoa(bin);
-          scriptMime = (obj.httpMetadata && obj.httpMetadata.contentType) || fileRow.mime_type || "image/webp";
+          const b64 = btoa(bin);
+          const mime = (obj.httpMetadata && obj.httpMetadata.contentType) || fr.mime_type || (String(fr.r2_key).endsWith(".pdf") ? "application/pdf" : "image/jpeg");
+          scriptParts.push({ text: mime === "application/pdf" ? `[Student Handwritten Answer Booklet PDF]` : `[Student Answer Sheet Page ${fi + 1}]` });
+          scriptParts.push({ inline_data: { mime_type: mime, data: b64 } });
         }
       }
     } catch (e) {}
@@ -1371,9 +1385,7 @@ async function handleEdescApi(request, env, path) {
     ].filter(Boolean).join("\n");
 
     parts.push({ text: recheckPrompt });
-    if (scriptMime && scriptB64) {
-      parts.push({ inline_data: { mime_type: scriptMime, data: scriptB64 } });
-    }
+    for (const sp of scriptParts) parts.push(sp);
 
     const primaryModel = env.GEMINI_MODEL || "gemini-3.8-flash";
     const candidateModels = [primaryModel, "gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3.5-flash"].filter((v, i, a) => v && a.indexOf(v) === i);
@@ -1451,9 +1463,15 @@ async function handleEdescApi(request, env, path) {
         ).bind(newMarks, stepsJson, mergedFb, attemptId, questionId).run();
       } else {
         await env.DB.prepare(
-          `INSERT INTO edesc_ai_evaluations (attempt_id, question_id, model_version, ocr_extracted_text, step_breakdown_json, ai_suggested_marks, confidence_score, uncertainty_flag, uncertainty_reason, feedback_ta, evaluated_at)
-           VALUES (?, ?, ?, '', ?, ?, 0.9, 0, '', ?, datetime('now'))`
-        ).bind(attemptId, questionId, usedModel, stepsJson, newMarks, mergedFb).run();
+          `INSERT INTO edesc_ai_evaluations (attempt_id, question_id, model_name, ocr_extracted_text, step_breakdown_json, ai_suggested_marks, max_marks, confidence_score, uncertainty_flag, uncertainty_reason, feedback_ta, evaluated_at)
+           VALUES (?, ?, ?, '', ?, ?, ?, 0.9, 0, '', ?, datetime('now'))
+           ON CONFLICT(attempt_id, question_id) DO UPDATE SET
+             model_name = excluded.model_name,
+             step_breakdown_json = excluded.step_breakdown_json,
+             ai_suggested_marks = excluded.ai_suggested_marks,
+             feedback_ta = excluded.feedback_ta,
+             evaluated_at = datetime('now')`
+        ).bind(attemptId, questionId, usedModel, stepsJson, newMarks, maxMarks, mergedFb).run();
       }
 
       const sumRow = await env.DB.prepare(
@@ -1796,7 +1814,7 @@ async function handleEdescApi(request, env, path) {
     const stmt = env.DB.prepare(sql);
     const res = binds.length ? await stmt.bind(...binds).all() : await stmt.all();
 
-    // v1.32-live: Strict Multi-Subject Section-Teacher Isolation via section_subject_teachers
+    // v1.33-live: Strict Multi-Subject Section-Teacher Isolation via section_subject_teachers
     const sstMap = new Map();
     if (schoolUdise) {
       const sstRows = (await env.DB.prepare(
