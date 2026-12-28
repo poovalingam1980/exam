@@ -552,6 +552,12 @@ function isQuotaOrKeyFailure(status, msg) {
   return s === 429 || s === 402 || s === 403 || m.includes("quota") || m.includes("rate limit") || m.includes("resource_exhausted") || m.includes("billing");
 }
 
+const BLIND_EVAL_RULE =
+  "STRICT BLIND RE-EVALUATION RULE (CRITICAL): The uploaded answer script may already have been graded by a human teacher. " +
+  "You MUST COMPLETELY IGNORE all prior human/teacher markings — including red, green, pink, or contrasting-ink ticks (✓), crosses (✗), circles, underlines, marginal or boxed scores (e.g., 0, ½, 1, 1½, 2/2, 5/5), totals, teacher signatures, stamps, and written teacher remarks or corrections (e.g., 'Good', 'Wrong', 'Check', or teacher-inserted steps/answers). " +
+  "NEVER anchor to, copy, or be influenced by any existing marks or ticks on the page. Evaluate ONLY the student's own original handwritten work (typically in blue/black ink or pencil) independently from scratch against the official rubric. " +
+  "Only if heavy teacher markings physically obscure the student's handwriting so it cannot be read, set uncertainty_flag to true and explain briefly in Tamil.";
+
 function getSubjectProfileForExam(examId) {
   const e = String(examId || "").toUpperCase();
   if (e.includes("_SCI_") || e.includes("SCIENCE")) {
@@ -622,7 +628,7 @@ async function handleEdescApi(request, env, path) {
     } catch (e) {}
     return jsonResponse({
       ok: true,
-      version: "v1.35-live",
+      version: "v1.36-live",
       r2_connected: Boolean(env.EDESC_R2),
       d1_connected: Boolean(env.DB),
       gemini_configured: Boolean(env.GEMINI_FREE_API_KEY || env.GEMINI_API_KEY || env.GEMINI_PAID_API_KEY),
@@ -972,6 +978,7 @@ async function handleEdescApi(request, env, path) {
       `You are an experienced Tamil Nadu State Board Class 10 ${subjProf.nameEn} examiner.`,
       "Evaluate ONLY the handwritten student answer (including any diagrams, equations, or timelines) in the attached anonymized image against the marking scheme.",
       "Read both Tamil and English handwriting carefully.",
+      BLIND_EVAL_RULE,
       subjProf.gradingRules,
       "If handwriting is blurry, scratched out, or uncertain, set uncertainty_flag to true and explain briefly in Tamil.",
       `Question: ${questionText}`,
@@ -1166,6 +1173,7 @@ async function handleEdescApi(request, env, path) {
       `You are a fast, experienced Tamil Nadu State Board Class 10 ${bulkSubjProf.nameEn} examiner.`,
       section === "ALL" ? "The student uploaded a single combined handwritten answer booklet (PDF / scanned pages) containing ALL descriptive questions (2-mark, 5-mark, and any 8-mark questions)." : `The student uploaded handwritten answer sheet pages/PDF for Section ${section}.`,
       "Read ALL attached pages carefully in order. Match handwritten question numbers in Tamil or English (e.g., Q.15, Q15, 15, 15., (15), வி.15, 16, 17, 18, etc.) to the Question list below. If a student forgot to write a question number, match the written solution to the corresponding question by its mathematical/scientific/historical content.",
+      BLIND_EVAL_RULE,
       bulkSubjProf.gradingRules,
       "For EVERY question attempted (even if the written answer is wrong or unrelated to the prompt, award 0 marks with clear feedback), return step-by-step marks against the rubric and 1-based page_number. Keep OCR and notes concise.",
       "Questions & Rubrics:",
@@ -1367,10 +1375,11 @@ async function handleEdescApi(request, env, path) {
       `You are a fair, strict Tamil Nadu State Board Class 10 ${chatSubjProf.nameEn} examiner conducting a student-requested re-evaluation chat.`,
       "CRITICAL INTEGRITY RULES:",
       "1. Re-examine the attached handwritten answer script carefully against the official Marking Scheme and the student's message.",
-      "2. NEVER increase marks merely because the student asks, pleads, or demands more marks without written proof in the script.",
-      `3. ${chatSubjProf.chatRules}`,
-      `4. NEVER decrease marks below the previous awarded marks (${prevMarks}). revised_marks MUST satisfy: ${prevMarks} <= revised_marks <= ${maxMarks} (in 0.5 increments).`,
-      "5. Reply warmly, clearly, and concisely in Tamil (3-5 sentences) explaining step-by-step why marks were kept or upgraded.",
+      "2. STRICT BLIND RULE: Completely IGNORE any prior human/teacher markings on the script (red/green ticks ✓, crosses ✗, marginal/circled scores like 2/2 or 5/5, signatures, or teacher-written corrections). Never award or adjust marks based on prior teacher ticks/scores — rely ONLY on the student's own original handwritten work.",
+      "3. NEVER increase marks merely because the student asks, pleads, or demands more marks without written proof in the script.",
+      `4. ${chatSubjProf.chatRules}`,
+      `5. NEVER decrease marks below the previous awarded marks (${prevMarks}). revised_marks MUST satisfy: ${prevMarks} <= revised_marks <= ${maxMarks} (in 0.5 increments).`,
+      "6. Reply warmly, clearly, and concisely in Tamil (3-5 sentences) explaining step-by-step why marks were kept or upgraded.",
       `Question (${questionId}): ${questionText}`,
       `Max Marks: ${maxMarks}`,
       `Official Rubric: ${JSON.stringify(rubric)}`,
