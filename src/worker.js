@@ -573,19 +573,33 @@ function normalizeQuestionId(rawId, validIds = null) {
   return s.replace(/[^A-Z0-9]/g, "");
 }
 
+function extractPageNumberFromRow(r) {
+  if (r && r.page_number != null && Number(r.page_number) > 0) return Number(r.page_number);
+  const txt = String((r && (r.ocr_extracted_text || r.ocr)) || "");
+  const m = txt.match(/\[Page\s+(\d+)\]/i);
+  return m ? Number(m[1]) : 9999;
+}
+
 function computeCappedDescriptiveScore(examId, rows) {
+  // v1.43-live: Enforce FIRST-WRITTEN order (Page No -> Script Sequence/rowid). Last-written extra answers get 0 marks!
   const e = String(examId || "").toUpperCase();
   const byQ = new Map();
-  for (const r of (rows || [])) {
+  (rows || []).forEach((r, idx) => {
     const qId = normalizeQuestionId(r.question_id);
-    if (!qId) continue;
+    if (!qId) return;
     const val = Math.max(0, Number(r.marks ?? r.ai_suggested_marks ?? r.final_marks ?? 0));
-    if (!byQ.has(qId) || val > byQ.get(qId)) byQ.set(qId, val);
-  }
-  const hasHighQ = Array.from(byQ.keys()).some(k => {
-    const n = Number(k.replace(/^Q/, ""));
-    return n >= 20;
+    const pg = extractPageNumberFromRow(r);
+    const seq = r.seq != null ? Number(r.seq) : idx;
+    if (!byQ.has(qId)) {
+      byQ.set(qId, { m: val, pg, seq });
+    } else {
+      const prev = byQ.get(qId);
+      // Keep higher mark if duplicate option (e.g. 43a/43b), preserving earliest page/seq
+      byQ.set(qId, { m: Math.max(prev.m, val), pg: Math.min(prev.pg, pg), seq: Math.min(prev.seq, seq) });
+    }
   });
+
+  const hasHighQ = Array.from(byQ.keys()).some(k => Number(k.replace(/^Q/, "")) >= 20);
   const is100Mark = e.includes("TEST_02") || e.includes("MODEL_02") || e.includes("_100") || hasHighQ;
 
   const countedIds = new Set();
@@ -593,48 +607,45 @@ function computeCappedDescriptiveScore(examId, rows) {
   let sec2 = 0, sec5 = 0, sec8 = 0;
 
   if (is100Mark) {
-    // Part II (2 Marks: Q15-Q28) — Q28 compulsory + Best 9 from Q15-Q27 (Max 10 Qs = 20m)
+    // Part II (2 Marks: Q15-Q28) — Compulsory Q28 + FIRST 9 optional answers written (by Page -> Script Order); LAST extra ones get 0
     const secBOpt = [];
     for (let n = 15; n <= 27; n++) {
       const k = "Q" + n;
-      if (byQ.has(k)) secBOpt.push({ id: k, m: Math.min(2, byQ.get(k)) });
+      if (byQ.has(k)) { const it = byQ.get(k); secBOpt.push({ id: k, m: Math.min(2, it.m), pg: it.pg, seq: it.seq }); }
     }
-    secBOpt.sort((a, b) => b.m - a.m);
+    secBOpt.sort((a, b) => (a.pg !== b.pg ? a.pg - b.pg : a.seq - b.seq));
     secBOpt.forEach((it, idx) => {
       if (idx < 9) { countedIds.add(it.id); sec2 += it.m; }
       else { extraIds.add(it.id); }
     });
     if (byQ.has("Q28")) {
-      const m28 = Math.min(2, byQ.get("Q28"));
       countedIds.add("Q28");
-      sec2 += m28;
+      sec2 += Math.min(2, byQ.get("Q28").m);
     }
     sec2 = Math.min(20, Math.round(sec2 * 10) / 10);
 
-    // Part III (5 Marks: Q29-Q42) — Q42 compulsory + Best 9 from Q29-Q41 (Max 10 Qs = 50m)
+    // Part III (5 Marks: Q29-Q42) — Compulsory Q42 + FIRST 9 optional answers written (by Page -> Script Order); LAST extra ones get 0
     const secCOpt = [];
     for (let n = 29; n <= 41; n++) {
       const k = "Q" + n;
-      if (byQ.has(k)) secCOpt.push({ id: k, m: Math.min(5, byQ.get(k)) });
+      if (byQ.has(k)) { const it = byQ.get(k); secCOpt.push({ id: k, m: Math.min(5, it.m), pg: it.pg, seq: it.seq }); }
     }
-    secCOpt.sort((a, b) => b.m - a.m);
+    secCOpt.sort((a, b) => (a.pg !== b.pg ? a.pg - b.pg : a.seq - b.seq));
     secCOpt.forEach((it, idx) => {
       if (idx < 9) { countedIds.add(it.id); sec5 += it.m; }
       else { extraIds.add(it.id); }
     });
     if (byQ.has("Q42")) {
-      const m42 = Math.min(5, byQ.get("Q42"));
       countedIds.add("Q42");
-      sec5 += m42;
+      sec5 += Math.min(5, byQ.get("Q42").m);
     }
     sec5 = Math.min(50, Math.round(sec5 * 10) / 10);
 
     // Part IV (8 Marks: Q43 Geometry, Q44 Graph — Max 2 Qs = 16m)
     for (const k of ["Q43", "Q44"]) {
       if (byQ.has(k)) {
-        const m8 = Math.min(8, byQ.get(k));
         countedIds.add(k);
-        sec8 += m8;
+        sec8 += Math.min(8, byQ.get(k).m);
       }
     }
     sec8 = Math.min(16, Math.round(sec8 * 10) / 10);
@@ -645,10 +656,10 @@ function computeCappedDescriptiveScore(examId, rows) {
 
   // 25-Mark Pilot Exams (Q15-Q17: 2m each = 6m, Q18: 5m = 5m -> Max 11m)
   let total = 0;
-  for (const [k, v] of byQ.entries()) {
+  for (const [k, it] of byQ.entries()) {
     const n = Number(k.replace(/^Q/, ""));
-    if (n >= 15 && n <= 17) { const mv = Math.min(2, v); sec2 += mv; total += mv; countedIds.add(k); }
-    else if (n === 18) { const mv = Math.min(5, v); sec5 += mv; total += mv; countedIds.add(k); }
+    if (n >= 15 && n <= 17) { const mv = Math.min(2, it.m); sec2 += mv; total += mv; countedIds.add(k); }
+    else if (n === 18) { const mv = Math.min(5, it.m); sec5 += mv; total += mv; countedIds.add(k); }
     else if (n >= 19) { extraIds.add(k); }
   }
   total = Math.min(11, Math.round(total * 10) / 10);
@@ -662,7 +673,7 @@ async function recomputeAttemptAiScore(db, attemptId, examId = "") {
     if (r && r.exam_id) exId = String(r.exam_id);
   }
   const rows = (await db.prepare(
-    "SELECT question_id, ai_suggested_marks AS marks FROM edesc_ai_evaluations WHERE attempt_id = ?"
+    "SELECT question_id, ai_suggested_marks AS marks, ocr_extracted_text, rowid AS seq FROM edesc_ai_evaluations WHERE attempt_id = ? ORDER BY rowid ASC"
   ).bind(attemptId).all().catch(() => ({ results: [] }))).results || [];
   return computeCappedDescriptiveScore(exId, rows);
 }
@@ -674,7 +685,11 @@ async function recomputeAttemptFinalScore(db, attemptId, examId = "") {
     if (r && r.exam_id) exId = String(r.exam_id);
   }
   const rows = (await db.prepare(
-    "SELECT question_id, final_marks AS marks FROM edesc_teacher_approvals WHERE attempt_id = ?"
+    `SELECT ta.question_id, ta.final_marks AS marks, ae.ocr_extracted_text, COALESCE(ae.rowid, ta.rowid) AS seq
+     FROM edesc_teacher_approvals ta
+     LEFT JOIN edesc_ai_evaluations ae ON ae.attempt_id = ta.attempt_id AND ae.question_id = ta.question_id
+     WHERE ta.attempt_id = ?
+     ORDER BY COALESCE(ae.rowid, ta.rowid) ASC`
   ).bind(attemptId).all().catch(() => ({ results: [] }))).results || [];
   return computeCappedDescriptiveScore(exId, rows);
 }
@@ -749,7 +764,7 @@ async function handleEdescApi(request, env, path) {
     } catch (e) {}
     return jsonResponse({
       ok: true,
-      version: "v1.41-live",
+      version: "v1.43-live",
       r2_connected: Boolean(env.EDESC_R2),
       d1_connected: Boolean(env.DB),
       gemini_configured: Boolean(env.GEMINI_FREE_API_KEY || env.GEMINI_API_KEY || env.GEMINI_PAID_API_KEY),
@@ -1303,7 +1318,7 @@ async function handleEdescApi(request, env, path) {
       "Read ALL attached pages carefully in order. Match handwritten question numbers in Tamil or English (e.g., Q.15, Q15, 15, 15., (15), வி.15, 16, 17, 18, etc.) to the Question list below. If a student forgot to write a question number, match the written solution to the corresponding question by its mathematical/scientific/historical content.",
       BLIND_EVAL_RULE,
       bulkSubjProf.gradingRules,
-      "For EVERY question attempted (even if the written answer is wrong or unrelated to the prompt, award 0 marks with clear feedback), return step-by-step marks against the rubric and 1-based page_number. Keep OCR and notes concise.",
+      "For EVERY question attempted (even if the written answer is wrong or unrelated to the prompt, award 0 marks with clear feedback), return step-by-step marks against the rubric and exact 1-based page_number. Return the evaluations array in the EXACT chronological order the student wrote them in the answer script (from Page 1 top to the last page bottom), NOT sorted by question number. Keep OCR and notes concise.",
       "Questions & Rubrics:",
       qListText,
       "Respond STRICTLY as valid JSON matching this schema:",

@@ -542,31 +542,77 @@
       padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;
       gap: 10px; flex-wrap: wrap; background: #1e293b;
     }
-  </style>
+  
+    /* v1.42-live: Ultra-Clean Mobile-First Exam Arena & Bold Question Numbers */
+    .live-dot-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(16,185,129,0.22); border: 1px solid rgba(52,211,153,0.65);
+      color: #ecfdf5; padding: 4px 10px; border-radius: 999px;
+      font-size: 0.76rem; font-weight: 900; letter-spacing: 0.04em;
+    }
+    .live-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: #22c55e;
+      box-shadow: 0 0 0 3px rgba(34,197,94,0.35);
+      display: inline-block;
+    }
+    .q-num-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      background: #1e3a8a; color: #fff; padding: 3px 11px; border-radius: 8px;
+      font-size: 0.92rem; font-weight: 900; letter-spacing: 0.02em;
+    }
+    .q-mark-badge {
+      display: inline-flex; align-items: center;
+      background: #e2e8f0; color: #334155; padding: 3px 8px; border-radius: 7px;
+      font-size: 0.78rem; font-weight: 800;
+    }
+    .exam-sec-action-bar {
+      position: sticky; top: 0; z-index: 25;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 6px; padding: 8px 6px; background: #fff; border-bottom: 1.5px solid #e2e8f0;
+      margin-bottom: 10px;
+    }
+    .exam-sec-action-bar .section-pills { margin-bottom: 0; gap: 5px; }
+    .exam-sec-action-bar .sec-pill { padding: 6px 11px; font-size: 0.8rem; }
+    @media (max-width: 768px) {
+      .topbar { padding: 7px 8px; }
+      .topbar-inner { gap: 6px; justify-content: space-between; }
+      .top-actions { gap: 5px; flex-wrap: wrap; }
+      .top-actions .btn-sm, .top-actions .pill-badge { padding: 4px 8px; font-size: 0.74rem; }
+      main.container { padding: 0 !important; margin: 0 !important; max-width: 100% !important; }
+      #studentExamArena > .card {
+        border: none !important; border-radius: 0 !important;
+        box-shadow: none !important; padding: 4px 0 18px !important; margin: 0 !important;
+      }
+      .exam-sec-action-bar { padding: 7px 8px; }
+      .q-card {
+        border-left: none !important; border-right: none !important;
+        border-radius: 0 !important; box-shadow: none !important;
+        padding: 12px 10px !important; margin-bottom: 8px !important;
+      }
+      .q-text { font-size: 1rem !important; line-height: 1.55 !important; }
+      .opt-btn { padding: 10px 11px !important; font-size: 0.94rem !important; }
+      #examBottomNav, #attemptSummaryText { padding: 0 10px; }
+    }
+</style>
 </head>
 <body>
 
 <header class="topbar">
   <div class="topbar-inner">
-    <div class="brand">
-      <h1>
-        <span>📝</span>
-        <span data-ta="சிவகங்கை மின்-விரிவுரைத் தேர்வு (E-Descriptive)" data-en="Sivagangai E-Descriptive Assessment">சிவகங்கை மின்-விரிவுரைத் தேர்வு (E-Descriptive)</span>
-        <span class="pill-badge" id="topExamPillBadge">LIVE • 10TH MATHS</span>
-      </h1>
-      <div class="sub" data-ta="முதன்மைக் கல்வி அலுவலகம், சிவகங்கை மாவட்டம் • THINK • WRITE • ASSESS • IMPROVE" data-en="Chief Educational Office, Sivagangai District • THINK • WRITE • ASSESS • IMPROVE">
-        முதன்மைக் கல்வி அலுவலகம், சிவகங்கை மாவட்டம் • THINK • WRITE • ASSESS • IMPROVE
+    <div class="top-actions" style="width:100%;justify-content:space-between;align-items:center;">
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+        <span class="live-dot-pill" id="topExamPillBadge"><span class="live-dot"></span>LIVE</span>
+        <span class="pill-badge" id="activeRoleBadge" style="background:rgba(16,185,129,0.28); border-color:rgba(16,185,129,0.5);">🔐 Login</span>
+        <span class="pill-badge" id="timerBadge">⏱ 00:45:00</span>
       </div>
-    </div>
-    <div class="top-actions">
-      <span class="pill-badge" id="timerBadge">⏱ 00:45:00</span>
-      <span class="pill-badge" id="activeRoleBadge" style="background:rgba(16,185,129,0.28); border-color:rgba(16,185,129,0.5);">🔐 உள்நுழைக</span>
-      <button class="btn btn-ghost btn-sm" id="btnSwitchRoleTop" onclick="openRoleModal()">🔄 Role மாற்று</button>
-      <button class="btn btn-ghost btn-sm" id="qbOpenBtn" style="display:none;" onclick="openQbModal()">➕ வினா வங்கி</button>
-      <button class="btn btn-ghost btn-sm" id="langToggleBtn" onclick="toggleLang()">🌐 English / தமிழ்</button>
-      <a class="btn btn-ghost btn-sm" id="topCgHomeLink" href="https://cg.ceosvg.in/" style="text-decoration:none;">🏠 cg.ceosvg.in</a>
-      <button class="btn btn-ghost btn-sm" id="topEmbedCloseBtn" style="display:none;background:rgba(16,185,129,0.28);border-color:rgba(16,185,129,0.6);font-weight:800;" onclick="closeEmbeddedWorkbench()">← முகப்புக்குத் திரும்பு</button>
-      <button class="btn btn-ghost btn-sm" id="topLogoutBtn" onclick="logoutExamPortal()" style="background:rgba(239,68,68,0.28); border-color:rgba(248,113,113,0.6);">🚪 வெளியேறு</button>
+      <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+        <button class="btn btn-ghost btn-sm" id="btnSwitchRoleTop" onclick="openRoleModal()">Role</button>
+        <button class="btn btn-ghost btn-sm" id="qbOpenBtn" style="display:none;" onclick="openQbModal()">+ QB</button>
+        <button class="btn btn-ghost btn-sm" id="langToggleBtn" onclick="toggleLang()">EN/TA</button>
+        <a class="btn btn-ghost btn-sm" id="topCgHomeLink" href="https://cg.ceosvg.in/" style="text-decoration:none;">HOME</a>
+        <button class="btn btn-ghost btn-sm" id="topEmbedCloseBtn" style="display:none;background:rgba(16,185,129,0.28);border-color:rgba(16,185,129,0.6);font-weight:800;" onclick="closeEmbeddedWorkbench()">HOME</button>
+        <button class="btn btn-ghost btn-sm" id="topLogoutBtn" onclick="logoutExamPortal()" style="background:rgba(239,68,68,0.28); border-color:rgba(248,113,113,0.6);">LOGOUT</button>
+      </div>
     </div>
   </div>
 </header>
@@ -651,21 +697,11 @@
     <!-- ACTUAL EXAM ARENA (opens ONLY when student clicks an Exam Card) -->
     <div id="studentExamArena">
     <div class="card" style="padding:14px 16px;">
-      <!-- Ultra-Compact Exam Control Strip: Student Name + Timer + Pause + Exit -->
-      <div style="position:sticky;top:6px;z-index:20;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:12px;margin-bottom:12px;box-shadow:0 4px 12px rgba(15,23,42,0.06);">
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <span style="font-weight:900;color:#0f172a;font-size:0.9rem;">👤 <span id="compactStuName">மாணவர்</span></span>
-          <span id="compactExamNoTag" style="background:#dbeafe;color:#1e3a8a;padding:2px 8px;border-radius:999px;font-size:0.74rem;font-weight:800;">#01</span>
-        </div>
-        <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
-          <span id="compactTimerBadge" style="background:#fef3c7;color:#92400e;border:1px solid #fcd34d;padding:4px 10px;border-radius:999px;font-weight:900;font-size:0.82rem;">⏱ 00:45:00</span>
-          <button type="button" class="btn btn-outline btn-sm" style="background:#fff;border-color:#d97706;color:#92400e;font-weight:800;padding:5px 10px;" onclick="pauseStudentExam()">⏸️ இடைநிறுத்து</button>
-          <button type="button" class="btn btn-outline btn-sm" style="background:#fff;border-color:#dc2626;color:#b91c1c;font-weight:800;padding:5px 10px;" onclick="returnToStudentDash()">🚪 கைவிடுதல்</button>
-        </div>
-      </div>
-
       <!-- Hidden metadata fields preserved for API & SSO compatibility -->
       <div style="display:none;" aria-hidden="true">
+        <span id="compactStuName"></span>
+        <span id="compactExamNoTag"></span>
+        <span id="compactTimerBadge"></span>
         <div id="examArenaBannerTitle"></div>
         <h2 id="examArenaCardTitle"></h2>
         <div id="examArenaMarksTags"></div>
@@ -680,10 +716,16 @@
         </select>
       </div>
 
-      <div class="section-pills" id="examSectionPills">
-        <button class="sec-pill active" onclick="filterSection('A', this)" data-ta="பிரிவு A: ஒரு மதிப்பெண் (14×1 = 14)" data-en="Section A: MCQs (14×1 = 14)">பிரிவு A: ஒரு மதிப்பெண் (14×1 = 14)</button>
-        <button class="sec-pill" onclick="filterSection('B', this)" data-ta="பிரிவு B: 2 மதிப்பெண் வினாக்கள் (3×2 = 6)" data-en="Section B: 2-Mark Short (3×2 = 6)">பிரிவு B: 2 மதிப்பெண் வினாக்கள் (3×2 = 6)</button>
-        <button class="sec-pill" onclick="filterSection('C', this)" data-ta="பிரிவு C: 5 மதிப்பெண் வினா (1×5 = 5)" data-en="Section C: 5-Mark Long (1×5 = 5)">பிரிவு C: 5 மதிப்பெண் வினா (1×5 = 5)</button>
+      <div class="exam-sec-action-bar">
+        <div class="section-pills" id="examSectionPills">
+          <button class="sec-pill active" onclick="filterSection('A', this)" data-ta="Sec A (1m)" data-en="Sec A (1m)">Sec A (1m)</button>
+          <button class="sec-pill" onclick="filterSection('B', this)" data-ta="Sec B (2m)" data-en="Sec B (2m)">Sec B (2m)</button>
+          <button class="sec-pill" onclick="filterSection('C', this)" data-ta="Sec C (5m)" data-en="Sec C (5m)">Sec C (5m)</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:5px;">
+          <button type="button" class="btn btn-outline btn-sm" style="background:#fff;border-color:#d97706;color:#92400e;font-weight:800;padding:5px 9px;font-size:0.76rem;" onclick="pauseStudentExam()">⏸ Pause</button>
+          <button type="button" class="btn btn-outline btn-sm" style="background:#fff;border-color:#dc2626;color:#b91c1c;font-weight:800;padding:5px 9px;font-size:0.76rem;" onclick="returnToStudentDash()">✕ Quit</button>
+        </div>
       </div>
 
       <div id="questionContainer"></div>
@@ -1699,9 +1741,9 @@ const EXAM_CATALOG = {
     desc_range: 'Q.15 – Q.18',
     tags: ['Sec A: 14×1 = 14', 'Sec B: 3×2 = 6', 'Sec C: 1×5 = 5'],
     sections: [
-      { k: 'A', ta: 'பிரிவு A: ஒரு மதிப்பெண் (14×1 = 14)', en: 'Section A: MCQs (14×1 = 14)' },
-      { k: 'B', ta: 'பிரிவு B: 2 மதிப்பெண் வினாக்கள் (3×2 = 6)', en: 'Section B: 2-Mark Short (3×2 = 6)' },
-      { k: 'C', ta: 'பிரிவு C: 5 மதிப்பெண் வினா (1×5 = 5)', en: 'Section C: 5-Mark Long (1×5 = 5)' }
+      { k: 'A', ta: 'Sec A (1m)', en: 'Sec A (1m)' },
+      { k: 'B', ta: 'Sec B (2m)', en: 'Sec B (2m)' },
+      { k: 'C', ta: 'Sec C (5m)', en: 'Sec C (5m)' }
     ]
   },
   SVG_10_MATH_TEST_02: {
@@ -1716,10 +1758,10 @@ const EXAM_CATALOG = {
     desc_range: 'Q.15 – Q.44',
     tags: ['பகுதி I: 14×1 = 14', 'பகுதி II: 10×2 = 20', 'பகுதி III: 10×5 = 50', 'பகுதி IV: 2×8 = 16'],
     sections: [
-      { k: 'A', ta: 'பகுதி I: ஒரு மதிப்பெண் (14×1 = 14)', en: 'Part I: MCQs (14×1 = 14)' },
-      { k: 'B', ta: 'பகுதி II: 2 மதிப்பெண் (10×2 = 20 • Q.28 கட்டாயம்)', en: 'Part II: 2-Mark (Any 10 • Q.28 Compulsory)' },
-      { k: 'C', ta: 'பகுதி III: 5 மதிப்பெண் (10×5 = 50 • Q.42 கட்டாயம்)', en: 'Part III: 5-Mark (Any 10 • Q.42 Compulsory)' },
-      { k: 'D', ta: 'பகுதி IV: 8 மதிப்பெண் வடிவியல் & வரைபடம் (2×8 = 16)', en: 'Part IV: 8-Mark Geometry & Graph (2×8 = 16)' }
+      { k: 'A', ta: 'Sec A (1m)', en: 'Sec A (1m)' },
+      { k: 'B', ta: 'Sec B (2m)', en: 'Sec B (2m)' },
+      { k: 'C', ta: 'Sec C (5m)', en: 'Sec C (5m)' },
+      { k: 'D', ta: 'Sec D (8m)', en: 'Sec D (8m)' }
     ]
   },
   SVG_10_SCI_PILOT_01: {
@@ -1735,9 +1777,9 @@ const EXAM_CATALOG = {
     desc_range: 'Q.15 – Q.18',
     tags: ['Sec A: 14×1 = 14', 'Sec B: 3×2 = 6', 'Sec C: 1×5 = 5'],
     sections: [
-      { k: 'A', ta: 'பிரிவு A: ஒரு மதிப்பெண் (14×1 = 14)', en: 'Section A: MCQs (14×1 = 14)' },
-      { k: 'B', ta: 'பிரிவு B: 2 மதிப்பெண் & படம் (3×2 = 6)', en: 'Section B: 2-Mark Short & Diagram (3×2 = 6)' },
-      { k: 'C', ta: 'பிரிவு C: 5 மதிப்பெண் விரிவான விடை & படம் (1×5 = 5)', en: 'Section C: 5-Mark Long & Diagram (1×5 = 5)' }
+      { k: 'A', ta: 'Sec A (1m)', en: 'Sec A (1m)' },
+      { k: 'B', ta: 'Sec B (2m)', en: 'Sec B (2m)' },
+      { k: 'C', ta: 'Sec C (5m)', en: 'Sec C (5m)' }
     ]
   },
   SVG_10_SOC_PILOT_01: {
@@ -1753,9 +1795,9 @@ const EXAM_CATALOG = {
     desc_range: 'Q.15 – Q.18',
     tags: ['Sec A: 14×1 = 14', 'Sec B: 3×2 = 6', 'Sec C: 1×5 = 5'],
     sections: [
-      { k: 'A', ta: 'பிரிவு A: ஒரு மதிப்பெண் (14×1 = 14)', en: 'Section A: MCQs (14×1 = 14)' },
-      { k: 'B', ta: 'பிரிவு B: 2 மதிப்பெண் குறுவினாக்கள் (3×2 = 6)', en: 'Section B: 2-Mark Short Answers (3×2 = 6)' },
-      { k: 'C', ta: 'பிரிவு C: 5 மதிப்பெண் காலக்கோடு / விரிவான விடை (1×5 = 5)', en: 'Section C: 5-Mark Timeline / Long Answer (1×5 = 5)' }
+      { k: 'A', ta: 'Sec A (1m)', en: 'Sec A (1m)' },
+      { k: 'B', ta: 'Sec B (2m)', en: 'Sec B (2m)' },
+      { k: 'C', ta: 'Sec C (5m)', en: 'Sec C (5m)' }
     ]
   }
 };
@@ -1768,7 +1810,7 @@ function getActiveExamMeta(eid) {
 function applyActiveExamUi() {
   const meta = getActiveExamMeta();
   const pb = document.getElementById('topExamPillBadge');
-  if (pb) pb.textContent = meta.pill;
+  if (pb) pb.innerHTML = '<span class="live-dot"></span>LIVE';
   const bn = document.getElementById('examArenaBannerTitle');
   if (bn) bn.textContent = '📝 ' + meta.title_ta;
   const cTag = document.getElementById('compactExamNoTag');
@@ -2451,50 +2493,74 @@ function normalizeClientQId(rawId) {
   return s;
 }
 
+function _extractClientPageNo(item) {
+  if (item && typeof item === 'object') {
+    if (item.pageNumber != null && Number(item.pageNumber) > 0) return Number(item.pageNumber);
+    if (item.page_number != null && Number(item.page_number) > 0) return Number(item.page_number);
+    const txt = String(item.ocr || item.ocr_extracted_text || '');
+    const m = txt.match(/\[Page\s+(\d+)\]/i);
+    if (m) return Number(m[1]);
+  }
+  return 9999;
+}
+
 function computeCappedDescriptiveClient(marksByQ) {
+  // v1.43-live: Keep FIRST-WRITTEN answers by Page -> Script Order; LAST-WRITTEN extra answers get 0 marks
   const meta = getActiveExamMeta();
   const is100 = meta.exam_id === 'SVG_10_MATH_TEST_02' || (meta.total_marks || 25) >= 100;
   const countedIds = new Set();
   const extraIds = new Set();
   let sec2 = 0, sec5 = 0, sec8 = 0;
 
+  const entries = {};
+  Object.keys(marksByQ || {}).forEach((k, idx) => {
+    const raw = marksByQ[k];
+    if (raw == null) return;
+    const isObj = typeof raw === 'object';
+    entries[k] = {
+      m: Math.max(0, Number(isObj ? (raw.marks ?? raw.suggested ?? raw.ai_suggested_marks ?? 0) : raw)),
+      pg: isObj ? _extractClientPageNo(raw) : 9999,
+      seq: isObj && raw.seq != null ? Number(raw.seq) : idx
+    };
+  });
+
   if (is100) {
     const secBOpt = [];
     for (let n = 15; n <= 27; n++) {
       const k = 'Q' + n;
-      if (marksByQ[k] != null) secBOpt.push({ id: k, m: Math.min(2, Number(marksByQ[k] || 0)) });
+      if (entries[k]) secBOpt.push({ id: k, m: Math.min(2, entries[k].m), pg: entries[k].pg, seq: entries[k].seq });
     }
-    secBOpt.sort((a, b) => b.m - a.m);
+    secBOpt.sort((a, b) => (a.pg !== b.pg ? a.pg - b.pg : a.seq - b.seq));
     secBOpt.forEach((it, idx) => {
       if (idx < 9) { countedIds.add(it.id); sec2 += it.m; }
       else extraIds.add(it.id);
     });
-    if (marksByQ['Q28'] != null) {
+    if (entries['Q28']) {
       countedIds.add('Q28');
-      sec2 += Math.min(2, Number(marksByQ['Q28'] || 0));
+      sec2 += Math.min(2, entries['Q28'].m);
     }
     sec2 = Math.min(20, Math.round(sec2 * 10) / 10);
 
     const secCOpt = [];
     for (let n = 29; n <= 41; n++) {
       const k = 'Q' + n;
-      if (marksByQ[k] != null) secCOpt.push({ id: k, m: Math.min(5, Number(marksByQ[k] || 0)) });
+      if (entries[k]) secCOpt.push({ id: k, m: Math.min(5, entries[k].m), pg: entries[k].pg, seq: entries[k].seq });
     }
-    secCOpt.sort((a, b) => b.m - a.m);
+    secCOpt.sort((a, b) => (a.pg !== b.pg ? a.pg - b.pg : a.seq - b.seq));
     secCOpt.forEach((it, idx) => {
       if (idx < 9) { countedIds.add(it.id); sec5 += it.m; }
       else extraIds.add(it.id);
     });
-    if (marksByQ['Q42'] != null) {
+    if (entries['Q42']) {
       countedIds.add('Q42');
-      sec5 += Math.min(5, Number(marksByQ['Q42'] || 0));
+      sec5 += Math.min(5, entries['Q42'].m);
     }
     sec5 = Math.min(50, Math.round(sec5 * 10) / 10);
 
     for (const k of ['Q43', 'Q44']) {
-      if (marksByQ[k] != null) {
+      if (entries[k]) {
         countedIds.add(k);
-        sec8 += Math.min(8, Number(marksByQ[k] || 0));
+        sec8 += Math.min(8, entries[k].m);
       }
     }
     sec8 = Math.min(16, Math.round(sec8 * 10) / 10);
@@ -2502,9 +2568,9 @@ function computeCappedDescriptiveClient(marksByQ) {
   }
 
   let total = 0;
-  Object.keys(marksByQ || {}).forEach(k => {
+  Object.keys(entries).forEach(k => {
     const n = Number(k.replace(/^Q/, ''));
-    const v = Number(marksByQ[k] || 0);
+    const v = entries[k].m;
     if (n >= 15 && n <= 17) { const mv = Math.min(2, v); sec2 += mv; total += mv; countedIds.add(k); }
     else if (n === 18) { const mv = Math.min(5, v); sec5 += mv; total += mv; countedIds.add(k); }
     else if (n >= 19) extraIds.add(k);
@@ -2675,10 +2741,9 @@ function renderQuestions() {
       const sel = state.mcq[q.id] || '';
       return `
         <div class="q-card">
-          <div class="q-meta">
-            <span class="tag tag-blue">Q.${q.qNo} • ${q.marks} Mark</span>
-            <span class="tag">${chName}</span>
-            <span class="tag tag-green">${q.competency}</span>
+          <div class="q-meta" style="align-items:center;gap:8px;margin-bottom:8px;">
+            <span class="q-num-badge">Q.${q.qNo}</span>
+            <span class="q-mark-badge">${q.marks}m</span>
           </div>
           <div class="q-text">${qText}</div>
           <div class="opt-grid">
@@ -2693,10 +2758,9 @@ function renderQuestions() {
       const pages = state.uploads[q.id] || [];
       return `
         <div class="q-card">
-          <div class="q-meta">
-            <span class="tag ${q.sec === 'B' ? 'tag-green' : 'tag-amber'}">Q.${q.qNo} • ${q.marks} Marks</span>
-            <span class="tag">${chName}</span>
-            <span class="tag">${q.competency}</span>
+          <div class="q-meta" style="align-items:center;gap:8px;margin-bottom:8px;">
+            <span class="q-num-badge">Q.${q.qNo}</span>
+            <span class="q-mark-badge">${q.marks}m</span>
           </div>
           <div class="q-text">${qText}</div>
           <details style="font-size:0.8rem; color:var(--muted); margin-bottom:8px;">
@@ -3190,7 +3254,7 @@ function renderAiPanel() {
     return;
   }
   const marksMap = {};
-  evalKeys.forEach(k => { marksMap[k] = state.aiEvals[k].suggested; });
+  evalKeys.forEach((k, idx) => { marksMap[k] = { marks: state.aiEvals[k].suggested, pageNumber: state.aiEvals[k].pageNumber, ocr: state.aiEvals[k].ocr, seq: idx }; });
   const cappedAi = computeCappedDescriptiveClient(marksMap);
   const aiDesc = cappedAi.total;
   const flagged = evalKeys.filter(k => state.aiEvals[k].flag).length;
@@ -4068,7 +4132,7 @@ function applyRolePermissions() {
   const qbBtn = document.getElementById('qbOpenBtn');
   const tabs = document.querySelectorAll('.role-tab');
   const icon = activeUserRole === 'STUDENT' ? '👨‍🎓' : (activeUserRole === 'TEACHER' ? '👩‍🏫' : (activeUserRole === 'SCHOOL' ? '🏫' : (activeUserRole === 'CEO' ? '🏛️' : '🔒')));
-  if (badge) badge.textContent = activeUserRole ? `${icon} ${activeUserRole}: ${activeUserName}` : '🔒 உள்நுழைவு அவசியம்';
+  if (badge) badge.textContent = activeUserRole === 'STUDENT' ? `👤 ${activeUserName}` : (activeUserRole ? `${icon} ${activeUserRole}: ${activeUserName}` : '🔒 Login');
   if (qbBtn) qbBtn.style.display = 'none';
 
   if (activeUserSchoolUdise && document.getElementById('stuUdise')) document.getElementById('stuUdise').value = activeUserSchoolUdise;
@@ -4629,7 +4693,7 @@ async function downloadStepWiseReportPdf(autoTriggered = false) {
     }
 
     const marksOnly = {};
-    Object.keys(evalsMap).forEach(k => { marksOnly[k] = evalsMap[k].marks; });
+    Object.keys(evalsMap).forEach((k, idx) => { marksOnly[k] = { marks: evalsMap[k].marks, ocr: evalsMap[k].ocr, seq: idx }; });
     const capped = computeCappedDescriptiveClient(marksOnly);
     const mcqQs = PILOT_QUESTIONS.filter(q => q.type === 'MCQ');
     const mcqScore = (att && att.mcq_score != null)
@@ -4703,16 +4767,16 @@ async function downloadStepWiseReportPdf(autoTriggered = false) {
     ctx.fillStyle = '#0f766e';
     ctx.fillText(breakdownTxt, M + 24, y + 106);
 
-    // Right Total Score Badge
-    _pdfRoundRect(ctx, W - M - 260, y + 18, 236, 98, 12, '#dbeafe', '#3b82f6');
+    // Right Total Score Badge (zero overlap)
+    _pdfRoundRect(ctx, W - M - 260, y + 14, 236, 106, 12, '#dbeafe', '#3b82f6');
     ctx.fillStyle = '#1e3a8a';
-    ctx.font = 'bold 18px ' + FONT;
-    ctx.fillText('மொத்த மதிப்பெண்', W - M - 238, y + 48);
-    ctx.font = 'bold 34px ' + FONT;
-    ctx.fillText(`${grandTotal} / ${totalMarks}`, W - M - 238, y + 86);
+    ctx.font = 'bold 17px ' + FONT;
+    ctx.fillText('மொத்த மதிப்பெண்', W - M - 240, y + 40);
+    ctx.font = 'bold 30px ' + FONT;
+    ctx.fillText(`${grandTotal} / ${totalMarks}`, W - M - 240, y + 76);
     ctx.font = 'bold 17px ' + FONT;
     ctx.fillStyle = '#1d4ed8';
-    ctx.fillText(`${pct}%`, W - M - 90, y + 86);
+    ctx.fillText(`சதவீதம்: ${pct}%`, W - M - 240, y + 104);
     y += 156;
 
     // Part I: MCQ Summary Grid (if MCQs exist)
@@ -4757,7 +4821,8 @@ async function downloadStepWiseReportPdf(autoTriggered = false) {
       const isExtra = capped.extraIds.has(q.id);
       const steps = (ev && Array.isArray(ev.steps)) ? ev.steps : [];
       const ocrLines = ev && ev.ocr ? _pdfWrapLines(ctx, 'மாணவர் விடை (OCR): ' + ev.ocr, CW - 44).slice(0, 5) : [];
-      const fbLines = ev && ev.fb ? _pdfWrapLines(ctx, 'AI பின்னூட்டம்: ' + ev.fb, CW - 44).slice(0, 4) : [];
+      const extraNotice = isExtra ? '⚠️ நிபந்தனைக்கு மேல் கூடுதலாக எழுதப்பட்ட வினா — மதிப்பெண் வழங்கப்படவில்லை (மொத்த மதிப்பெண்ணில் தவிர்க்கப்பட்டது).' : '';
+      const fbLines = _pdfWrapLines(ctx, [extraNotice, ev && ev.fb ? ('AI பின்னூட்டம்: ' + ev.fb) : ''].filter(Boolean).join('\n'), CW - 44).slice(0, 5);
 
       // Estimate card height accurately
       ctx.font = '17px ' + FONT;
@@ -4768,7 +4833,7 @@ async function downloadStepWiseReportPdf(autoTriggered = false) {
         stepHeight += rowH;
         return { step: s.step, awarded: s.awarded, max: s.max, noteLines, rowH };
       });
-      const qTitleLines = _pdfWrapLines(ctx, `Q.${q.qNo} (${q.marks} மதிப்பெண்): ${(q.ta || q.en || '').slice(0, 140)}`, CW - 290).slice(0, 2);
+      const qTitleLines = _pdfWrapLines(ctx, `Q.${q.qNo} (${q.marks} மதிப்பெண்): ${(q.ta || q.en || '').slice(0, 140)}`, CW - 320).slice(0, 2);
       const cardH = 38 + qTitleLines.length * 24
         + (ocrLines.length ? ocrLines.length * 22 + 12 : 0)
         + (renderedSteps.length ? 32 + stepHeight + 10 : 28)
@@ -4790,7 +4855,7 @@ async function downloadStepWiseReportPdf(autoTriggered = false) {
       _pdfRoundRect(ctx, W - M - 245, cardY + 8, 228, 34, 10, isExtra ? '#fde68a' : '#dbeafe', isExtra ? '#d97706' : '#3b82f6');
       ctx.fillStyle = isExtra ? '#92400e' : '#1e3a8a';
       ctx.font = 'bold 17px ' + FONT;
-      ctx.fillText(isExtra ? `${markStr} (கூடுதல்)` : `மதிப்பெண்: ${markStr}`, W - M - 232, cardY + 31);
+      ctx.fillText(isExtra ? 'கூடுதல் வினா (0)' : `மதிப்பெண்: ${markStr}`, W - M - 232, cardY + 31);
 
       let cy = cardY + hdrH + 14;
 
@@ -4933,7 +4998,7 @@ async function openStudentAiReviewInModal(attemptId, mcqScore) {
       _stuReviewState.chatsByQ[ch.question_id].push(ch);
     });
     const _mMap = {};
-    evals.forEach(e => { _mMap[normalizeClientQId(e.question_id)] = Number(e.ai_suggested_marks || 0); });
+    evals.forEach((e, idx) => { _mMap[normalizeClientQId(e.question_id)] = { marks: Number(e.ai_suggested_marks || 0), ocr: e.ocr_extracted_text || '', seq: idx }; });
     const _capRes = computeCappedDescriptiveClient(_mMap);
     _stuReviewState.descScore = _capRes.total;
     const tot = Math.min(_stuReviewState.totalMarks, Math.round((_stuReviewState.mcqScore + _stuReviewState.descScore) * 10) / 10);
@@ -4986,7 +5051,7 @@ function renderStudentAiReviewCards() {
   const stuMarksMap = {};
   Object.keys(_stuReviewState.evalsByQ || {}).forEach(k => {
     const eObj = _stuReviewState.evalsByQ[k];
-    if (eObj) stuMarksMap[normalizeClientQId(k)] = Number(eObj.ai_suggested_marks || 0);
+    if (eObj) stuMarksMap[normalizeClientQId(k)] = { marks: Number(eObj.ai_suggested_marks || 0), ocr: eObj.ocr_extracted_text || '', seq: Object.keys(stuMarksMap).length };
   });
   const stuCapped = computeCappedDescriptiveClient(stuMarksMap);
 
