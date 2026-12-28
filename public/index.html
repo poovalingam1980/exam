@@ -2596,14 +2596,16 @@ async function runBulkAiEvaluation(sectionsToGrade = null) {
       id: q.id, qNo: q.qNo, sec: q.sec, text: currentLang === 'ta' ? q.ta : q.en, max_marks: q.marks, rubric: q.rubric || []
     }));
 
-    // v1.40-live: For 100-mark exams (with Section D Geometry & Graph), run Part II+III first and Part IV (Q43 & Q44) in a dedicated focused call on the same PDF
+    // v1.44-live: For 100-mark exams, split into 3 focused batches (Sec B 2m, Sec C 5m, Sec D 8m) on the same R2 PDF so JSON never truncates or times out
     const batches = [];
-    const hasPartD = sec === 'ALL' && allDescQs.some(q => q.sec === 'D');
+    const hasPartD = sec === 'ALL' && (allDescQs.some(q => q.sec === 'D') || allDescQs.length > 10);
     if (hasPartD) {
-      const bcQs = allDescQs.filter(q => q.sec !== 'D');
+      const bQs = allDescQs.filter(q => q.sec === 'B');
+      const cQs = allDescQs.filter(q => q.sec === 'C');
       const dQs = allDescQs.filter(q => q.sec === 'D');
-      if (bcQs.length) batches.push({ reqSec: 'ALL', label: 'பகுதி II (2m) & பகுதி III (5m)', qs: bcQs });
-      if (dQs.length) batches.push({ reqSec: 'D', label: 'பகுதி IV — செய்முறை வடிவியல் (Q.43) & வரைபடம் (Q.44)', qs: dQs });
+      if (bQs.length) batches.push({ reqSec: 'B', label: 'பகுதி II (2 மதிப்பெண்)', qs: bQs });
+      if (cQs.length) batches.push({ reqSec: 'C', label: 'பகுதி III (5 மதிப்பெண்)', qs: cQs });
+      if (dQs.length) batches.push({ reqSec: 'D', label: 'பகுதி IV — வடிவியல் & வரைபடம் (8m)', qs: dQs });
     } else {
       const secDesc = sec === 'ALL' ? `முழு விரிவான விடைத்தாள் (${getActiveExamMeta().desc_range || 'Q.15–Q.18'})` : `பிரிவு ${sec}`;
       batches.push({ reqSec: sec, label: secDesc, qs: allDescQs });
@@ -2614,6 +2616,7 @@ async function runBulkAiEvaluation(sectionsToGrade = null) {
       const batch = batches[bIdx];
       const pct = Math.min(95, Math.round((((sIdx + (bIdx + 0.3) / batches.length)) / secs.length) * 100));
       setAiProgress(true, `🤖 ${batch.label} (${srcDesc}) Gemini 3.8 Flash Vision திருத்துகிறது...`, pct);
+      if (typeof updateStudentAiEvalStage === 'function') updateStudentAiEvalStage(`${batch.label} (${bIdx + 1}/${batches.length})`);
       try {
         const resp = await fetch('/api/edesc/evaluate-ai-bulk', {
           method: 'POST',
@@ -3064,8 +3067,9 @@ async function submitStudentAttempt() {
     try { localStorage.removeItem(getPauseStorageKey(ACTIVE_EXAM_ID)); } catch(e){}
     const m = document.getElementById('examDoneModal');
     const s = document.getElementById('examDoneSummary');
-    if (s) s.textContent = '🤖 உங்கள் விடைத்தாள்கள் AI மூலம் திருத்தப்பட்டு ஆசிரியருக்கு அனுப்பப்படுகின்றன... தயவுசெய்து சிறிது நேரம் காத்திருக்கவும்.';
+    if (s) s.textContent = '🤖 உங்கள் விடைத்தாள்கள் AI மூலம் படிநிலையாகத் திருத்தப்படுகின்றன... தயவுசெய்து சிறிது நேரம் காத்திருக்கவும்.';
     if (m) m.style.display = 'flex';
+    if (typeof startStudentAiEvalTimer === 'function') startStudentAiEvalTimer('AI திருத்தம் தொடங்குகிறது...');
     try {
       const anyBulk = hasBulkAll || hasPdfAll || hasBulkB || hasBulkC || hasPdfB || hasPdfC;
       if (anyBulk) {
@@ -3267,7 +3271,7 @@ function renderAiPanel() {
   const sec8Ai = cappedAi.sec8;
   const sec2Max = cappedAi.is100 ? 20 : 6;
   const sec5Max = cappedAi.is100 ? 50 : 5;
-  const grandTotal = Math.min(_totMax, Math.round((mcqTotal + aiDesc) * 10) / 10);
+  const grandTotal = Math.min(_totMax, Math.round(mcqTotal + aiDesc));
   const grandPct = Math.round((grandTotal / _totMax) * 1000) / 10;
   const descBreakdown = cappedAi.is100
     ? `2m: ${sec2Ai}/20 • 5m: ${sec5Ai}/50 • 8m: ${sec8Ai}/16`
@@ -4530,9 +4534,24 @@ checkSystemHealth();
           if (d.display_name && document.getElementById('stuName')) document.getElementById('stuName').value = d.display_name;
         }
         applyRolePermissions();
-        const targetAtt = (new URLSearchParams(window.location.search).get('attempt_id') || '').trim();
+        const _spNow = new URLSearchParams(window.location.search);
+        const targetAtt = (_spNow.get('attempt_id') || '').trim();
+        const resumeReviewAtt = (_spNow.get('resume_review_attempt') || '').trim();
         if (targetAtt && activeUserRole !== 'STUDENT') {
           setTimeout(() => { loadAttemptFromD1(targetAtt); }, 350);
+        } else if (resumeReviewAtt && activeUserRole === 'STUDENT') {
+          setTimeout(async () => {
+            try {
+              state.attemptId = resumeReviewAtt;
+              state.submitted = true;
+              examTimerRunning = false;
+              const m = document.getElementById('examDoneModal');
+              const s = document.getElementById('examDoneSummary');
+              if (s) s.textContent = '⏳ உங்கள் சமர்ப்பித்த தேர்வின் AI மதிப்பீட்டு விவரங்கள் ஏற்றப்படுகின்றன...';
+              if (m) m.style.display = 'flex';
+              await openStudentAiReviewInModal(resumeReviewAtt, null);
+            } catch (e) {}
+          }, 550);
         }
         showToast(`✅ cg.ceosvg.in வழியே ${activeUserName} (${activeUserRole}) உள்நுழைவு வெற்றிகரம்!`);
         return;
@@ -4701,7 +4720,7 @@ async function downloadStepWiseReportPdf(autoTriggered = false) {
       : (_stuReviewState && _stuReviewState.attemptId ? Number(_stuReviewState.mcqScore || 0) : mcqQs.reduce((a, q) => a + (state.mcq[q.id] === q.ans ? q.marks : 0), 0));
     const totalMarks = meta.total_marks || 25;
     const descMax = meta.desc_marks || 11;
-    const grandTotal = Math.min(totalMarks, Math.round((mcqScore + capped.total) * 10) / 10);
+    const grandTotal = Math.min(totalMarks, Math.round(mcqScore + capped.total));
     const pct = Math.round((grandTotal / totalMarks) * 1000) / 10;
 
     // A4 150 DPI Canvas Builder
@@ -4978,7 +4997,43 @@ async function confirmAndSubmitStudentExam() {
   await submitStudentAttempt();
 }
 
+let _aiEvalTimerInt = null;
+let _aiEvalTimerStart = 0;
+let _aiEvalStageText = 'AI மதிப்பீடு நடக்கிறது...';
+
+function _renderAiEvalTimerTick() {
+  const pillEl = document.getElementById('stuAiScorePill');
+  if (!pillEl || !_aiEvalTimerStart) return;
+  const elapsedSec = Math.max(0, Math.floor((Date.now() - _aiEvalTimerStart) / 1000));
+  const mm = String(Math.floor(elapsedSec / 60)).padStart(2, '0');
+  const ss = String(elapsedSec % 60).padStart(2, '0');
+  pillEl.textContent = `⏱ ${mm}:${ss} • ${_aiEvalStageText}`;
+}
+
+function startStudentAiEvalTimer(stageLabel) {
+  stopStudentAiEvalTimer();
+  _aiEvalTimerStart = Date.now();
+  _aiEvalStageText = stageLabel || 'AI மதிப்பீடு நடக்கிறது...';
+  _renderAiEvalTimerTick();
+  _aiEvalTimerInt = setInterval(_renderAiEvalTimerTick, 1000);
+}
+
+function updateStudentAiEvalStage(stageLabel) {
+  if (stageLabel) _aiEvalStageText = stageLabel;
+  if (_aiEvalTimerStart) _renderAiEvalTimerTick();
+  const sumEl = document.getElementById('examDoneSummary');
+  if (sumEl && _aiEvalTimerStart) {
+    sumEl.textContent = `🤖 ${_aiEvalStageText} — Gemini Vision AI படிநிலை மதிப்பெண் கணக்கிடுகிறது... தயவுசெய்து காத்திருக்கவும்.`;
+  }
+}
+
+function stopStudentAiEvalTimer() {
+  if (_aiEvalTimerInt) { clearInterval(_aiEvalTimerInt); _aiEvalTimerInt = null; }
+  _aiEvalTimerStart = 0;
+}
+
 async function openStudentAiReviewInModal(attemptId, mcqScore) {
+  stopStudentAiEvalTimer();
   const meta = typeof getActiveExamMeta === 'function' ? getActiveExamMeta() : { total_marks: 25, mcq_marks: 14, desc_marks: 11 };
   _stuReviewState = { attemptId, mcqScore: Number(mcqScore || 0), descScore: 0, totalMarks: meta.total_marks || 25, descMax: meta.desc_marks || 11, evalsByQ: {}, chatsByQ: {} };
 
@@ -4990,6 +5045,41 @@ async function openStudentAiReviewInModal(attemptId, mcqScore) {
   try {
     const r = await fetch('/api/edesc/attempt-detail?attempt_id=' + encodeURIComponent(attemptId));
     const d = await r.json();
+    if (d && d.attempt) {
+      state.loadedAttempt = d.attempt;
+      if (d.attempt.mcq_score != null) _stuReviewState.mcqScore = Number(d.attempt.mcq_score);
+      if (d.attempt.student_name && document.getElementById('stuName') && !document.getElementById('stuName').value) {
+        document.getElementById('stuName').value = d.attempt.student_name;
+      }
+      if (d.attempt.student_emis && document.getElementById('stuEmis') && !document.getElementById('stuEmis').value) {
+        document.getElementById('stuEmis').value = d.attempt.student_emis;
+      }
+    }
+    if (d && Array.isArray(d.responses) && d.responses.length && Object.keys(state.mcq || {}).length === 0) {
+      d.responses.forEach(resp => {
+        if (resp && resp.question_id && resp.selected_option) state.mcq[resp.question_id] = resp.selected_option;
+      });
+    }
+    // Hydrate uploaded R2 files into state so Retry AI works seamlessly even after re-entering from Student Dashboard
+    if (d && Array.isArray(d.files) && d.files.length) {
+      if (!state.bulkPdfKeys) state.bulkPdfKeys = { ALL: '', B: '', C: '' };
+      if (!state.bulkPages) state.bulkPages = { ALL: [], B: [], C: [] };
+      d.files.forEach(f => {
+        const qid = String(f.question_id || '').trim().toUpperCase();
+        const r2k = String(f.r2_key || '').trim();
+        if (!r2k) return;
+        if (qid === 'BOOKLET_PDF_ALL' && !state.bulkPdfKeys.ALL) state.bulkPdfKeys.ALL = r2k;
+        else if (qid === 'BOOKLET_PDF_B' && !state.bulkPdfKeys.B) state.bulkPdfKeys.B = r2k;
+        else if (qid === 'BOOKLET_PDF_C' && !state.bulkPdfKeys.C) state.bulkPdfKeys.C = r2k;
+        else if (qid.startsWith('BOOKLET_SEC_')) {
+          const sKey = qid.replace('BOOKLET_SEC_', '');
+          if (!state.bulkPages[sKey]) state.bulkPages[sKey] = [];
+          if (!state.bulkPages[sKey].some(p => p.r2Key === r2k)) {
+            state.bulkPages[sKey].push({ r2Key: r2k, dataUrl: f.file_url || '' });
+          }
+        }
+      });
+    }
     const evals = (d && Array.isArray(d.evaluations)) ? d.evaluations : [];
     const chats = (d && Array.isArray(d.ai_chats)) ? d.ai_chats : [];
     evals.forEach(ev => { _stuReviewState.evalsByQ[ev.question_id] = ev; });
@@ -5001,11 +5091,12 @@ async function openStudentAiReviewInModal(attemptId, mcqScore) {
     evals.forEach((e, idx) => { _mMap[normalizeClientQId(e.question_id)] = { marks: Number(e.ai_suggested_marks || 0), ocr: e.ocr_extracted_text || '', seq: idx }; });
     const _capRes = computeCappedDescriptiveClient(_mMap);
     _stuReviewState.descScore = _capRes.total;
-    const tot = Math.min(_stuReviewState.totalMarks, Math.round((_stuReviewState.mcqScore + _stuReviewState.descScore) * 10) / 10);
+    const tot = Math.min(_stuReviewState.totalMarks, Math.round(_stuReviewState.mcqScore + _stuReviewState.descScore));
 
     if (pillEl) pillEl.textContent = `MCQ: ${_stuReviewState.mcqScore}/${meta.mcq_marks || 14} + AI: ${_stuReviewState.descScore}/${_stuReviewState.descMax} = ${tot}/${_stuReviewState.totalMarks}`;
     const hasUploadedFiles = Boolean(d && Array.isArray(d.files) && d.files.length > 0);
-    const retryBtnHtml = (hasUploadedFiles && (!evals.length || _stuReviewState.descScore === 0))
+    const needsRetry = hasUploadedFiles && (!evals.length || _stuReviewState.descScore === 0 || (_capRes.is100 && evals.length < 4));
+    const retryBtnHtml = needsRetry
       ? `<div style="margin-top:8px;"><button type="button" id="btnStuRetryAi" class="btn btn-primary btn-sm" style="background:#0f766e;" onclick="retryStudentAiEvaluation()">🔄 AI திருத்தத்தை மீண்டும் இயக்கு (Re-Evaluate Answer Sheet)</button></div>`
       : '';
     if (sumEl) {
@@ -5032,6 +5123,7 @@ async function retryStudentAiEvaluation() {
   const sumEl = document.getElementById('examDoneSummary');
   if (btn) { btn.disabled = true; btn.textContent = '⏳ AI மீண்டும் திருத்துகிறது...'; }
   if (sumEl) sumEl.textContent = '🤖 உங்கள் விடைத்தாள் R2-இலிருந்து நேரடியாகப் படிக்கப்பட்டு மீண்டும் AI திருத்தம் செய்யப்படுகிறது...';
+  startStudentAiEvalTimer('AI மறுமதிப்பீடு...');
   try {
     const hasBulk = Boolean(
       (state.bulkPages && ((state.bulkPages.ALL||[]).length || (state.bulkPages.B||[]).length || (state.bulkPages.C||[]).length)) ||
@@ -5128,7 +5220,7 @@ async function sendStudentAiChat(qId) {
       _stuReviewState.evalsByQ[qId].ai_suggested_marks = d.new_marks;
       _stuReviewState.descScore = Number(d.updated_desc_score || _stuReviewState.descScore);
       const pillEl = document.getElementById('stuAiScorePill');
-      const _mMeta = typeof getActiveExamMeta === 'function' ? getActiveExamMeta() : { mcq_marks: 14 }; if (pillEl) pillEl.textContent = `MCQ: ${_stuReviewState.mcqScore}/${_mMeta.mcq_marks || 14} + AI: ${_stuReviewState.descScore}/${_stuReviewState.descMax} = ${d.updated_total_score}/${_stuReviewState.totalMarks}`;
+      const _mMeta = typeof getActiveExamMeta === 'function' ? getActiveExamMeta() : { mcq_marks: 14 }; if (pillEl) pillEl.textContent = `MCQ: ${_stuReviewState.mcqScore}/${_mMeta.mcq_marks || 14} + AI: ${_stuReviewState.descScore}/${_stuReviewState.descMax} = ${Math.round(Number(d.updated_total_score || 0))}/${_stuReviewState.totalMarks}`;
       showToast(`🎉 Q.${qObj.qNo} மதிப்பெண் ${d.prev_marks} → ${d.new_marks} என உயர்த்தப்பட்டு உடனடியாகச் சேமிக்கப்பட்டது!`);
     } else {
       showToast('🤖 AI விளக்கம் வழங்கப்பட்டது.');

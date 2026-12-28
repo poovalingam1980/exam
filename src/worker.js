@@ -580,6 +580,52 @@ function extractPageNumberFromRow(r) {
   return m ? Number(m[1]) : 9999;
 }
 
+function safeParseBulkEvaluationsJson(rawTxt) {
+  const cleaned = String(rawTxt || "").replace(/^```json\s*/i, "").replace(/```\s*$/, "").trim();
+  if (!cleaned) throw new Error("Empty JSON response");
+  try {
+    const parsed = JSON.parse(cleaned);
+    if (parsed && Array.isArray(parsed.evaluations)) return parsed;
+    if (Array.isArray(parsed)) return { evaluations: parsed };
+  } catch (primaryErr) {
+    // v1.44-live: Salvage complete evaluation objects if Gemini truncated JSON mid-stream
+    const arrIdx = cleaned.indexOf("[");
+    if (arrIdx >= 0) {
+      const salvaged = [];
+      let inStr = false, esc = false, depth = 0, objStart = -1;
+      for (let i = arrIdx + 1; i < cleaned.length; i++) {
+        const ch = cleaned[i];
+        if (inStr) {
+          if (esc) { esc = false; continue; }
+          if (ch === "\\") { esc = true; continue; }
+          if (ch === '"') { inStr = false; }
+          continue;
+        }
+        if (ch === '"') { inStr = true; continue; }
+        if (ch === "{") {
+          if (depth === 0) objStart = i;
+          depth++;
+        } else if (ch === "}") {
+          depth--;
+          if (depth === 0 && objStart >= 0) {
+            const slice = cleaned.slice(objStart, i + 1);
+            try {
+              const obj = JSON.parse(slice);
+              if (obj && obj.question_id) salvaged.push(obj);
+            } catch (_) {}
+            objStart = -1;
+          }
+        }
+      }
+      if (salvaged.length > 0) {
+        return { evaluations: salvaged, salvaged: true };
+      }
+    }
+    throw primaryErr;
+  }
+  return { evaluations: [] };
+}
+
 function computeCappedDescriptiveScore(examId, rows) {
   // v1.43-live: Enforce FIRST-WRITTEN order (Page No -> Script Sequence/rowid). Last-written extra answers get 0 marks!
   const e = String(examId || "").toUpperCase();
@@ -764,7 +810,7 @@ async function handleEdescApi(request, env, path) {
     } catch (e) {}
     return jsonResponse({
       ok: true,
-      version: "v1.43-live",
+      version: "v1.44-live",
       r2_connected: Boolean(env.EDESC_R2),
       d1_connected: Boolean(env.DB),
       gemini_configured: Boolean(env.GEMINI_FREE_API_KEY || env.GEMINI_API_KEY || env.GEMINI_PAID_API_KEY),
@@ -1196,7 +1242,7 @@ async function handleEdescApi(request, env, path) {
             const cappedSingle = await recomputeAttemptAiScore(env.DB, attemptId, evalExamId);
             const descAi = cappedSingle.total;
             await env.DB.prepare(
-              `UPDATE edesc_attempts SET descriptive_ai_score = ?, total_score = CASE WHEN status = 'PUBLISHED' THEN total_score ELSE mcq_score + ? END, status = CASE WHEN status IN ('IN_PROGRESS','SUBMITTED') THEN 'AI_EVALUATED' ELSE status END WHERE attempt_id = ?`
+              `UPDATE edesc_attempts SET descriptive_ai_score = ?, total_score = CASE WHEN status = 'PUBLISHED' THEN total_score ELSE CAST(ROUND(mcq_score + ?) AS INTEGER) END, status = CASE WHEN status IN ('IN_PROGRESS','SUBMITTED') THEN 'AI_EVALUATED' ELSE status END WHERE attempt_id = ?`
             ).bind(descAi, descAi, attemptId).run();
 
             await env.DB.prepare(
@@ -1318,7 +1364,7 @@ async function handleEdescApi(request, env, path) {
       "Read ALL attached pages carefully in order. Match handwritten question numbers in Tamil or English (e.g., Q.15, Q15, 15, 15., (15), வி.15, 16, 17, 18, etc.) to the Question list below. If a student forgot to write a question number, match the written solution to the corresponding question by its mathematical/scientific/historical content.",
       BLIND_EVAL_RULE,
       bulkSubjProf.gradingRules,
-      "For EVERY question attempted (even if the written answer is wrong or unrelated to the prompt, award 0 marks with clear feedback), return step-by-step marks against the rubric and exact 1-based page_number. Return the evaluations array in the EXACT chronological order the student wrote them in the answer script (from Page 1 top to the last page bottom), NOT sorted by question number. Keep OCR and notes concise.",
+      "For EVERY question attempted (even if the written answer is wrong or unrelated to the prompt, award 0 marks with clear feedback), return step-by-step marks against the rubric and exact 1-based page_number. Return the evaluations array in the EXACT chronological order the student wrote them in the answer script (from Page 1 top to the last page bottom), NOT sorted by question number. Keep ocr_extracted_text <= 80 chars, each step note <= 50 chars, feedback_ta <= 90 chars, feedback_en <= 60 chars so JSON stays compact and valid.",
       "Questions & Rubrics:",
       qListText,
       "Respond STRICTLY as valid JSON matching this schema:",
@@ -1330,7 +1376,7 @@ async function handleEdescApi(request, env, path) {
 
     const reqPayload = JSON.stringify({
       contents: [{ parts: [{ text: bulkPrompt }, ...imgParts] }],
-      generationConfig: { temperature: 0.1, maxOutputTokens: questions.length > 15 ? 6500 : (questions.length > 10 ? 4800 : (section === "ALL" ? 2600 : 1800)), responseMimeType: "application/json" }
+      generationConfig: { temperature: 0.1, maxOutputTokens: questions.length > 8 ? 8192 : (section === "ALL" ? 4096 : 3072), responseMimeType: "application/json" }
     });
 
     const errList = [];
@@ -1345,7 +1391,7 @@ async function handleEdescApi(request, env, path) {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: reqPayload,
-          signal: AbortSignal.timeout(keyItem.tier === "FREE" && keyChain.length > 1 ? (imgParts.length >= 16 || r2Keys.length >= 8 || questions.length > 10 ? 32000 : 22000) : (imgParts.length >= 16 || r2Keys.length >= 8 || questions.length > 10 ? 55000 : 38000))
+          signal: AbortSignal.timeout(keyItem.tier === "FREE" && keyChain.length > 1 ? (imgParts.length >= 16 || r2Keys.length >= 8 || questions.length > 8 ? 38000 : 26000) : (imgParts.length >= 16 || r2Keys.length >= 8 || questions.length > 8 ? 60000 : 42000))
         });
         const gJson = await gResp.json().catch(() => null);
         if (!gResp.ok || !gJson) {
@@ -1356,8 +1402,7 @@ async function handleEdescApi(request, env, path) {
           continue;
         }
         const rawTxt = gJson.candidates?.[0]?.content?.parts?.[0]?.text || "";
-        const cleaned = rawTxt.replace(/^```json\s*/i, "").replace(/```\s*$/, "").trim();
-        const parsed = JSON.parse(cleaned);
+        const parsed = safeParseBulkEvaluationsJson(rawTxt);
         let evalList = Array.isArray(parsed.evaluations) ? parsed.evaluations : [];
 
         // If student uploaded a sheet with unrelated/unmatched answers, record a 0-mark flagged review item so status advances cleanly
@@ -1422,7 +1467,7 @@ async function handleEdescApi(request, env, path) {
           const capped = await recomputeAttemptAiScore(env.DB, attemptId, bulkExamId);
           const aiSum = capped.total;
           await env.DB.prepare(
-            `UPDATE edesc_attempts SET descriptive_ai_score = ?, total_score = CASE WHEN status = 'PUBLISHED' THEN total_score ELSE mcq_score + ? END, status = CASE WHEN status IN ('IN_PROGRESS','SUBMITTED') THEN 'AI_EVALUATED' ELSE status END WHERE attempt_id = ?`
+            `UPDATE edesc_attempts SET descriptive_ai_score = ?, total_score = CASE WHEN status = 'PUBLISHED' THEN total_score ELSE CAST(ROUND(mcq_score + ?) AS INTEGER) END, status = CASE WHEN status IN ('IN_PROGRESS','SUBMITTED') THEN 'AI_EVALUATED' ELSE status END WHERE attempt_id = ?`
           ).bind(aiSum, aiSum, attemptId).run().catch(() => {});
         }
 
@@ -1644,7 +1689,7 @@ async function handleEdescApi(request, env, path) {
       const cappedChat = await recomputeAttemptAiScore(env.DB, attemptId, body.exam_id || (attRow && attRow.exam_id) || "");
       updatedDescScore = cappedChat.total;
       const mcqSc = Number(attRow.mcq_score || 0);
-      updatedTotalScore = Math.round((mcqSc + updatedDescScore) * 10) / 10;
+      updatedTotalScore = Math.round(mcqSc + updatedDescScore);
 
       await env.DB.prepare(
         `UPDATE edesc_attempts
@@ -1693,9 +1738,10 @@ async function handleEdescApi(request, env, path) {
       "SELECT question_id, ai_suggested_marks, feedback_ta FROM edesc_ai_evaluations WHERE attempt_id = ?"
     ).bind(attemptId).all().catch(() => ({ results: [] }))).results || [];
 
-    const descScore = Math.round(evals.reduce((s, e) => s + Number(e.ai_suggested_marks || 0), 0) * 10) / 10;
+    const cappedAccept = await recomputeAttemptAiScore(env.DB, attemptId, attRow.exam_id);
+    const descScore = cappedAccept.total;
     const mcqScore = Number(attRow.mcq_score || 0);
-    const totalScore = Math.round((mcqScore + descScore) * 10) / 10;
+    const totalScore = Math.round(mcqScore + descScore);
 
     const stmts = [];
     for (const ev of evals) {
@@ -1859,7 +1905,7 @@ async function handleEdescApi(request, env, path) {
 
     if (publishNow) {
       await env.DB.prepare(
-        `UPDATE edesc_attempts SET descriptive_final_score = ?, total_score = mcq_score + ?, status = 'PUBLISHED', verified_by = ?, verified_at = datetime('now'), published_at = datetime('now') WHERE attempt_id = ?`
+        `UPDATE edesc_attempts SET descriptive_final_score = ?, total_score = CAST(ROUND(mcq_score + ?) AS INTEGER), status = 'PUBLISHED', verified_by = ?, verified_at = datetime('now'), published_at = datetime('now') WHERE attempt_id = ?`
       ).bind(descFinal, descFinal, teacherId, attemptId).run();
       await env.DB.prepare(
         `INSERT INTO edesc_audit_logs (actor_role, actor_id, action, target_type, target_id, new_val_json)
@@ -1867,7 +1913,7 @@ async function handleEdescApi(request, env, path) {
       ).bind(teacherId, attemptId, JSON.stringify({ descriptive_final_score: descFinal })).run();
     } else {
       await env.DB.prepare(
-        `UPDATE edesc_attempts SET descriptive_final_score = ?, total_score = mcq_score + ?, status = 'TEACHER_VERIFIED', verified_by = ?, verified_at = datetime('now') WHERE attempt_id = ?`
+        `UPDATE edesc_attempts SET descriptive_final_score = ?, total_score = CAST(ROUND(mcq_score + ?) AS INTEGER), status = 'TEACHER_VERIFIED', verified_by = ?, verified_at = datetime('now') WHERE attempt_id = ?`
       ).bind(descFinal, descFinal, teacherId, attemptId).run();
     }
 
