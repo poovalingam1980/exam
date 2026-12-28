@@ -600,8 +600,8 @@ function getSubjectProfileForExam(examId) {
     code: "MAT",
     nameEn: "Mathematics",
     nameTa: "கணிதம்",
-    gradingRules: "Award step marks fairly even if an alternate valid mathematical method is used.",
-    chatRules: "ONLY increase revised_marks if you genuinely verify valid mathematical steps, formulas, or answers visibly written in the handwritten script that were missed or misread during initial grading."
+    gradingRules: "Award step marks fairly even if an alternate valid mathematical method is used. For Practical Geometry (வடிவியல் — 8 marks): verify Rough Diagram (உதவிப்படம்) with labels and measurements, Fair Diagram with visible compass construction arcs (கவராய விற்க்கள்), accurate labeling of vertices/tangents/similar triangles, written measurements, and Construction Steps (வரைமுறைப் படிகள்); since physical ruler/protractor measurement is not possible on a photo, judge by visible arcs, labels, and visual geometric proportion without penalizing photo perspective. For Graph (வரைபடம் — 8 marks): verify Table of Values (மதிப்பு அட்டவணை), Scale (அளவுத்திட்டம்) on X & Y axes, labeled X/Y axes and origin, plotted points, smooth parabola or straight line, intersection point(s), and final Solution / Nature of Roots (தீர்வு); award partial step marks cleanly even if one plotted point has a minor slip.",
+    chatRules: "ONLY increase revised_marks if you genuinely verify valid mathematical steps, formulas, answers, or Geometry/Graph elements (rough diagram, compass arcs, construction steps, table of values, scale, axes, plotted curve, or intersection solution) visibly written/drawn in the handwritten script that were missed or misread during initial grading."
   };
 }
 
@@ -628,7 +628,7 @@ async function handleEdescApi(request, env, path) {
     } catch (e) {}
     return jsonResponse({
       ok: true,
-      version: "v1.36-live",
+      version: "v1.37-live",
       r2_connected: Boolean(env.EDESC_R2),
       d1_connected: Boolean(env.DB),
       gemini_configured: Boolean(env.GEMINI_FREE_API_KEY || env.GEMINI_API_KEY || env.GEMINI_PAID_API_KEY),
@@ -1187,7 +1187,7 @@ async function handleEdescApi(request, env, path) {
 
     const reqPayload = JSON.stringify({
       contents: [{ parts: [{ text: bulkPrompt }, ...imgParts] }],
-      generationConfig: { temperature: 0.1, maxOutputTokens: questions.length > 10 ? 3600 : (section === "ALL" ? 2200 : 1600), responseMimeType: "application/json" }
+      generationConfig: { temperature: 0.1, maxOutputTokens: questions.length > 15 ? 6500 : (questions.length > 10 ? 4800 : (section === "ALL" ? 2600 : 1800)), responseMimeType: "application/json" }
     });
 
     const errList = [];
@@ -1202,7 +1202,7 @@ async function handleEdescApi(request, env, path) {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: reqPayload,
-          signal: AbortSignal.timeout(keyItem.tier === "FREE" && keyChain.length > 1 ? 22000 : 35000)
+          signal: AbortSignal.timeout(keyItem.tier === "FREE" && keyChain.length > 1 ? (imgParts.length >= 16 || questions.length > 10 ? 32000 : 22000) : (imgParts.length >= 16 || questions.length > 10 ? 55000 : 38000))
         });
         const gJson = await gResp.json().catch(() => null);
         if (!gResp.ok || !gJson) {
@@ -1337,10 +1337,10 @@ async function handleEdescApi(request, env, path) {
       const pdfBooklets = allFiles.filter(f => /^BOOKLET_PDF_/i.test(String(f.question_id || "")) || String(f.mime_type || "").includes("pdf"));
 
       let targetFiles = [];
-      if (exactFiles.length) targetFiles = exactFiles.slice(0, 6);
-      else if (secBookletImgs.length) targetFiles = secBookletImgs.slice(0, 10);
-      else if (pdfBooklets.length) targetFiles = pdfBooklets.slice(0, 2);
-      else targetFiles = allFiles.slice(0, 6);
+      if (exactFiles.length) targetFiles = exactFiles.slice(0, 12);
+      else if (secBookletImgs.length) targetFiles = secBookletImgs.slice(0, 25);
+      else if (pdfBooklets.length) targetFiles = pdfBooklets.slice(0, 4);
+      else targetFiles = allFiles.slice(0, 25);
 
       if (env.EDESC_R2 && targetFiles.length) {
         for (let fi = 0; fi < targetFiles.length; fi++) {
@@ -1415,7 +1415,7 @@ async function handleEdescApi(request, env, path) {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: reqPayload,
-            signal: AbortSignal.timeout(keyItem.tier === "FREE" && keyChain.length > 1 ? 15000 : 25000)
+            signal: AbortSignal.timeout(keyItem.tier === "FREE" && keyChain.length > 1 ? (scriptParts.length >= 10 ? 22000 : 15000) : (scriptParts.length >= 10 ? 38000 : 25000))
           });
           if (gResp.ok) {
             const gJson = await gResp.json();
