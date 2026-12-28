@@ -1,0 +1,622 @@
+{
+  "id": "jee_main_2026_04apr_s1",
+  "exam": "JEE Main",
+  "title": "JEE Main 2026 — 04 April (Morning Shift)",
+  "title_ta": "JEE Main 2026 — ஏப்ரல் 04 (காலை அமர்வு)",
+  "duration_min": 180,
+  "total_marks": 300,
+  "marking": {
+    "mcq_correct": 4,
+    "mcq_wrong": -1,
+    "num_correct": 4,
+    "num_wrong": -1
+  },
+  "subjects": [
+    "Mathematics",
+    "Physics",
+    "Chemistry"
+  ],
+  "questions": [
+    {
+      "q": 1,
+      "subject": "Mathematics",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./jee-main-2026-04apr-s1/q01.webp",
+      "text_en": "4x+2[x]\nLet [⋅] denote the greatest integer function. If the domain of the function f(x) = cos−1( ) is [α,β], then\n3\n12(α+β) is equal to:\n(1) 6 (2) 8 (3) 9 (4) 4"
+    },
+    {
+      "q": 2,
+      "subject": "Mathematics",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./jee-main-2026-04apr-s1/q02.webp",
+      "text_en": "If the set of all solutions of |x2 +x−9| = |x|+|x2 −9| is [α,β]∪[γ,∞), then (α2 +β2 +γ2) is equal to:\n(1) 9 (2) 18 (3) 36 (4) 72"
+    },
+    {
+      "q": 3,
+      "subject": "Mathematics",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./jee-main-2026-04apr-s1/q03.webp",
+      "text_en": "z+3 π\nLet z be a complex number such that |z+2| = |z−2| and arg( ) = . Then |z|2 is equal to:\nz−i 4\n(1) 9 (2) 4 (3) 5 (4) 1"
+    },
+    {
+      "q": 4,
+      "subject": "Mathematics",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./jee-main-2026-04apr-s1/q04.webp",
+      "text_en": "The number of functions f : {1,2,3,4} → {a,b,c}, which are not onto, is:\n(1) 48 (2) 45 (3) 51 (4) 35"
+    },
+    {
+      "q": 5,
+      "subject": "Mathematics",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./jee-main-2026-04apr-s1/q05.webp",
+      "text_en": "a b\nLet S = {A = [ ] : a,b,c,d ∈ {0,1,2,3,4} and A2 −4A+3I = 0} be a set of 2×2 matrices. Then the\nc d\nnumber of matrices in S, for which the sum of the diagonal elements is equal to 4, is:\n(1) 20 (2) 17 (3) 21 (4) 19\n⎢ ⎥"
+    },
+    {
+      "q": 6,
+      "subject": "Mathematics",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./jee-main-2026-04apr-s1/q06.webp",
+      "text_en": "1 1 2\n⎡ ⎤\nLet A = −2 0 1 . Then the sum of all elements of the matrix adj(adj(2(adjA)−1)) is equal to:\n⎣ ⎦\n1 3 5\n(1) 3 (2) 4 (3) −4 (4) −3"
+    },
+    {
+      "q": 7,
+      "subject": "Mathematics",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./jee-main-2026-04apr-s1/q07.webp",
+      "text_en": "10\nThe first term of an A.P. of 30 non-negative terms is . If the sum of this A.P. is the cube of its last term, then its\n3\ncommon difference is:\n5 25 15 5\n(1) (2) (3) (4)\n87 83 29 29"
+    },
+    {
+      "q": 8,
+      "subject": "Mathematics",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./jee-main-2026-04apr-s1/q08.webp",
+      "text_en": "The number of ways of forming a queue of 4 boys and 3 girls such that all the girls are not together, is:\n(1) 5040 (2) 3050 (3) 3410 (4) 4320"
+    },
+    {
+      "q": 9,
+      "subject": "Mathematics",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./jee-main-2026-04apr-s1/q09.webp",
+      "text_en": "Let the smallest value of k ∈ N, for which the coefficient of x3 in\n101\n(1+x)3 +(1+x)4 +(1+x)5 +…+(1+x)99 +(1+kx)100 , x ≠ 0, is (43n+ 4 )(100C 3 ) for some\nn ∈ N, be p. Then the value of p+n is:\n(1) 10 (2) 11 (3) 12 (4) 13"
+    },
+    {
+      "q": 10,
+      "subject": "Mathematics",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./jee-main-2026-04apr-s1/q10.webp",
+      "text_en": "Suppose that the mean and median of the non-negative numbers 21,8,17,a,51,103,b,13,67,(a > b), are 40 and\n21, respectively. If the mean deviation about the median is 26, then 2a is equal to:\n(1) 109 (2) 117 (3) 161 (4) 131"
+    },
+    {
+      "q": 11,
+      "subject": "Mathematics",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./jee-main-2026-04apr-s1/q11.webp",
+      "text_en": "Let the line L 1 : x+3 = 0 intersect the lines L 2 : x−y = 0 and L 3 : 3x+y = 0 at the points A and B,\nrespectively. Let the bisector of the obtuse angle between the lines L 2 and L 3 intersect the line L 1 at the point C.\nThen BC2 : AC2 is equal to:\n(1) 5 : 1 (2) 1 : 5 (3) 2 : 3 (4) 3 : 2"
+    },
+    {
+      "q": 12,
+      "subject": "Mathematics",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./jee-main-2026-04apr-s1/q12.webp",
+      "text_en": "Let the vertex A of a triangle ABC be (1,2), and the mid-point of the side AB be (5,−1). If the centroid of this\ntriangle is (3,4) and its circumcenter is (α,β), then 21(α+β) is equal to:\n(1) 309 (2) 403 (3) 497 (4) 524"
+    },
+    {
+      "q": 13,
+      "subject": "Mathematics",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./jee-main-2026-04apr-s1/q13.webp",
+      "text_en": "Suppose that two chords, drawn from the point (1,2) on the circle x2 +y2 +x−3y = 0 are bisected by the y-axis.\nIf the other ends of these chords are R and S, and the mid point of the line segment RS is (α,β), then 6(α+β) is\nequal to:\n(1) 1 (2) 3 (3) 4 (4) 6"
+    },
+    {
+      "q": 14,
+      "subject": "Mathematics",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./jee-main-2026-04apr-s1/q14.webp",
+      "text_en": "x y z+1 x+1 y−2 z\nA line with direction ratios 1,−1,2 intersects the lines = = and = = at the points P\n2 3 3 −1 1 4\nand Q, respectively. If the length of the line segment PQ is α, then 225α2 is equal to:\n(1) 1024 (2) 1014 (3) 1104 (4) 1204"
+    },
+    {
+      "q": 15,
+      "subject": "Mathematics",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./jee-main-2026-04apr-s1/q15.webp",
+      "text_en": "x−1 y−1 z\nThe square of the distance of the point (−2,−8,6) from the line = = along the line\n1 2 −1\nx+5 y+5 z\n= = is equal to:\n1 −1 2\n(1) 3 (2) 6 (3) 8 (4) 12"
+    },
+    {
+      "q": 16,
+      "subject": "Mathematics",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./jee-main-2026-04apr-s1/q16.webp",
+      "text_en": "3cosx−4sinx x dy √3\nIf y = tan−1( )+2tan−1( ), then at x = is equal to:\n4cosx+3sinx 1+√1−x2 dx 2\n(1) 3 (2) −1 (3) 1 (4) 2"
+    },
+    {
+      "q": 17,
+      "subject": "Mathematics",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./jee-main-2026-04apr-s1/q17.webp",
+      "text_en": "Let f be a real polynomial of degree n such that f(x) = f′(x)f′′(x), for all x ∈ R. If f(0) = 0, then\n36(f′(2)+f′′(2)+∫2f(x)dx)\nis equal to:\n0\n(1) 42 (2) 46 (3) 56 (4) 66"
+    },
+    {
+      "q": 18,
+      "subject": "Mathematics",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./jee-main-2026-04apr-s1/q18.webp",
+      "text_en": "The area of the region {(x,y) : y ≤ π−|x|,y ≤ |xsinx|,y ≥ 0} is:\nπ2 π2 π2 π2\n(1) (2) (3) (4)\n1+ 2+ −1 4+\n8 4 8 2"
+    },
+    {
+      "q": 19,
+      "subject": "Mathematics",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./jee-main-2026-04apr-s1/q19.webp",
+      "text_en": "2 β\nLet ∫ (|sinx|+[xsinx])dx = 2(3−cos2)+β, where [⋅] is the greatest integer function. Then βsin( )\n2\n−2\nequals:\n(1) 1 (2) 2 (3) 4 (4) 8"
+    },
+    {
+      "q": 20,
+      "subject": "Mathematics",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./jee-main-2026-04apr-s1/q20.webp",
+      "text_en": "dy 1\nLet y = y(x) be the solution of the differential equation = (1+x+x2)(1−y+y2), y(0) = . Then\ndx 2\n(2y(1)−1) is equal to:\n(1) 11√3 (2) √3 11√3\n√3tan( ) tan( )\n6 2 12\n(3)\n11√3\n(4)\n√3 11√3\n√3tan( ) tan( )\n12 2 6"
+    },
+    {
+      "q": 21,
+      "subject": "Mathematics",
+      "type": "num",
+      "answer": "9",
+      "img": "./jee-main-2026-04apr-s1/q21.webp",
+      "text_en": "A coin is tossed 8 times. If the probability that exactly 4 heads appear in the first six tosses and exactly 3 heads\nappear in the last five tosses is p, then 96p is equal to _____.\n∣ ∣ ∣∣"
+    },
+    {
+      "q": 22,
+      "subject": "Mathematics",
+      "type": "num",
+      "answer": "3",
+      "img": "./jee-main-2026-04apr-s1/q22.webp",
+      "text_en": "x2 y2\nConsider the parabola P : y2 = 4kx and the ellipse E : + = 1. Let the line segment joining the points of\na2 b2\nintersection of P and E, be their latus rectums. If the eccentricity of E is e, then e2 +2√2 is equal to _____."
+    },
+    {
+      "q": 23,
+      "subject": "Mathematics",
+      "type": "num",
+      "answer": "2",
+      "img": "./jee-main-2026-04apr-s1/q23.webp",
+      "text_en": "sin3∘ sin9∘ sin27∘ B\nIf A = + + and B = tan81∘ −tan3∘ , then is equal to _____.\ncos9∘ cos27∘ cos81∘ A"
+    },
+    {
+      "q": 24,
+      "subject": "Mathematics",
+      "type": "num",
+      "answer": "3",
+      "img": "./jee-main-2026-04apr-s1/q24.webp",
+      "text_en": "2k−1π\nLet a→ k = (tanθ k )^i+^j and b→ k =^i−(cotθ k )^j, where θ k = 2n +1 , for some n ∈ N, n > 5. Then the value of\nn\n∑|a→|2\nk\nk=1\nis _____.\nn\n∑|b→|2\nk\nk=1"
+    },
+    {
+      "q": 25,
+      "subject": "Mathematics",
+      "type": "num",
+      "answer": "9",
+      "img": "./jee-main-2026-04apr-s1/q25.webp",
+      "text_en": "1\nThe number of points, at which the function f(x) = max{6x,2+3x2}+|x−1| cos x2 − , x ∈ (−π,π), is\n4\nnot differentiable, is _____."
+    },
+    {
+      "q": 26,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./jee-main-2026-04apr-s1/q26.webp",
+      "text_en": "In a screw gauge when the circular scale is given five complete rotations it moves linearly by 2.5 mm. If the circular\nscale has 100 divisions, the least count of screw gauge is _____ mm.\n(1)\n1×10−2\n(2)\n1×10−3\n(3)\n5×10−2\n(4)\n5×10−3"
+    },
+    {
+      "q": 27,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./jee-main-2026-04apr-s1/q27.webp",
+      "text_en": "The increase in the pressure required to decrease the volume (ΔV) of water is 6.3×107 N/m 2 . The percentage\ndecrease in the volume is _____. (Bulk modulus of water = 2.1×109 N/m 2 .)\n(1) 2% (2) 3% (3) 6% (4) 4%"
+    },
+    {
+      "q": 28,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./jee-main-2026-04apr-s1/q28.webp",
+      "text_en": "The time taken by a block of mass m to slide down from the highest point to the lowest point on a rough inclined\nplane is 50% more compared to the time taken by the same block on identical inclined smooth plane. Both inclined\nplanes are at\n45∘\nwith the horizontal. The coefficient of kinetic friction between the rough inclined surface and\nblock is _____.\n(1) 3/4 (2) 2/3 (3) 5/9 (4) 4/9"
+    },
+    {
+      "q": 29,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./jee-main-2026-04apr-s1/q29.webp",
+      "text_en": "Two nuclei of mass number 3 combine with another nucleus of mass number 4 to yield a nucleus of mass number 10\n. If the binding energy per nucleon for the mass numbers 3, 4 and 10 are 5.6 MeV, 7.4 MeV and 6.1 MeV,\nrespectively, then in the process, ΔMc2 = _____ MeV.\n(1) 6.9 (2) 7.9 (3) 2.2 (4) 4.3"
+    },
+    {
+      "q": 30,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./jee-main-2026-04apr-s1/q30.webp",
+      "text_en": "A solid sphere of mass M and radius R is divided into two unequal parts. The smaller part having mass M/8 is\nconverted into a sphere of radius r and the larger part is converted into a circular disc of thickness t and radius 2R.\nIf I 1 is moment of inertia of a sphere having radius r about an axis through its centre and I 2 is the moment of inertia\nof a disc about its diameter, the ratio of their moment of inertia I 2 /I 1 = _____.\n(1) 35 (2) 70 (3) 140 (4) 210"
+    },
+    {
+      "q": 31,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./jee-main-2026-04apr-s1/q31.webp",
+      "text_en": "Two projectiles are projected with the same initial velocities at the\n15∘\nand\n30∘\nwith respect to the horizontal. The\nratio of their ranges is 1 : x. The value of x is:\n(1)\n√2\n(2)\n√3\n(3)\n2√3\n(4)\n1\n√2"
+    },
+    {
+      "q": 32,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./jee-main-2026-04apr-s1/q32.webp",
+      "text_en": "The graph shows variation of stopping potential V o with the frequency ν of the incident radiation for three\nphotosensitive metals X 1, X 2 and X 3. Which metal will give out electrons with greater kinetic energy, for the same\nwavelength of incident radiation?\n(1) X 1\n(2) X 2\n(3) X 3\n(4) All the metals will give out photo electrons with same kinetic energies."
+    },
+    {
+      "q": 33,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./jee-main-2026-04apr-s1/q33.webp",
+      "text_en": "A slit of width a is illuminated by light of wavelength λ. The linear separation between 1st and 3rd minima in the\ndiffraction pattern produced on a screen placed at a distance D from the slit system is _____.\nDλ Dλ Dλ Dλ\n(1) (2) 1.5 (3) 2 (4) 3\na a a a"
+    },
+    {
+      "q": 34,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./jee-main-2026-04apr-s1/q34.webp",
+      "text_en": "A string A of length 0.314 m and Young's modulus 2×1010 N/m 2 is connected to another string B of length and\nYoung's modulus both twice of those of A. This series combination of strings is then suspended from a rigid support\nand its free end is fixed to a load of mass 0.8 kg. The net change in length of the combination is _____ mm. (radius\nof both the strings is 0.2 mm and acceleration due to gravity = 10 m/s 2 ) (Mass of both strings is to be neglected as\ncompared to the mass of load)\n(1) 3 (2) 2 (3) 1.9 (4) 1"
+    },
+    {
+      "q": 35,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./jee-main-2026-04apr-s1/q35.webp",
+      "text_en": "One gas of n 1 mole of molecules at temperature T 1, volume V 1, and pressure P 1, and another gas of n 2 mole of\nmolecules at temperature T 2, volume V 2, and pressure P 2, are mixed resulting in pressure P and volume V of the\nmixture. The temperature of the mixture is _____.\n(1) (T 1 +T 2 )/2 (2) T 1 T 2 PV/(T 2 P 1 V 1 +T 1 P 2 V 2 )\n(3) (T 2 P 1 V 1 +T 1 P 2 V 2 )/(T 1 T 2 PV) (4) |T 1 −T 2 |/2"
+    },
+    {
+      "q": 36,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./jee-main-2026-04apr-s1/q36.webp",
+      "text_en": "An ideal gas undergoes a process maintaining relation between pressure (P) and volume (V) as\nV 2 −1\nP = P o (1+( V o ) ) , where P o and V o are constants. If two samples A and B (two moles each) with initial\nvolumes V o and 3V o respectively undergo above mentioned process and attain same pressure, then the difference at\nthe temperatures of these samples, T B −T A is _____. (R = gas constant)\n9P V 11P V 7P V 13P V\n(1) o o (2) o o (3) o o (4) o o\n8R 10R 6R 11R"
+    },
+    {
+      "q": 37,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./jee-main-2026-04apr-s1/q37.webp",
+      "text_en": "A voltmeter with internal resistance of x Ω can be used to measure upto 20 V. In order to increase its measuring\nrange to 30 V, the required modification is to _____.\nx\n(1) connect resistor of Ω, in series with voltmeter.\n2\nx\n(2) connect resistor of Ω, in parallel to voltmeter.\n2\n(3) connect a resistor of x Ω in series with voltmeter.\n(4) connect resistor of 2x Ω in parallel to voltmeter."
+    },
+    {
+      "q": 38,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./jee-main-2026-04apr-s1/q38.webp",
+      "text_en": "Two 4 bits binary numbers, A = 1101 and B = 1010 are given in the inputs of a logic circuit shown in figure below.\nThe output (Y) will be:\n(1) Y = 1101 (2) Y = 0010\n(3) Y = 0111 (4) Y = 1000"
+    },
+    {
+      "q": 39,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./jee-main-2026-04apr-s1/q39.webp",
+      "text_en": "A rod of length 10 cm lies along the principle axis of a concave mirror of focal length 10 cm as shown in figure. The\nlength of the image is _____ cm.\n(1) 2.5 (2) 5 (3) 7.5 (4) 7"
+    },
+    {
+      "q": 40,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./jee-main-2026-04apr-s1/q40.webp",
+      "text_en": "A parallel plate air capacitor is connected to a battery. The plates are pulled apart at uniform speed v. If x is the\nseparation between the plates at any instant, then the time rate of change of electrostatic energy of the capacitor is\nproportional to xα , where α is _____.\n(1) −2 (2) 1 (3) −1 (4) 2"
+    },
+    {
+      "q": 41,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./jee-main-2026-04apr-s1/q41.webp",
+      "text_en": "An insulated wire is wound so that it forms a flat coil with N = 200 turns. The radius of the innermost turn is\nr 1 = 3 cm, and of the outermost turn r 2 = 6 cm. If 20 mA current flows in it then the magnetic moment will be\nα×10−2 A.m 2 . The value of α is _____.\n(1) 4.4 (2) 2.64 (3) 3.25 (4) 1.2"
+    },
+    {
+      "q": 42,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./jee-main-2026-04apr-s1/q42.webp",
+      "text_en": "Consider a circuit consisting of a capacitor (20 μF), resistor (100 Ω) and two identical diodes as shown in figure.\nThe resistance of diode under forward biasing condition is 10 Ω. The time constant of the circuit is α×10−3 s. The\nvalue of α is _____\n(1) 2.2 (2) 2.0 (3) 2.1 (4) 2.4"
+    },
+    {
+      "q": 43,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./jee-main-2026-04apr-s1/q43.webp",
+      "text_en": "The voltage and the current between A and B points shown in the circuit are _____.\n(1) 24 V, 12 A (2) 24 V, 4 A\n(3) 18 V, 12 A (4) 27 V, 4 A"
+    },
+    {
+      "q": 44,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./jee-main-2026-04apr-s1/q44.webp",
+      "text_en": "A telescope with objective diameter R is used to observe a distant star emitting light of wavelength 500 nm, at a\nresolution of 5×10−7 radian. The value of R is _____ cm.\n(1) 61 (2) 122 (3) 244 (4) 305"
+    },
+    {
+      "q": 45,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./jee-main-2026-04apr-s1/q45.webp",
+      "text_en": "An unpolarized light is incident on the plane interface of air-dielectric medium shown in figure. If the incident angle\nis equal to Brewster angle, identify the expression representing reflected wave.\n(1) (E x ^i+E y ^j)sin(kx−kz−ωt) (2) (E x ^i+E z k^)sin(kx+ky−ωt)\n(3) (E x ^j+E y k^)sin(ky+kz−ωt) (4) (E x ^i+E y ^j+E z k^)sin(kx+ky−kz−ωt)"
+    },
+    {
+      "q": 46,
+      "subject": "Physics",
+      "type": "num",
+      "answer": "35",
+      "img": "./jee-main-2026-04apr-s1/q46.webp",
+      "text_en": "A 1 kg block subjected to two simultaneous forces (2^i+3^j+4k^) N and (3^i−^j−2k^) N is moved a distance of 25\nm along\n(3^i−4^j)\ndirection. The work done in this process is _____ J."
+    },
+    {
+      "q": 47,
+      "subject": "Physics",
+      "type": "num",
+      "answer": "264",
+      "img": "./jee-main-2026-04apr-s1/q47.webp",
+      "text_en": "The surface tension of a soap solution is\n3.5×10−2\nN/m. The work required to increase the radius of a soap bubble\nfrom 1 cm to 2 cm is α×10−6 J. The value of α is _____. (π = 22/7)"
+    },
+    {
+      "q": 48,
+      "subject": "Physics",
+      "type": "num",
+      "answer": "44",
+      "img": "./jee-main-2026-04apr-s1/q48.webp",
+      "text_en": "The velocity of a particle executing simple harmonic motion along x-axis is described as v2 = 50−x2 , where x\nx\nrepresents displacement. If the time period of motion is s, the value of x is _____.\n7"
+    },
+    {
+      "q": 49,
+      "subject": "Physics",
+      "type": "num",
+      "answer": "200",
+      "img": "./jee-main-2026-04apr-s1/q49.webp",
+      "text_en": "A body of mass 2 kg begins to move under the influence of time dependent force F→ = (2t^i+6t2^j) N, where ^i and ^j\nare unit vectors along x and y-axis respectively. The power produced by the force at t = 2 s is _____ W."
+    },
+    {
+      "q": 50,
+      "subject": "Physics",
+      "type": "num",
+      "answer": "100",
+      "img": "./jee-main-2026-04apr-s1/q50.webp",
+      "text_en": "An inductor of 10 mH, capacitor of 0.1 μF and a resistor of 100 Ω are connected in series across an a.c power\nsupply 220 V, 70 Hz. The power factor of the given circuit is 0.5. The difference in the inductive reactance and\ncapacitance reactance is √3α Ω. The value of α is _____."
+    },
+    {
+      "q": 51,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./jee-main-2026-04apr-s1/q51.webp",
+      "text_en": "Number of moles and number of molecules in 1.4187 L of SO 2 at STP respectively are:\n(1)\n0.1266;3.812×1022\n(2)\n0.0633;3.812×1022\n(3)\n0.1266;7.6238×1022\n(4)\n0.0633;7.6238×1022"
+    },
+    {
+      "q": 52,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./jee-main-2026-04apr-s1/q52.webp",
+      "text_en": "What is the ratio of wave number of first line (lowest energy line) of Balmer series of H atomic spectrum to first\nline of its Brackett series?\n(1) 5 : 1 (2) 5 : 0.81 (3) 5 : 1.75 (4) 5 : 27"
+    },
+    {
+      "q": 53,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./jee-main-2026-04apr-s1/q53.webp",
+      "text_en": "Which of the following is correct set of 4 quantum numbers of 19th electron in Chromium (Atomic number = 24) in\naccordance with Aufbau principle?\n1\n(1) n = 3,l = 2,m = +2,s = +\n2\n1\n(2) n = 3,l = 2,m = −2,s = +\n2\n1\n(3) n = 4,l = 1,m = 0,s = +\n2\n1\n(4) n = 4,l = 0,m = 0,s = +\n2"
+    },
+    {
+      "q": 54,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./jee-main-2026-04apr-s1/q54.webp",
+      "text_en": "Given below are two statements:\nStatement I: For an ideal gas, heat capacity at constant volume is always greater than the heat capacity at constant\npressure.\nStatement II: In a constant volume process, no work is produced and all the heat withdrawn goes into the chaotic\nmotion and is reflected by a temperature increase of the ideal gas.\nIn the light of the above statements, choose the correct answer from the options given below\n(1) Both Statement I and Statement II are true\n(2) Both Statement I and Statement II are false\n(3) Statement I is true but Statement II is false\n(4) Statement I is false but Statement II is true"
+    },
+    {
+      "q": 55,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./jee-main-2026-04apr-s1/q55.webp",
+      "text_en": "At T(K), the equilibrium constant of A 2 (g)+B 2 (g) ⇌ C(g) is 2.7×10−5 . What is the equilibrium constant for\n1 1 1\n3 A 2 (g)+ 3 B 2 (g) ⇌ 3 C(g) at the same temperature?\n(1)\n(2.7×10−5)3\n(2)\n6×10−2\n(3)\n√2.7×10−5\n(4)\n3×10−2"
+    },
+    {
+      "q": 56,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./jee-main-2026-04apr-s1/q56.webp",
+      "text_en": "In order to oxidise a mixture of 1 mole each of FeC 2 O 4, Fe 2 (C 2 O 4 ) 3, FeSO 4 and Fe 2 (SO 4 ) 3 in acidic medium,\nthe number of moles of KMnO 4 required is\n(1) 3 (2) 2 (3) 5 (4) 7"
+    },
+    {
+      "q": 57,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./jee-main-2026-04apr-s1/q57.webp",
+      "text_en": "Consider the first order reaction R → P. The fraction of molecules decomposed in the given first order reaction can\nbe expressed as\n(1)\n1−ek1t\n(2)\n1+ek1t\n(3)\n1+e−k1t\n(4)\n1−e−k1t"
+    },
+    {
+      "q": 58,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./jee-main-2026-04apr-s1/q58.webp",
+      "text_en": "A monoatomic anion (A−) has 45 neutrons and 36 electrons. Atomic mass, group in the periodic table and physical\nstate at room temperature of the element (A) respectively are\n(1) 80,17, liquid (2) 81,16, solid\n(3) 80,16, gas (4) 81,15, gas"
+    },
+    {
+      "q": 59,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./jee-main-2026-04apr-s1/q59.webp",
+      "text_en": "Given below are two statements:\nStatement I: The covalency of oxygen is generally two but it can exceed upto four. The oxidation state of oxygen in\nSO 2 is −2 and in OF 2 it is +2.\nStatement II: The anomalous behaviour of oxygen when compared to the other elements of group 16 is due to its\nsmall size and high electronegativity.\nIn the light of the above statements, choose the correct answer from the options given below\n(1) Both Statement I and Statement II are true\n(2) Both Statement I and Statement II are false\n(3) Statement I is true but Statement II is false\n(4) Statement I is false but Statement II is true"
+    },
+    {
+      "q": 60,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./jee-main-2026-04apr-s1/q60.webp",
+      "text_en": "The correct statements among the following are,\nA. Mo(VI) and W(VI) are less stable than Cr(VI).\nB.\nCe4+\nand\nTb4+\nare oxidant while\nEu2+\nand\nYb2+\nare reductant.\nC. Cm and Am have seven unpaired electrons.\nD. Actinoid contraction is greater from element to element than lanthanoid contraction.\nChoose the correct answer from the options given below:\n(1) A and B Only (2) C and D Only\n(3) B and D Only (4) A and C Only"
+    },
+    {
+      "q": 61,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./jee-main-2026-04apr-s1/q61.webp",
+      "text_en": "Correct statements from the following are\nA. Potassium dichromate is an oxidising agent and it oxidises FeSO 4 to Fe 2 (SO 4 ) 3 in acidic medium.\nB. Sodium dichromate can be used as primary standard in volumetric estimation.\nC. CrO2 4 − and Cr 2 O2 7 − are interconvertible in aqueous solution by varying the pH of the solution.\nD. Cr-O-Cr bond angle in Cr 2 O2 7 − is 126∘ .\nChoose the correct answer from the options given below:\n(1) A, B and C Only (2) A, C and D Only\n(3) A and C Only (4) B and D Only"
+    },
+    {
+      "q": 62,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./jee-main-2026-04apr-s1/q62.webp",
+      "text_en": "Match the LIST-I with LIST-II\nList-I List-II\nComplex ion Calculated spin only magnetic moment (BM)\nA. [Cr(H 2 O) 6 ]2+ I. 3.87\nB. [Co(H 2 O) 6 ]2+ II. 5.92\nC. [Cu(H 2 O) 6 ]2+ III. 4.90\nD. [Mn(H 2 O) 6 ]2+ IV. 1.73\nChoose the correct answer from the options given below:\n(1) A-I, B-III, C-IV, D-II (2) A-II, B-I, C-III, D-IV\n(3) A-IV, B-II, C-I, D-III (4) A-III, B-I, C-IV, D-II"
+    },
+    {
+      "q": 63,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./jee-main-2026-04apr-s1/q63.webp",
+      "text_en": "Increasing order of electron withdrawing power of following functional groups is:\na. −CN\nb. −COOH\nc. −NO 2\nd. −I\n(1) c < b < d < a (2) c < a < b < d\n(3) d < b < a < c (4) a < b < c < d"
+    },
+    {
+      "q": 64,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./jee-main-2026-04apr-s1/q64.webp",
+      "text_en": "An alkene (X) on ozonolysis followed by reduction gives following products: H −CHO (2 moles),\nH −CO−CO−CHO, CH 3 −CO−CO−CH 3. The alkene (X) is:\n(1) (2)\n(3) (4)"
+    },
+    {
+      "q": 65,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./jee-main-2026-04apr-s1/q65.webp",
+      "text_en": "Match the LIST-I with LIST-II\nList-I List-II\nName of reaction Reagent or catalyst used\nA. Finkelstein reaction I. SbF 3\nB. Swarts reaction II. Na, dry ether\nC. Sandmeyer's reaction III. NaI\nD. Fittig reaction IV. Cu 2 Cl 2\nChoose the correct answer from the options given below:\n(1) A-I, B-IV, C-III, D-II (2) A-III, B-I, C-IV, D-II\n(3) A-IV, B-II, C-I, D-III (4) A-I, B-III, C-II, D-IV"
+    },
+    {
+      "q": 66,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./jee-main-2026-04apr-s1/q66.webp",
+      "text_en": "Amongst the following, the total number of compounds soluble in aqueous NaOH at room temperature is:\n(1) 5 (2) 4 (3) 6 (4) 3"
+    },
+    {
+      "q": 67,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./jee-main-2026-04apr-s1/q67.webp",
+      "text_en": "Product C of the following reaction sequence will be\n(1) 1-Bromo-4-nitrobenzene (2) 1, 3, 5-Tribromo-2-nitrobenzene\n(3) 4-Bromo-1-nitrobenzene (4) 1, 3, 5-Tribromobenzene"
+    },
+    {
+      "q": 68,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./jee-main-2026-04apr-s1/q68.webp",
+      "text_en": "Given below are two statements:\nStatement I: The structure of Maltose is given below:\nMaltose is a non-reducing sugar.\nStatement II: The structure of Lactose is given below:\nLactose is a reducing sugar.\nIn the light of the above statements, choose the correct answer from the options given below\n(1) Both Statement I and Statement II are true\n(2) Both Statement I and Statement II are false\n(3) Statement I is true but Statement II is false\n(4) Statement I is false but Statement II is true"
+    },
+    {
+      "q": 69,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./jee-main-2026-04apr-s1/q69.webp",
+      "text_en": "Match the LIST-I with LIST-II\nList-I List-II\nName of amino acid One letter symbol/type\nA. Arginine I. D/Non-essential\nB. Aspartic acid II. R/Essential\nC. Lysine III. E/Non-essential\nD. Glutamic acid IV. K/Essential\nChoose the correct answer from the options given below:\n(1) A-II, B-I, C-IV, D-III (2) A-IV, B-III, C-II, D-I\n(3) A-III, B-IV, C-I, D-II (4) A-II, B-IV, C-I, D-III"
+    },
+    {
+      "q": 70,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./jee-main-2026-04apr-s1/q70.webp",
+      "text_en": "Identify the colour of compound\n′X′\nin the sequence of the reaction.\n(1) Violet (2) Green (3) Red (4) Colourless"
+    },
+    {
+      "q": 71,
+      "subject": "Chemistry",
+      "type": "num",
+      "answer": "6",
+      "img": "./jee-main-2026-04apr-s1/q71.webp",
+      "text_en": "According to Lewis theory, the total number of σ bond-pairs and lone pair of electrons around the central atom of\nXeO4−\nion is _____.\n6"
+    },
+    {
+      "q": 72,
+      "subject": "Chemistry",
+      "type": "num",
+      "answer": "78.25",
+      "img": "./jee-main-2026-04apr-s1/q72.webp",
+      "text_en": "Consider the following sequence of reactions to give the major product (X)\nP g of the major product (X) formed is reacted with NaHCO 3 solution to liberate a gas which occupied 11.2 dm 3\nat STP. P = _____ g. (Given molar mass in g mol −1 H:1, C:12, O:16, Cl:35.5)"
+    },
+    {
+      "q": 73,
+      "subject": "Chemistry",
+      "type": "num",
+      "answer": "5",
+      "img": "./jee-main-2026-04apr-s1/q73.webp",
+      "text_en": "2.0 g of a bromo hydrocarbon (X) was subjected to Carius analysis, gave 3.36 g of AgBr. The percentage of carbon\nin the compound (X) is 26.7%. Total number of carbon atoms in the empirical formula for compound (X) is _____.\n(Given molar mass in g mol −1 H:1, C:12, Br:80, Ag:108)"
+    },
+    {
+      "q": 74,
+      "subject": "Chemistry",
+      "type": "num",
+      "answer": "756",
+      "img": "./jee-main-2026-04apr-s1/q74.webp",
+      "text_en": "The pH of a solution obtained by mixing 5 mL of 0.1 M NH 4 OH solution with 250 mL of 0.1 M NH 4 Cl solution\nis _____\n×10−2\n. (Nearest integer)\nGiven: pK b (NH 4 OH) = 4.74\nlog2 = 0.30\nlog3 = 0.48\nlog5 = 0.70"
+    },
+    {
+      "q": 75,
+      "subject": "Chemistry",
+      "type": "num",
+      "answer": "5",
+      "img": "./jee-main-2026-04apr-s1/q75.webp",
+      "text_en": "A non-volatile, non-electrolyte solid solute when dissolved in 40 g of a solvent, the vapour pressure of the solvent\ndecreased from 760 mm Hg to 750 mm Hg. If the same solution boils at 320 K, then the number of moles of the\nsolvent present in the solution is _____. (Nearest integer)\n[Given: boiling point of the pure solvent = 319.5 K, K b of the solvent = 0.3 K kg mol −1 ]"
+    }
+  ],
+  "bilingual": true
+}

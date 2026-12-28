@@ -1,0 +1,1171 @@
+{
+  "exam_id": "SVG_10_MATH_PILOT_01",
+  "total_questions": 34,
+  "total_marks": 84,
+  "questions": [
+    {
+      "id": "Q01",
+      "qNo": 1,
+      "sec": "A",
+      "type": "MCQ",
+      "marks": 1,
+      "ch": 1,
+      "chTa": "உறவுகளும் சார்புகளும்",
+      "chEn": "Relations & Functions",
+      "competency": "Understanding",
+      "ta": "n(A × B) = 6 மற்றும் A = {1, 3} எனில், n(B) என்பது:",
+      "en": "If n(A × B) = 6 and A = {1, 3}, then n(B) is:",
+      "opts": [
+        {
+          "k": "A",
+          "ta": "1",
+          "en": "1"
+        },
+        {
+          "k": "B",
+          "ta": "2",
+          "en": "2"
+        },
+        {
+          "k": "C",
+          "ta": "3",
+          "en": "3"
+        },
+        {
+          "k": "D",
+          "ta": "6",
+          "en": "6"
+        }
+      ],
+      "ans": "C"
+    },
+    {
+      "id": "Q02",
+      "qNo": 2,
+      "sec": "A",
+      "type": "MCQ",
+      "marks": 1,
+      "ch": 1,
+      "chTa": "உறவுகளும் சார்புகளும்",
+      "chEn": "Relations & Functions",
+      "competency": "Knowledge",
+      "ta": "f(x) = 2x² மற்றும் g(x) = 1/(3x) எனில் f ∘ g என்பது:",
+      "en": "If f(x) = 2x² and g(x) = 1/(3x), then f ∘ g is:",
+      "opts": [
+        {
+          "k": "A",
+          "ta": "3/(2x²)",
+          "en": "3/(2x²)"
+        },
+        {
+          "k": "B",
+          "ta": "2/(3x²)",
+          "en": "2/(3x²)"
+        },
+        {
+          "k": "C",
+          "ta": "2/(9x²)",
+          "en": "2/(9x²)"
+        },
+        {
+          "k": "D",
+          "ta": "1/(6x²)",
+          "en": "1/(6x²)"
+        }
+      ],
+      "ans": "C"
+    },
+    {
+      "id": "Q03",
+      "qNo": 3,
+      "sec": "A",
+      "type": "MCQ",
+      "marks": 1,
+      "ch": 2,
+      "chTa": "எண்களும் தொடர்வரிசைகளும்",
+      "chEn": "Numbers & Sequences",
+      "competency": "Application",
+      "ta": "1729-ஐப் பகா காரணிப்படுத்தும் போது, அந்தப் பகா எண்களின் அடுக்குகளின் கூடுதல்:",
+      "en": "The sum of the exponents of the prime factors in the prime factorization of 1729 is:",
+      "opts": [
+        {
+          "k": "A",
+          "ta": "1",
+          "en": "1"
+        },
+        {
+          "k": "B",
+          "ta": "2",
+          "en": "2"
+        },
+        {
+          "k": "C",
+          "ta": "3",
+          "en": "3"
+        },
+        {
+          "k": "D",
+          "ta": "4",
+          "en": "4"
+        }
+      ],
+      "ans": "C"
+    },
+    {
+      "id": "Q04",
+      "qNo": 4,
+      "sec": "A",
+      "type": "MCQ",
+      "marks": 1,
+      "ch": 2,
+      "chTa": "எண்களும் தொடர்வரிசைகளும்",
+      "chEn": "Numbers & Sequences",
+      "competency": "Understanding",
+      "ta": "ஒரு கூட்டுத் தொடர்வரிசையின் முதல் உறுப்பு 1 மற்றும் பொது வித்தியாசம் 4 எனில், கீழ்க்கண்ட எண்களில் எது அத்தொடர்வரிசையில் அமையும்?",
+      "en": "If the first term of an AP is 1 and common difference is 4, which of the following is a term of the AP?",
+      "opts": [
+        {
+          "k": "A",
+          "ta": "4551",
+          "en": "4551"
+        },
+        {
+          "k": "B",
+          "ta": "10091",
+          "en": "10091"
+        },
+        {
+          "k": "C",
+          "ta": "7881",
+          "en": "7881"
+        },
+        {
+          "k": "D",
+          "ta": "13531",
+          "en": "13531"
+        }
+      ],
+      "ans": "C"
+    },
+    {
+      "id": "Q05",
+      "qNo": 5,
+      "sec": "A",
+      "type": "MCQ",
+      "marks": 1,
+      "ch": 3,
+      "chTa": "இயற்கணிதம்",
+      "chEn": "Algebra",
+      "competency": "Knowledge",
+      "ta": "x² − 4x + 4 = 0 என்ற இருபடிச் சமன்பாட்டின் மூலங்களின் தன்மை:",
+      "en": "The nature of roots of the quadratic equation x² − 4x + 4 = 0 is:",
+      "opts": [
+        {
+          "k": "A",
+          "ta": "மெய் மற்றும் சமமல்ல",
+          "en": "Real and unequal"
+        },
+        {
+          "k": "B",
+          "ta": "மெய் மற்றும் சமம்",
+          "en": "Real and equal"
+        },
+        {
+          "k": "C",
+          "ta": "மெய் மூலங்கள் இல்லை",
+          "en": "No real roots"
+        },
+        {
+          "k": "D",
+          "ta": "கற்பனை மூலங்கள்",
+          "en": "Imaginary roots"
+        }
+      ],
+      "ans": "B"
+    },
+    {
+      "id": "Q06",
+      "qNo": 6,
+      "sec": "A",
+      "type": "MCQ",
+      "marks": 1,
+      "ch": 3,
+      "chTa": "இயற்கணிதம்",
+      "chEn": "Algebra",
+      "competency": "Understanding",
+      "ta": "A என்ற அணியின் வரிசை 2 × 3 மற்றும் B என்ற அணியின் வரிசை 3 × 4 எனில், AB என்ற அணியின் நிரல்களின் எண்ணிக்கை:",
+      "en": "If matrix A is of order 2 × 3 and B is of order 3 × 4, then the number of columns in AB is:",
+      "opts": [
+        {
+          "k": "A",
+          "ta": "3",
+          "en": "3"
+        },
+        {
+          "k": "B",
+          "ta": "4",
+          "en": "4"
+        },
+        {
+          "k": "C",
+          "ta": "2",
+          "en": "2"
+        },
+        {
+          "k": "D",
+          "ta": "5",
+          "en": "5"
+        }
+      ],
+      "ans": "B"
+    },
+    {
+      "id": "Q07",
+      "qNo": 7,
+      "sec": "A",
+      "type": "MCQ",
+      "marks": 1,
+      "ch": 4,
+      "chTa": "வடிவியல்",
+      "chEn": "Geometry",
+      "competency": "Application",
+      "ta": "△ABC-இல் DE ∥ BC. AB = 3.6 செ.மீ, AC = 2.4 செ.மீ மற்றும் AD = 2.1 செ.மீ எனில், AE-இன் நீளம்:",
+      "en": "In △ABC, DE ∥ BC. If AB = 3.6 cm, AC = 2.4 cm and AD = 2.1 cm, then the length of AE is:",
+      "opts": [
+        {
+          "k": "A",
+          "ta": "1.4 செ.மீ",
+          "en": "1.4 cm"
+        },
+        {
+          "k": "B",
+          "ta": "1.8 செ.மீ",
+          "en": "1.8 cm"
+        },
+        {
+          "k": "C",
+          "ta": "1.2 செ.மீ",
+          "en": "1.2 cm"
+        },
+        {
+          "k": "D",
+          "ta": "1.05 செ.மீ",
+          "en": "1.05 cm"
+        }
+      ],
+      "ans": "A"
+    },
+    {
+      "id": "Q08",
+      "qNo": 8,
+      "sec": "A",
+      "type": "MCQ",
+      "marks": 1,
+      "ch": 4,
+      "chTa": "வடிவியல்",
+      "chEn": "Geometry",
+      "competency": "Knowledge",
+      "ta": "ஒரு வட்டத்திற்கு வெளியே உள்ள ஒரு புள்ளியிலிருந்து வட்டத்திற்கு எத்தனை தொடுகோடுகள் வரையலாம்?",
+      "en": "How many tangents can be drawn to a circle from an exterior point?",
+      "opts": [
+        {
+          "k": "A",
+          "ta": "1",
+          "en": "1"
+        },
+        {
+          "k": "B",
+          "ta": "2",
+          "en": "2"
+        },
+        {
+          "k": "C",
+          "ta": "முடிவற்றவை",
+          "en": "Infinite"
+        },
+        {
+          "k": "D",
+          "ta": "0",
+          "en": "0"
+        }
+      ],
+      "ans": "B"
+    },
+    {
+      "id": "Q09",
+      "qNo": 9,
+      "sec": "A",
+      "type": "MCQ",
+      "marks": 1,
+      "ch": 5,
+      "chTa": "ஆயத்தொலை வடிவியல்",
+      "chEn": "Coordinate Geometry",
+      "competency": "Application",
+      "ta": "(5, 7) மற்றும் (3, 1) என்ற புள்ளிகளை இணைக்கும் கோட்டின் சாய்வு:",
+      "en": "The slope of the line joining the points (5, 7) and (3, 1) is:",
+      "opts": [
+        {
+          "k": "A",
+          "ta": "2",
+          "en": "2"
+        },
+        {
+          "k": "B",
+          "ta": "3",
+          "en": "3"
+        },
+        {
+          "k": "C",
+          "ta": "-3",
+          "en": "-3"
+        },
+        {
+          "k": "D",
+          "ta": "1/3",
+          "en": "1/3"
+        }
+      ],
+      "ans": "B"
+    },
+    {
+      "id": "Q10",
+      "qNo": 10,
+      "sec": "A",
+      "type": "MCQ",
+      "marks": 1,
+      "ch": 5,
+      "chTa": "ஆயத்தொலை வடிவியல்",
+      "chEn": "Coordinate Geometry",
+      "competency": "Understanding",
+      "ta": "y = 4x + 5 என்ற நேர்க்கோட்டிற்குச் செங்குத்தான கோட்டின் சாய்வு:",
+      "en": "The slope of a line perpendicular to y = 4x + 5 is:",
+      "opts": [
+        {
+          "k": "A",
+          "ta": "4",
+          "en": "4"
+        },
+        {
+          "k": "B",
+          "ta": "-4",
+          "en": "-4"
+        },
+        {
+          "k": "C",
+          "ta": "1/4",
+          "en": "1/4"
+        },
+        {
+          "k": "D",
+          "ta": "-1/4",
+          "en": "-1/4"
+        }
+      ],
+      "ans": "D"
+    },
+    {
+      "id": "Q11",
+      "qNo": 11,
+      "sec": "A",
+      "type": "MCQ",
+      "marks": 1,
+      "ch": 6,
+      "chTa": "முக்கோணவியல்",
+      "chEn": "Trigonometry",
+      "competency": "Knowledge",
+      "ta": "sin²θ + 1 / (1 + tan²θ) இன் மதிப்பு:",
+      "en": "The value of sin²θ + 1 / (1 + tan²θ) is equal to:",
+      "opts": [
+        {
+          "k": "A",
+          "ta": "tan²θ",
+          "en": "tan²θ"
+        },
+        {
+          "k": "B",
+          "ta": "1",
+          "en": "1"
+        },
+        {
+          "k": "C",
+          "ta": "cot²θ",
+          "en": "cot²θ"
+        },
+        {
+          "k": "D",
+          "ta": "0",
+          "en": "0"
+        }
+      ],
+      "ans": "B"
+    },
+    {
+      "id": "Q12",
+      "qNo": 12,
+      "sec": "A",
+      "type": "MCQ",
+      "marks": 1,
+      "ch": 7,
+      "chTa": "அளவியல்",
+      "chEn": "Mensuration",
+      "competency": "Understanding",
+      "ta": "r அலகு ஆரமுள்ள ஒரு கோளத்தின் புறப்பரப்பு:",
+      "en": "The surface area of a sphere of radius r units is:",
+      "opts": [
+        {
+          "k": "A",
+          "ta": "2πr² ச.அ",
+          "en": "2πr² sq.units"
+        },
+        {
+          "k": "B",
+          "ta": "3πr² ச.அ",
+          "en": "3πr² sq.units"
+        },
+        {
+          "k": "C",
+          "ta": "4πr² ச.அ",
+          "en": "4πr² sq.units"
+        },
+        {
+          "k": "D",
+          "ta": "(4/3)πr³ ச.அ",
+          "en": "(4/3)πr³ sq.units"
+        }
+      ],
+      "ans": "C"
+    },
+    {
+      "id": "Q13",
+      "qNo": 13,
+      "sec": "A",
+      "type": "MCQ",
+      "marks": 1,
+      "ch": 8,
+      "chTa": "புள்ளியியலும் நிகழ்தகவும்",
+      "chEn": "Statistics & Probability",
+      "competency": "Application",
+      "ta": "8, 8, 8, 8, 8, ..., 8 ஆகிய தரவின் வீச்சு:",
+      "en": "The range of the data 8, 8, 8, 8, 8, ..., 8 is:",
+      "opts": [
+        {
+          "k": "A",
+          "ta": "0",
+          "en": "0"
+        },
+        {
+          "k": "B",
+          "ta": "1",
+          "en": "1"
+        },
+        {
+          "k": "C",
+          "ta": "8",
+          "en": "8"
+        },
+        {
+          "k": "D",
+          "ta": "3",
+          "en": "3"
+        }
+      ],
+      "ans": "A"
+    },
+    {
+      "id": "Q14",
+      "qNo": 14,
+      "sec": "A",
+      "type": "MCQ",
+      "marks": 1,
+      "ch": 8,
+      "chTa": "புள்ளியியலும் நிகழ்தகவும்",
+      "chEn": "Statistics & Probability",
+      "competency": "Understanding",
+      "ta": "கீழ்க்கண்டவற்றில் எது ஒரு நிகழ்ச்சியின் நிகழ்தகவாக இருக்க முடியாது?",
+      "en": "Which of the following cannot be the probability of an event?",
+      "opts": [
+        {
+          "k": "A",
+          "ta": "0.2",
+          "en": "0.2"
+        },
+        {
+          "k": "B",
+          "ta": "15%",
+          "en": "15%"
+        },
+        {
+          "k": "C",
+          "ta": "-0.5",
+          "en": "-0.5"
+        },
+        {
+          "k": "D",
+          "ta": "2/3",
+          "en": "2/3"
+        }
+      ],
+      "ans": "C"
+    },
+    {
+      "id": "Q15",
+      "qNo": 15,
+      "sec": "B",
+      "type": "SHORT",
+      "marks": 2,
+      "ch": 2,
+      "chTa": "எண்களும் தொடர்வரிசைகளும்",
+      "chEn": "Numbers & Sequences",
+      "competency": "Application",
+      "ta": "3, 15, 27, 39, ... என்ற கூட்டுத் தொடர்வரிசையின் 15-வது உறுப்பைக் காண்க.",
+      "en": "Find the 15th term of the Arithmetic Progression 3, 15, 27, 39, ...",
+      "rubric": [
+        {
+          "step": 1,
+          "ta": "a = 3, d = 12 என அடையாளம் காணுதல் & tn சூத்திரம்",
+          "en": "Identify a=3, d=12 & state tn = a + (n-1)d",
+          "marks": 1
+        },
+        {
+          "step": 2,
+          "ta": "பிரதியிடுதல் & இறுதி விடை t15 = 171",
+          "en": "Substitution & final answer t15 = 171",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "Q16",
+      "qNo": 16,
+      "sec": "B",
+      "type": "SHORT",
+      "marks": 2,
+      "ch": 6,
+      "chTa": "முக்கோணவியல்",
+      "chEn": "Trigonometry",
+      "competency": "Application",
+      "ta": "நிரூபிக்கவும்: √((1 + sin θ) / (1 − sin θ)) = sec θ + tan θ",
+      "en": "Prove that √((1 + sin θ) / (1 − sin θ)) = sec θ + tan θ",
+      "rubric": [
+        {
+          "step": 1,
+          "ta": "இணை எண்ணால் (1 + sin θ) பெருக்குதல்",
+          "en": "Multiply numerator & denominator by (1 + sin θ)",
+          "marks": 1
+        },
+        {
+          "step": 2,
+          "ta": "1 − sin²θ = cos²θ பயன்படுத்தி sec θ + tan θ என நிரூபித்தல்",
+          "en": "Apply 1 − sin²θ = cos²θ and simplify to sec θ + tan θ",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "Q17",
+      "qNo": 17,
+      "sec": "B",
+      "type": "SHORT",
+      "marks": 2,
+      "ch": 1,
+      "chTa": "உறவுகளும் சார்புகளும்",
+      "chEn": "Relations & Functions",
+      "competency": "Understanding",
+      "ta": "A = {1, 3, 5} மற்றும் B = {2, 3} எனில், A × B மற்றும் B × A காண்க.",
+      "en": "If A = {1, 3, 5} and B = {2, 3}, find A × B and B × A.",
+      "rubric": [
+        {
+          "step": 1,
+          "ta": "A × B = {(1,2),(1,3),(3,2),(3,3),(5,2),(5,3)}",
+          "en": "Correct Cartesian product A × B",
+          "marks": 1
+        },
+        {
+          "step": 2,
+          "ta": "B × A = {(2,1),(2,3),(2,5),(3,1),(3,3),(3,5)}",
+          "en": "Correct Cartesian product B × A",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "Q18",
+      "qNo": 18,
+      "sec": "B",
+      "type": "SHORT",
+      "marks": 2,
+      "ch": 2,
+      "chTa": "எண்களும் தொடர்வரிசைகளும்",
+      "chEn": "Numbers & Sequences",
+      "competency": "Application",
+      "ta": "3 + 6 + 12 + ... + 1536 என்ற பெருக்குத் தொடர்வரிசையில் உள்ள உறுப்புகளின் எண்ணிக்கையைக் காண்க.",
+      "en": "Find the number of terms in the GP 3, 6, 12, ..., 1536.",
+      "rubric": [
+        {
+          "step": 1,
+          "ta": "a = 3, r = 2 & tn = a·r^(n-1) சூத்திரம்",
+          "en": "Identify a=3, r=2 & state tn = a·r^(n-1)",
+          "marks": 1
+        },
+        {
+          "step": 2,
+          "ta": "2^(n-1) = 512 = 2^9 ⇒ n = 10 எனக் காணுதல்",
+          "en": "Solve 2^(n-1) = 512 ⇒ n = 10",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "Q19",
+      "qNo": 19,
+      "sec": "B",
+      "type": "SHORT",
+      "marks": 2,
+      "ch": 3,
+      "chTa": "இயற்கணிதம்",
+      "chEn": "Algebra",
+      "competency": "Application",
+      "ta": "x² − 7x + 12 = 0 என்ற இருபடிச் சமன்பாட்டின் மூலங்களின் கூடுதல் மற்றும் பெருக்கற்பலன் காண்க.",
+      "en": "Find the sum and product of the roots of the quadratic equation x² − 7x + 12 = 0.",
+      "rubric": [
+        {
+          "step": 1,
+          "ta": "a = 1, b = -7, c = 12 & சூத்திரம் -b/a, c/a",
+          "en": "Identify a, b, c & state sum = -b/a, product = c/a",
+          "marks": 1
+        },
+        {
+          "step": 2,
+          "ta": "கூடுதல் = 7, பெருக்கற்பலன் = 12",
+          "en": "Compute Sum = 7, Product = 12",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "Q20",
+      "qNo": 20,
+      "sec": "B",
+      "type": "SHORT",
+      "marks": 2,
+      "ch": 4,
+      "chTa": "வடிவியல்",
+      "chEn": "Geometry",
+      "competency": "Understanding",
+      "ta": "5 செ.மீ ஆரமுள்ள வட்டத்தின் மையத்திலிருந்து 13 செ.மீ தொலைவில் உள்ள புள்ளியிலிருந்து வரையப்படும் தொடுகோட்டின் நீளம் காண்க.",
+      "en": "Find the length of the tangent drawn from a point 13 cm away from the centre of a circle of radius 5 cm.",
+      "rubric": [
+        {
+          "step": 1,
+          "ta": "பிதாகரஸ் தேற்றம்: PT² + r² = OP²",
+          "en": "Apply Pythagoras theorem PT² + r² = OP²",
+          "marks": 1
+        },
+        {
+          "step": 2,
+          "ta": "PT = √(13² − 5²) = √144 = 12 செ.மீ",
+          "en": "Compute PT = 12 cm",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "Q21",
+      "qNo": 21,
+      "sec": "B",
+      "type": "SHORT",
+      "marks": 2,
+      "ch": 5,
+      "chTa": "ஆயத்தொலை வடிவியல்",
+      "chEn": "Coordinate Geometry",
+      "competency": "Application",
+      "ta": "(-3, 5), (5, 6) மற்றும் (5, -2) ஆகிய புள்ளிகளை முனைகளாகக் கொண்ட முக்கோணத்தின் பரப்பு காண்க.",
+      "en": "Find the area of the triangle whose vertices are (-3, 5), (5, 6) and (5, -2).",
+      "rubric": [
+        {
+          "step": 1,
+          "ta": "முக்கோணத்தின் பரப்பு சூத்திரம் மற்றும் புள்ளிகள் பிரதியிடுதல்",
+          "en": "State triangle area formula & substitute vertices",
+          "marks": 1
+        },
+        {
+          "step": 2,
+          "ta": "கணக்கீடு செய்து பரப்பு = 32 சதுர அலகுகள் காணுதல்",
+          "en": "Compute Area = 32 sq.units",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "Q22",
+      "qNo": 22,
+      "sec": "B",
+      "type": "SHORT",
+      "marks": 2,
+      "ch": 7,
+      "chTa": "அளவியல்",
+      "chEn": "Mensuration",
+      "competency": "Application",
+      "ta": "ஆரம் 7 செ.மீ மற்றும் உயரம் 10 செ.மீ கொண்ட நேர்வட்ட உருளையின் வளைபரப்பு காண்க.",
+      "en": "Find the curved surface area of a right circular cylinder of radius 7 cm and height 10 cm.",
+      "rubric": [
+        {
+          "step": 1,
+          "ta": "CSA = 2πrh சூத்திரம் எழுதுதல்",
+          "en": "State CSA = 2πrh",
+          "marks": 1
+        },
+        {
+          "step": 2,
+          "ta": "2 × (22/7) × 7 × 10 = 440 ச.செ.மீ",
+          "en": "Calculate CSA = 440 sq.cm",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "Q23",
+      "qNo": 23,
+      "sec": "B",
+      "type": "SHORT",
+      "marks": 2,
+      "ch": 8,
+      "chTa": "புள்ளியியலும் நிகழ்தகவும்",
+      "chEn": "Statistics & Probability",
+      "competency": "Application",
+      "ta": "25, 67, 48, 53, 18, 39, 44 என்ற தரவின் வீச்சு மற்றும் வீச்சுக் கெழு காண்க.",
+      "en": "Find the range and coefficient of range of the data: 25, 67, 48, 53, 18, 39, 44.",
+      "rubric": [
+        {
+          "step": 1,
+          "ta": "L = 67, S = 18; வீச்சு R = L − S = 49",
+          "en": "Identify L=67, S=18 and compute Range = 49",
+          "marks": 1
+        },
+        {
+          "step": 2,
+          "ta": "வீச்சுக் கெழு = (L−S)/(L+S) = 49/85 ≈ 0.576",
+          "en": "Coefficient of range = 49/85 ≈ 0.576",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "Q24",
+      "qNo": 24,
+      "sec": "B",
+      "type": "SHORT",
+      "marks": 2,
+      "ch": 8,
+      "chTa": "புள்ளியியலும் நிகழ்தகவும்",
+      "chEn": "Statistics & Probability",
+      "competency": "Understanding",
+      "ta": "இரண்டு நாணயங்கள் ஒன்றாகச் சுண்டப்படுகின்றன. இரு நாணயங்களிலும் வெவ்வேறு முகங்கள் கிடைப்பதற்கான நிகழ்தகவு என்ன?",
+      "en": "Two coins are tossed together. What is the probability of getting different faces on the coins?",
+      "rubric": [
+        {
+          "step": 1,
+          "ta": "கூறுவெளி S = {HH, HT, TH, TT}, n(S) = 4",
+          "en": "Write sample space S & n(S) = 4",
+          "marks": 1
+        },
+        {
+          "step": 2,
+          "ta": "A = {HT, TH}, n(A) = 2 ⇒ P(A) = 2/4 = 1/2",
+          "en": "Compute P(A) = 2/4 = 1/2",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "Q25",
+      "qNo": 25,
+      "sec": "C",
+      "type": "LONG",
+      "marks": 5,
+      "ch": 3,
+      "chTa": "இயற்கணிதம்",
+      "chEn": "Algebra",
+      "competency": "Problem Solving",
+      "ta": "வகுத்தல் படிமுறையைப் பயன்படுத்தி 6x³ − 30x² + 60x − 48 மற்றும் 3x³ − 12x² + 21x − 18 ஆகிய பல்லுறுப்புக் கோவைகளின் மீ.பொ.வ (GCD) காண்க.",
+      "en": "Find the GCD of the polynomials 6x³ − 30x² + 60x − 48 and 3x³ − 12x² + 21x − 18 using division algorithm.",
+      "rubric": [
+        {
+          "step": 1,
+          "ta": "பொதுக் காரணிகள் 6, 3 பிரித்தெடுத்தல்; எண் மீ.பொ.வ = 3",
+          "en": "Factor out 6 & 3; numeric GCD = 3",
+          "marks": 1
+        },
+        {
+          "step": 2,
+          "ta": "முதல் பல்லுறுப்புக் கோவை வகுத்தல் படிநிலை",
+          "en": "First polynomial division step",
+          "marks": 1.5
+        },
+        {
+          "step": 3,
+          "ta": "இரண்டாம் வகுத்தல் (மீதி = 0)",
+          "en": "Second division step reaching remainder 0",
+          "marks": 1.5
+        },
+        {
+          "step": 4,
+          "ta": "இறுதி மீ.பொ.வ = 3(x − 2)",
+          "en": "Final GCD = 3(x − 2)",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "Q26",
+      "qNo": 26,
+      "sec": "C",
+      "type": "LONG",
+      "marks": 5,
+      "ch": 7,
+      "chTa": "அளவியல்",
+      "chEn": "Mensuration",
+      "competency": "Problem Solving",
+      "ta": "ஆரம் 6 செ.மீ மற்றும் உயரம் 15 செ.மீ கொண்ட நேர்வட்ட உருளை வடிவப் பாத்திரம் முழுவதும் பனிக்கூழ் உள்ளது. அதனை 12 செ.மீ உயரமும் 3 செ.மீ ஆரமும் கொண்ட கூம்புகளில் (மேற்புறம் அரைக்கோளம்) நிரப்பினால் எத்தனை கூம்புகள் தேவைப்படும்?",
+      "en": "A cylindrical container of radius 6 cm and height 15 cm is full of ice cream. How many cones of height 12 cm and radius 3 cm topped with a hemisphere can be filled?",
+      "rubric": [
+        {
+          "step": 1,
+          "ta": "உருளையின் கன அளவு V1 = πr²h = 540π செ.மீ³",
+          "en": "Volume of cylinder V1 = 540π cm³",
+          "marks": 1.5
+        },
+        {
+          "step": 2,
+          "ta": "கூம்பு + அரைக்கோளம் சூத்திரம் = (1/3)πr²h + (2/3)πr³",
+          "en": "Cone + Hemisphere volume formula",
+          "marks": 1.5
+        },
+        {
+          "step": 3,
+          "ta": "ஒரு கூம்பின் கன அளவு = 54π செ.மீ³",
+          "en": "Single ice-cream cone volume = 54π cm³",
+          "marks": 1
+        },
+        {
+          "step": 4,
+          "ta": "கூம்புகளின் எண்ணிக்கை = 540π / 54π = 10",
+          "en": "Number of cones = 10",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "Q27",
+      "qNo": 27,
+      "sec": "C",
+      "type": "LONG",
+      "marks": 5,
+      "ch": 1,
+      "chTa": "உறவுகளும் சார்புகளும்",
+      "chEn": "Relations & Functions",
+      "competency": "Problem Solving",
+      "ta": "f(x) = x − 1, g(x) = 3x + 1 மற்றும் h(x) = x² எனில், (f ∘ g) ∘ h = f ∘ (g ∘ h) என நிரூபிக்கவும்.",
+      "en": "If f(x) = x − 1, g(x) = 3x + 1 and h(x) = x², prove that (f ∘ g) ∘ h = f ∘ (g ∘ h).",
+      "rubric": [
+        {
+          "step": 1,
+          "ta": "(f ∘ g)(x) = 3x எனக் காணுதல்",
+          "en": "Compute (f ∘ g)(x) = 3x",
+          "marks": 1
+        },
+        {
+          "step": 2,
+          "ta": "LHS: ((f ∘ g) ∘ h)(x) = 3x²",
+          "en": "Compute LHS = 3x²",
+          "marks": 1.5
+        },
+        {
+          "step": 3,
+          "ta": "(g ∘ h)(x) = 3x² + 1 & RHS: f(3x²+1) = 3x²",
+          "en": "Compute (g ∘ h)(x) & RHS = 3x²",
+          "marks": 1.5
+        },
+        {
+          "step": 4,
+          "ta": "LHS = RHS என நிரூபித்தல்",
+          "en": "Conclude LHS = RHS",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "Q28",
+      "qNo": 28,
+      "sec": "C",
+      "type": "LONG",
+      "marks": 5,
+      "ch": 2,
+      "chTa": "எண்களும் தொடர்வரிசைகளும்",
+      "chEn": "Numbers & Sequences",
+      "competency": "Problem Solving",
+      "ta": "300-க்கும் 600-க்கும் இடையே 7-ஆல் வகுபடும் அனைத்து இயல் எண்களின் கூடுதல் காண்க.",
+      "en": "Find the sum of all natural numbers between 300 and 600 which are divisible by 7.",
+      "rubric": [
+        {
+          "step": 1,
+          "ta": "கூட்டுத் தொடர்வரிசை 301, 308, ..., 595 அடையாளம் காணுதல்",
+          "en": "Identify AP 301, 308, ..., 595 (a=301, d=7, l=595)",
+          "marks": 1.5
+        },
+        {
+          "step": 2,
+          "ta": "n = ((595 − 301)/7) + 1 = 43 எனக் காணுதல்",
+          "en": "Find n = 43",
+          "marks": 1.5
+        },
+        {
+          "step": 3,
+          "ta": "Sn = (n/2)(a + l) சூத்திரத்தில் பிரதியிடுதல்",
+          "en": "Substitute in Sn = (n/2)(a + l)",
+          "marks": 1
+        },
+        {
+          "step": 4,
+          "ta": "இறுதி விடை S43 = 19264",
+          "en": "Final sum = 19264",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "Q29",
+      "qNo": 29,
+      "sec": "C",
+      "type": "LONG",
+      "marks": 5,
+      "ch": 3,
+      "chTa": "இயற்கணிதம்",
+      "chEn": "Algebra",
+      "competency": "Problem Solving",
+      "ta": "வகுத்தல் முறையில் 64x⁴ − 16x³ + 17x² − 2x + 1 என்ற பல்லுறுப்புக் கோவையின் வர்க்கமூலம் காண்க.",
+      "en": "Find the square root of 64x⁴ − 16x³ + 17x² − 2x + 1 by division method.",
+      "rubric": [
+        {
+          "step": 1,
+          "ta": "முதல் உறுப்பு √(64x⁴) = 8x² & முதல் படிநிலை",
+          "en": "First term 8x² & first division step",
+          "marks": 1.5
+        },
+        {
+          "step": 2,
+          "ta": "இரண்டாம் உறுப்பு −x & இரண்டாம் படிநிலை",
+          "en": "Second term −x & subtraction",
+          "marks": 1.5
+        },
+        {
+          "step": 3,
+          "ta": "மூன்றாம் உறுப்பு +1 & மீதி = 0",
+          "en": "Third term +1 reaching remainder 0",
+          "marks": 1
+        },
+        {
+          "step": 4,
+          "ta": "வர்க்கமூலம் = |8x² − x + 1|",
+          "en": "Final answer |8x² − x + 1|",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "Q30",
+      "qNo": 30,
+      "sec": "C",
+      "type": "LONG",
+      "marks": 5,
+      "ch": 4,
+      "chTa": "வடிவியல்",
+      "chEn": "Geometry",
+      "competency": "Understanding",
+      "ta": "அடிப்படை விகிதாசாரத் தேற்றத்தை (தேல்ஸ் தேற்றம்) எழுதி நிரூபிக்கவும்.",
+      "en": "State and prove Basic Proportionality Theorem (Thales Theorem).",
+      "rubric": [
+        {
+          "step": 1,
+          "ta": "தேற்றத்தின் கூற்று (Statement)",
+          "en": "Accurate statement of Thales Theorem",
+          "marks": 1
+        },
+        {
+          "step": 2,
+          "ta": "படம், கொடுக்கப்பட்டவை, நிரூபிக்க வேண்டியவை & அமைப்பு",
+          "en": "Diagram, Given, To Prove & Construction",
+          "marks": 1.5
+        },
+        {
+          "step": 3,
+          "ta": "முக்கோணப் பரப்பு விகிதப் படிநிலைகள்",
+          "en": "Proof using equal-base triangle areas",
+          "marks": 1.5
+        },
+        {
+          "step": 4,
+          "ta": "AD/DB = AE/EC என இறுதி நிரூபணம்",
+          "en": "Final conclusion AD/DB = AE/EC",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "Q31",
+      "qNo": 31,
+      "sec": "C",
+      "type": "LONG",
+      "marks": 5,
+      "ch": 5,
+      "chTa": "ஆயத்தொலை வடிவியல்",
+      "chEn": "Coordinate Geometry",
+      "competency": "Problem Solving",
+      "ta": "(-4, -2), (-3, -5), (3, -2) மற்றும் (2, 3) ஆகிய புள்ளிகளை முனைகளாகக் கொண்ட நாற்கரத்தின் பரப்பு காண்க.",
+      "en": "Find the area of the quadrilateral whose vertices are (-4, -2), (-3, -5), (3, -2) and (2, 3).",
+      "rubric": [
+        {
+          "step": 1,
+          "ta": "புள்ளிகளை எதிர் கடிகார வரிசையில் குறித்தல்",
+          "en": "Plot/order vertices counter-clockwise",
+          "marks": 1
+        },
+        {
+          "step": 2,
+          "ta": "நாற்கரத்தின் பரப்பு சூத்திரம் எழுதுதல்",
+          "en": "State quadrilateral area formula",
+          "marks": 1
+        },
+        {
+          "step": 3,
+          "ta": "சரியான பிரதியிடுதல் & பெருக்கல்",
+          "en": "Correct substitution and cross-products",
+          "marks": 2
+        },
+        {
+          "step": 4,
+          "ta": "இறுதி விடை = 28 சதுர அலகுகள்",
+          "en": "Final Area = 28 sq.units",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "Q32",
+      "qNo": 32,
+      "sec": "C",
+      "type": "LONG",
+      "marks": 5,
+      "ch": 6,
+      "chTa": "முக்கோணவியல்",
+      "chEn": "Trigonometry",
+      "competency": "Problem Solving",
+      "ta": "கலங்கரை விளக்கத்தின் உச்சியிலிருந்து எதிரெதிர் பக்கங்களில் உள்ள இரு கப்பல்களின் இறக்கக்கோணங்கள் முறையே 30° மற்றும் 60° ஆகும். கலங்கரை விளக்கத்தின் உயரம் h மீ எனில், இரு கப்பல்களுக்கு இடையே உள்ள தொலைவு (4h / √3) மீ எனக் காட்டுக.",
+      "en": "From the top of a lighthouse of height h m, the angles of depression of two ships on opposite sides are 30° and 60°. Show that the distance between the two ships is (4h / √3) m.",
+      "rubric": [
+        {
+          "step": 1,
+          "ta": "தெளிவான படம் & கோணங்கள் குறித்தல்",
+          "en": "Correct diagram with 30° & 60° angles",
+          "marks": 1
+        },
+        {
+          "step": 2,
+          "ta": "முதல் செங்கோண முக்கோணத்தில் x = h√3 காணுதல்",
+          "en": "Find first distance x = h√3 using tan 30°",
+          "marks": 1.5
+        },
+        {
+          "step": 3,
+          "ta": "இரண்டாம் முக்கோணத்தில் y = h/√3 காணுதல்",
+          "en": "Find second distance y = h/√3 using tan 60°",
+          "marks": 1.5
+        },
+        {
+          "step": 4,
+          "ta": "மொத்தத் தொலைவு = h√3 + h/√3 = 4h/√3 என நிரூபித்தல்",
+          "en": "Sum x + y = 4h/√3",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "Q33",
+      "qNo": 33,
+      "sec": "C",
+      "type": "LONG",
+      "marks": 5,
+      "ch": 7,
+      "chTa": "அளவியல்",
+      "chEn": "Mensuration",
+      "competency": "Problem Solving",
+      "ta": "45 செ.மீ உயரமுள்ள ஒரு இடைக்கண்டத்தின் (Frustum) இரு புற ஆரங்கள் முறையே 28 செ.மீ மற்றும் 7 செ.மீ எனில், இடைக்கண்டத்தின் கன அளவு காண்க.",
+      "en": "If the radii of the circular ends of a frustum which is 45 cm high are 28 cm and 7 cm, find the volume of the frustum.",
+      "rubric": [
+        {
+          "step": 1,
+          "ta": "R = 28, r = 7, h = 45 & சூத்திரம் V = (1/3)πh(R² + Rr + r²)",
+          "en": "Identify R, r, h & state frustum volume formula",
+          "marks": 1.5
+        },
+        {
+          "step": 2,
+          "ta": "R² + Rr + r² = 784 + 196 + 49 = 1029",
+          "en": "Compute R² + Rr + r² = 1029",
+          "marks": 1.5
+        },
+        {
+          "step": 3,
+          "ta": "(1/3) × (22/7) × 45 × 1029 கணக்கீடு",
+          "en": "Substitute and simplify",
+          "marks": 1
+        },
+        {
+          "step": 4,
+          "ta": "இறுதி விடை = 48510 செ.மீ³",
+          "en": "Final volume = 48510 cm³",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "Q34",
+      "qNo": 34,
+      "sec": "C",
+      "type": "LONG",
+      "marks": 5,
+      "ch": 8,
+      "chTa": "புள்ளியியலும் நிகழ்தகவும்",
+      "chEn": "Statistics & Probability",
+      "competency": "Problem Solving",
+      "ta": "இரண்டு பகடைகள் ஒருமுறை உருட்டப்படுகின்றன. முக எண்களின் கூடுதல் (i) 4-க்கு சமமாக (ii) 10-ஐ விடப் பெரியதாக (iii) 13-ஐ விடக் குறைவாக இருக்க நிகழ்தகவு காண்க.",
+      "en": "Two dice are rolled once. Find the probability of getting a sum (i) equal to 4, (ii) greater than 10, (iii) less than 13.",
+      "rubric": [
+        {
+          "step": 1,
+          "ta": "n(S) = 36 கூறுவெளி",
+          "en": "State n(S) = 36",
+          "marks": 1
+        },
+        {
+          "step": 2,
+          "ta": "(i) A = {(1,3),(2,2),(3,1)} ⇒ P(A) = 3/36 = 1/12",
+          "en": "(i) P(sum = 4) = 1/12",
+          "marks": 1.5
+        },
+        {
+          "step": 3,
+          "ta": "(ii) B = {(5,6),(6,5),(6,6)} ⇒ P(B) = 3/36 = 1/12",
+          "en": "(ii) P(sum > 10) = 1/12",
+          "marks": 1.5
+        },
+        {
+          "step": 4,
+          "ta": "(iii) P(sum < 13) = 36/36 = 1",
+          "en": "(iii) P(sum < 13) = 1",
+          "marks": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,622 @@
+{
+  "id": "jee_main_2026_05apr_s2",
+  "exam": "JEE Main",
+  "title": "JEE Main 2026 — 05 April (Evening Shift)",
+  "title_ta": "JEE Main 2026 — ஏப்ரல் 05 (மாலை அமர்வு)",
+  "duration_min": 180,
+  "total_marks": 300,
+  "marking": {
+    "mcq_correct": 4,
+    "mcq_wrong": -1,
+    "num_correct": 4,
+    "num_wrong": -1
+  },
+  "subjects": [
+    "Mathematics",
+    "Physics",
+    "Chemistry"
+  ],
+  "questions": [
+    {
+      "q": 1,
+      "subject": "Mathematics",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./jee-main-2026-05apr-s2/q01.webp",
+      "text_en": "Let α,β be the roots of the equation x2 −x+p = 0 and γ,δ be the roots the equation x2 −4x+q = 0; p,q ∈ Z. If\nα,β,γ,δ are in G.P., then |p+q| equals :\n(1) 16 (2) 32 (3) 34 (4) 38"
+    },
+    {
+      "q": 2,
+      "subject": "Mathematics",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./jee-main-2026-05apr-s2/q02.webp",
+      "text_en": "Let z 1 ,z 2 ∈ C be the distinct solutions of the equation z2 +4z−(1+12i) = 0. Then |z 1 |2 +|z 2 |2 is equal to :\n(1) 18 (2) 22 (3) 29 (4) 34"
+    },
+    {
+      "q": 3,
+      "subject": "Mathematics",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./jee-main-2026-05apr-s2/q03.webp",
+      "text_en": "If f : N → Z is defined by\nn −1 −5\nf(n) = −2n2 3(2k+1) 2k+1 , k ∈ N,\n−3n3 3k(2k+1) 3k(k+2)+1\nand ∑k f(n) = 98, then k is equal to :\nn=1\n(1) 3 (2) 4 (3) 5 (4) 6"
+    },
+    {
+      "q": 4,
+      "subject": "Mathematics",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./jee-main-2026-05apr-s2/q04.webp",
+      "text_en": "1 1 0 0 0 −1\n⎛ ⎞ ⎛ ⎞ ⎛ ⎞ ⎛ ⎞ ⎛ ⎞ ⎛ ⎞\nLet M be a 3×3 matrix such that M 0 = 2 , M 1 = 1 and M 0 = 1 . If\n⎝ ⎠ ⎝ ⎠ ⎝ ⎠ ⎝ ⎠ ⎝ ⎠ ⎝ ⎠\n0 3 0 2 1 1\nx 1\n⎛ ⎞ ⎛ ⎞\nM y = 7 , then x+y+z equals :\n⎝ ⎠ ⎝ ⎠\nz 11\n(1) 4 (2) 5 (3) 7 (4) 11"
+    },
+    {
+      "q": 5,
+      "subject": "Mathematics",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./jee-main-2026-05apr-s2/q05.webp",
+      "text_en": "1 2 3 4 m\nIf the sum of the first 10 terms of the series + + + +… is ,\n1+14 ×4 1+24 ×4 1+34 ×4 1+44 ×4 n\ngcd(m,n) = 1, then m+n is equal to :\n(1) 256 (2) 264 (3) 276 (4) 284"
+    },
+    {
+      "q": 6,
+      "subject": "Mathematics",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./jee-main-2026-05apr-s2/q06.webp",
+      "text_en": "Let A 1 ,A 2 ,A 3 ,…,A 39 be 39 arithmetic means between the numbers 59 and 159. Then the mean of A 25 ,A 28 ,A 31\nand A 36 is equal to :\n(1) 129 (2) 136 (3) 131.50 (4) 134"
+    },
+    {
+      "q": 7,
+      "subject": "Mathematics",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./jee-main-2026-05apr-s2/q07.webp",
+      "text_en": "1 10\nThe coefficient of x2 in the expansion of (2x2 + ) , x ≠ 0, is :\nx\n(1) 3240 (2) 3360 (3) 3480 (4) 3600"
+    },
+    {
+      "q": 8,
+      "subject": "Mathematics",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./jee-main-2026-05apr-s2/q08.webp",
+      "text_en": "The probabilities that players A and B of a team are selected for the captaincy for a tournament are 0.6 and 0.4,\nrespectively. If A is selected the captain, the probability that the team wins the tournament is 0.8 and if B is selected\nthe captain, the probability that the team wins the tournament is 0.7. Then the probability, that the team wins the\ntournament, is :\n(1) 0.74 (2) 0.76 (3) 0.72 (4) 0.78"
+    },
+    {
+      "q": 9,
+      "subject": "Mathematics",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./jee-main-2026-05apr-s2/q09.webp",
+      "text_en": "A box contains 5 blue, 6 yellow and 4 red balls. The number of ways, of drawing 8 balls containing at least two\nballs of each colour, is :\n(1) 4100 (2) 4140 (3) 4230 (4) 4290"
+    },
+    {
+      "q": 10,
+      "subject": "Mathematics",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./jee-main-2026-05apr-s2/q10.webp",
+      "text_en": "A variable X takes values 0,0,2,6,12,20,…,n(n−1) with frequencies nC 0 ,nC 1 ,nC 2 ,nC 3 ,nC 4 ,nC 5 ,…,nC n,\nrespectively. If the mean of this data is 60, then its median is :\n(1) 56 (2) 42 (3) 72 (4) 90"
+    },
+    {
+      "q": 11,
+      "subject": "Mathematics",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./jee-main-2026-05apr-s2/q11.webp",
+      "text_en": "Let the point P be the vertex of the parabola y = x2 −6x+12. If a line passing through the point P intersects the\ncircle x2 +y2 −2x−4y+3 = 0 at the points R and S, then the maximum value of (PR+PS)2 is :\n(1) 10 (2) 20 (3) 25 (4) 5"
+    },
+    {
+      "q": 12,
+      "subject": "Mathematics",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./jee-main-2026-05apr-s2/q12.webp",
+      "text_en": "Let the directrix of the parabola P : y2 = 8x, cut x-axis at the point A. Let B(α,β), α > 1, be a point on P such\nthat the slope of AB is 3/5. If BC is a focal chord of P, then six times the area of △ABC is :\n(1) 80 (2) 160 (3) 174 (4) 192"
+    },
+    {
+      "q": 13,
+      "subject": "Mathematics",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./jee-main-2026-05apr-s2/q13.webp",
+      "text_en": "Let the eccentricity e of a hyperbola satisfy the equation 6e2 −11e+3 = 0. If the foci of the hyperbola are (3,5)\nand (3,−4), then the length of its latus rectum is :\n11 17 15 17\n(1) (2) (3) (4)\n3 3 2 2"
+    },
+    {
+      "q": 14,
+      "subject": "Mathematics",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./jee-main-2026-05apr-s2/q14.webp",
+      "text_en": "x+3 y−4 z+1\nLet a triangle PQR be such that P and Q lie on the line = = and are at a distance of 6 units\n8 2 2\nfrom R(1,2,3). If (α,β,γ) is the centroid of △PQR, then α+β+γ is equal to :\n(1) 4 (2) 5 (3) 6 (4) 8"
+    },
+    {
+      "q": 15,
+      "subject": "Mathematics",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./jee-main-2026-05apr-s2/q15.webp",
+      "text_en": "x y−1 z−2\nIf the distance of the point (a,2,5) from the image of the point (1,2,7) in the line = = is 4, then\n1 1 2\nthe sum of all possible values of a is equal to :\n(1) 11 (2) 9 (3) 6 (4) 4"
+    },
+    {
+      "q": 16,
+      "subject": "Mathematics",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./jee-main-2026-05apr-s2/q16.webp",
+      "text_en": "Let O be the origin, O→P = a→ and O→Q =→b. If R is the point on O→P such that O→P = 5O→R, and M is the point such\nthat O → Q = 5R→M, then P→M is equal to :\n1 1\n(1) (a→−4→b) (2) (→b−4a→)\n5 5\n1 1\n(3) (−a→+4→b) (4) (−→b+4a→)\n5 5"
+    },
+    {
+      "q": 17,
+      "subject": "Mathematics",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./jee-main-2026-05apr-s2/q17.webp",
+      "text_en": "(1−cos(xy))tan(xy)\nLet f(x) = lim y→0 y3 . Then the number of solutions of the equation f(x) = sinx, x ∈ R is :\n(1) 0 (2) 2 (3) 3 (4) 1"
+    },
+    {
+      "q": 18,
+      "subject": "Mathematics",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./jee-main-2026-05apr-s2/q18.webp",
+      "text_en": "Let (21−a +21+a), f(a), (3a +3−a) be in A.P. and α be the minimum value of f(a). Then the value of the integral\ndx\n∫log\ne\n(α)\nis :\nlog e (α−1) (e2x −e−2x)\n1 4 1 4\n(1) log ( ) (2) log ( )\n2 e 3 4 e 3\n1 8 1 8\n(3) log ( ) (4) log ( )\n2 e 5 4 e 5"
+    },
+    {
+      "q": 19,
+      "subject": "Mathematics",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./jee-main-2026-05apr-s2/q19.webp",
+      "text_en": "Let f : [1,∞) → R be a differentiable function defined as f(x) = ∫xf(t)dt+(1−x)(log x−1)+e. Then the\n1 e\nvalue of f(f(1)) is :\n(1) (1+ee) (2) (1+e) (3) (1+e+ee) (4) 1+2e"
+    },
+    {
+      "q": 20,
+      "subject": "Mathematics",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./jee-main-2026-05apr-s2/q20.webp",
+      "text_en": "Let f(x) and g(x) be twice differentiable functions satisfying f′′(x) = g′′(x) for all x ∈ R, f′(1) = 2g′(1) = 4 and\ng(2) = 3f(2) = 9. Then f(25)−g(25) is equal to :\n(1) 20 (2) 40 (3) −20 (4) −40"
+    },
+    {
+      "q": 21,
+      "subject": "Mathematics",
+      "type": "num",
+      "answer": "18",
+      "img": "./jee-main-2026-05apr-s2/q21.webp",
+      "text_en": "Let A = {1,4,7} and B = {2,3,8}. Then the number of elements, in the relation\nR = {((a 1 ,b 1 ),(a 2 ,b 2 )) ∈ ((A×B)×(A×B)) : a 1 +b 2 divides a 2 +b 1 } is _______."
+    },
+    {
+      "q": 22,
+      "subject": "Mathematics",
+      "type": "num",
+      "answer": "7",
+      "img": "./jee-main-2026-05apr-s2/q22.webp",
+      "text_en": "From the point (−1,−1), two rays are sent making angles of 45° with the line x+y = 0. These rays get reflected\nfrom the mirror x+2y = 1. If the equations of the reflected rays are ax+by = 9 and cx+dy = 7, a,b,c,d ∈ Z,\nthen the value of ad+bc is _______."
+    },
+    {
+      "q": 23,
+      "subject": "Mathematics",
+      "type": "num",
+      "answer": "19",
+      "img": "./jee-main-2026-05apr-s2/q23.webp",
+      "text_en": "5θ 7θ\nIf S = {θ ∈ [−π,π] : cosθcos = cos7θcos }, then n(S) is equal to _______.\n2 2"
+    },
+    {
+      "q": 24,
+      "subject": "Mathematics",
+      "type": "num",
+      "answer": "16",
+      "img": "./jee-main-2026-05apr-s2/q24.webp",
+      "text_en": "π\nLet f : R → R be a function such that f(x)+3f( −x) = sinx, x ∈ R. Let the maximum value of f on R be\n2\nα. If the area of the region bounded by the curves g(x) = x2 and h(x) = βx3 , β > 0, is α2 , then 30β3 is equal to\n_______."
+    },
+    {
+      "q": 25,
+      "subject": "Mathematics",
+      "type": "num",
+      "answer": "48",
+      "img": "./jee-main-2026-05apr-s2/q25.webp",
+      "text_en": "π\nLet y = y(x) be the solution of the differential equation (tanx)1/2dy = (sec3x−(tanx)3/2y)dx, 0 < x < ,\n2\nπ 6√2 π 4\ny( ) = . If y( ) = α, then α4 equals _______.\n4 5 3 5"
+    },
+    {
+      "q": 26,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./jee-main-2026-05apr-s2/q26.webp",
+      "text_en": "Match List-I with List-II.\nList-I List-II\nhc\nA. Meter (L) I. √\nG\nGh\n√\nB. Second (S) II.\nc5\nK2L2c3\n√\nC. Kilogram (M) III.\nGh\nGh\nD. Kelvin (K) IV. √\nc3\nwhere h (Planck's constant), G (gravitational constant) and c (speed of light in vacuum) as fundamental units.\nChoose the correct answer from the options given below :\n(1) A-II, B-IV, C-I, D-III (2) A-IV, B-II, C-I, D-III\n(3) A-IV, B-I, C-II, D-III (4) A-III, B-I, C-II, D-IV"
+    },
+    {
+      "q": 27,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./jee-main-2026-05apr-s2/q27.webp",
+      "text_en": "In an experiment to determine the resistance of a given wire using Ohm's law, the voltmeter and ammeter readings\nare noted as 10 V and 5 A, respectively. The least counts of voltmeter and ammeter are 500 mV and 200 mA,\nrespectively. The estimated error in the resistance measurement is _______ Ω.\n(1) 0.25 (2) 2 (3) 2.5 (4) 0.18"
+    },
+    {
+      "q": 28,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./jee-main-2026-05apr-s2/q28.webp",
+      "text_en": "A mass of 1 kg is kept on an inclined plane with 30° inclination with respect to horizontal plane and it is at rest\ninitially. Then the whole assembly is moved up with constant velocity of 4 m/s. The work done by the frictional\nforce in time 2 s is _______ J. (Take g = 10 m/s2 )\n(1) 20 (2) 25 (3) 30 (4) 10"
+    },
+    {
+      "q": 29,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./jee-main-2026-05apr-s2/q29.webp",
+      "text_en": "The velocity (v) versus time (t) plot of a particle is shown in the figure, for a time interval of 40 s. The total distance\ntravelled by the particle and the average velocity during this period are, respectively _______.\n(1) 25 m and zero (2) 50 m and zero\n(3) 100 m and zero (4) 100 m and 2.5 m/s"
+    },
+    {
+      "q": 30,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./jee-main-2026-05apr-s2/q30.webp",
+      "text_en": "A wheel initially at rest is subjected to a uniform angular acceleration about its axis. In the first 2 s it rotates through\nθ\nan angle θ 1 and in the next 2 s it rotates through an angle θ 2. The ratio θ 2 is _______.\n1\n1\n(1) 6 (2) 3 (3) 4 (4)\n3"
+    },
+    {
+      "q": 31,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./jee-main-2026-05apr-s2/q31.webp",
+      "text_en": "An object of uniform density rolls up the curved path with the initial velocity v 0 as shown in the figure. If the\n7v2\nmaximum height attained by an object is 0 (g = acceleration due to gravity), the object is a _______.\n10g\n(1) solid cylinder (2) ring (3) disc (4) solid sphere"
+    },
+    {
+      "q": 32,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./jee-main-2026-05apr-s2/q32.webp",
+      "text_en": "A body of mass m is taken from the surface of earth to a height equal to twice the radius of earth (R e). The increase\nin potential energy will be _______.\n(g is acceleration due to gravity at the surface of earth)\n1 3 1 2\n(1) mgR (2) mgR (3) mgR (4) mgR\n2 e 4 e 4 e 3 e"
+    },
+    {
+      "q": 33,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./jee-main-2026-05apr-s2/q33.webp",
+      "text_en": "Eight mercury drops, each of radius r, coalesce to form a bigger drop. The surface energy released in this process is\n_______. (S is the surface tension of mercury).\n(1)\n8πr2S\n(2)\n16πr2S\n(3)\n64πr2S\n(4)\n4πr2S"
+    },
+    {
+      "q": 34,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./jee-main-2026-05apr-s2/q34.webp",
+      "text_en": "An ideal gas at pressure P and temperature T is expanding such that PT3 = constant. The coefficient of volume\nexpansion of the gas is _______.\n2 1 4 3\n(1) (2) (3) (4)\nT T T T"
+    },
+    {
+      "q": 35,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./jee-main-2026-05apr-s2/q35.webp",
+      "text_en": "Match List-I with List-II.\nList-I List-II\nπ\nA. sin2ωt I. Periodic with time period T = but not simple harmonic motion (SHM)\nω\n2π\nB. sin3(2ωt) II. Periodic with time period T = but Not SHM\nω\nπ\nC. sin(ωt)+cos(πωt) III. Periodic with time period T = and SHM\nω\nD. cosωt+cos2ωt IV. Non-periodic\nChoose the correct answer from the options given below :\n(1) A-III, B-I, C-IV, D-II (2) A-II, B-I, C-III, D-IV\n(3) A-III, B-II, C-IV, D-I (4) A-II, B-I, C-IV, D-III"
+    },
+    {
+      "q": 36,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./jee-main-2026-05apr-s2/q36.webp",
+      "text_en": "A metal rod of length L rotates about one end at origin with a uniform angular velocity ω. The magnetic field\nradially falls off as B(r) = B 0 e−λr ; λ being a positive constant. The emf induced (neglecting the centripetal force\non electrons in the rod) is :\n1 1 L 1 1 L\n(1) B ω[ −e−λL( + )] (2) B ω[ +e−λL( + )]\n0 λ2 λ2 λ 0 λ2 λ2 λ\n4 1 2L 3 3 L\n(3) B ω[ −e−2λL( + )] (4) B ω[ −e−3λL( + )]\n0 λ2 λ2 λ 0 λ2 λ2 λ"
+    },
+    {
+      "q": 37,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./jee-main-2026-05apr-s2/q37.webp",
+      "text_en": "Under steady state condition the potential difference across the capacitor in the circuit is _______ V.\n(1) 0.5 (2) 1.5 (3) 0 (4) 2"
+    },
+    {
+      "q": 38,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./jee-main-2026-05apr-s2/q38.webp",
+      "text_en": "v v\nA particle of charge q and mass m is projected from origin with an initial velocity v→= ( 0 x^+ 0 y^). There\n√2 √2\nexists a uniform magnetic field B→ = B 0 z^ and a space varying electric field E→ = E 0 e−λxx^ within the region\n0 ≤ x ≤ L. After travelling a distance such that x-coordinate has changed from x = 0 to x = L, the change in the\nkinetic energy is _______.\nqE v qB\n(1) 0[1−e−λL] (2) ( 0 0)[2−e−2λL]\nλ 2λ\nqE E +v B\n(3) 0[1+e−λL] (4) q( 0 0 0)[1−e−λL/2]\nλ λ"
+    },
+    {
+      "q": 39,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./jee-main-2026-05apr-s2/q39.webp",
+      "text_en": "Given below are two statements: one is labelled as Assertion (A) and the other is labelled as Reason (R).\nAssertion (A): The electromagnetic wave exerts pressure on the surface on which they are allowed to fall.\nReason (R): There is no mass associated with the electromagnetic waves.\nIn the light of the above statements, choose the correct answer from the options given below :\n(1) Both (A) and (R) are true and (R) is the correct explanation of (A)\n(2) Both (A) and (R) are true but (R) is not the correct explanation of (A)\n(3) (A) is true but (R) is false\n(4) (A) is false but (R) is true"
+    },
+    {
+      "q": 40,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./jee-main-2026-05apr-s2/q40.webp",
+      "text_en": "A thin convex lens and a thin concave lens are kept in contact and are co-axial. Which of the following statements is\ncorrect for this combination of two lenses ?\n(1) behaves as concave lens if |f convex | > |f concave |\n(2) behaves as concave lens if |f convex | < |f concave |\n(3) behaves as convex lens if |f convex | > |f concave |\n(4) Focal length of the lens system will change if the positions of two lenses are interchanged"
+    },
+    {
+      "q": 41,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./jee-main-2026-05apr-s2/q41.webp",
+      "text_en": "An object AB is placed 15 cm on the left of a convex lens P of focal length 10 cm. Another convex lens Q is now\nplaced 15 cm right of lens P. If the focal length of lens Q is 15 cm, the final image is _______.\n(1) virtual, formed at 7.5 cm right of lens Q, with a size bigger than that of AB\n(2) real, formed at 7.5 cm right of lens Q, with a size same as that of AB\n(3) formed at infinity.\n(4) real, formed at 7 cm right of lens Q, with a size smaller than that of AB"
+    },
+    {
+      "q": 42,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./jee-main-2026-05apr-s2/q42.webp",
+      "text_en": "The maximum intensity in a Young's double slit experiment is I 0. Distance between the slits (d) is 5λ, where λ is\nthe wavelength of light used. The intensity of the fringe, exactly opposite to one of the slits on the screen, placed at\nD = 10d is _______.\nI I 3I\n(1) 0 (2) 0 (3) I 0 (4) 0\n4 2 4"
+    },
+    {
+      "q": 43,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./jee-main-2026-05apr-s2/q43.webp",
+      "text_en": "An electron is travelling with a velocity v in free space and when it enters a medium, its velocity is reduced by 20%.\nThe de Broglie wavelength of electron in the medium is αλ 0, where λ 0 is its de Broglie wavelength in free space.\nThe value of α is _______.\n(1) 1.20 (2) 1.0 (3) 1.25 (4) 0.75"
+    },
+    {
+      "q": 44,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./jee-main-2026-05apr-s2/q44.webp",
+      "text_en": "Assuming the experimental mass of 12C as 12 u, the mass defect of 12C atom is _______ MeV/c2 .\n6 6\n(Mass of proton = 1.00727 u, mass of neutron = 1.00866 u, 1 u = 931.5 MeV/c2 and c is the speed of the light in\nvacuum).\n(1) 127.5 (2) 89.03 (3) 272.0 (4) 92.0"
+    },
+    {
+      "q": 45,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./jee-main-2026-05apr-s2/q45.webp",
+      "text_en": "In a semiconductor p-n diode, the doping concentrations on p-side and n-side are\n1015 atoms/cm3\nand\n1018 atoms/cm3\n, respectively. Which one of the following statements is true ?\n(1) Widths of depletion region on either side of the interface are equal\n(2) The depletion region width is more on p-side compared to that in n-side\n(3) The depletion region width is more on n-side compared to that in p-side\n(4) No depletion region forms because of unequal doping concentrations on p and n-sides"
+    },
+    {
+      "q": 46,
+      "subject": "Physics",
+      "type": "num",
+      "answer": "33",
+      "img": "./jee-main-2026-05apr-s2/q46.webp",
+      "text_en": "A copper wire of length 3 m is stretched by 3 mm by applying an external force. The volume of the wire is\n600×10−6 m3\n. The elastic potential energy stored in the wire in stretched condition would be _______ J.\n(Given Young modulus of copper = 1.1×1011 N/m2 )"
+    },
+    {
+      "q": 47,
+      "subject": "Physics",
+      "type": "num",
+      "answer": "922",
+      "img": "./jee-main-2026-05apr-s2/q47.webp",
+      "text_en": "The heat extracted out of x gram of water initially at 50°C to cool it down to 0°C is sufficient to evaporate\n(1000−x) gram of water also initially at 50°C. The value of x (closest integer) is _______.\n(Take latent heat of water 2256 kJ/kg.K, specific heat capacity of water 4200 J/kg.K)"
+    },
+    {
+      "q": 48,
+      "subject": "Physics",
+      "type": "num",
+      "answer": "200",
+      "img": "./jee-main-2026-05apr-s2/q48.webp",
+      "text_en": "A series LCR circuit with R = 20 Ω, L = 1.6 H and C = 40 μF is connected to a variable frequency a.c. source.\nThe inductive reactance at resonant frequency is _______ Ω."
+    },
+    {
+      "q": 49,
+      "subject": "Physics",
+      "type": "num",
+      "answer": "1",
+      "img": "./jee-main-2026-05apr-s2/q49.webp",
+      "text_en": "When an external resistance of 5 Ω is connected across terminals of a cell, a current of 0.25 A flows through it.\nWhen the 5 Ω resistor is replaced by a 2 Ω resistor, a current of 0.5 A flows through it. The internal resistance of the\ncell is _______ Ω."
+    },
+    {
+      "q": 50,
+      "subject": "Physics",
+      "type": "num",
+      "answer": "44",
+      "img": "./jee-main-2026-05apr-s2/q50.webp",
+      "text_en": "A circular loop of radius 20 cm and resistance 2 Ω is placed in a time varying magnetic field B→ = (2t2 +2t+3) T.\nAt t = 0, for the plane of the loop being perpendicular to the magnetic field and, the induced current in the loop at\nα\nt = 3 s is A. The value of α is _______.\n50\n(Take π = 22/7)"
+    },
+    {
+      "q": 51,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./jee-main-2026-05apr-s2/q51.webp",
+      "text_en": "What volume of hydrogen gas at STP would be liberated by action of 50 mL of H 2 SO 4 of 50% purity (density\n= 1.3 gmL−1 ) on 20 g of zinc ?\nGiven : Molar mass of H, O, S, Zn are 1,16,32,65 gmol−1 respectively.\n(1) 5.824 L (2) 7.428 L (3) 6.892 L (4) 8.375 L"
+    },
+    {
+      "q": 52,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./jee-main-2026-05apr-s2/q52.webp",
+      "text_en": "Which of the following statement(s) is/are true ?\nA. If two orbitals have the same value of (n+l), the orbital with lower value of n will have lower energy.\nB. Energies of the orbitals in the same subshell increase with increase in atomic number.\nC. The size of 2p x orbital is less than the size of 3p x orbital.\nD. Among 5f, 6s, 4d, 5p and 5d orbitals, none of the orbitals have 2 radial nodes.\nChoose the correct answer from the options given below :\n(1) A, B and C only (2) A and C only\n(3) C and D only (4) A only"
+    },
+    {
+      "q": 53,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./jee-main-2026-05apr-s2/q53.webp",
+      "text_en": "The covalent radii of atoms A and B are r A and r B, respectively. The covalent bond length and total length of AB\nmolecule are respectively\n1\n(1) (r A +r B ),2(r A +r B ) (2) (r +r ),(r +r )\n2 A B A B\n1\n(3) (r A +r B ),(r A +r B ) (4) 2(r +r ), (r +r )\nA B 2 A B"
+    },
+    {
+      "q": 54,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./jee-main-2026-05apr-s2/q54.webp",
+      "text_en": "Consider the following data for the reaction\nX (g)+Y (g) ⇌ 2XY(g)\n2 2\nat 600 K. The Δ r G∘ (in kJ mol −1 ) for the reaction is :\nCompound Δ f H 6 ∘ 00K (kJ mol −1 ) S 6 ∘ 00K (J mol −1 K −1 )\nXY(g) 42 200\nX (g) 8 140\n2\nY (g) 80 250\n2\n(1) −21000 (2) −10 (3) −1000 (4) −9.012"
+    },
+    {
+      "q": 55,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./jee-main-2026-05apr-s2/q55.webp",
+      "text_en": "The correct order of molar heat capacities measured at 298 K and 1 bar is :\n(1) Copper(s) > Bromine(l) > Helium(g)\n(2) Bromine(l) > Copper(s) > Helium(g)\n(3) Helium(g) > Bromine(l) > Copper(s)\n(4) Helium(g) > Bromine(l) = Copper(s)"
+    },
+    {
+      "q": 56,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./jee-main-2026-05apr-s2/q56.webp",
+      "text_en": "The reaction A(g) ⇌ B(g)+C(g) was initiated with the amount 'a' of A(g). At equilibrium it is found that the\namount of A(g) remaining is (a−x) at a total pressure of p.\nThe equilibrium constant K p of the reaction can be calculated from the expression :\nx2 x2\n(1) (2)\n×p ×p\na2 +x2 a2 −x2\na+x2 a2 −x2\n(3) (4)\n×p ×p\nx2 x2"
+    },
+    {
+      "q": 57,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./jee-main-2026-05apr-s2/q57.webp",
+      "text_en": "One half cell in a voltaic cell is constructed by dipping silver rod in AgNO 3 solution of unknown concentration,\nother half cell is Zn rod dipped in 1 molar solution of ZnSO 4. A voltage of 1.60 V is measured at 298 K for this\ncell. What is the concentration of Ag+ ions used in terms of logx (x = [Ag+]) ?\n2.303RT\nE∘ = −0.76 V, E∘ = +0.80 V, = 0.059 V\nZn2+/Zn Ag+/Ag F\n2 4 2.9 5.9\n(1) (2) (3) (4)\n3.9 5.9 2 4"
+    },
+    {
+      "q": 58,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./jee-main-2026-05apr-s2/q58.webp",
+      "text_en": "Given below are two statements :\nStatement I: The number of pairs among [Al 2 O 3 ,Cr 2 O 3 ], [Cl 2 O 7 ,Mn 2 O 7 ], [Na 2 O,V 2 O 3 ] and [CO,N 2 O] that\ncontain oxides of same nature (acidic, basic, neutral or amphoteric) is 4.\nStatement II: Among Na 2 O, Al 2 O 3, CO and Cl 2 O 7, the most basic and acidic oxides are Na 2 O and Cl 2 O 7,\nrespectively.\nIn the light of the above statements, choose the correct answer from the options given below :\n(1) Both Statement I and Statement II are true\n(2) Both Statement I and Statement II are false\n(3) Statement I is true but Statement II is false\n(4) Statement I is false but Statement II is true"
+    },
+    {
+      "q": 59,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./jee-main-2026-05apr-s2/q59.webp",
+      "text_en": "Given below are two statements :\nStatement I: Aluminium upon reaction with NaOH forms [Al(OH) 6 ]3− ion.\nStatement II: The geometry of\nICl−\n,\nClO−\nand\nIBr−\nis square planar, pyramidal and linear respectively.\n4 3 2\nIn the light of the above statements, choose the correct answer from the options given below :\n(1) Both Statement I and Statement II are true\n(2) Both Statement I and Statement II are false\n(3) Statement I is true but Statement II is false\n(4) Statement I is false but Statement II is true"
+    },
+    {
+      "q": 60,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./jee-main-2026-05apr-s2/q60.webp",
+      "text_en": "Given below are two statements :\nStatement I: Presence of large number of unpaired electrons in transition metal atoms results in higher enthalpies of\ntheir atomisation.\nStatement II: d xy = d xz = d yz < d x2−y2 = d z2 and d x2−y2 = d z2 < d xy = d xz = d yz are the d-orbital splittings in\n[Fe(H 2 O) 6 ]3+ and [Ni(Cl) 4 ]2− complex ions respectively.\nIn the light of the above statements, choose the correct answer from the options given below :\n(1) Both Statement I and Statement II are correct\n(2) Both Statement I and Statement II are incorrect\n(3) Statement I is correct but Statement II is incorrect\n(4) Statement I is incorrect but Statement II is correct"
+    },
+    {
+      "q": 61,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./jee-main-2026-05apr-s2/q61.webp",
+      "text_en": "Identify the correct statements from the following\nA. [Fe(C 2 O 4 ) 3 ]3− is the most stable complex among [Fe(OH) 6 ]3− , [Fe(C 2 O 4 ) 3 ]3− and [Fe(SCN) 6 ]3−\nB. The stability of [Cu(NH 3 ) 4 ]2+ is greater than that of [Cu(en) 2 ]2+\nC. The hybridization of Fe in K 4 [Fe(CN) 6 ] is d2sp3\nD. [Fe(NO 2 ) 3 Cl 3 ]3− exhibits linkage isomerism\nE.\nNO−\nand\nSCN−\nligands are NOT ambidentate ligands\n2\nChoose the correct answer from the options given below :\n(1) A, B, C, D and E (2) B, C and D only\n(3) A, C and D only (4) A, C and E only"
+    },
+    {
+      "q": 62,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./jee-main-2026-05apr-s2/q62.webp",
+      "text_en": "Match List-I with List-II.\nList-I (Purification technique) List-II (Used to separate)\nA. Simple distillation I. Steam volatile compound\nB. Fractional distillation II. Two liquids with large difference in boiling points\nC. Steam distillation III. Liquid decomposing at its boiling point\nD. Distillation under reduced pressure IV. Two liquids with close boiling points\nChoose the correct answer from the options given below :\n(1) A-II, B-III, C-I, D-IV (2) A-II, B-IV, C-I, D-III\n(3) A-II, B-IV, C-III, D-I (4) A-IV, B-III, C-II, D-I"
+    },
+    {
+      "q": 63,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./jee-main-2026-05apr-s2/q63.webp",
+      "text_en": "IUPAC name of the some alkenes are given below. Find out the correct stability order.\nA. 2-Methylbut-2-ene\nB. cis-But-2-ene\nC. 2,3-Dimethylbut-2-ene\nD. Prop-1-ene\nChoose the correct answer from the options given below :\n(1) C > A > B > D (2) C > A > D > B\n(3) B > D > A > C (4) A > B > C > D"
+    },
+    {
+      "q": 64,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./jee-main-2026-05apr-s2/q64.webp",
+      "text_en": "Identify the correct IUPAC name of hydrocarbon (x) containing three primary carbon atoms and with molar mass\n72 gmol−1 .\n(1) 1,1-Dimethylcyclopropane (2) 2,2-Dimethylpropane\n(3) 2-Methylbutane (4) n-pentane"
+    },
+    {
+      "q": 65,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./jee-main-2026-05apr-s2/q65.webp",
+      "text_en": "Complete the following reaction sequence and give the name of major product 'P'.\n(i) OH−/H O/Δ (iii) Cl /RedP\n−−CH −CH −C ≡ N 2 → 2 → P (Majorproduct)\n3 2\n(ii) H3O+ (iv) H2O\n(1) 2-Chloropropanoic acid (2) 3-Chloropropanoic acid\n(3) 1-Chloropropane (4) 2-Chloropropane"
+    },
+    {
+      "q": 66,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./jee-main-2026-05apr-s2/q66.webp",
+      "text_en": "Given below are two statements :\nStatement I: The condensation reaction between CH 3 −CH = O and H 2 N −NH −C(= O)−NH 2 under\noptimum pH will produce CH 3 −CH = N −N(H)−C(= O)−NH 2.\nStatement II: The molecule, Ph−CH(O−H)(O−CH 3 ) will generate Ph−CH = O in the presence of dilute\nacid.\nIn the light of the above statements, choose the correct answer from the options given below :\n(1) Both Statement I and Statement II are true\n(2) Both Statement I and Statement II are false\n(3) Statement I is true but Statement II is false\n(4) Statement I is false but Statement II is true"
+    },
+    {
+      "q": 67,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./jee-main-2026-05apr-s2/q67.webp",
+      "text_en": "Given below are two statements :\nStatement I: Heating benzamide with bromine in an ethanolic solution of sodium hydroxide will give benzylamine.\nStatement II: Nitration of aniline with HNO 3 /H 2 SO 4 at 288 K produces m-nitroaniline in higher amount than o-\nnitroaniline (pH adjusted).\nIn the light of the above statements, choose the correct answer from the options given below :\n(1) Both Statement I and Statement II are true\n(2) Both Statement I and Statement II are false\n(3) Statement I is true but Statement II is false\n(4) Statement I is false but Statement II is true"
+    },
+    {
+      "q": 68,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./jee-main-2026-05apr-s2/q68.webp",
+      "text_en": "Identify the incorrect statement about tertiary structure of proteins.\n(1) They can be fibrous or globular in structure.\n(2) The main forces that stabilize the structure are hydrogen bonding, disulphide links, van der Waals and\nelectrostatic forces of attraction.\n(3) The structure remains intact when exposed to pH changes.\n(4) A linear polypeptide chain will convert to a secondary structure and then further folding of the secondary\nstructure will convert to tertiary structure."
+    },
+    {
+      "q": 69,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./jee-main-2026-05apr-s2/q69.webp",
+      "text_en": "Given below are two statements :\nStatement I: The two cyclic forms of D-(+)-glucose (α and β anomers differing at C1 hydroxyl orientation) are two\nanomers of D-(+)-glucose.\nStatement II: The open chain forms of D-glucose and D-fructose contain three similar chiral carbons at C 3, C 4 and\nC 5.\nIn the light of the above statements, choose the correct answer from the options given below :\n(1) Both Statement I and Statement II are true\n(2) Both Statement I and Statement II are false\n(3) Statement I is true but Statement II is false\n(4) Statement I is false but Statement II is true"
+    },
+    {
+      "q": 70,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./jee-main-2026-05apr-s2/q70.webp",
+      "text_en": "A paper dipped in a dil. H 2 SO 4 solution of 'X' upon treatment with SO 2 gas turns into green. The compound 'X' is\n:\n(1) KI-starch (2) KMnO 4\n(3) Pb(CH 3 COO) 2 (4) K 2 Cr 2 O 7"
+    },
+    {
+      "q": 71,
+      "subject": "Chemistry",
+      "type": "num",
+      "answer": "15",
+      "img": "./jee-main-2026-05apr-s2/q71.webp",
+      "text_en": "The total number of unpaired electrons present in the\nd3\n,\nd4\n(low spin),\nd5\n(high spin),\nd6\n(high spin) and\nd7\n(low\nspin) octahedral complex systems is _______."
+    },
+    {
+      "q": 72,
+      "subject": "Chemistry",
+      "type": "num",
+      "answer": "30",
+      "img": "./jee-main-2026-05apr-s2/q72.webp",
+      "text_en": "RMgI when treated with ice cold water liberated a gas which occupied 1.4 dm3/g at STP. The gas produced is\nfurther reacted with iodine in presence of HIO 3 to give compound (X). Compound (X) in presence of Na and dry\nether produced compound (Y). Molar mass of compound (Y) is _______\ngmol−1\n. (Nearest integer)"
+    },
+    {
+      "q": 73,
+      "subject": "Chemistry",
+      "type": "num",
+      "answer": "62",
+      "img": "./jee-main-2026-05apr-s2/q73.webp",
+      "text_en": "20 g hemoglobin in a 1 L aqueous solution (A) at 300 K is separated from pure water by semi permeable membrane.\nAt equilibrium the height of solution in a tube dipped in a solution (A) is found to be 80.0 mm higher than the tube\ndipped in water. The molar mass of hemoglobin is _______\nkgmol−1\n. (Nearest integer)\n(Given : g = 10 ms−2 , R = 8.3 kPadm3 K−1mol−1 , density of solution = 1000 kgm−3 )"
+    },
+    {
+      "q": 74,
+      "subject": "Chemistry",
+      "type": "num",
+      "answer": "15",
+      "img": "./jee-main-2026-05apr-s2/q74.webp",
+      "text_en": "At 298 K, the molar conductivity of x% (w/w) MX solution (aqueous) is 123.5 Scm2 mol−1 . The conductance of\nsame solution is 1.9×10−3 S. The value of x is _______ ×10−2 .\n(Given : cell constant = 1.3 cm−1 ; molar mass of MX is 75 gmol−1 , density of aqueous solution of MX at 298 K\nis 1.0 gmL−1 )"
+    },
+    {
+      "q": 75,
+      "subject": "Chemistry",
+      "type": "num",
+      "answer": "90",
+      "img": "./jee-main-2026-05apr-s2/q75.webp",
+      "text_en": "For a reaction A → P at T K, the half life (t 1/2 ) is plotted as a function of initial concentration [A] 0 of A as given\nbelow.\nThe value of x in the given figure is _______ s (Nearest integer)"
+    }
+  ],
+  "bilingual": true
+}

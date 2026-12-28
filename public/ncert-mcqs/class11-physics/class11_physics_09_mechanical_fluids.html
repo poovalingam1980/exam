@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0"/>
+<title>Class 11 Physics — Mechanical Properties of Fluids | NCERT NEET/JEE Notes &amp; MCQs</title>
+<meta name="cg-ncert-id" content="c11_p_09"/>
+<meta name="cg-ncert-class" content="11"/>
+<meta name="cg-ncert-subj" content="physics"/>
+<meta name="cg-ncert-ch" content="9"/>
+<meta name="cg-ncert-en" content="Mechanical Properties of Fluids"/>
+<meta name="cg-ncert-ta" content="பாய்மங்களின் இயந்திரப் பண்புகள்"/>
+<meta name="cg-ncert-mcqs" content="58"/>
+<style>
+  :root {
+    --bg: #f1f5f9; --card: #ffffff; --ink: #0f172a; --muted: #475569;
+    --primary: #0284c7; --primary-dark: #0369a1; --indigo: #4f46e5;
+    --green: #059669; --red: #dc2626; --amber: #d97706; --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: system-ui, -apple-system, 'Noto Sans Tamil', sans-serif; line-height: 1.6; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 18px 14px 48px; }
+  .hero {
+    background: linear-gradient(135deg, #0c4a6e 0%, #0284c7 60%, #4f46e5 100%);
+    color: #fff; border-radius: 18px; padding: 22px 20px; margin-bottom: 16px;
+    box-shadow: 0 10px 24px rgba(2, 132, 199, 0.22);
+  }
+  .hero .tag { font-size: 12px; font-weight: 800; background: rgba(255,255,255,0.18); padding: 4px 10px; border-radius: 999px; display: inline-block; margin-bottom: 8px; }
+  .hero h1 { margin: 0 0 4px; font-size: clamp(1.3rem, 2.6vw, 1.8rem); }
+  .hero .ta-sub { font-size: 0.95rem; color: #e0f2fe; font-weight: 600; }
+  .mode-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+  .mode-btn {
+    flex: 1; min-width: 200px; padding: 12px 16px; border-radius: 12px; border: 2px solid #cbd5e1;
+    background: #fff; color: #1e293b; font-size: 14.5px; font-weight: 800; cursor: pointer;
+    font-family: inherit; transition: all 0.15s;
+  }
+  .mode-btn.active { background: #0f172a; color: #fff; border-color: #0f172a; box-shadow: 0 6px 14px rgba(15,23,42,0.18); }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .quiz-toolbar {
+    background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px;
+    margin-bottom: 14px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+    position: sticky; top: 52px; z-index: 50; box-shadow: 0 4px 12px rgba(15,23,42,0.06);
+  }
+  .stat-pill { background: #eff6ff; color: #1e3a8a; border: 1px solid #bfdbfe; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+  .btn { border: none; border-radius: 10px; padding: 9px 16px; font-size: 13.5px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .btn-submit { background: linear-gradient(90deg, #059669, #10b981); color: #fff; }
+  .btn-reset { background: #e2e8f0; color: #0f172a; }
+  #scoreBox {
+    display: none; background: #fff; border-radius: 16px; padding: 18px; margin-bottom: 16px;
+    border: 2px solid #10b981; box-shadow: 0 8px 20px rgba(16,185,129,0.12);
+  }
+  .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .f-btn { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; border-radius: 999px; padding: 6px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .f-btn.active { background: #1e3a8a; color: #fff; border-color: #1e3a8a; }
+  .q-card {
+    background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+    margin-bottom: 12px; box-shadow: 0 2px 6px rgba(15,23,42,0.03);
+  }
+  .q-card.is-correct { border-left: 5px solid var(--green); background: #f0fdf4; }
+  .q-card.is-wrong { border-left: 5px solid var(--red); background: #fef2f2; }
+  .q-head { font-weight: 700; font-size: 15px; margin-bottom: 10px; color: var(--ink); }
+  .opt-lbl {
+    display: flex; align-items: flex-start; gap: 9px; padding: 8px 11px; margin-bottom: 6px;
+    border-radius: 10px; border: 1px solid #e2e8f0; background: #f8fafc; cursor: pointer; font-size: 14px;
+    transition: background 0.12s;
+  }
+  .opt-lbl:hover { background: #eff6ff; border-color: #93c5fd; }
+  .opt-lbl.opt-right { background: #dcfce7 !important; border-color: #22c55e !important; font-weight: 700; }
+  .opt-lbl.opt-wrong { background: #fee2e2 !important; border-color: #ef4444 !important; }
+  .q-fb { margin-top: 8px; padding: 9px 12px; border-radius: 10px; font-size: 13px; display: none; }
+  .q-fb.ok { background: #dcfce7; color: #166534; }
+  .q-fb.err { background: #fee2e2; color: #991b1b; }
+  .notes-card {
+    background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 22px;
+    box-shadow: 0 4px 12px rgba(15,23,42,0.04);
+  }
+  .sec-h3 { color: #0c4a6e; border-bottom: 2px solid #bae6fd; padding-bottom: 5px; margin: 22px 0 10px; font-size: 1.08rem; }
+  .sec-h4 { color: #1e3a8a; margin: 16px 0 6px; font-size: 0.98rem; }
+  .note-ul { margin: 6px 0 12px 20px; padding: 0; }
+  .note-ul li { margin-bottom: 5px; font-size: 14.2px; }
+  .notes-card p { margin: 0 0 10px; font-size: 14.3px; color: #1e293b; }
+  .note-callout { padding: 10px 14px; border-radius: 10px; margin: 12px 0 6px; font-size: 13.8px; }
+  .box-formula { background: #eff6ff; border-left: 4px solid #2563eb; color: #1e3a8a; }
+  .box-alert { background: #fef3c7; border-left: 4px solid #d97706; color: #92400e; }
+  .box-example { background: #ecfdf5; border-left: 4px solid #059669; color: #065f46; }
+  .box-remember { background: #f5f3ff; border-left: 4px solid #7c3aed; color: #4c1d95; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <span class="tag">Class 11 NCERT Physics • Chapter 9 • NEET / JEE</span>
+    <h1>Mechanical Properties of Fluids</h1>
+    <div class="ta-sub">பாய்மங்களின் இயந்திரப் பண்புகள் — 58 Interactive MCQs + முழுப் பாடக்குறிப்புகள்</div>
+  </header>
+
+  <div class="mode-tabs">
+    <button type="button" class="mode-btn active" id="tabQuizBtn" onclick="switchMode('quiz')">📝 Online MCQ தேர்வு &amp; மீளாய்வு (58 வினாக்கள்)</button>
+    <button type="button" class="mode-btn" id="tabNotesBtn" onclick="switchMode('notes')">📘 முழுப் பாடக்குறிப்புகள் &amp; சூத்திரங்கள் (Study Notes)</button>
+  </div>
+
+  <section id="panelQuiz" class="panel active">
+    <div class="quiz-toolbar">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <span class="stat-pill" id="attCount">பதிலளித்தவை: 0 / 58</span>
+        <span class="stat-pill" id="timerPill">⏱️ 00:00</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-submit" onclick="submitQuiz()">✅ விடைகளைச் சரிபார் (Submit)</button>
+        <button type="button" class="btn btn-reset" onclick="resetQuiz()">🔄 மீண்டும் தொடங்கு</button>
+      </div>
+    </div>
+
+    <div id="scoreBox"></div>
+    <div id="quizQuestions"></div>
+  </section>
+
+  <section id="panelNotes" class="panel">
+    <div class="notes-card">
+      <ul class="note-ul">
+<li>Pressure, Pascal&#x27;s law, hydraulic machines, Archimedes&#x27; principle and floatation</li>
+<li>Equation of continuity, Bernoulli&#x27;s principle, Torricelli&#x27;s theorem and applications</li>
+<li>Viscosity, Stokes&#x27; law, terminal velocity, Reynolds number, Poiseuille&#x27;s equation</li>
+<li>Surface tension, surface energy, excess pressure, angle of contact and capillarity</li>
+<li>35+ solved numericals, 60 MCQs with hints and a revision sheet</li>
+</ul>
+<h3 class="sec-h3">1. PRESSURE IN FLUIDS</h3>
+<p>Fluids (liquids and gases) can flow and have no definite shape. A liquid has a fixed volume (almost incompressible); a gas fills its container (highly compressible). A fluid at rest cannot sustain a shear stress, so the force exerted by it on any surface is always normal to the surface.</p>
+<div class="note-callout box-formula"><strong>KEY FORMULA Pressure and density</strong></div>
+<p>Pressure p = F/A (normal force per unit area), a scalar. SI unit pascal (Pa) = N m-2; dimension [M L-1 T-2]. 1 atm = 1.013 × 105 Pa = 76 cm (760 mm) of Hg = 760 torr = 1.013 bar; 1 bar = 105 Pa. Density ρ = m/V (kg m-3); relative density (specific gravity) = ρ/ρwater at 4°C, dimensionless. Water at 4 °C: 1000 kg m-3; Hg: 13,600 kg m-3.</p>
+<h4 class="sec-h4">1.1 Pressure variation with depth</h4>
+<div class="note-callout box-formula"><strong>KEY FORMULA Hydrostatic pressure</strong></div>
+<p>For a liquid of density ρ at rest: p = p0 + ρ g h, where p0 is the pressure at the surface (atmospheric if open) and h the depth. Gauge pressure = p - patm = ρgh. Absolute pressure = patm + gauge pressure. Pressure depends only on depth, not on the shape of the container or the area (hydrostatic paradox); all points at the same level in a connected liquid are at the same pressure. In an accelerating container (a) vertical: p = p0 + ρh(g ± a); (b) horizontal: the surface tilts with tanθ = a/g.</p>
+<ul class="note-ul">
+<li>10 m of water exerts about 1 atm: at 10 m depth the absolute pressure is about 2</li>
+</ul>
+<p>atm.</p>
+<ul class="note-ul">
+<li>Total force on a dam wall or door of height H and width w (the pressure varies</li>
+</ul>
+<p>linearly): F = ½ρgH2w; the resultant acts at H/3 from the bottom.</p>
+<ul class="note-ul">
+<li>Atmospheric pressure at height decreases roughly exponentially; the barometer</li>
+</ul>
+<p>reading falls with altitude and before storms.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Pressure at depth</strong></div>
+<p>Q. Absolute pressure at 20 m depth in a lake (patm = 105 Pa, g = 10)? Sol. p = 105 + 1000 × 10 × 20 = 3 × 105 Pa (gauge = 2 × 105 Pa).</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Mercury barometer</strong></div>
+<p>Q. Height of a water barometer at 1 atm? Sol. h = 1.013 × 105/(1000 × 9.8) = 10.3 m; mercury: 0.76 m.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Force on a dam</strong></div>
+<p>Q. A rectangular dam wall 10 m wide holds 5 m of water (g = 10). Force on it? Sol. F = ½(1000)(10)(25)(10) = 1.25 × 106 N.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE U-tube</strong></div>
+<p>Q. A U-tube has water on one side and oil (density 800) on the other; the water column is 20 cm high above the interface. Height of oil? Sol. 1000(20) = 800 h ⇒ h = 25 cm.</p>
+<h4 class="sec-h4">1.2 Pascal&#x27;s law and hydraulic machines</h4>
+<div class="note-callout box-formula"><strong>KEY FORMULA Pascal&#x27;s law</strong></div>
+<p>A change in pressure applied to an enclosed fluid is transmitted undiminished to every point of the fluid and to the walls of the container. Hydraulic lift: F1/A1 = F2/A2 ⇒ F2 = F1(A2/A1) (force multiplication); distances: d1A1 = d2A2 (volume conserved), so work in = work out (no gain in energy). Applications: hydraulic lift and press, hydraulic brakes, jack, dentist&#x27;s chair.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Hydraulic lift</strong></div>
+<p>Q. Piston areas 10 cm2 and 1000 cm2; a 100 N force is applied on the small piston. Load lifted and distance moved by the large piston when the small moves 50 cm? Sol. F2 = 100 × 100 = 104 N; d2 = 50/100 = 0.5 cm. 2. BUOYANCY AND ARCHIMEDES&#x27; PRINCIPLE</p>
+<div class="note-callout box-formula"><strong>KEY FORMULA Archimedes&#x27; principle</strong></div>
+<p>A body wholly or partially immersed in a fluid experiences an upward buoyant force equal to the weight of the fluid displaced. FB = ρfluid Vimmersed g. It acts at the centre of buoyancy (centre of mass of the displaced fluid). Apparent weight in the fluid = W - FB = V g (ρ - σ) = W(1 - σ/ρ), where ρ = body density, σ = fluid density. Condition Result ρbody &gt; σ Sinks (weight &gt; buoyancy) ρbody = σ Floats fully submerged in equilibrium ρbody &lt; σ Floats partly submerged: fraction submerged = ρ/σ</p>
+<ul class="note-ul">
+<li>Law of floatation: a floating body displaces its own weight of fluid; weight =</li>
+</ul>
+<p>buoyant force, so a ship made of steel floats because its average density is less than that of water.</p>
+<ul class="note-ul">
+<li>Ice floating in water: 9/10 of its volume is submerged (ρice = 900). When it</li>
+</ul>
+<p>melts, the water level in the glass is unchanged. If a stone is frozen inside, the level falls when it melts and the stone sinks.</p>
+<ul class="note-ul">
+<li>Hydrometer measures the relative density of liquids; a lactometer measures the</li>
+</ul>
+<p>purity of milk.</p>
+<ul class="note-ul">
+<li>Plimsoll line on ships: the maximum safe load; a ship rides higher in sea water</li>
+</ul>
+<p>(denser) than in a river.</p>
+<ul class="note-ul">
+<li>In an accelerating lift the effective g changes: FB = σV(g + a) and the fraction</li>
+</ul>
+<p>submerged is unchanged for a floating body.</p>
+<ul class="note-ul">
+<li>A balloon rises if the weight of the air displaced exceeds its total weight.</li>
+</ul>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Apparent weight</strong></div>
+<p>Q. A metal piece weighs 10 N in air and 8 N in water. Its relative density? Sol. Buoyancy = 2 N; R.D. = W/(W - W&#x27;) = 10/2 = 5.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Floating block</strong></div>
+<p>Q. A wooden block of density 600 kg m-3 floats in water. Fraction above water? Sol. Submerged = 0.6; above = 0.4 (40 %).</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Iceberg</strong></div>
+<p>Q. Iceberg (ρ = 900) in sea water (ρ = 1030). Fraction visible? Sol. Submerged = 900/1030 = 0.874; visible = 12.6 %.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Extra load</strong></div>
+<p>Q. A cubical block of side 10 cm and density 800 floats in water. What mass placed on top just submerges it? Sol. Extra buoyancy = (1000 - 800)(10-3) = 0.2 kg.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Two liquids</strong></div>
+<p>Q. A cube (ρ = 900) floats in a two-layer system of oil (800) over water (1000). Fraction in water? Sol. 900 = 1000x + 800(1 - x) ⇒ x = 0.5.</p>
+<h3 class="sec-h3">3. FLUID DYNAMICS</h3>
+<h4 class="sec-h4">3.1 Streamline flow and the equation of continuity</h4>
+<p>Streamline (steady) flow: the velocity at any point does not change with time, and the paths of fluid particles (streamlines) do not cross. Above a critical speed the flow becomes turbulent (irregular, with eddies).</p>
+<div class="note-callout box-formula"><strong>KEY FORMULA Equation of continuity (incompressible fluid)</strong></div>
+<p>A1v1 = A2v2 = constant (volume flow rate Q = Av, in m3 s-1). It expresses conservation of mass. Where the pipe is narrower the speed is higher (water from a tap narrows as it falls; rivers flow fast at narrow gorges).</p>
+<h4 class="sec-h4">3.2 Bernoulli&#x27;s principle</h4>
+<div class="note-callout box-formula"><strong>KEY FORMULA Bernoulli&#x27;s equation (ideal fluid: incompressible, non-viscous,</strong></div>
+<p>steady, irrotational) p + ½ρv2 + ρgh = constant along a streamline. Energy per unit volume: pressure energy + kinetic energy + potential energy. It is the work-energy theorem applied to a fluid. Horizontal flow: p1 - p2 = ½ρ(v22 - v12): where the speed is high, the pressure is low. Applications Application Result Torricelli&#x27;s theorem (speed of efflux through a hole at depth h) v = √(2gh), same as free fall through height h Range of the jet from a hole at depth h in a tank of height H (open) x = 2√(h(H - h)); maximum range H at h = H/2; holes at h and (H - h) have equal range Time to empty a tank (area A) through a hole (area a) from height H t = (A/a)√(2H/g) Venturimeter (measures flow speed in a pipe) p1 - p2 = ½ρv22(1 - A22/A12), using v1A1 = v2A2 (v2 = speed in the narrow part) Aerofoil lift Air moves faster above the curved wing: lower pressure above, higher below: net upward force on the wing Application Result Magnus effect A spinning ball curves because the air speed on one side is higher (a cricket or tennis ball with spin) Atomiser / sprayer / carburettor Fast air over a narrow tube lowers the pressure, liquid rises and is sprayed Blowing off a roof in a storm High-speed wind above the roof gives low pressure; the higher inside pressure lifts the roof Two ships or two buses moving side by side may collide Fast flow between them reduces the pressure</p>
+<div class="note-callout box-remember"><strong>REMEMBER Bernoulli is not valid when</strong></div>
+<p>The flow is viscous or turbulent, or when energy is added by a pump (then add the work term). For a fluid at rest it reduces to p = p0 + ρgh.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Continuity</strong></div>
+<p>Q. Water flows at 2 m s-1 through a pipe of 4 cm diameter and enters a section of 2 cm diameter. New speed? Sol. v2 = 2(4/2)2 = 8 m s-1.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Bernoulli: pressure drop</strong></div>
+<p>Q. In the narrow section above the speed is 8 m s-1 (wide: 2 m s-1). Pressure difference? Sol. Δp = ½(1000)(64 - 4) = 3 × 104 Pa.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Efflux speed</strong></div>
+<p>Q. A tank of water has a hole 5 m below the water surface (g = 10). Speed of efflux? Sol. v = √(2 × 10 × 5) = 10 m s-1.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Range of the jet</strong></div>
+<p>Q. A 10 m high tank is full; a hole is made 2 m below the surface. Horizontal range at the ground? Sol. x = 2√(2 × 8) = 8 m. The same range results from a hole 8 m below.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Time to empty</strong></div>
+<p>Q. Tank area 1 m2, hole area 1 cm2, height 5 m of water (g = 10). Time to empty? Sol. t = (104)√(2 × 5/10) = 104 s (2.8 h).</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Lift on an aeroplane wing</strong></div>
+<p>Q. Air speed over the upper surface of a wing is 80 m s-1, below 60 m s-1 (ρair = 1.3 kg m-3); wing area 10 m2. Lift? Sol. Δp = ½(1.3)(6400 - 3600) = 1820 Pa; F = 1.82 × 104 N.</p>
+<h3 class="sec-h3">4. VISCOSITY</h3>
+<div class="note-callout box-formula"><strong>KEY FORMULA Viscous force</strong></div>
+<p>Internal friction between fluid layers moving with different speeds. Newton&#x27;s law of viscosity: F = η A (dv/dx) where dv/dx is the velocity gradient. Coefficient of viscosity η: SI unit pascal second (Pa s) = N s m-2; CGS unit poise: 1 poise = 0.1 Pa s; dimension [M L-1 T-1]. Viscosity of liquids decreases with temperature; of gases increases with temperature. Approx. values (Pa s): water 1.0 × 10-3, blood 3 × 10-3, glycerine 0.83, air 1.8 × 10-5.</p>
+<h4 class="sec-h4">4.1 Stokes&#x27; law and terminal velocity</h4>
+<div class="note-callout box-formula"><strong>KEY FORMULA Stokes&#x27; law</strong></div>
+<p>Viscous drag on a small sphere of radius r moving with speed v in a fluid: F = 6πη r v. Terminal velocity (when weight = buoyancy + drag): vt = 2r2(ρ - σ)g/(9η), where ρ = density of the sphere and σ = density of the fluid. vt ∝ r2; larger raindrops fall faster; if ρ &lt; σ the body rises with terminal speed (a bubble).</p>
+<ul class="note-ul">
+<li>A raindrop reaches a terminal velocity; the drag grows with speed until it balances</li>
+</ul>
+<p>the net weight.</p>
+<ul class="note-ul">
+<li>A falling body in a viscous liquid: speed increases from zero, then becomes</li>
+</ul>
+<p>constant at vt; acceleration decreases from g(1 - σ/ρ) to zero.</p>
+<ul class="note-ul">
+<li>Milikan&#x27;s oil-drop experiment used terminal velocity to find the charge of an</li>
+</ul>
+<p>electron.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Terminal velocity</strong></div>
+<p>Q. A steel ball (r = 1 mm, ρ = 7800) falls in glycerine (σ = 1260, η = 0.83 Pa s) (g = 10). Terminal speed? Sol. vt = 2(10-6)(6540)(10)/(9 × 0.83) = 1.75 × 10-2 m s-1 (1.75 cm s-1).</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Ratio of terminal speeds</strong></div>
+<p>Q. Two drops of radii in ratio 1 : 2 fall through air. Ratio of terminal speeds? Sol. vt ∝ r2 ⇒ 1 : 4.</p>
+<h4 class="sec-h4">4.2 Reynolds number and Poiseuille&#x27;s equation</h4>
+<div class="note-callout box-formula"><strong>KEY FORMULA Laminar and turbulent flow</strong></div>
+<p>Reynolds number Re = ρ v d/η (dimensionless). For flow in a pipe: Re &lt; ~1000 laminar (streamline); Re &gt; ~2000 turbulent; between the two the flow is unstable. Critical velocity vc = Re η/(ρ d).</p>
+<div class="note-callout box-formula"><strong>KEY FORMULA Poiseuille&#x27;s equation</strong></div>
+<p>Volume flow rate through a pipe of radius r and length l under pressure difference p: Q = V/t = π p r4/(8η l). Liquid resistance R = 8ηl/(πr4), so Q = p/R. Pipes in series add resistances; in parallel add 1/R. Q ∝ r4: halving the radius reduces the flow 16 times (important for blood vessels and heart load).</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Capillary flow</strong></div>
+<p>Q. If the radius of a blood vessel is reduced by 10 %, by what factor does the flow rate change at the same pressure? Sol. (0.9)4 = 0.656: it falls by about 34 %.</p>
+<h3 class="sec-h3">5. SURFACE TENSION</h3>
+<p>The molecules on the surface of a liquid experience a net inward pull from the neighbours below, so the surface behaves like a stretched elastic membrane, tending to have the minimum area.</p>
+<div class="note-callout box-formula"><strong>KEY FORMULA Surface tension and surface energy</strong></div>
+<p>Surface tension S = F/l (force per unit length on an imaginary line in the surface); SI unit N m-1; dimension [M T-2]. S of water at 20 °C = 0.072 N m-1. Surface energy per unit area = S (J m-2), the same numerically. Work to increase the area by ΔA: W = S ΔA (isothermal). S decreases with temperature (zero at the critical temperature). Impurities (soap, detergent) generally decrease S; salt increases it.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Frame with a film</strong></div>
+<p>Q. A wire frame with a sliding wire of length 5 cm holds a soap film (S = 0.03 N m-1). Force needed to hold the wire? Sol. The film has two surfaces: F = 2 S l = 2 × 0.03 × 0.05 = 3 × 10-3 N.</p>
+<h4 class="sec-h4">5.1 Excess pressure</h4>
+<p>Surface Excess pressure inside Liquid drop (one surface), or an air bubble inside a liquid Δp = 2S/R Soap bubble in air (two surfaces) Δp = 4S/R A general curved liquid surface with radii R1, R2 Δp = S(1/R1 + 1/R2)</p>
+<ul class="note-ul">
+<li>The pressure inside a smaller bubble is larger: when two bubbles of different radii</li>
+</ul>
+<p>are connected, air flows from the smaller to the bigger bubble, which grows.</p>
+<ul class="note-ul">
+<li>Work done in blowing a soap bubble of radius R: W = 8πR2S (two surfaces); to</li>
+</ul>
+<p>increase the radius from r1 to r2: 8πS(r22 - r12).</p>
+<ul class="note-ul">
+<li>Coalescence of n identical drops (radius r) into one big drop (radius R =</li>
+</ul>
+<p>n1/3r): energy released = 4πr2S(n - n2/3) = 4πR2S(n1/3 - 1); the drop warms up by Δθ = 3S(1/r - 1/R)/(ρs) (s = specific heat).</p>
+<ul class="note-ul">
+<li>Breaking a big drop into smaller drops needs energy (work against surface</li>
+</ul>
+<p>tension) and cools the liquid.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Soap bubble</strong></div>
+<p>Q. Excess pressure inside a soap bubble of radius 1 cm (S = 0.03 N m-1)? Sol. Δp = 4S/R = 4 × 0.03/0.01 = 12 Pa. For a drop of the same size: 6 Pa.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Work in blowing a bubble</strong></div>
+<p>Q. Work to blow a soap bubble of radius 3 cm (S = 0.03)? Sol. W = 8πR2S = 8π(9 × 10-4)(0.03) = 6.8 × 10-4 J.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Merging drops</strong></div>
+<p>Q. Eight droplets each of radius 1 mm merge into one (S = 0.07). Energy released? Sol. R = 2 mm; ΔE = 4π(10-6)(0.07)(8 - 4) = 3.52 × 10-6 J.</p>
+<h4 class="sec-h4">5.2 Angle of contact and capillarity</h4>
+<div class="note-callout box-formula"><strong>KEY FORMULA Angle of contact θ</strong></div>
+<p>The angle between the tangent to the liquid surface at the point of contact and the solid surface (measured inside the liquid). θ &lt; 90°: the liquid wets the surface (water on glass, 0° for pure water); the meniscus is concave. θ &gt; 90°: no wetting (mercury on glass, 135°); the meniscus is convex.</p>
+<div class="note-callout box-formula"><strong>KEY FORMULA Capillary rise (tube of radius r, density ρ, angle θ)</strong></div>
+<p>h = 2S cosθ/(r ρ g), so h ∝ 1/r: thinner tube ⇒ higher rise. For mercury (θ &gt; 90°) h is negative: a depression. Mass of liquid raised = πr2hρ; S = r h ρ g/(2cosθ); rise in a tube inclined at α to the vertical: length l = h/cosα (vertical height h unchanged). In a tube that is shorter than h, the liquid rises to the top and the meniscus radius adjusts; the liquid does not overflow. In a freely falling frame (g effective = 0) the liquid rises to the full tube length; in an accelerating lift h = 2S cosθ/(rρ(g ± a)).</p>
+<ul class="note-ul">
+<li>Applications: oil rising up a wick, ink in blotting paper, sap in trees, water in soil,</li>
+</ul>
+<p>towels absorbing water; detergents reduce S and angle of contact so water wets and penetrates dirt; waterproofing increases the angle of contact.</p>
+<ul class="note-ul">
+<li>A needle or insect floats on water because of surface tension; cold water is a worse</li>
+</ul>
+<p>cleaner than hot water since S decreases with temperature; camphor on water moves in zig-zag due to non-uniform surface tension.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Capillary rise</strong></div>
+<p>Q. Rise of water in a capillary of radius 0.5 mm (S = 0.07, θ = 0°, g = 10)? Sol. h = 2(0.07)/(5 × 10-4 × 1000 × 10) = 2.8 × 10-2 m = 2.8 cm.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Mercury depression</strong></div>
+<p>Q. Mercury (ρ = 13600, S = 0.465, θ = 135°) in a tube of radius 1 mm. h = 2(0.465)(-0.707)/(10-3 × 13600 × 10) = -4.8 × 10-3 m: depressed by 4.8 mm.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Two tubes</strong></div>
+<p>Q. Radii of two capillaries are in ratio 1 : 2. Ratio of the rises of the same liquid? Sol. h ∝ 1/r ⇒ 2 : 1. 6. PRACTICE MCQs (NEET / JEE PATTERN) Attempt all 58 questions. The answer key with hints follows the questions.</p>
+    </div>
+  </section>
+</div>
+
+<script>
+const QUESTIONS = [{"q": "The SI unit of pressure is", "o": ["J", "W", "Pa", "N"], "a": 2, "e": "N m-2."}, {"q": "The pressure at a depth h in a liquid of density ρ (open to the atmosphere) is", "o": ["ρg/h", "ρgh", "p0 - ρgh", "p0 + ρgh"], "a": 3, "e": "Absolute pressure."}, {"q": "The gauge pressure at 10 m depth in water (g = 10) is", "o": ["105 Pa", "2 × 105 Pa", "106 Pa", "104 Pa"], "a": 0, "e": "ρgh."}, {"q": "Pascal's law states that pressure applied to an enclosed fluid is", "o": ["reduced with distance", "transmitted undiminished everywhere", "zero at the walls", "increased by gravity"], "a": 1, "e": "Definition."}, {"q": "In a hydraulic lift with area ratio 100 : 1, a force of 100 N lifts a load of", "o": ["1 N", "104 N", "106 N", "100 N"], "a": 1, "e": "F2 = F1A2/A1."}, {"q": "Archimedes' principle says the buoyant force equals", "o": ["the volume of the body", "the density of the fluid", "the weight of the displaced fluid", "the weight of the body"], "a": 2, "e": "Definition."}, {"q": "A block of density 600 kg m-3 floats in water. The fraction submerged is", "o": ["0.4", "1", "0.5", "0.6"], "a": 3, "e": "ρ/σ."}, {"q": "A metal piece weighs 10 N in air and 8 N in water. Its relative density is", "o": ["5", "8", "4", "2"], "a": 0, "e": "W/(W - W')."}, {"q": "When ice floating in water melts, the water level", "o": ["oscillates", "falls", "stays the same", "rises"], "a": 2, "e": "Displaced volume equals melted volume."}, {"q": "The equation of continuity expresses the conservation of", "o": ["mass", "momentum", "charge", "energy"], "a": 0, "e": "A1v1 = A2v2."}, {"q": "Water flows at 2 m s-1 in a 4 cm pipe and enters a 2 cm section. Speed there is", "o": ["16 m s-1", "4 m s-1", "2 m s-1", "8 m s-1"], "a": 3, "e": "Area ratio 4."}, {"q": "Bernoulli's theorem is a consequence of", "o": ["conservation of mass", "conservation of energy", "Newton's third law", "conservation of momentum"], "a": 1, "e": "Work-energy."}, {"q": "The speed of efflux from a hole 5 m below the surface (g = 10) is", "o": ["20 m s-1", "5 m s-1", "10 m s-1", "7.07 m s-1"], "a": 2, "e": "√(2gh)."}, {"q": "The range of a jet from a hole at depth h in a tank of height H is maximum when", "o": ["h = H", "h = H/2", "h = H/4", "h = 0"], "a": 1, "e": "x = 2√(h(H - h))."}, {"q": "Lift on an aeroplane wing is explained by", "o": ["Bernoulli's principle", "Stokes' law", "Archimedes' principle", "Pascal's law"], "a": 0, "e": "Faster air above."}, {"q": "The dimensional formula of the coefficient of viscosity is", "o": ["[M T-2]", "[M L T-2]", "[M L-1T-2]", "[M L-1T-1]"], "a": 3, "e": "F = ηA dv/dx."}, {"q": "The viscosity of a liquid with temperature", "o": ["increases", "decreases", "first decreases then increases", "remains constant"], "a": 1, "e": "Liquids thin out."}, {"q": "The viscosity of a gas with temperature", "o": ["stays constant", "decreases", "increases", "is zero"], "a": 2, "e": "Opposite to liquids."}, {"q": "Stokes' law gives the viscous force on a sphere as", "o": ["6πηrv", "6πηr2v", "4πηrv", "ηrv"], "a": 0, "e": "Standard result."}, {"q": "The terminal velocity of a sphere in a viscous fluid varies with radius as", "o": ["r", "r3", "1/r", "r2"], "a": 3, "e": "2r2(ρ - σ)g/9η."}, {"q": "Two raindrops with radii in ratio 1 : 2 have terminal speeds in ratio", "o": ["1 : 8", "1 : 2", "1 : 4", "2 : 1"], "a": 2, "e": "r2."}, {"q": "The flow of a liquid through a pipe is laminar if the Reynolds number is", "o": ["exactly 2000", "greater than 3000", "infinite", "less than about 1000"], "a": 3, "e": "Critical values."}, {"q": "In Poiseuille's equation the flow rate is proportional to", "o": ["r2", "r4", "r", "1/r4"], "a": 1, "e": "πpr4/8ηl."}, {"q": "If the radius of a tube is halved (other factors same), the flow rate becomes", "o": ["1/16", "1/2", "1/8", "1/4"], "a": 0, "e": "r4."}, {"q": "The SI unit of surface tension is", "o": ["N m-2", "N m", "N m-1", "J m-3"], "a": 2, "e": "Force per length."}, {"q": "The dimensional formula of surface tension is", "o": ["[M L-1T-2]", "[M T-2]", "[M L T-2]", "[M L2T-2]"], "a": 1, "e": "Force/length."}, {"q": "Surface tension of a liquid with a rise in temperature", "o": ["decreases", "stays the same", "increases", "doubles"], "a": 0, "e": "Zero at the critical temperature."}, {"q": "The excess pressure inside a soap bubble of radius R is", "o": ["S/R", "2S/R", "8S/R", "4S/R"], "a": 3, "e": "Two surfaces."}, {"q": "The excess pressure inside a liquid drop of radius R is", "o": ["4S/R", "S/2R", "2S/R", "8S/R"], "a": 2, "e": "One surface."}, {"q": "Work done in blowing a soap bubble of radius R is", "o": ["8πR2S", "4πR2S", "16πR2S", "2πR2S"], "a": 0, "e": "Two surfaces."}, {"q": "Eight identical drops merge into one. The radius of the big drop is ___ times the small drop radius", "o": ["8", "√8", "4", "2"], "a": 3, "e": "n1/3."}, {"q": "Capillary rise h is proportional to", "o": ["1/r2", "1/r", "r2", "r"], "a": 1, "e": "h = 2S cosθ/rρg."}, {"q": "For mercury in a glass capillary the angle of contact is", "o": ["obtuse", "acute", "90°", "zero"], "a": 0, "e": "About 135°."}, {"q": "Water rises in a capillary of radius 0.5 mm by (S = 0.07, g = 10)", "o": ["0.28 cm", "2.8 cm", "1.4 cm", "28 cm"], "a": 1, "e": "2S/(rρg)."}, {"q": "Two capillaries have radii in ratio 1 : 2. The ratio of the rises is", "o": ["1 : 2", "1 : 4", "2 : 1", "4 : 1"], "a": 2, "e": "h ∝ 1/r."}, {"q": "The pressure at the bottom of a lake of depth 10 m (absolute, g = 10, p0 = 105 Pa) is", "o": ["105 Pa", "104 Pa", "106 Pa", "2 × 105 Pa"], "a": 3, "e": "p0 + ρgh."}, {"q": "A liquid wets glass when the angle of contact is", "o": ["less than 90°", "greater than 90°", "exactly 180°", "greater than 135°"], "a": 0, "e": "Concave meniscus."}, {"q": "The height of a water barometer at 1 atm is about", "o": ["76 m", "10.3 m", "1 m", "0.76 m"], "a": 1, "e": "p/ρg."}, {"q": "A cube (side 10 cm, density 800) floats in water. The mass that must be placed on it to submerge it just is", "o": ["0.5 kg", "0.8 kg", "1 kg", "0.2 kg"], "a": 3, "e": "(1000 - 800) × 10-3."}, {"q": "The viscous force on a body moving at terminal velocity", "o": ["is constant at all speeds", "is zero", "balances the net weight", "exceeds the weight"], "a": 2, "e": "Net force zero."}, {"q": "In a venturimeter the pressure is lowest where", "o": ["the flow is zero", "the pipe is narrowest", "the speed is least", "the pipe is widest"], "a": 1, "e": "Speed highest."}, {"q": "The surface tension of soap solution is lower than that of water. Therefore a soap bubble", "o": ["cannot form", "has higher excess pressure", "is cooler", "can be blown more easily"], "a": 3, "e": "Less work needed."}, {"q": "The pressure inside a smaller bubble connected to a bigger bubble is", "o": ["smaller", "zero", "greater", "equal"], "a": 2, "e": "Δp ∝ 1/R."}, {"q": "Hydrostatic pressure depends on", "o": ["the depth and density only", "shape of the container", "volume of the liquid", "area of the base"], "a": 0, "e": "p = ρgh."}, {"q": "Relative density has the unit", "o": ["N m-3", "no unit", "g cm-3", "kg m-3"], "a": 1, "e": "A ratio."}, {"q": "A boat floating in a lake with a stone loaded; when the stone is dropped into the lake, the water level", "o": ["rises", "oscillates", "stays same", "falls"], "a": 3, "e": "The stone displaces less volume when it sinks."}, {"q": "Magnus effect explains the", "o": ["capillarity", "viscosity of oils", "swing of a spinning ball", "floating of ships"], "a": 2, "e": "Pressure difference due to spin."}, {"q": "Surface energy per unit area of a liquid is numerically equal to its", "o": ["surface tension", "twice the surface tension", "half the surface tension", "square of the surface tension"], "a": 0, "e": "J m-2 = N m-1."}, {"q": "A steel needle floats on water because of", "o": ["viscosity", "buoyancy only", "surface tension", "density"], "a": 2, "e": "Surface tension supports it."}, {"q": "For a streamlined flow in an ideal fluid, p + ½ρv2 + ρgh equals", "o": ["p0", "constant", "ρg", "zero"], "a": 1, "e": "Bernoulli."}, {"q": "The power required to pump water of density ρ at flow rate Q to height h is", "o": ["ρQgh", "Qgh/ρ", "ρQh", "ρQ/gh"], "a": 0, "e": "Energy per second."}, {"q": "Total force on the vertical wall of a dam of height H and width w is", "o": ["ρgHw", "ρgH2w", "½ρgHw", "½ρgH2w"], "a": 3, "e": "Average pressure ρgH/2."}, {"q": "The Reynolds number is", "o": ["ηvd/ρ", "η/ρvd", "ρv/ηd", "ρvd/η"], "a": 3, "e": "Standard definition."}, {"q": "A liquid drop of radius R splits into 8 drops. Surface area changes by a factor of", "o": ["2", "4", "1/2", "8"], "a": 0, "e": "8 × 4π(R/2)2 = 2 × 4πR2."}, {"q": "The viscous drag on a body is proportional to velocity for", "o": ["vacuum", "turbulent flow only", "small velocities in laminar flow", "all velocities"], "a": 2, "e": "Stokes' regime."}, {"q": "In the Millikan oil-drop experiment, terminal velocity is used to find", "o": ["the viscosity of air", "the radius of the drop", "the density of oil", "the mass of the proton"], "a": 1, "e": "Inverse use of Stokes' law."}, {"q": "Blood flow in a vessel whose radius is reduced by 20 % (pressure same) changes to", "o": ["0.8 of the original", "0.41 of the original", "0.2 of the original", "0.64 of the original"], "a": 1, "e": "(0.8)4 = 0.41."}, {"q": "A tank of cross-section area A has a hole of area a. The time to empty from height H is", "o": ["(A/a)√(2H/g)", "(A/a)√(H/2g)", "(A/a)H/g", "(a/A)√(2H/g)"], "a": 0, "e": "Integrating Torricelli."}];
+const LETTERS = ['A', 'B', 'C', 'D'];
+let submitted = false;
+let secElapsed = 0;
+let timerId = setInterval(() => {
+  if (submitted) return;
+  secElapsed++;
+  const m = String(Math.floor(secElapsed / 60)).padStart(2, '0');
+  const s = String(secElapsed % 60).padStart(2, '0');
+  const el = document.getElementById('timerPill');
+  if (el) el.textContent = '⏱️ ' + m + ':' + s;
+}, 1000);
+
+function esc(s) {
+  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function switchMode(mode) {
+  document.getElementById('panelQuiz').classList.toggle('active', mode === 'quiz');
+  document.getElementById('panelNotes').classList.toggle('active', mode === 'notes');
+  document.getElementById('tabQuizBtn').classList.toggle('active', mode === 'quiz');
+  document.getElementById('tabNotesBtn').classList.toggle('active', mode === 'notes');
+}
+
+function updateAttempted() {
+  let n = 0;
+  for (let i = 0; i < QUESTIONS.length; i++) {
+    if (document.querySelector('input[name="q' + i + '"]:checked')) n++;
+  }
+  document.getElementById('attCount').textContent = 'பதிலளித்தவை: ' + n + ' / ' + QUESTIONS.length;
+}
+
+function renderQuiz() {
+  const box = document.getElementById('quizQuestions');
+  box.innerHTML = QUESTIONS.map((q, i) => `
+    <div class="q-card" id="qcard_${i}" data-status="unanswered">
+      <div class="q-head">Q${i + 1}. ${esc(q.q)}</div>
+      ${q.o.map((opt, j) => `
+        <label class="opt-lbl" id="lbl_${i}_${j}">
+          <input type="radio" name="q${i}" value="${j}" onchange="updateAttempted()"/>
+          <span><strong>(${LETTERS[j]})</strong> ${esc(opt)}</span>
+        </label>
+      `).join('')}
+      <div class="q-fb" id="fb_${i}"></div>
+    </div>
+  `).join('');
+}
+
+function submitQuiz() {
+  submitted = true;
+  let correct = 0, wrong = 0, skipped = 0;
+  QUESTIONS.forEach((q, i) => {
+    const card = document.getElementById('qcard_' + i);
+    const fb = document.getElementById('fb_' + i);
+    const sel = document.querySelector('input[name="q' + i + '"]:checked');
+    card.classList.remove('is-correct', 'is-wrong');
+    for (let j = 0; j < 4; j++) {
+      const lb = document.getElementById('lbl_' + i + '_' + j);
+      if (lb) lb.classList.remove('opt-right', 'opt-wrong');
+    }
+    const rightLbl = document.getElementById('lbl_' + i + '_' + q.a);
+    if (rightLbl) rightLbl.classList.add('opt-right');
+
+    if (!sel) {
+      skipped++;
+      card.dataset.status = 'skipped';
+      fb.className = 'q-fb err';
+      fb.innerHTML = '⏭️ பதிலளிக்கவில்லை — சரியான விடை: <strong>(' + LETTERS[q.a] + ') ' + esc(q.o[q.a]) + '</strong><br>💡 விளக்கம்: ' + esc(q.e);
+    } else {
+      const chosen = parseInt(sel.value, 10);
+      if (chosen === q.a) {
+        correct++;
+        card.dataset.status = 'correct';
+        card.classList.add('is-correct');
+        fb.className = 'q-fb ok';
+        fb.innerHTML = '✅ சரியான விடை! 💡 விளக்கம்: ' + esc(q.e);
+      } else {
+        wrong++;
+        card.dataset.status = 'wrong';
+        card.classList.add('is-wrong');
+        const wLbl = document.getElementById('lbl_' + i + '_' + chosen);
+        if (wLbl) wLbl.classList.add('opt-wrong');
+        fb.className = 'q-fb err';
+        fb.innerHTML = '❌ தவறு — சரியான விடை: <strong>(' + LETTERS[q.a] + ') ' + esc(q.o[q.a]) + '</strong><br>💡 விளக்கம்: ' + esc(q.e);
+      }
+    }
+    fb.style.display = 'block';
+  });
+
+  const total = QUESTIONS.length;
+  const pct = Math.round((correct * 100) / total);
+  const grade = pct >= 80 ? '🌟 மிகச் சிறப்பு!' : (pct >= 60 ? '👍 நன்று!' : '💪 மேலும் பயிற்சி தேவை!');
+  const sb = document.getElementById('scoreBox');
+  sb.style.display = 'block';
+  sb.innerHTML = `
+    <div style="font-size:1.15rem;font-weight:800;color:#065f46;margin-bottom:4px;">${grade} Score: ${correct} / ${total} (${pct}%)</div>
+    <div style="font-size:13.5px;color:#334155;">✅ சரி: <strong>${correct}</strong> &nbsp;|&nbsp; ❌ தவறு: <strong>${wrong}</strong> &nbsp;|&nbsp; ⏭️ விடுபட்டவை: <strong>${skipped}</strong></div>
+    <div class="filter-bar">
+      <button type="button" class="f-btn active" onclick="filterRes('all', this)">📋 அனைத்தும் (${total})</button>
+      <button type="button" class="f-btn" onclick="filterRes('wrong', this)">❌ தவறானவை (${wrong})</button>
+      <button type="button" class="f-btn" onclick="filterRes('skipped', this)">⏭️ விடுபட்டவை (${skipped})</button>
+      <button type="button" class="f-btn" onclick="filterRes('correct', this)">✅ சரியானவை (${correct})</button>
+    </div>
+  `;
+  sb.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function filterRes(mode, btn) {
+  document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  QUESTIONS.forEach((_, i) => {
+    const card = document.getElementById('qcard_' + i);
+    const st = card.dataset.status;
+    card.style.display = (mode === 'all' || st === mode) ? '' : 'none';
+  });
+}
+
+function resetQuiz() {
+  submitted = false;
+  secElapsed = 0;
+  document.getElementById('scoreBox').style.display = 'none';
+  renderQuiz();
+  updateAttempted();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+renderQuiz();
+</script>
+<script src="../ncert-tracker.js?v=5.04" defer></script>
+</body>
+</html>

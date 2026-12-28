@@ -1,0 +1,425 @@
+{
+  "id": "jee_adv_2024_p1",
+  "exam": "JEE Advanced",
+  "title": "JEE Advanced 2024 — Paper 1",
+  "title_ta": "JEE Advanced 2024 — தாள் 1 (Paper 1)",
+  "duration_min": 180,
+  "total_marks": 180,
+  "has_answer_key": false,
+  "official_key_url": "https://jeeadv.ac.in/archive.html",
+  "subjects": [
+    "Mathematics",
+    "Physics",
+    "Chemistry"
+  ],
+  "questions": [
+    {
+      "q": 1,
+      "paper_q": 1,
+      "subject": "Mathematics",
+      "type": "mcq_abcd",
+      "answer": "",
+      "img": "./jee-adv-2024-p1/q01.webp"
+    },
+    {
+      "q": 2,
+      "paper_q": 2,
+      "subject": "Mathematics",
+      "type": "mcq_abcd",
+      "answer": "",
+      "img": "./jee-adv-2024-p1/q02.webp"
+    },
+    {
+      "q": 3,
+      "paper_q": 3,
+      "subject": "Mathematics",
+      "type": "mcq_abcd",
+      "answer": "",
+      "img": "./jee-adv-2024-p1/q03.webp"
+    },
+    {
+      "q": 4,
+      "paper_q": 4,
+      "subject": "Mathematics",
+      "type": "mcq_abcd",
+      "answer": "",
+      "img": "./jee-adv-2024-p1/q04.webp"
+    },
+    {
+      "q": 5,
+      "paper_q": 5,
+      "subject": "Mathematics",
+      "type": "multi_abcd",
+      "answer": "",
+      "img": "./jee-adv-2024-p1/q05.webp"
+    },
+    {
+      "q": 6,
+      "paper_q": 6,
+      "subject": "Mathematics",
+      "type": "multi_abcd",
+      "answer": "",
+      "img": "./jee-adv-2024-p1/q06.webp"
+    },
+    {
+      "q": 7,
+      "paper_q": 7,
+      "subject": "Mathematics",
+      "type": "multi_abcd",
+      "answer": "",
+      "img": "./jee-adv-2024-p1/q07.webp"
+    },
+    {
+      "q": 8,
+      "paper_q": 8,
+      "subject": "Mathematics",
+      "type": "num",
+      "answer": "",
+      "img": "./jee-adv-2024-p1/q08.webp"
+    },
+    {
+      "q": 9,
+      "paper_q": 9,
+      "subject": "Mathematics",
+      "type": "num",
+      "answer": "",
+      "img": "./jee-adv-2024-p1/q09.webp"
+    },
+    {
+      "q": 10,
+      "paper_q": 10,
+      "subject": "Mathematics",
+      "type": "num",
+      "answer": "",
+      "img": "./jee-adv-2024-p1/q10.webp"
+    },
+    {
+      "q": 11,
+      "paper_q": 11,
+      "subject": "Mathematics",
+      "type": "num",
+      "answer": "",
+      "img": "./jee-adv-2024-p1/q11.webp"
+    },
+    {
+      "q": 12,
+      "paper_q": 12,
+      "subject": "Mathematics",
+      "type": "num",
+      "answer": "",
+      "img": "./jee-adv-2024-p1/q12.webp"
+    },
+    {
+      "q": 13,
+      "paper_q": 13,
+      "subject": "Mathematics",
+      "type": "num",
+      "answer": "",
+      "img": "./jee-adv-2024-p1/q13.webp"
+    },
+    {
+      "q": 14,
+      "paper_q": 14,
+      "subject": "Mathematics",
+      "type": "mcq_abcd",
+      "answer": "",
+      "img": "./jee-adv-2024-p1/q14.webp"
+    },
+    {
+      "q": 15,
+      "paper_q": 15,
+      "subject": "Mathematics",
+      "type": "mcq_abcd",
+      "answer": "",
+      "img": "./jee-adv-2024-p1/q15.webp"
+    },
+    {
+      "q": 16,
+      "paper_q": 16,
+      "subject": "Mathematics",
+      "type": "mcq_abcd",
+      "answer": "",
+      "img": "./jee-adv-2024-p1/q16.webp"
+    },
+    {
+      "q": 17,
+      "paper_q": 17,
+      "subject": "Mathematics",
+      "type": "mcq_abcd",
+      "answer": "",
+      "img": "./jee-adv-2024-p1/q17.webp"
+    },
+    {
+      "q": 18,
+      "paper_q": 1,
+      "subject": "Physics",
+      "type": "mcq_abcd",
+      "answer": "",
+      "img": "./jee-adv-2024-p1/q18.webp"
+    },
+    {
+      "q": 19,
+      "paper_q": 2,
+      "subject": "Physics",
+      "type": "mcq_abcd",
+      "answer": "",
+      "img": "./jee-adv-2024-p1/q19.webp"
+    },
+    {
+      "q": 20,
+      "paper_q": 3,
+      "subject": "Physics",
+      "type": "mcq_abcd",
+      "answer": "",
+      "img": "./jee-adv-2024-p1/q20.webp"
+    },
+    {
+      "q": 21,
+      "paper_q": 4,
+      "subject": "Physics",
+      "type": "mcq_abcd",
+      "answer": "",
+      "img": "./jee-adv-2024-p1/q21.webp"
+    },
+    {
+      "q": 22,
+      "paper_q": 5,
+      "subject": "Physics",
+      "type": "multi_abcd",
+      "answer": "",
+      "img": "./jee-adv-2024-p1/q22.webp"
+    },
+    {
+      "q": 23,
+      "paper_q": 6,
+      "subject": "Physics",
+      "type": "multi_abcd",
+      "answer": "",
+      "img": "./jee-adv-2024-p1/q23.webp"
+    },
+    {
+      "q": 24,
+      "paper_q": 7,
+      "subject": "Physics",
+      "type": "multi_abcd",
+      "answer": "",
+      "img": "./jee-adv-2024-p1/q24.webp"
+    },
+    {
+      "q": 25,
+      "paper_q": 8,
+      "subject": "Physics",
+      "type": "num",
+      "answer": "",
+      "img": "./jee-adv-2024-p1/q25.webp"
+    },
+    {
+      "q": 26,
+      "paper_q": 9,
+      "subject": "Physics",
+      "type": "num",
+      "answer": "",
+      "img": "./jee-adv-2024-p1/q26.webp"
+    },
+    {
+      "q": 27,
+      "paper_q": 10,
+      "subject": "Physics",
+      "type": "num",
+      "answer": "",
+      "img": "./jee-adv-2024-p1/q27.webp"
+    },
+    {
+      "q": 28,
+      "paper_q": 11,
+      "subject": "Physics",
+      "type": "num",
+      "answer": "",
+      "img": "./jee-adv-2024-p1/q28.webp"
+    },
+    {
+      "q": 29,
+      "paper_q": 12,
+      "subject": "Physics",
+      "type": "num",
+      "answer": "",
+      "img": "./jee-adv-2024-p1/q29.webp"
+    },
+    {
+      "q": 30,
+      "paper_q": 13,
+      "subject": "Physics",
+      "type": "num",
+      "answer": "",
+      "img": "./jee-adv-2024-p1/q30.webp"
+    },
+    {
+      "q": 31,
+      "paper_q": 14,
+      "subject": "Physics",
+      "type": "mcq_abcd",
+      "answer": "",
+      "img": "./jee-adv-2024-p1/q31.webp"
+    },
+    {
+      "q": 32,
+      "paper_q": 15,
+      "subject": "Physics",
+      "type": "mcq_abcd",
+      "answer": "",
+      "img": "./jee-adv-2024-p1/q32.webp"
+    },
+    {
+      "q": 33,
+      "paper_q": 16,
+      "subject": "Physics",
+      "type": "mcq_abcd",
+      "answer": "",
+      "img": "./jee-adv-2024-p1/q33.webp"
+    },
+    {
+      "q": 34,
+      "paper_q": 17,
+      "subject": "Physics",
+      "type": "mcq_abcd",
+      "answer": "",
+      "img": "./jee-adv-2024-p1/q34.webp"
+    },
+    {
+      "q": 35,
+      "paper_q": 1,
+      "subject": "Chemistry",
+      "type": "mcq_abcd",
+      "answer": "",
+      "img": "./jee-adv-2024-p1/q35.webp"
+    },
+    {
+      "q": 36,
+      "paper_q": 2,
+      "subject": "Chemistry",
+      "type": "mcq_abcd",
+      "answer": "",
+      "img": "./jee-adv-2024-p1/q36.webp"
+    },
+    {
+      "q": 37,
+      "paper_q": 3,
+      "subject": "Chemistry",
+      "type": "mcq_abcd",
+      "answer": "",
+      "img": "./jee-adv-2024-p1/q37.webp"
+    },
+    {
+      "q": 38,
+      "paper_q": 4,
+      "subject": "Chemistry",
+      "type": "mcq_abcd",
+      "answer": "",
+      "img": "./jee-adv-2024-p1/q38.webp"
+    },
+    {
+      "q": 39,
+      "paper_q": 5,
+      "subject": "Chemistry",
+      "type": "multi_abcd",
+      "answer": "",
+      "img": "./jee-adv-2024-p1/q39.webp"
+    },
+    {
+      "q": 40,
+      "paper_q": 6,
+      "subject": "Chemistry",
+      "type": "multi_abcd",
+      "answer": "",
+      "img": "./jee-adv-2024-p1/q40.webp"
+    },
+    {
+      "q": 41,
+      "paper_q": 7,
+      "subject": "Chemistry",
+      "type": "multi_abcd",
+      "answer": "",
+      "img": "./jee-adv-2024-p1/q41.webp"
+    },
+    {
+      "q": 42,
+      "paper_q": 8,
+      "subject": "Chemistry",
+      "type": "num",
+      "answer": "",
+      "img": "./jee-adv-2024-p1/q42.webp"
+    },
+    {
+      "q": 43,
+      "paper_q": 9,
+      "subject": "Chemistry",
+      "type": "num",
+      "answer": "",
+      "img": "./jee-adv-2024-p1/q43.webp"
+    },
+    {
+      "q": 44,
+      "paper_q": 10,
+      "subject": "Chemistry",
+      "type": "num",
+      "answer": "",
+      "img": "./jee-adv-2024-p1/q44.webp"
+    },
+    {
+      "q": 45,
+      "paper_q": 11,
+      "subject": "Chemistry",
+      "type": "num",
+      "answer": "",
+      "img": "./jee-adv-2024-p1/q45.webp"
+    },
+    {
+      "q": 46,
+      "paper_q": 12,
+      "subject": "Chemistry",
+      "type": "num",
+      "answer": "",
+      "img": "./jee-adv-2024-p1/q46.webp"
+    },
+    {
+      "q": 47,
+      "paper_q": 13,
+      "subject": "Chemistry",
+      "type": "num",
+      "answer": "",
+      "img": "./jee-adv-2024-p1/q47.webp"
+    },
+    {
+      "q": 48,
+      "paper_q": 14,
+      "subject": "Chemistry",
+      "type": "mcq_abcd",
+      "answer": "",
+      "img": "./jee-adv-2024-p1/q48.webp"
+    },
+    {
+      "q": 49,
+      "paper_q": 15,
+      "subject": "Chemistry",
+      "type": "mcq_abcd",
+      "answer": "",
+      "img": "./jee-adv-2024-p1/q49.webp"
+    },
+    {
+      "q": 50,
+      "paper_q": 16,
+      "subject": "Chemistry",
+      "type": "mcq_abcd",
+      "answer": "",
+      "img": "./jee-adv-2024-p1/q50.webp"
+    },
+    {
+      "q": 51,
+      "paper_q": 17,
+      "subject": "Chemistry",
+      "type": "mcq_abcd",
+      "answer": "",
+      "img": "./jee-adv-2024-p1/q51.webp"
+    }
+  ]
+}

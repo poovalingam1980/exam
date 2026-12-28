@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0"/>
+<title>Class 11 Physics — System of Particles and Rotational Motion | NCERT NEET/JEE Notes &amp; MCQs</title>
+<meta name="cg-ncert-id" content="c11_p_06"/>
+<meta name="cg-ncert-class" content="11"/>
+<meta name="cg-ncert-subj" content="physics"/>
+<meta name="cg-ncert-ch" content="6"/>
+<meta name="cg-ncert-en" content="System of Particles and Rotational Motion"/>
+<meta name="cg-ncert-ta" content="துகள்களின் அமைப்பு மற்றும் சுழற்சி இயக்கம்"/>
+<meta name="cg-ncert-mcqs" content="59"/>
+<style>
+  :root {
+    --bg: #f1f5f9; --card: #ffffff; --ink: #0f172a; --muted: #475569;
+    --primary: #0284c7; --primary-dark: #0369a1; --indigo: #4f46e5;
+    --green: #059669; --red: #dc2626; --amber: #d97706; --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: system-ui, -apple-system, 'Noto Sans Tamil', sans-serif; line-height: 1.6; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 18px 14px 48px; }
+  .hero {
+    background: linear-gradient(135deg, #0c4a6e 0%, #0284c7 60%, #4f46e5 100%);
+    color: #fff; border-radius: 18px; padding: 22px 20px; margin-bottom: 16px;
+    box-shadow: 0 10px 24px rgba(2, 132, 199, 0.22);
+  }
+  .hero .tag { font-size: 12px; font-weight: 800; background: rgba(255,255,255,0.18); padding: 4px 10px; border-radius: 999px; display: inline-block; margin-bottom: 8px; }
+  .hero h1 { margin: 0 0 4px; font-size: clamp(1.3rem, 2.6vw, 1.8rem); }
+  .hero .ta-sub { font-size: 0.95rem; color: #e0f2fe; font-weight: 600; }
+  .mode-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+  .mode-btn {
+    flex: 1; min-width: 200px; padding: 12px 16px; border-radius: 12px; border: 2px solid #cbd5e1;
+    background: #fff; color: #1e293b; font-size: 14.5px; font-weight: 800; cursor: pointer;
+    font-family: inherit; transition: all 0.15s;
+  }
+  .mode-btn.active { background: #0f172a; color: #fff; border-color: #0f172a; box-shadow: 0 6px 14px rgba(15,23,42,0.18); }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .quiz-toolbar {
+    background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px;
+    margin-bottom: 14px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+    position: sticky; top: 52px; z-index: 50; box-shadow: 0 4px 12px rgba(15,23,42,0.06);
+  }
+  .stat-pill { background: #eff6ff; color: #1e3a8a; border: 1px solid #bfdbfe; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+  .btn { border: none; border-radius: 10px; padding: 9px 16px; font-size: 13.5px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .btn-submit { background: linear-gradient(90deg, #059669, #10b981); color: #fff; }
+  .btn-reset { background: #e2e8f0; color: #0f172a; }
+  #scoreBox {
+    display: none; background: #fff; border-radius: 16px; padding: 18px; margin-bottom: 16px;
+    border: 2px solid #10b981; box-shadow: 0 8px 20px rgba(16,185,129,0.12);
+  }
+  .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .f-btn { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; border-radius: 999px; padding: 6px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .f-btn.active { background: #1e3a8a; color: #fff; border-color: #1e3a8a; }
+  .q-card {
+    background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+    margin-bottom: 12px; box-shadow: 0 2px 6px rgba(15,23,42,0.03);
+  }
+  .q-card.is-correct { border-left: 5px solid var(--green); background: #f0fdf4; }
+  .q-card.is-wrong { border-left: 5px solid var(--red); background: #fef2f2; }
+  .q-head { font-weight: 700; font-size: 15px; margin-bottom: 10px; color: var(--ink); }
+  .opt-lbl {
+    display: flex; align-items: flex-start; gap: 9px; padding: 8px 11px; margin-bottom: 6px;
+    border-radius: 10px; border: 1px solid #e2e8f0; background: #f8fafc; cursor: pointer; font-size: 14px;
+    transition: background 0.12s;
+  }
+  .opt-lbl:hover { background: #eff6ff; border-color: #93c5fd; }
+  .opt-lbl.opt-right { background: #dcfce7 !important; border-color: #22c55e !important; font-weight: 700; }
+  .opt-lbl.opt-wrong { background: #fee2e2 !important; border-color: #ef4444 !important; }
+  .q-fb { margin-top: 8px; padding: 9px 12px; border-radius: 10px; font-size: 13px; display: none; }
+  .q-fb.ok { background: #dcfce7; color: #166534; }
+  .q-fb.err { background: #fee2e2; color: #991b1b; }
+  .notes-card {
+    background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 22px;
+    box-shadow: 0 4px 12px rgba(15,23,42,0.04);
+  }
+  .sec-h3 { color: #0c4a6e; border-bottom: 2px solid #bae6fd; padding-bottom: 5px; margin: 22px 0 10px; font-size: 1.08rem; }
+  .sec-h4 { color: #1e3a8a; margin: 16px 0 6px; font-size: 0.98rem; }
+  .note-ul { margin: 6px 0 12px 20px; padding: 0; }
+  .note-ul li { margin-bottom: 5px; font-size: 14.2px; }
+  .notes-card p { margin: 0 0 10px; font-size: 14.3px; color: #1e293b; }
+  .note-callout { padding: 10px 14px; border-radius: 10px; margin: 12px 0 6px; font-size: 13.8px; }
+  .box-formula { background: #eff6ff; border-left: 4px solid #2563eb; color: #1e3a8a; }
+  .box-alert { background: #fef3c7; border-left: 4px solid #d97706; color: #92400e; }
+  .box-example { background: #ecfdf5; border-left: 4px solid #059669; color: #065f46; }
+  .box-remember { background: #f5f3ff; border-left: 4px solid #7c3aed; color: #4c1d95; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <span class="tag">Class 11 NCERT Physics • Chapter 6 • NEET / JEE</span>
+    <h1>System of Particles and Rotational Motion</h1>
+    <div class="ta-sub">துகள்களின் அமைப்பு மற்றும் சுழற்சி இயக்கம் — 59 Interactive MCQs + முழுப் பாடக்குறிப்புகள்</div>
+  </header>
+
+  <div class="mode-tabs">
+    <button type="button" class="mode-btn active" id="tabQuizBtn" onclick="switchMode('quiz')">📝 Online MCQ தேர்வு &amp; மீளாய்வு (59 வினாக்கள்)</button>
+    <button type="button" class="mode-btn" id="tabNotesBtn" onclick="switchMode('notes')">📘 முழுப் பாடக்குறிப்புகள் &amp; சூத்திரங்கள் (Study Notes)</button>
+  </div>
+
+  <section id="panelQuiz" class="panel active">
+    <div class="quiz-toolbar">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <span class="stat-pill" id="attCount">பதிலளித்தவை: 0 / 59</span>
+        <span class="stat-pill" id="timerPill">⏱️ 00:00</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-submit" onclick="submitQuiz()">✅ விடைகளைச் சரிபார் (Submit)</button>
+        <button type="button" class="btn btn-reset" onclick="resetQuiz()">🔄 மீண்டும் தொடங்கு</button>
+      </div>
+    </div>
+
+    <div id="scoreBox"></div>
+    <div id="quizQuestions"></div>
+  </section>
+
+  <section id="panelNotes" class="panel">
+    <div class="notes-card">
+      <p>1. Work by a force perpendicular to displacement is zero. 2. Momentum is conserved in all collisions, KE only in elastic ones. 3. kWh is a unit of energy. 4. Work-energy theorem includes all forces (net work). 5. Spring PE depends on the square of extension; work from x to 2x is 3 times the work 0 to x. 6. Maximum compression of the spring in a two-block collision occurs at the common velocity. SYSTEM OF PARTICLES AND ROTATIONAL MOTION</p>
+<ul class="note-ul">
+<li>Centre of mass of discrete and continuous bodies, motion of the centre of mass</li>
+<li>Torque, angular momentum and its conservation, equilibrium of rigid bodies</li>
+<li>Moment of inertia of standard bodies, parallel and perpendicular axis theorems,</li>
+</ul>
+<p>radius of gyration</p>
+<ul class="note-ul">
+<li>Rotational kinetic energy, rolling motion on inclined planes, work and power in</li>
+</ul>
+<p>rotation</p>
+<ul class="note-ul">
+<li>35+ solved numericals, 60 MCQs with hints and a revision sheet</li>
+</ul>
+<h3 class="sec-h3">1. CENTRE OF MASS</h3>
+<p>A rigid body is a body whose particles keep fixed distances from each other (no deformation). The centre of mass (CM) of a system is the point at which the whole mass may be assumed concentrated for describing translational motion.</p>
+<div class="note-callout box-formula"><strong>KEY FORMULA Position of the centre of mass</strong></div>
+<p>Discrete particles: Rcm = (m1r1 + m2r2 + ... + mnrn)/M, with M = Σmi. In components: xcm = Σmixi/M, etc. Continuous body: Rcm = (1/M) ∫ r dm. Two particles: the CM lies on the line joining them, nearer to the heavier one: m1d1 = m2d2. Removed portion: treat the removed part as a negative mass: xcm = (M1x1 - M2x2)/(M1 - M2). Body Position of CM Uniform rod / rectangle / disc / ring / sphere / cube Geometric centre Triangular lamina At the centroid: 1/3 of the height from the base Semicircular ring (radius R) 2R/π from the centre along the symmetry axis Semicircular disc 4R/(3π) from the centre Solid hemisphere 3R/8 from the centre of the flat face Hollow hemisphere (shell) R/2 from the centre Solid cone / pyramid (height h) h/4 from the base Hollow cone h/3 from the base L-shaped or composite body Split into parts: use xcm = Σmixi/Σmi</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Two particles</strong></div>
+<p>Q. Masses 2 kg and 3 kg are at x = 0 and x = 5 m. Find the CM. Sol. xcm = (2 × 0 + 3 × 5)/5 = 3 m (closer to the 3 kg mass).</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Three particles at the vertices</strong></div>
+<p>Q. Particles of 1, 2, 3 kg at (0,0), (4,0), (0,6). CM? Sol. x = (0 + 8 + 0)/6 = 1.33 m; y = (0 + 0 + 18)/6 = 3 m, so (1.33, 3) m.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Cut-out disc</strong></div>
+<p>Q. From a uniform disc of radius R, a circular hole of radius R/2 is cut out, with the hole centred at a distance R/2 from the disc centre. Find the CM of the remaining part. Sol. Areas ∝ masses: full disc M, removed disc M/4 at x = R/2. xcm = [M(0) - (M/4)(R/2)]/(M - M/4) = -R/6 (on the side opposite to the hole).</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Man and boat</strong></div>
+<p>Q. A 60 kg man walks 4 m from the stern to the bow of a 120 kg boat on still water. How far does the boat move? Sol. CM stays fixed: 60(4 - x) = 120x ⇒ x = 1.33 m backward (the man moves 2.67 m relative to the ground).</p>
+<h4 class="sec-h4">1.1 Motion of the centre of mass</h4>
+<div class="note-callout box-formula"><strong>KEY FORMULA CM motion</strong></div>
+<p>vcm = Σmivi/M; acm = Σmiai/M; P = M vcm Fext = M acm: the CM moves as if all the mass were concentrated there and all external forces acted on it. Internal forces do not change the CM motion. If Fext = 0, then vcm is constant. A bomb exploding in flight: its fragments&#x27; CM continues along the original parabola.</p>
+<div class="note-callout box-remember"><strong>REMEMBER Facts about the CM</strong></div>
+<ul class="note-ul">
+<li>The CM need not lie inside the body (ring, hollow sphere). • In a uniform gravitational</li>
+</ul>
+<p>field the CM coincides with the centre of gravity. • For two bodies colliding, the CM velocity is unchanged by the collision (no external force). • In a perfectly inelastic collision the common velocity equals vcm.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Explosion</strong></div>
+<p>Q. A projectile bursts at the top of its path into two equal pieces; one falls vertically. Where does the other land? Sol. Range of the original = R; the top is at R/2. Momentum conservation gives the second piece twice the horizontal speed; it lands at R/2 + 2(R/2) = 3R/2, i.e. R/2 beyond the original landing point.</p>
+<h3 class="sec-h3">2. ROTATIONAL KINEMATICS AND TORQUE</h3>
+<div class="note-callout box-formula"><strong>KEY FORMULA Rotation about a fixed axis</strong></div>
+<p>θ, ω = dθ/dt, α = dω/dt; v = ωr; at = αr; ac = ω2r. Constant α: ω = ω0 + αt; θ = ω0t + ½αt2; ω2 = ω02 + 2αθ; θn = ω0 + α(2n - 1)/2. Linear Rotational Relation Displacement x Angular displacement θ x = rθ Velocity v Angular velocity ω v = rω Acceleration a Angular acceleration α at = rα Mass m Moment of inertia I I = Σmr2 Force F Torque τ τ = r × F Momentum p = mv Angular momentum L = Iω L = r × p F = ma τ = Iα Newton&#x27;s second law for rotation K = ½mv2 K = ½Iω2 Rotational KE Work = Fx Work = τθ W = τθ Power = Fv Power = τω P = τω</p>
+<h4 class="sec-h4">2.1 Torque (moment of force)</h4>
+<div class="note-callout box-formula"><strong>KEY FORMULA Torque</strong></div>
+<p>τ = r × F; magnitude τ = r F sinθ = F × (perpendicular distance from the axis = moment arm). Direction by the right-hand rule, along the axis. Unit N m (not joule); dimension [M L2 T-2]. A couple is a pair of equal and opposite forces with different lines of action: net force zero, torque τ = F × d (independent of the axis). It produces pure rotation.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Spanner</strong></div>
+<p>Q. A 20 N force is applied perpendicular to a 0.3 m spanner. Torque? Sol. τ = 20 × 0.3 = 6 N m. At 30° to the spanner: 6 sin30° = 3 N m.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Torque by cross product</strong></div>
+<p>Q. r = (2i + 3j) m and F = (4i - 5j) N. Find τ. Sol. τ = (2)(-5) - (3)(4) = -22 k N m (clockwise).</p>
+<h4 class="sec-h4">2.2 Angular momentum</h4>
+<div class="note-callout box-formula"><strong>KEY FORMULA Angular momentum</strong></div>
+<p>L = r × p = m (r × v); magnitude L = mvr sinθ; for a circular motion L = mvr = mωr2. For a rigid body about a fixed axis: L = Iω. τnet = dL/dt. For constant I: τ = Iα. Conservation: if the net external torque is zero, L is constant: I1ω1 = I2ω2.</p>
+<ul class="note-ul">
+<li>A figure skater spins faster when she pulls her arms in (I decreases, ω increases);</li>
+</ul>
+<p>kinetic energy increases because internal work is done.</p>
+<ul class="note-ul">
+<li>A diver tucks in the air to rotate faster and opens up to slow down before entering</li>
+</ul>
+<p>the water.</p>
+<ul class="note-ul">
+<li>A man on a rotating platform holding weights: moving the weights inward</li>
+</ul>
+<p>increases ω.</p>
+<ul class="note-ul">
+<li>Planetary motion: angular momentum about the Sun is constant (Kepler&#x27;s second</li>
+</ul>
+<p>law, Chapter 7).</p>
+<ul class="note-ul">
+<li>The helicopter has a tail rotor to cancel the angular momentum produced by the</li>
+</ul>
+<p>main rotor.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Skater</strong></div>
+<p>Q. A skater with arms out has I = 4 kg m2 and ω = 2 rad s-1. She pulls her arms in so that I = 1 kg m2. New ω and ratio of KE? Sol. ω2 = 4 × 2/1 = 8 rad s-1. K2/K1 = (½(1)(64))/(½(4)(4)) = 32/8 = 4.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Man on turntable</strong></div>
+<p>Q. A turntable (I = 20 kg m2) rotates at 2 rad s-1. A 60 kg man at rest steps on the edge (r = 1 m). New angular speed? Sol. 20(2) = (20 + 60)ω ⇒ ω = 0.5 rad s-1.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Clay drop</strong></div>
+<p>Q. A disc of mass M and radius R spins at ω. A lump of clay m is dropped on the rim. New ω? Sol. ½MR2ω = (½MR2 + mR2)ω&#x27; ⇒ ω&#x27; = Mω/(M + 2m).</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Angular momentum of a particle</strong></div>
+<p>Q. A 2 kg particle moves in a circle of radius 3 m at 4 m s-1. L about the centre? Sol. L = mvr = 2 × 4 × 3 = 24 kg m2 s-1.</p>
+<div class="note-callout box-alert"><strong>EXAM TIP Straight-line motion has angular momentum too</strong></div>
+<p>A particle of mass m moving at speed v along a straight line at perpendicular distance d from a point O has L = mvd about O, which stays constant (no torque).</p>
+<h3 class="sec-h3">3. MOMENT OF INERTIA</h3>
+<div class="note-callout box-formula"><strong>KEY FORMULA Definition</strong></div>
+<p>I = Σmiri2 = ∫r2dm; unit kg m2; dimension [M L2]. It depends on the mass, its distribution about the axis and the position and orientation of the axis; it is not a property of the body alone. It is a scalar for a fixed axis. Radius of gyration k: I = M k2; k is the distance at which the whole mass could be placed to give the same I.</p>
+<h4 class="sec-h4">3.1 Moment of inertia of standard bodies</h4>
+<p>Body Axis Moment of inertia Thin ring (M, R) Through the centre, perpendicular to the plane MR2 Thin ring Diameter ½MR2 Thin ring Tangent in the plane 3/2 MR2 Thin ring Tangent perpendicular to the plane 2MR2 Circular disc (M, R) Through the centre, perpendicular to the plane ½MR2 Circular disc Diameter ¼MR2 Circular disc Tangent in the plane / perpendicular to the plane 5/4 MR2 / 3/2 MR2 Solid cylinder Its own axis ½MR2 Hollow cylinder Its own axis MR2 Solid sphere Diameter 2/5 MR2 Solid sphere Tangent 7/5 MR2 Hollow sphere (shell) Diameter 2/3 MR2 Hollow sphere Tangent 5/3 MR2 Thin rod (M, L) Through the centre, perpendicular to the rod ML2/12 Thin rod Through one end, perpendicular ML2/3 Rectangular plate (a × b) Through the centre, perpendicular to the plate M(a2 + b2)/12 Body Axis Moment of inertia Solid cone (M, R) Its axis 3/10 MR2</p>
+<h4 class="sec-h4">3.2 Two important theorems</h4>
+<div class="note-callout box-formula"><strong>KEY FORMULA Parallel axis theorem</strong></div>
+<p>I = Icm + M d2: I about any axis parallel to an axis through the centre of mass at distance d. Valid for any shape (3-D or 2-D). Example: rod about the end = ML2/12 + M(L/2)2 = ML2/3.</p>
+<div class="note-callout box-formula"><strong>KEY FORMULA Perpendicular axis theorem (only for planar bodies)</strong></div>
+<p>Iz = Ix + Iy: for a plane lamina in the x-y plane, I about the perpendicular z-axis equals the sum of I about two perpendicular axes in the plane meeting at the same point. Example: for a disc, Idiameter = ½ × ½MR2 = ¼MR2.</p>
+<div class="note-callout box-alert"><strong>NEET / JEE ALERT Using the theorems correctly</strong></div>
+<ul class="note-ul">
+<li>Parallel axis: one axis must pass through the CM. For two non-CM parallel axes: I2 = I1</li>
+</ul>
+<p>+ M(d22 - d12).</p>
+<ul class="note-ul">
+<li>Perpendicular axis: only for flat (plane) bodies; not for spheres or cylinders.</li>
+<li>I is additive for bodies about a common axis: Itotal = I1 + I2.</li>
+</ul>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Rod with end masses</strong></div>
+<p>Q. Two 1 kg masses are fixed at the ends of a light 2 m rod. I about the centre perpendicular to the rod? Sol. I = 2 × 1 × (1)2 = 2 kg m2. About one end: 1(2)2 = 4 kg m2.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Parallel axis</strong></div>
+<p>Q. I of a disc (M = 2 kg, R = 0.5 m) about a tangent perpendicular to its plane? Sol. I = ½MR2 + MR2 = 1.5 MR2 = 1.5(2)(0.25) = 0.75 kg m2.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Radius of gyration</strong></div>
+<p>Q. k of a solid sphere about its diameter? Sol. I = 2/5 MR2 = Mk2 ⇒ k = R√(2/5) = 0.632 R.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Four particles</strong></div>
+<p>Q. Four 1 kg masses sit at the corners of a square of side 2 m. I about an axis through the centre perpendicular to the plane? Sol. Each mass is at distance √2 m: I = 4(1)(2) = 8 kg m2.</p>
+<h4 class="sec-h4">3.3 Rotational kinetic energy, work and power</h4>
+<div class="note-callout box-formula"><strong>KEY FORMULA Rotational energy</strong></div>
+<p>Krot = ½ I ω2 = L2/(2I). Work-energy theorem: W = τθ = Δ(½Iω2). Power P = τω. Torque causing α: τ = Iα.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Flywheel</strong></div>
+<p>Q. A flywheel of I = 4 kg m2 rotates at 300 rpm. KE? Torque to stop it in 10 s? Sol. ω = 10π = 31.4 rad s-1; K = ½(4)(986) = 1974 J. α = 3.14, τ = Iα = 12.6 N m.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Pulley with a hanging mass</strong></div>
+<p>Q. A mass m hangs from a string wound on a pulley (disc, mass M, radius R). Find a. Sol. mg - T = ma; TR = ½MR2(a/R) ⇒ T = ½Ma. So a = mg/(m + M/2); T = Mmg/(2m + M).</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Rod released from horizontal</strong></div>
+<p>Q. A uniform rod (M, L) pivoted at one end is released from the horizontal. Initial α and ω at the vertical position? Sol. τ = Mg(L/2) = (ML2/3)α ⇒ α = 3g/2L. Energy: Mg(L/2) = ½(ML2/3)ω2 ⇒ ω = √(3g/L); speed of the tip = √(3gL).</p>
+<h3 class="sec-h3">4. ROLLING MOTION</h3>
+<p>Rolling is a combination of translation of the centre of mass and rotation about it. In pure rolling (rolling without slipping) the point of contact is instantaneously at rest relative to the surface.</p>
+<div class="note-callout box-formula"><strong>KEY FORMULA Pure rolling</strong></div>
+<p>vcm = ω R and acm = α R. Speeds of points on a rolling wheel: centre v; topmost point 2v; point of contact 0; a point at the level of the centre √2 v. Total kinetic energy K = ½Mv2 + ½Icmω2 = ½Mv2(1 + k2/R2) = ½ Icontactω2. Friction in pure rolling is static and does no work; mechanical energy is conserved. Rolling body k2/R2 Rotational KE / total KE a on incline (g sinθ/(1 + k2/R2)) Min. μ to roll Ring / hollow cylinder 1 1/2 (1/2) g sinθ (1/2) tanθ Solid cylinder / disc 1/2 1/3 (2/3) g sinθ (1/3) tanθ Hollow sphere 2/3 2/5 (3/5) g sinθ (2/5) tanθ Solid sphere 2/5 2/7 (5/7) g sinθ (2/7) tanθ Sliding smooth block (no rolling) — 0 g sinθ —</p>
+<div class="note-callout box-formula"><strong>KEY FORMULA Rolling down an incline of height h and angle θ</strong></div>
+<p>a = g sinθ / (1 + k2/R2); v = √[2gh/(1 + k2/R2)] at the bottom; t = √[2L(1 + k2/R2)/(g sinθ)] with L = h/sinθ. Friction force: f = Mg sinθ × k2/(R2 + k2); needed μ ≥ tanθ × k2/(R2 + k2). Order of reaching the bottom (smaller k2/R2 wins): sliding block &gt; solid sphere &gt; disc/solid cylinder &gt; hollow sphere &gt; ring/hollow cylinder. The result is independent of the mass and radius.</p>
+<div class="note-callout box-remember"><strong>REMEMBER Why the race does not depend on mass and radius</strong></div>
+<p>k2/R2 is a pure number for each shape. Heavier or larger bodies of the same shape take the same time. A hollow and a solid body of equal mass and radius: the solid one wins.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Solid sphere on a 30° incline</strong></div>
+<p>Q. Acceleration of a solid sphere rolling down a 30° incline (g = 10)? Sol. a = (5/7)(10)(0.5) = 3.57 m s-2 (a sliding block would have 5 m s-2).</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Speed at the bottom</strong></div>
+<p>Q. A disc rolls without slipping down an incline from a height of 1.5 m (g = 10). Speed at the bottom? Sol. v = √(2gh/1.5) = √(30/1.5) = 4.47 m s-1; a sliding block would reach</p>
+<h4 class="sec-h4">5.48 m s-1.</h4>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Kinetic energy of a rolling disc</strong></div>
+<p>Q. A 2 kg disc rolls at 4 m s-1. Total KE? Sol. K = ½Mv2(1 + 1/2) = ½(2)(16)(1.5) = 24 J: translational 16 J + rotational 8 J.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Rolling vs sliding energy</strong></div>
+<p>Q. A ring and a block of equal mass are released from the same height on a smooth/rough path. Why does the ring reach with lower speed? Sol. Part of the energy goes into rotational KE (1/2 of the total for the ring), so vring = √(gh), against √(2gh) for the block.</p>
+<div class="note-callout box-alert"><strong>NEET / JEE ALERT Rolling checks</strong></div>
+<ul class="note-ul">
+<li>A body on a perfectly smooth incline would slide, not roll: there is no friction to</li>
+</ul>
+<p>produce torque. • Friction acts up the incline in rolling down. • Work done by static friction in pure rolling is zero; heat is produced only when it skids. • If the body rolls, the contact point is at rest: the lowest point has zero velocity, the highest has 2v.</p>
+<h3 class="sec-h3">5. EQUILIBRIUM OF A RIGID BODY</h3>
+<div class="note-callout box-formula"><strong>KEY FORMULA Conditions of equilibrium</strong></div>
+<p>(1) Translational equilibrium: ΣF = 0 (net force is zero). (2) Rotational equilibrium: Στ = 0 about any point (net torque zero). Principle of moments: for a lever or balance, the sum of clockwise moments equals the sum of anticlockwise moments about the pivot: F1d1 = F2d2. For a body acted by three non-parallel forces to be in equilibrium, the lines of action must be concurrent; for parallel forces F1 + F2 = F3 and the moments balance.</p>
+<ul class="note-ul">
+<li>Centre of gravity (CG) is the point where the whole weight of the body appears</li>
+</ul>
+<p>to act. In a uniform field it coincides with the CM.</p>
+<ul class="note-ul">
+<li>A lever of mechanical advantage MA = load/effort = effort arm/load arm. First</li>
+</ul>
+<p>class: fulcrum in the middle (see-saw, scissors); second: load in the middle (wheelbarrow); third: effort in the middle (forceps, human forearm).</p>
+<ul class="note-ul">
+<li>Stability: a body is stable if the vertical line through its CG falls inside its base.</li>
+</ul>
+<p>Lowering the CG or widening the base increases stability (a double-decker bus, a racing car, a tripod).</p>
+<ul class="note-ul">
+<li>Types: stable (CG rises when displaced), unstable (CG falls), neutral (CG height</li>
+</ul>
+<p>unchanged, like a sphere on a table).</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE See-saw</strong></div>
+<p>Q. A 30 kg child sits 2 m from the pivot of a see-saw. Where must a 20 kg child sit to balance? Sol. 30 × 2 = 20 × x ⇒ x = 3 m on the other side.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Loaded beam</strong></div>
+<p>Q. A 10 kg uniform 2 m beam rests on supports at its ends. A 20 kg load is placed 0.5 m from the left end (g = 10). Reactions? Sol. About the left end: R2 × 2 = 100(1) + 200(0.5) = 200 ⇒ R2 = 100 N; R1 = 300 - 100 = 200 N.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Metre stick balance</strong></div>
+<p>Q. A uniform metre stick of 200 g balances at 40 cm when a mass m hangs at 10 cm. Find m. Sol. Weight of the stick acts at 50 cm: 200(50 - 40) = m(40 - 10) ⇒ m = 66.7 g.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Torques on a rod</strong></div>
+<p>Q. A uniform rod of 4 kg and 1 m length hinged at one end is held horizontal by a vertical string at the other end. Tension? Sol. T(1) = 40(0.5) ⇒ T = 20 N; hinge reaction = 20 N upward.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Ladder</strong></div>
+<p>Q. A 5 m ladder of weight W leans against a smooth wall with the foot 3 m from the wall (height 4 m). Friction needed at the floor? Sol. Torque about the foot: Nwall(4) = W(1.5) ⇒ Nwall = 0.375W = friction force at the floor.</p>
+<h3 class="sec-h3">6. MORE SOLVED NUMERICALS</h3>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE 1. Torque and angular acceleration</strong></div>
+<p>A wheel of I = 2 kg m2 is acted by a constant torque of 6 N m. α = 3 rad s-2; after 4 s ω = 12 rad s-1; K = ½(2)(144) = 144 J; angle turned = ½(3)(16) = 24 rad.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE 2. Angular impulse</strong></div>
+<p>A torque of 10 N m acts for 5 s on a wheel of I = 5 kg m2 from rest. ΔL = τt = 50; ω = 10 rad s-1.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE 3. Coupled discs</strong></div>
+<p>Disc A (I = 2) spins at 6 rad s-1 and drops on a stationary disc B (I = 4) on the same axis. ω = 12/6 = 2 rad s-1. KE lost = ½(2)(36) - ½(6)(4) = 36 - 12 = 24 J.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE 4. Power of a motor</strong></div>
+<p>A motor delivers 100 N m at 600 rpm (ω = 20π = 62.8 rad s-1): P = τω = 6283 W (about</p>
+<h4 class="sec-h4">8.4 hp).</h4>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE 5. Rod about its end</strong></div>
+<p>A rod of mass 3 kg and length 1 m: I about the centre = 0.25 kg m2; about the end = 1 kg m2; about a point 0.25 m from the centre = 0.25 + 3(0.0625) = 0.4375 kg m2.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE 6. Hollow cylinder vs solid cylinder</strong></div>
+<p>Two cylinders of equal mass and radius roll down the same incline: solid reaches first with a = (2/3)g sinθ versus (1/2)g sinθ for hollow. Time ratio thollow/tsolid = √(4/3) = 1.155.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE 7. Rolling friction condition</strong></div>
+<p>A solid sphere rolls without slipping on a 37° incline (tan37° = 0.75): μmin = (2/7)(0.75) = 0.214.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE 8. Angular speed from energy</strong></div>
+<p>A disc (M = 4 kg, R = 0.5 m) is spun from rest by a 3 N m torque through 10 rad. I = ½(4)(0.25) = 0.5 kg m2; W = τθ = 30 J = ½Iω2 ⇒ ω = √120 = 10.95 rad s-1.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE 9. CM of a rod with unequal mass</strong></div>
+<p>A 1 m rod has a 1 kg mass at one end and 3 kg at the other (rod massless): xcm = (3 × 1)/4 = 0.75 m from the lighter end.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE 10. Earth&#x27;s rotation</strong></div>
+<p>L of the Earth about its axis = Iω = (2/5)(6 × 1024)(6.4 × 106)2 × 7.3 × 10-5 ≈ 7.2 × 1033 kg m2 s-1. 7. PRACTICE MCQs (NEET / JEE PATTERN) Attempt all 59 questions. The answer key with hints follows the questions.</p>
+    </div>
+  </section>
+</div>
+
+<script>
+const QUESTIONS = [{"q": "The centre of mass of two particles (2 kg at x = 0, 3 kg at x = 5 m) is at", "o": ["2 m", "4 m", "3 m", "2.5 m"], "a": 2, "e": "(0 + 15)/5."}, {"q": "The CM of a semicircular ring of radius R lies at a distance ___ from the centre", "o": ["2R/π", "3R/8", "R/2", "4R/3π"], "a": 0, "e": "Standard result."}, {"q": "The CM of a solid hemisphere is at ___ from the centre of its flat face", "o": ["R/2", "R/4", "2R/π", "3R/8"], "a": 3, "e": "Standard result."}, {"q": "Internal forces of a system can change", "o": ["the total momentum", "neither the CM motion nor the total momentum", "the motion of the CM", "the CM velocity only"], "a": 1, "e": "Fext = Macm."}, {"q": "The moment of inertia of a ring (M, R) about an axis through its centre perpendicular to its plane is", "o": ["½MR2", "2MR2", "MR2", "¼MR2"], "a": 2, "e": "All mass is at R."}, {"q": "The moment of inertia of a disc about its diameter is", "o": ["3/2 MR2", "MR2", "½MR2", "¼MR2"], "a": 3, "e": "Perpendicular axis theorem."}, {"q": "The moment of inertia of a thin rod (M, L) about an axis through one end perpendicular to the rod is", "o": ["ML2/3", "ML2/2", "ML2", "ML2/12"], "a": 0, "e": "Parallel axis theorem."}, {"q": "The moment of inertia of a solid sphere about a diameter is", "o": ["MR2", "2/5 MR2", "7/5 MR2", "2/3 MR2"], "a": 1, "e": "Standard result."}, {"q": "The moment of inertia of a ring about a tangent perpendicular to its plane is", "o": ["2MR2", "½MR2", "3/2 MR2", "MR2"], "a": 0, "e": "MR2 + MR2."}, {"q": "The perpendicular axis theorem applies to", "o": ["spheres only", "any 3-D body", "planar bodies only", "cylinders only"], "a": 2, "e": "Iz = Ix + Iy."}, {"q": "The radius of gyration of a solid sphere about its diameter is", "o": ["R√(2/3)", "R", "R/2", "R√(2/5)"], "a": 3, "e": "k2 = 2R2/5."}, {"q": "The SI unit of torque is", "o": ["N s", "N m", "J s", "N"], "a": 1, "e": "Force × distance."}, {"q": "A skater pulls her arms in. Her angular velocity", "o": ["increases", "becomes zero", "stays constant", "decreases"], "a": 0, "e": "L = Iω is constant."}, {"q": "If the moment of inertia of a rotating body halves with L constant, its kinetic energy", "o": ["stays the same", "doubles", "halves", "quadruples"], "a": 1, "e": "K = L2/2I."}, {"q": "A wheel with I = 4 kg m2 has α = 3 rad s-2. The torque is", "o": ["0.75 N m", "1.33 N m", "12 N m", "7 N m"], "a": 2, "e": "τ = Iα."}, {"q": "A flywheel (I = 4 kg m2) rotates at 300 rpm. Its KE is about", "o": ["3948 J", "200 J", "987 J", "1974 J"], "a": 3, "e": "½Iω2 with ω = 10π."}, {"q": "A mass m hangs from a string wound round a disc pulley (M, R). The acceleration of m is", "o": ["g", "2mg/M", "mg/(m + M)", "mg/(m + M/2)"], "a": 3, "e": "TR = ½MRa."}, {"q": "A uniform rod (M, L) hinged at one end is released from the horizontal. The initial angular acceleration is", "o": ["g/L", "3g/2L", "2g/3L", "g/2L"], "a": 1, "e": "τ/I = (MgL/2)/(ML2/3)."}, {"q": "A solid sphere rolls down an incline of angle θ. Its acceleration is", "o": ["g sinθ", "(2/3) g sinθ", "(5/7) g sinθ", "(1/2) g sinθ"], "a": 2, "e": "1/(1 + 2/5)."}, {"q": "A ring, disc and solid sphere roll from the top of an incline without slipping. Which reaches the bottom last?", "o": ["ring", "disc", "sphere", "all together"], "a": 0, "e": "Largest k2/R2."}, {"q": "For a rolling solid sphere, the ratio of rotational KE to total KE is", "o": ["2/7", "2/5", "1/3", "1/2"], "a": 0, "e": "(2/5)/(1 + 2/5)."}, {"q": "For a rolling ring, the fraction of KE that is rotational is", "o": ["2/5", "1/2", "2/7", "1/3"], "a": 1, "e": "k2/R2 = 1."}, {"q": "The topmost point of a rolling wheel (centre speed v) has speed", "o": ["v", "zero", "2v", "v/2"], "a": 2, "e": "v + ωR."}, {"q": "In pure rolling the point of contact with the ground has", "o": ["speed v/2", "speed 2v", "speed v", "zero velocity"], "a": 3, "e": "v - ωR = 0."}, {"q": "A couple has", "o": ["net torque zero", "no torque", "net force non-zero", "net force zero and non-zero torque"], "a": 3, "e": "Equal and opposite, not collinear."}, {"q": "A 30 kg child sits 2 m from the pivot of a see-saw. A 20 kg child balances at", "o": ["2 m", "3 m", "4 m", "1.33 m"], "a": 1, "e": "30 × 2 = 20x."}, {"q": "A 10 kg uniform 2 m beam supported at its ends carries a 20 kg load at 0.5 m from the left end. Right reaction (g = 10) is", "o": ["100 N", "200 N", "300 N", "150 N"], "a": 0, "e": "Moments about the left end."}, {"q": "A turntable (I = 20 kg m2) at 2 rad s-1; a 60 kg man steps at r = 1 m. New ω is", "o": ["1 rad s-1", "0.25 rad s-1", "0.5 rad s-1", "2 rad s-1"], "a": 2, "e": "40 = 80ω."}, {"q": "A disc of mass M spins at ω; clay m sticks on its rim. New ω is", "o": ["Mω/(M + m)", "Mω/(M + 4m)", "ω", "Mω/(M + 2m)"], "a": 3, "e": "I = (½M + m)R2."}, {"q": "A torque of 10 N m acts at ω = 20 rad s-1. The power is", "o": ["10 W", "200 W", "20 W", "0.5 W"], "a": 1, "e": "τω. 8. QUICK REVISION SHEET: ROTATIONAL MOTION KEY FORMULA Formula sheet • Rcm = Σmiri/M; Fext = Macm. • τ = r × F = Iα; L = Iω = r × p; τ = dL/dt; K = ½Iω2; P = τω. • Iring = MR2, Idisc = ½MR2, Isolid sphere = 2/5 MR2, Ishell = 2/3 MR2, Irod = ML2/12 (centre), ML2/3 (end). • Parallel: I = Icm + Md2; perpendicular (plane bodies): Iz = Ix + Iy. • Rolling: v = ωR; K = ½Mv2(1 + k2/R2); a = g sinθ/(1 + k2/R2). NEET / JEE ALERT Top traps 1. The parallel axis theorem needs one axis through the CM. 2. Perpendicular axis theorem is only for planar bodies. 3. Torque (N m) is not energy (J) even though the units look alike. 4. In rolling down an incline friction is static and non-dissipative. 5. A body travelling straight can have angular momentum about a point not on its line. 6. Angular momentum conservation needs zero external torque, not zero force. GRAVITATION"}, {"q": "Work done by a 5 N m torque through 2 rad is", "o": ["10 J", "20 J", "7 J", "2.5 J"], "a": 0, "e": "τθ."}, {"q": "A planet moves faster when it is", "o": ["at the aphelion", "farther from the Sun", "closer to the Sun", "at the same speed always"], "a": 2, "e": "L = mvr constant."}, {"q": "Two 1 kg masses at the ends of a light 2 m rod. I about the centre (perpendicular) is", "o": ["2 kg m2", "4 kg m2", "0.5 kg m2", "1 kg m2"], "a": 0, "e": "2 × 1 × 12."}, {"q": "Four 1 kg masses at the corners of a 2 m square. I about the centre axis perpendicular to the plane is", "o": ["2 kg m2", "16 kg m2", "8 kg m2", "4 kg m2"], "a": 2, "e": "4 × (√2)2."}, {"q": "The moment of inertia of a body depends on", "o": ["axis only", "angular velocity", "mass only", "mass distribution and the axis"], "a": 3, "e": "Definition."}, {"q": "If ω doubles, the rotational kinetic energy becomes", "o": ["8 times", "4 times", "2 times", "same"], "a": 1, "e": "K ∝ ω2."}, {"q": "Of a ring, disc and solid sphere of the same M and R, the largest moment of inertia about the central axis is for the", "o": ["solid sphere", "all equal", "disc", "ring"], "a": 3, "e": "MR2 is the largest."}, {"q": "A solid disc and a ring of equal mass and radius roll down a slope; the faster body is the", "o": ["disc", "ring", "depends on mass", "both equal"], "a": 0, "e": "Smaller k2/R2."}, {"q": "The torque of a force is zero when the force", "o": ["is a couple", "is parallel to r", "is large", "is perpendicular to r"], "a": 1, "e": "sin0 = 0."}, {"q": "A 2 kg particle moves in a circle of 3 m radius at 4 m s-1. Its angular momentum is", "o": ["8 kg m2 s-1", "6 kg m2 s-1", "24 kg m2 s-1", "12 kg m2 s-1"], "a": 2, "e": "mvr."}, {"q": "Under a constant torque, the angular momentum changes", "o": ["exponentially", "linearly with time", "not at all", "quadratically"], "a": 1, "e": "dL/dt = τ."}, {"q": "Friction in pure rolling on a rough surface", "o": ["is kinetic", "dissipates energy", "does no work", "is zero always"], "a": 2, "e": "Contact point is at rest."}, {"q": "The minimum μ for a solid sphere to roll on an incline θ is", "o": ["(2/7) tanθ", "(1/3) tanθ", "tanθ", "(1/2) tanθ"], "a": 0, "e": "k2/(R2 + k2) = 2/7."}, {"q": "Masses 1, 2, 3 kg at (0, 0), (4, 0), (0, 6). The x-coordinate of the CM is", "o": ["0.5 m", "2 m", "3 m", "1.33 m"], "a": 3, "e": "8/6."}, {"q": "A 60 kg man walks 4 m along a 120 kg boat on still water. The boat moves", "o": ["4 m", "2 m", "1.33 m", "0.67 m"], "a": 2, "e": "60(4 - x) = 120x."}, {"q": "A shell explodes in flight. The CM of the fragments", "o": ["moves vertically", "continues along the original parabola", "moves backward", "stops"], "a": 1, "e": "No external force change."}, {"q": "In a collision of two bodies on a smooth floor, the CM velocity", "o": ["is unchanged", "becomes zero", "decreases", "increases"], "a": 0, "e": "No external force."}, {"q": "A hole of radius R/2 centred R/2 from the centre is cut in a disc of radius R. The CM shifts by", "o": ["R/3 towards the hole", "R/8 away", "zero", "R/6 away from the hole"], "a": 3, "e": "Computed above."}, {"q": "A solid and a hollow cylinder of equal mass and radius roll down an incline. The ratio thollow/tsolid is", "o": ["0.866", "1", "1.5", "1.155"], "a": 3, "e": "t ∝ √(1 + k2/R2): √(2/1.5) = √(4/3)."}, {"q": "A ring takes ___ times as long as a sliding block (smooth) down the same incline", "o": ["2", "1", "√2", "1/√2"], "a": 2, "e": "aring = g sinθ/2."}, {"q": "A wheel starting from rest reaches 120 rpm in 4 s. Angular acceleration is", "o": ["π rad s-2", "π/2 rad s-2", "2π rad s-2", "4π rad s-2"], "a": 0, "e": "ω = 4π, α = ω/4."}, {"q": "The dimensional formula of angular momentum is", "o": ["[M L T-1]", "[M L2 T-1]", "[M L2 T-3]", "[M L2 T-2]"], "a": 1, "e": "r × p."}, {"q": "The direction of angular velocity is", "o": ["along the axis (right-hand rule)", "tangential", "radial", "along the acceleration"], "a": 0, "e": "Axial vector."}, {"q": "A body is more stable if", "o": ["CG is lower and base narrower", "CG is higher and base narrower", "CG is lower and base wider", "CG is higher and base wider"], "a": 2, "e": "Stability condition."}, {"q": "Three non-parallel coplanar forces in equilibrium must be", "o": ["perpendicular", "concurrent", "parallel", "equal"], "a": 1, "e": "Else net torque is non-zero."}, {"q": "The moment of inertia of a rod (M, L) about its perpendicular bisector is", "o": ["ML2/2", "ML2/6", "ML2/3", "ML2/12"], "a": 3, "e": "Standard."}, {"q": "A 2 kg disc of radius 0.5 m. I about a tangent perpendicular to its plane is", "o": ["1.5 kg m2", "0.5 kg m2", "0.75 kg m2", "0.25 kg m2"], "a": 2, "e": "1.5 MR2."}, {"q": "The torque of a couple of forces F separated by d is", "o": ["zero", "F/d", "2Fd", "Fd"], "a": 3, "e": "Independent of the axis."}, {"q": "A 2 kg disc rolls at 4 m s-1. Its total KE is", "o": ["8 J", "24 J", "32 J", "16 J"], "a": 1, "e": "½Mv2(1.5)."}];
+const LETTERS = ['A', 'B', 'C', 'D'];
+let submitted = false;
+let secElapsed = 0;
+let timerId = setInterval(() => {
+  if (submitted) return;
+  secElapsed++;
+  const m = String(Math.floor(secElapsed / 60)).padStart(2, '0');
+  const s = String(secElapsed % 60).padStart(2, '0');
+  const el = document.getElementById('timerPill');
+  if (el) el.textContent = '⏱️ ' + m + ':' + s;
+}, 1000);
+
+function esc(s) {
+  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function switchMode(mode) {
+  document.getElementById('panelQuiz').classList.toggle('active', mode === 'quiz');
+  document.getElementById('panelNotes').classList.toggle('active', mode === 'notes');
+  document.getElementById('tabQuizBtn').classList.toggle('active', mode === 'quiz');
+  document.getElementById('tabNotesBtn').classList.toggle('active', mode === 'notes');
+}
+
+function updateAttempted() {
+  let n = 0;
+  for (let i = 0; i < QUESTIONS.length; i++) {
+    if (document.querySelector('input[name="q' + i + '"]:checked')) n++;
+  }
+  document.getElementById('attCount').textContent = 'பதிலளித்தவை: ' + n + ' / ' + QUESTIONS.length;
+}
+
+function renderQuiz() {
+  const box = document.getElementById('quizQuestions');
+  box.innerHTML = QUESTIONS.map((q, i) => `
+    <div class="q-card" id="qcard_${i}" data-status="unanswered">
+      <div class="q-head">Q${i + 1}. ${esc(q.q)}</div>
+      ${q.o.map((opt, j) => `
+        <label class="opt-lbl" id="lbl_${i}_${j}">
+          <input type="radio" name="q${i}" value="${j}" onchange="updateAttempted()"/>
+          <span><strong>(${LETTERS[j]})</strong> ${esc(opt)}</span>
+        </label>
+      `).join('')}
+      <div class="q-fb" id="fb_${i}"></div>
+    </div>
+  `).join('');
+}
+
+function submitQuiz() {
+  submitted = true;
+  let correct = 0, wrong = 0, skipped = 0;
+  QUESTIONS.forEach((q, i) => {
+    const card = document.getElementById('qcard_' + i);
+    const fb = document.getElementById('fb_' + i);
+    const sel = document.querySelector('input[name="q' + i + '"]:checked');
+    card.classList.remove('is-correct', 'is-wrong');
+    for (let j = 0; j < 4; j++) {
+      const lb = document.getElementById('lbl_' + i + '_' + j);
+      if (lb) lb.classList.remove('opt-right', 'opt-wrong');
+    }
+    const rightLbl = document.getElementById('lbl_' + i + '_' + q.a);
+    if (rightLbl) rightLbl.classList.add('opt-right');
+
+    if (!sel) {
+      skipped++;
+      card.dataset.status = 'skipped';
+      fb.className = 'q-fb err';
+      fb.innerHTML = '⏭️ பதிலளிக்கவில்லை — சரியான விடை: <strong>(' + LETTERS[q.a] + ') ' + esc(q.o[q.a]) + '</strong><br>💡 விளக்கம்: ' + esc(q.e);
+    } else {
+      const chosen = parseInt(sel.value, 10);
+      if (chosen === q.a) {
+        correct++;
+        card.dataset.status = 'correct';
+        card.classList.add('is-correct');
+        fb.className = 'q-fb ok';
+        fb.innerHTML = '✅ சரியான விடை! 💡 விளக்கம்: ' + esc(q.e);
+      } else {
+        wrong++;
+        card.dataset.status = 'wrong';
+        card.classList.add('is-wrong');
+        const wLbl = document.getElementById('lbl_' + i + '_' + chosen);
+        if (wLbl) wLbl.classList.add('opt-wrong');
+        fb.className = 'q-fb err';
+        fb.innerHTML = '❌ தவறு — சரியான விடை: <strong>(' + LETTERS[q.a] + ') ' + esc(q.o[q.a]) + '</strong><br>💡 விளக்கம்: ' + esc(q.e);
+      }
+    }
+    fb.style.display = 'block';
+  });
+
+  const total = QUESTIONS.length;
+  const pct = Math.round((correct * 100) / total);
+  const grade = pct >= 80 ? '🌟 மிகச் சிறப்பு!' : (pct >= 60 ? '👍 நன்று!' : '💪 மேலும் பயிற்சி தேவை!');
+  const sb = document.getElementById('scoreBox');
+  sb.style.display = 'block';
+  sb.innerHTML = `
+    <div style="font-size:1.15rem;font-weight:800;color:#065f46;margin-bottom:4px;">${grade} Score: ${correct} / ${total} (${pct}%)</div>
+    <div style="font-size:13.5px;color:#334155;">✅ சரி: <strong>${correct}</strong> &nbsp;|&nbsp; ❌ தவறு: <strong>${wrong}</strong> &nbsp;|&nbsp; ⏭️ விடுபட்டவை: <strong>${skipped}</strong></div>
+    <div class="filter-bar">
+      <button type="button" class="f-btn active" onclick="filterRes('all', this)">📋 அனைத்தும் (${total})</button>
+      <button type="button" class="f-btn" onclick="filterRes('wrong', this)">❌ தவறானவை (${wrong})</button>
+      <button type="button" class="f-btn" onclick="filterRes('skipped', this)">⏭️ விடுபட்டவை (${skipped})</button>
+      <button type="button" class="f-btn" onclick="filterRes('correct', this)">✅ சரியானவை (${correct})</button>
+    </div>
+  `;
+  sb.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function filterRes(mode, btn) {
+  document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  QUESTIONS.forEach((_, i) => {
+    const card = document.getElementById('qcard_' + i);
+    const st = card.dataset.status;
+    card.style.display = (mode === 'all' || st === mode) ? '' : 'none';
+  });
+}
+
+function resetQuiz() {
+  submitted = false;
+  secElapsed = 0;
+  document.getElementById('scoreBox').style.display = 'none';
+  renderQuiz();
+  updateAttempted();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+renderQuiz();
+</script>
+<script src="../ncert-tracker.js?v=5.04" defer></script>
+</body>
+</html>

@@ -1,0 +1,1506 @@
+{
+  "id": "neet-2025-pc48",
+  "exam": "NEET-UG",
+  "title": "NEET (UG) 2025 — Paper Code 48",
+  "title_ta": "நீட் (NEET-UG) 2025 — வினாத்தாள் குறியீடு 48",
+  "duration_min": 180,
+  "total_marks": 720,
+  "bilingual": true,
+  "has_solutions": true,
+  "marking": {
+    "correct": 4,
+    "wrong": -1,
+    "unattempted": 0
+  },
+  "subjects": [
+    "Physics",
+    "Chemistry",
+    "Biology"
+  ],
+  "questions": [
+    {
+      "q": 1,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./neet-2025-pc48/q001.webp",
+      "text_en": "Q.1 A parallel plate capacitor made of circular plates is being charged such that the surface charge\ndensity on its plates is increasing at a constant rate with time. The magnetic field arising due to\ndisplacement current is :\n(1) non-zero everywhere with maximum at the imaginary cylindrical surface connecting\nperipheries of the plates\n(2) zero between the plates and non-zero outside\n(3) zero at all places\n(4) constant between the plates and zero outside the plates",
+      "sol_img": "./neet-2025-pc48/s001.webp"
+    },
+    {
+      "q": 2,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./neet-2025-pc48/q002.webp",
+      "text_en": "(4) constant between the plates and zero outside the plates\nQ.2 An electric dipole with dipole moment 5 × 10–6 Cm is aligned with the direction of a uniform\nelectric field of magnitude 4 × 105 N/C. The dipole is then rotated through an angle of 60° with\nrespect to the electric field. The change in the potential energy of the dipole is :\n(1) 1.2 J (2) 1.5 J\n(3) 0.8 J (4) 1.0 J",
+      "sol_img": "./neet-2025-pc48/s002.webp"
+    },
+    {
+      "q": 3,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./neet-2025-pc48/q003.webp",
+      "text_en": "(3) 0.8 J (4) 1.0 J\nQ.3 A ball of mass 0.5 kg is dropped from a height of 40 m . The ball hits the ground and rises to a\nheight of 10 m. The impulse imparted to the ball during its collision with the ground is (Take g\n= 9.8 m/s2)\n(1) 0 (2) 84 NS\n(3) 21 NS (4) 7 NS",
+      "sol_img": "./neet-2025-pc48/s003.webp"
+    },
+    {
+      "q": 4,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./neet-2025-pc48/q004.webp",
+      "text_en": "(3) 21 NS (4) 7 NS\nQ.4 The intensity of transmitted light when a polaroid sheet, placed between two crossed polaroids\nat 22.5º from the polarization axis of one of the polaroid, is (I is the intensity of polarised light\n0\nafter passing through the first polaroid):\nI I\n(1) 0 (2) 0\n8 16\nI I\n(3) 0 (4) 0\n2 4",
+      "sol_img": "./neet-2025-pc48/s004.webp"
+    },
+    {
+      "q": 5,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./neet-2025-pc48/q005.webp",
+      "text_en": "2 4\nQ.5 The kinetic energies of two similar cars A and B are 100 J and 225 J respectively. On applying\nbreaks, car A stops after 1000 m and car B stops after 1500 m. If F and F are the forces applied\nA B\nby the breaks on cars A and B, respectively, then the ratio F / F is\nA B\n1 1\n(1) (2)\n3 2\n3 2\n(3) (4)\n2 3",
+      "sol_img": "./neet-2025-pc48/s005.webp"
+    },
+    {
+      "q": 6,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./neet-2025-pc48/q006.webp",
+      "text_en": "2 3\nQ.6 The current passing through the battery in the given circuit, is:\n(1) 2.5 A (2) 1.5 A\n(3) 2.0 A (4) 0.5 A",
+      "sol_img": "./neet-2025-pc48/s006.webp"
+    },
+    {
+      "q": 7,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./neet-2025-pc48/q007.webp",
+      "text_en": "Q.7 Three identical heat conducting rods are connected in series as shown in the figure. The rods\non the sides have thermal conductivity 2K while that in the middle has thermal conductivity K.\nThe left end of the combination is maintained at temperature 3T and the right end at T. The rods\nare thermally insulated from outside. In steady state, temperature at the left junction is T and\n1\nthat at the right junction is T . The ratio T / T is\n2 1 2\n5 5\n(1) (2)\n3 4\n3 4\n(3) (4)\n2 3",
+      "sol_img": "./neet-2025-pc48/s007.webp"
+    },
+    {
+      "q": 8,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./neet-2025-pc48/q008.webp",
+      "text_en": "2 3\nQ.8 In an oscillating spring mass system, a spring is connected to a box filled with sand. As the box\noscillates, sand leaks slowly out of the box vertically so that the average frequency (t) and\naverage amplitude A(t) of the system change with time t. Which one of the following options\nschematically depicts these changes correctly?\n(1) (2)\n(3) (4)",
+      "sol_img": "./neet-2025-pc48/s008.webp"
+    },
+    {
+      "q": 9,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./neet-2025-pc48/q009.webp",
+      "text_en": "Q.9 AB is a part of an electrical circuit (see figure). The potential difference \" V -V \", at the instant\nA B\nwhen current i = 2 A and is increasing at a rate of I amp / second is:\n(1) 9 volt (2) 10 volt\n(3) 5 volt (4) 6 volt",
+      "sol_img": "./neet-2025-pc48/s009.webp"
+    },
+    {
+      "q": 10,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./neet-2025-pc48/q010.webp",
+      "text_en": "(3) 5 volt (4) 6 volt\nQ.10 A particle of mass m is moving around the origin with a constant force F pulling it towards the\norigin. If Bohr model is used to describe its motion, the radius r of the nth orbit and the particle's\nspeed v in the orbit depend on n as\n(1) r n2/3;v n1/3 (2) r n4/3;v n−1/3\n(3) r n1/3;v n1/3 (4) r n1/3; v n2/3",
+      "sol_img": "./neet-2025-pc48/s010.webp"
+    },
+    {
+      "q": 11,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./neet-2025-pc48/q011.webp",
+      "text_en": "Q.11 In some appropriate units, time (t) and position (x) relation of a moving particle is given by\nt=x2 +x. The acceleration of the particle is\n2 2\n(1) + (2) +\n(x+1)3 2x+1\n2 2\n(3) − (4) −\n(x+2)3 (2x+1)3",
+      "sol_img": "./neet-2025-pc48/s011.webp"
+    },
+    {
+      "q": 12,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./neet-2025-pc48/q012.webp",
+      "text_en": "Q.12 A model for quantized motion of an electron in a uniform magnetic field B states that the flux\npassing through the orbit of the electron is n(h /e) where n is an integer, h is Planck's constant\nand e is the magnitude of electron's charge. According to the model, the magnetic moment of\nan electron in its lowest energy state will be (m is the mass of the electron)\nheB heB\n(1) (2)\nm 2 m\nhe he\n(3) (4)\nm 2 m",
+      "sol_img": "./neet-2025-pc48/s012.webp"
+    },
+    {
+      "q": 13,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./neet-2025-pc48/q013.webp",
+      "text_en": "m 2 m\nQ.13 A microscope has an objective of focal length 2 cm, eyepiece of focal length 4 cm and the tube\nlength of 40 cm. If the distance of distinct vision of eye is 25 cm, the magnification in the\nmicroscope is\n(1) 150 (2) 250\n(3) 100 (4) 125",
+      "sol_img": "./neet-2025-pc48/s013.webp"
+    },
+    {
+      "q": 14,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./neet-2025-pc48/q014.webp",
+      "text_en": "(3) 100 (4) 125\nQ.14 There are two inclined surfaces of equal length (L) and same angle of inclination 45° with the\nhorizontal. Orie of them is rough and the other is perfectly smooth. A given body takes 2 times\nas much time to slide down on rough surface than on the smooth surface. The coefficient of\nkinetic friction ( ) between the object and the rough surface is close to\nk\n(1) 0.5 (2) 0.75\n(3) 0.25 (4) 0.40",
+      "sol_img": "./neet-2025-pc48/s014.webp"
+    },
+    {
+      "q": 15,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./neet-2025-pc48/q015.webp",
+      "text_en": "Q.15 A full wave rectifier circuit with diodes (D ) and (D ) is shown in the figure. If input supply\n1 2\nvoltage V =220sin(100 t) volt, then at t = 15 msec\nin\n(1) D and D both are forward biased\n1 2\n(2) D and D both are reverse biased\n1 2\n(3) D is forward biased, D is reverse biased\n1 2\n(4) D is reverse biased, D is forward biased\n1 2",
+      "sol_img": "./neet-2025-pc48/s015.webp"
+    },
+    {
+      "q": 16,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./neet-2025-pc48/q016.webp",
+      "text_en": "(4) D1 is reverse biased, D2 is forward biased\nQ.16 A uniform rod of mass 20 kg and length 5 m leans against a smooth vertical wall making an\nangle of 60° with it. The other end rests on a rough horizontal floor. The friction force that the\nfloor exerts on the rod is (take g =10 m/s2)\n(1) 200 N (2) 200 3 N\n(3) 100 N (4) 100 3 N",
+      "sol_img": "./neet-2025-pc48/s016.webp"
+    },
+    {
+      "q": 17,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./neet-2025-pc48/q017.webp",
+      "text_en": "Q.17 Two identical charged condueting spheres A and B have their centres separated by a certain\ndistance. Charge on each sphere is q and the force of repulsion between them is F. A third\nidentical uncharged conducting sphere is brought in contact with sphere A first and then with B\nand finally removed from both. New force of repulsion between spheres A and B (Radii of A\nand 13 are negligible compared to the distance of separation so that for calculating force\nbetween them they can be considered as point charges) is best given as :\nF 3F\n(1) (2)\n2 8\n3F 2F\n(3) (4)\n5 3",
+      "sol_img": "./neet-2025-pc48/s017.webp"
+    },
+    {
+      "q": 18,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./neet-2025-pc48/q018.webp",
+      "text_en": "Q.18 Two cities X and Y are connected by a regular bus service with a bus leaving in either direction\nevery T min. A girl is driving scooty with a speed of 60 km/h in the direction X to Y notices\nthat a bus goes past her every 30 minutes in the direction of her motion, and every 10 minutes\nin the opposite direction. Choose the correct option for the period T of the bus service and the\nspeed (assumed constant) of the buses.\n(1) 10 min,90 km/h (2) 15 min,120 km/h\n(3) 9 min,40 km/h (4) 25 min,100 km/h",
+      "sol_img": "./neet-2025-pc48/s018.webp"
+    },
+    {
+      "q": 19,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./neet-2025-pc48/q019.webp",
+      "text_en": "Q.19 A container has two chambers of volumes V =2 litres and V =3 litres separated by a partition\n1 2\nmade of a thermal insulator. The chambers contains n =5 and n =4 moles of ideal gas at\n1 2\npressures p = 1 atm and p = 2 atm, respectively. When the partition is removed, the mixture\n1 2\nattains an equilibrium pressure of :\n(1) 1.4 atm (2) 1.8 atm\n(3) 1.3 atm (4) 1.6 atm",
+      "sol_img": "./neet-2025-pc48/s019.webp"
+    },
+    {
+      "q": 20,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./neet-2025-pc48/q020.webp",
+      "text_en": "(3) 1.3 atm (4) 1.6 atm\nQ.20 De-Broglie wavelength of an electron orbiting in the n = 2 state of hydrogen atom is close to\n(Given Bohr radius = 0.052 min)\n(1) 1.67 mm (2) 2.67 mm\n(3) 0.067 nm (4) 0.67 mm",
+      "sol_img": "./neet-2025-pc48/s020.webp"
+    },
+    {
+      "q": 21,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./neet-2025-pc48/q021.webp",
+      "text_en": "(3) 0.067 nm (4) 0.67 mm\nQ.21 To an ac power supply of 220 V at 50 Hz, a resistor of 20 , a capacitor of reactance 25 and\nan inductor of reactance 45 are connected in series. The corresponding current in the circuit\nand the phase angle between the current and the voltage is, respectively -\n(1) 15.6 A and 30º (2) 15.6 A and 45º\n(3) 7.8 A and 30º (4) 7.8 A and 45º",
+      "sol_img": "./neet-2025-pc48/s021.webp"
+    },
+    {
+      "q": 22,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./neet-2025-pc48/q022.webp",
+      "text_en": "(3) 7.8 A and 30º (4) 7.8 A and 45º\nQ.22 Which of the following options represent the variation of photoelectric current with property\nof light shown on the x-axis?\nc\nc i\ni r\n(1) h o o e e c r t l t C u n e r r t (2) P h o o e e c t l t C u n e r r t\nP\n0 0\nIntensity of light Intensity of light\nc c\no e e c r l t i u n e r r t o e e c r l t i u n e r r t\n(3) otC (4) otC\nh h\nP P\n0 0\nFrequency of light Frequency of light"
+    },
+    {
+      "q": 23,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./neet-2025-pc48/q023.webp",
+      "text_en": "Frequency of light Frequency of light\nQ.23 A pipe open at both ends has a fundamental frequency f in air. The pipe is now dipped vertically\nin a water drum to half of its length. The fundamental frequency of the air column is now equal\nto :\n3f\n(1) (2) 2f\n2\nf\n(3) (4) f\n2",
+      "sol_img": "./neet-2025-pc48/s023.webp"
+    },
+    {
+      "q": 24,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./neet-2025-pc48/q024.webp",
+      "text_en": "Q.24 Two identical point masses P and Q, suspended from two separate massless springs of spring\nconstants k and k , respectively, oscillate vertically. If their maximum speeds are the same, the\n1 2\nratio (A /A ) of the amplitude A of mass Q to the amplitude A of mass P is:\nQ P Q P\nk k\n(1) 2 (2) 1\nk k\n1 2\nk k\n(3) 2 (4) 1\nk k\n1 2",
+      "sol_img": "./neet-2025-pc48/s024.webp"
+    },
+    {
+      "q": 25,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./neet-2025-pc48/q025.webp",
+      "text_en": "Q.25 The output (Y) of the given logic implementation is similar to the output of an/a _______gate.\nA\nY\nB\nA\n(1) OR (2) NOR\n(3) AND (4) NAND",
+      "sol_img": "./neet-2025-pc48/s025.webp"
+    },
+    {
+      "q": 26,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./neet-2025-pc48/q026.webp",
+      "text_en": "(3) AND (4) NAND\nQ.26 An oxygen cylinder of volume 30 litre has 18.20 moles of oxygen. After some oxygen is\nwithdrawn from the cylinder, its gauge pressure drops to 11 atmospheric pressure at temperature\n27º C. The mass of the oxygen withdrawn from the cylinder is nearly equal to :\n100\n[Given, R = J mol–1 K–1, and molecular mass of O = 32, 1 atm pressure = 1.01 × 105 N/m]\n2\n12\n(1) 0.116 kg (2) 0.156 kg\n(3) 0.125 kg (4) 0.144 kg",
+      "sol_img": "./neet-2025-pc48/s026.webp"
+    },
+    {
+      "q": 27,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./neet-2025-pc48/q027.webp",
+      "text_en": "(3) 0.125 kg (4) 0.144 kg\nQ.27 In a certain camera, a combination of four similar thin convex lenses are arranged axially in\ncontact. Then the power of the combination and the total magnification in comparison to the\npower (p) and magnification (m) for each lens will be, respectively -\n(1) 4p and m4 (2) p4 and m4\n(3) 4p and 4m (4) p4 and 4m",
+      "sol_img": "./neet-2025-pc48/s027.webp"
+    },
+    {
+      "q": 28,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./neet-2025-pc48/q028.webp",
+      "text_en": "(3) 4p and 4m (4) p and 4m\nQ.28 Two gases A and B are filled at the same pressure in separate cylinders with movable pistons of\nradius r and r , respectively. On supplying an equal amount of heat to both the systems\nA B\nreversibly under constant pressure, the pistons of gas A and B are displaced by 16 cm and 9 cm,\nr\nrespectively. If the change in their internal energy is the same, then the ratio A is equal to\nr\nB\n2 3\n(1) (2)\n3 2\n4 3\n(3) (4)\n3 4",
+      "sol_img": "./neet-2025-pc48/s028.webp"
+    },
+    {
+      "q": 29,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./neet-2025-pc48/q029.webp",
+      "text_en": "3 4\nQ.29 A balloon is made of a material of surface tension S and its inflation outlet (from where gas is\nfilled in it) has small area A. It is filled with a gas of density and takes a spherical shape of\nradius R. When the gas is allowed to flow freely out of it, its radius r changes from R to 0 (zero)\nin time T. If the speed v(r) of gas coming out of the balloon depends on r as ra and T S A\nR then\n1 1 1 7 1 1 1 1 7\n(1) a=− , =− , =−1, = , = (2) a= , = , = , = , =\n2 2 2 2 2 2 2 2 2\n1 1 3 1 1 1 5\n(3) a= , = , =−1, =+1, = (4) a=− , =− , =−1, =− , =\n2 2 2 2 2 2 2",
+      "sol_img": "./neet-2025-pc48/s029.webp"
+    },
+    {
+      "q": 30,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./neet-2025-pc48/q030.webp",
+      "text_en": "Q.30 A bob of heavy mass m is suspended by a light string of length l. The bob is given a horizontal\nvelocity v as shown in figure. If the string gets slack at some point P making an angle from\n0\nthe horizontal, the ratio of the speed v of the bob at point P to its initial speed v is:\n0\nP\nO\nl\nv\nm 0\ncos 1/2 sin 1/2\n(1) (2)\n2+3sin 2+3sin\n1 1/2\n(3) (sin )1/2 (4)\n2+3sin",
+      "sol_img": "./neet-2025-pc48/s030.webp"
+    },
+    {
+      "q": 31,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./neet-2025-pc48/q031.webp",
+      "text_en": "Q.31 A physical quantity P is related to four observations a, b, c and d as follows:\nr =a3b2 /c d\nThe percentage errors of measurement in a, b, c and d are 1%, 3%, 2%, and 4% respectively.\nThe percentage error in the quantity P is\n(1) 13% (2) 15%\n(3) 10% (4) 2%",
+      "sol_img": "./neet-2025-pc48/s031.webp"
+    },
+    {
+      "q": 32,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./neet-2025-pc48/q032.webp",
+      "text_en": "(3) 10% (4) 2%\nQ.32 The Sun rotates around its centre once in 27 days. What will be the period of revolution if the\nSun were to expand to twice its present radius without any external influence? Assume the Sun\nto be a sphere of uniform density.\n(1) 115 days (2) 108 days\n(3) 100 days (4) 105 days",
+      "sol_img": "./neet-2025-pc48/s032.webp"
+    },
+    {
+      "q": 33,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./neet-2025-pc48/q033.webp",
+      "text_en": "(3) 100 days (4) 105 days\nQ.33 The radius of Martian orbit around the Sun is about 4 times the radius of the orbit of Mercury.\nThe Martian year is 687 Earth days. Then which of the following is the length of 1 year on\nMercury?\n(1) 172 earth days (2) 124 earth days\n(3) 88 earth days (4) 225 earth days",
+      "sol_img": "./neet-2025-pc48/s033.webp"
+    },
+    {
+      "q": 34,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./neet-2025-pc48/q034.webp",
+      "text_en": "(3) 88 earth days (4) 225 earth days\nQ.34 A wire of resistance R is cut into 8 equal pieces. From these pieces two equivalent resistances\nare made by adding four of these together in parallel. Then these two sets are added in series.\nThe net effective resistance of the combination is:\nR R\n(1) (2)\n16 8\nR K\n(3) (4)\n64 32",
+      "sol_img": "./neet-2025-pc48/s034.webp"
+    },
+    {
+      "q": 35,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./neet-2025-pc48/q035.webp",
+      "text_en": "64 32\nQ.35 A photon and an electron (mass m) have the same energy E. The ratio ( photon / electron) of\ntheir de Broglie wavelengths is: (c is the speed of light)\n2m 1\n(1) c (2) E/2m\nE c\n(3) E/2m (4) c 2mE",
+      "sol_img": "./neet-2025-pc48/s035.webp"
+    },
+    {
+      "q": 36,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./neet-2025-pc48/q036.webp",
+      "text_en": "Q.36 A sphere of radius R is cut from a larger solid sphere of radius 2R as shown in the figure. The\nratio of the moment of inertia of the smaller sphere to that of the rest part of the sphere about\nthe Y -axis is :\n7 7\n(1) (2)\n57 64\n7 7\n(3) (4)\n8 40",
+      "sol_img": "./neet-2025-pc48/s036.webp"
+    },
+    {
+      "q": 37,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./neet-2025-pc48/q037.webp",
+      "text_en": "Q.37 An electron (mass 9 10−31 kg and charge 1.6 ( 0−19C ) moving with speed c/100 (c = speed\nof light) is injected into a magnetic field B of magnitude 9 10−4 T perpendicular to its\ndirection of motion. We wish to apply an uniform electric field E together with the magnetic\nfield so that the electron does not deflect from its path. Then (speed of light c=3 108 ms1 )\n(1) Eis parallel to B and its magnitude is 27 102 V m−1\n(2) Eis parallel to B and its magnitude is 27 104 V m−1\n(3) Eis perpendicular to B and its magnitude is 27 104 V m−1\n(4) Eis perpendicular to B and its magnitude is 27 102 V m−1",
+      "sol_img": "./neet-2025-pc48/s037.webp"
+    },
+    {
+      "q": 38,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./neet-2025-pc48/q038.webp",
+      "text_en": "(4) Eis perpendicular to B and its magnitude is 27 10 V m\nQ.38 The electric field in a plane electromagnetic wave is given by\nE =60cos ( 5x+1.5 102t ) V/m.\nz\nThen expression for the corresponding magnetic field is (here subscripts denote the direction\nof the field):\n(1) B =60cos ( 5x+1.5 109t ) T (2) B =60sin ( 5x+1.5 109t ) T\nz y\n(3) B =2 10−7cos ( 5x+1.5 109t ) T (4) B =2 10−7cos ( 5x+1.5 109t ) T\ny x",
+      "sol_img": "./neet-2025-pc48/s038.webp"
+    },
+    {
+      "q": 39,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./neet-2025-pc48/q039.webp",
+      "text_en": "Q.39 A body weighs 48 N on the surface of the earth. The gravitational force experienced by the\nbody due to the earth at a height equal to one-third the radius of the earth from its surface is:\n(1) 32 N (2) 36 N\n(3) 16 N (4) 27 N",
+      "sol_img": "./neet-2025-pc48/s039.webp"
+    },
+    {
+      "q": 40,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./neet-2025-pc48/q040.webp",
+      "text_en": "(3) 16 N (4) 27 N\nQ.40 An unpolarized light beam travelling in air is incident on a medium of refractive index 1.73 at\nBrewster's angle. Then-\n(1) both reflected and transmitted light are perfectly polarized with angles of reflection and\nrefraction close to 60º and 30º, respectively.\n(2) transmitted light is completely polarized with angle of refraction close to 30º\n(3) reflected light is completely polarized and the angle of reflection is close to 60º\n(4) reflected light is partially polarized and the angle of reflection is close to 30º",
+      "sol_img": "./neet-2025-pc48/s040.webp"
+    },
+    {
+      "q": 41,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./neet-2025-pc48/q041.webp",
+      "text_en": "Q.41 A constant voltage of 50 V is maintained between the points A and B of the circuit shown in the\nfigure. The current through the branch CD of the circuit is:\n(1) 2.5 A (2) 3.0 A\n(3) 1.5 A (4) 2.0 A",
+      "sol_img": "./neet-2025-pc48/s041.webp"
+    },
+    {
+      "q": 42,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./neet-2025-pc48/q042.webp",
+      "text_en": "(3) 1.5 A (4) 2.0 A\nQ.42 The plates of a parallel plate capacitor are separated by d. Two slabs of different dielectric\n3 d\nconstant K and K with thickness d and , respectively are inserted in the capacitor. Due\n1 2\n8 2\nto this, the capacitance becomes two times larger than when there is nothing between the plates.\nIf K = 1.25 K , the value of K is:\n1 2 1\n(1) 1.60 (3) 2.66\n(2) 1.33 (4) 2.33",
+      "sol_img": "./neet-2025-pc48/s042.webp"
+    },
+    {
+      "q": 43,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./neet-2025-pc48/q043.webp",
+      "text_en": "(2) 1.33 (4) 2.33\nQ.43 Consider the diameter of a spherical object being measured with the help of a Vernier callipers.\nSuppose its 10 Vernier Scale Divisions (V.S.D.) are equal to its 9 Main Scale Divisions\n(M.S.D.). The least division in the M.S. is 0.1 cm and the zero of V.S. is at x = 0.1 cm when the\njaws of Vernier callipers are closed.\nIf the main scale reading for the diameter is M = 5 cm and the number of coinciding vernier\ndivision is 8, the measured diameter after zero error correction, is\n(1) 4.98 cm (3) 5.18 cm\n(2) 5.00 cm (4) 5.08 cm",
+      "sol_img": "./neet-2025-pc48/s043.webp"
+    },
+    {
+      "q": 44,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./neet-2025-pc48/q044.webp",
+      "text_en": "(2) 5.00 cm (4) 5.08 cm\nQ.44 A 2 amp current is flowing through two different small circular copper coils having radii ratio\n1:2. The ratio of their respective magnetic moments will be\n(1) 2: 1 (2) 4: 1\n(3) 1: 4 (4) 1: 2",
+      "sol_img": "./neet-2025-pc48/s044.webp"
+    },
+    {
+      "q": 45,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./neet-2025-pc48/q045.webp",
+      "text_en": "(3) 1: 4 (4) 1: 2\nQ.45 Consider a water tank shown in the figure. It has one wall at x = L and can be taken to be very\nwide in the z direction. When filled with a liquid of surface tension S and density , the liquid\nsurface makes angle ( 1) with the x-axis at x = L. If y(x) is the height of the surface\no o\nthen the equation for y(x) is:\ndy\n(take (x)=sin (x)=tan (x)= , g is the acceleration due to gravity)\ndx\nd2y g dy g\n(1) = (2) = x\ndx2 S dx S\nd2y g d2y g\n(3) = x (4) = y\ndx2 S dx2 S\nCHEMISTRY",
+      "sol_img": "./neet-2025-pc48/s045.webp"
+    },
+    {
+      "q": 46,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./neet-2025-pc48/q046.webp",
+      "text_en": "Q.46 Identify the suitable reagent for the following conversion.\n(1)NaBH , (ii) H+ /H O (2) H /Pd BaSO\n4 2 2 2 4\n(3) (i)LiAlH , (ii) H+ /H O (4) (i) AlH(iBu) (ii) H O\n4 2 2 2"
+    },
+    {
+      "q": 47,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./neet-2025-pc48/q047.webp",
+      "text_en": "Q.47 The correct order of decreasing acidity of the following aliphatic acids is :\n(1) HCOOH CH COOH (CH ) CHCOOH (CH ) CCOOH\n3 3 2 3 3\n(2) HCOOH (CH ) CCOOH (CH ) CHCOOH CH COOH\n3 3 3 2 3\n(3) (CH ) CCOOH (CH ) CHCOOH CH COOH HCOOH\n3 3 3 2 3\n(4) CH COOH (CH ) CHCOOH (CH ) CCOOH HCOOH\n3 3 2 3 3"
+    },
+    {
+      "q": 48,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./neet-2025-pc48/q048.webp",
+      "text_en": "Q.48 Which one of the following reactions does NOT belong to \"Lassaigne's test\"?\n(1) Na+X⎯⎯→+NaX (2) 2CuO+C⎯⎯→2Cu+CO\n2\n(3) Na+C+N⎯⎯→NaCN (4) 2Na+S⎯⎯→Na S\nΔ 2"
+    },
+    {
+      "q": 49,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./neet-2025-pc48/q049.webp",
+      "text_en": "Q.49 If the rate constant of a reaction is0.03 s−1, how much time does it take for 7.2 mol L−1\nconcentration of the reactant to get reduced to 0.9 mol L−1 ?\n(Given: log2=0;301)\n(1) 210 s (2) 21.0 s\n(3) 69.3 s (4) 23.1 s"
+    },
+    {
+      "q": 50,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./neet-2025-pc48/q050.webp",
+      "text_en": "Q.50 Given below are two statements :\nStatement I: A hypothetical diatomic molecule with bond order zero is quite stable.\nStatement II: As bond order increases, the bond length increases.\nIn the light of the above statements, choose the most appropriate answer from the options\ngiven below:\n(1) Statement I is true but Statement II is false\n(2) Statement I is false but Statement II is true\n(3) Both Statement I and Statement II are true\n(4) Both Statement I and Statement II are false"
+    },
+    {
+      "q": 51,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./neet-2025-pc48/q051.webp",
+      "text_en": "(4) Both Statement I and Statement II are false\nQ.51 Out of the following complex compounds, which of the compound will be having the\nminimum conductance in solution?\n(1) Co(NH ) Cl\n3 6 3\n(2) Co(NH ) Cl Cl\n3 5\n(3) Co(NH ) Cl\n3 3 3\n(4) Co(NH ) Cl\n3 4 2"
+    },
+    {
+      "q": 52,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./neet-2025-pc48/q052.webp",
+      "text_en": "Q.52 Which of the following aqueous solution will exhibit highest boiling point?\n(1) 0.01MNa SO (2) 0.015MC H O\n2 4 6 12 6\n(3) 0.01 M Urea (4) 0.01MKNO\n3"
+    },
+    {
+      "q": 53,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./neet-2025-pc48/q053.webp",
+      "text_en": "Q.53 Given below are two statements : one is labelled as Assertion (A) and the other is labelled\nas Reason (R).\nAssertion (A): I undergoes SN2 reaction faster than Cl.\nReason (R): Iodine is a better leaving group because of its large size.\nIn the light of the above statements, choose the correct answer from the options given\nbelow:\n(1) A is true but R is false\n(2) A is false but A is true\n(3) Both A and R are true and R is the correct explanation of A\n(4) Both A and R are true but R is not the correct explanation of A"
+    },
+    {
+      "q": 54,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./neet-2025-pc48/q054.webp",
+      "text_en": "Q.54 Consider the following compounds :KO ,H O andH SO .\n2 2 2 2 4\nThe oxidation states of the underlined elements in them are, respectively,\n(1) +1, –2, and +4 (2) +4,–4, and +6\n(3) +1,–1, and +6 (4) +2,–2, and +6"
+    },
+    {
+      "q": 55,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./neet-2025-pc48/q055.webp",
+      "text_en": "Q.55 Match List - I with List – II\nList-I List-II\nA. Haber process I. Fe catalyst\nB. Wacker oxidation II. PdCl\n2\nC. Wilkinson catalyst III. (PPh ) RhCl\n3 3\nD. Ziegler catalyst IV. TiCl with Al(CH )\n4 3 3\nChoose the correct answer from the options given below :\n(1) A-I, B-II, C-III, D-IV (2) A-I, B-IV, C-III, D-II\n(3) A-I, B-II, C-IV, D-III (4) A-II, B-III, C-I, D-IV"
+    },
+    {
+      "q": 56,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./neet-2025-pc48/q056.webp",
+      "text_en": "Q.56 Given below are two statements :\nStatement I : Like nitrogen that can form ammonia, arsenic can form arsine.\nStatement II : Antimony cannot form antimony pentoxide.\nIn the light of the above statements, choose the most appropriate answer from the options\ngiven below :\n(1) Statement I is correct but Statement II is incorrect\n(2) Statement I is incorrect but Statement II is correct\n(3) Both Statement I and Statement II are correct\n(4) Both Statement I and Statement II are incorrect"
+    },
+    {
+      "q": 57,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./neet-2025-pc48/q057.webp",
+      "text_en": "Q.57 Given below are two statements :\nStatement I: Ferromagnetism is considered as an extreme form of paramagnetism.\nStatement II: The number of unpaired electrons in a Cr2+ ion (Z=24) is the same as\nthat of aNd3+ion(Z=60).\nIn the light of the above statements, choose the correct answer from the options given\nbelow :\n(1) Statement I is true but Statement II is false\n(2) Statement I is false but Statement II is true\n(3) Both Statement I and Statement II are true\n(4) Both Statement I and Statement II are false"
+    },
+    {
+      "q": 58,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./neet-2025-pc48/q058.webp",
+      "text_en": "Q.58 Which one of the following reactions does NOT give benzene as the product?\n(1) H−C C−H⎯ ⎯red ⎯hot I⎯ron ⎯Tub⎯e → (2) ⎯⎯H 2 O⎯→\nat 873 K warm\n(3) ⎯ ⎯soda⎯lim⎯e → (4) ⎯⎯⎯Mo⎯2 O 3⎯⎯→\n773 K,10−20 atm."
+    },
+    {
+      "q": 59,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./neet-2025-pc48/q059.webp",
+      "text_en": "Q.59. Match List - I with List – II\nList-I List-II\nA. XeO I.sp3 d; linear\n3\nB. XeF II.sp3; pyramidal\n2\nC. XeOF III.sp3 d3 distorted octahedral\n4\nD. XeF IV.sp3 d2 square pyramidal\n6\nChoose the correct answer from the options given below :\n(1) A-IV, B-II, C-III, D-I (2) A-IV, B-II, C-I, D-III\n(3) A-II, B-I, C-IV, D-III (4) A-II, B-I, C-III, D-IV"
+    },
+    {
+      "q": 60,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./neet-2025-pc48/q060.webp",
+      "text_en": "(3) A-II, B-I, C-IV, D-III (4) A-II, B-I, C-III, D-IV\nQ.60 How many products (including stereoisomers) are expected from monochlorination of the\nfollowing compound?\nHC\n3\nCH– CH –CH\n2 3\nHC\n3\n(1) 5 (2) 6\n(3) 2 (4) 3"
+    },
+    {
+      "q": 61,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./neet-2025-pc48/q061.webp",
+      "text_en": "Q.61 Which of the following statements are true?\nA. Unlike Ga that has a very high melting point, Cs has a very low melting point.\nB. On Pauling scale, the electronegativity values of N and Cl are not the same.\nC. Ar,K+,Cl−,Ca2+, and S2− are all isoelectronic species.\nD. The correct order of the first ionization enthalpies ofNa,Mg,Al, and Si is\nSi Al Mg Na.\nE. The atomic radius of Cs is greater than that of Li and Rb.\nChoose the correct answer from the options given below :\n(1) C and D only (2) A, C, and E only\n(3) A, B, and E only (4) C and E only"
+    },
+    {
+      "q": 62,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./neet-2025-pc48/q062.webp",
+      "text_en": "Q.62 The standard heat of formation, in kcal/molof Ba2+ is :\n[Given : standard heat of formation of SO2− ion(aq)=−216kcal/mol, standard heat of\n4\ncrystallisation of BaSO ( s)=−4.5kcal/mol, standard heat of formation of\n4\nBaSO ( s)=−349kcal/mol ]\n4\n(1) +133.0 (2) +220.5\n(3) –128.5 (4) –133.0"
+    },
+    {
+      "q": 63,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./neet-2025-pc48/q063.webp",
+      "text_en": "Q.63 Match List - I with List – II\nList-I (Example) List-II (Type of Solution)\nA. Humidity I. Solid in solid\nB. Alloys II. Liquid in gas\nC. Amalgams III. Solid in gas\nD. Smoke IV. Liquid in solid\nChoose the correct answer from the options given below :\n(1) A-III, B-I, C-IV, D-II (2) A-III, B-II, C-I, D-IV\n(3) A-II, B-IV, C-I, D-III (4) A-II, B-I, C-IV, D-III"
+    },
+    {
+      "q": 64,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./neet-2025-pc48/q064.webp",
+      "text_en": "Q.64 C(s)+2H ( g)→CH ( g): H=−74.8 kJ mol−1 Which of the following diagrams gives an\n2 4\naccurate representation of the above reaction? [R→reactants;P→products]\n(1) (2)\n(3) (4)"
+    },
+    {
+      "q": 65,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./neet-2025-pc48/q065.webp",
+      "text_en": "Q.65 Sugar ' X '\nA. is found in honey.\nB. is a keto sugar.\nC. exists in and -anomeric forms.\nD. is laevorotatory. ' X ' is :\n(1) Maltose (2) Sucrose\n(3) D-Glucose (4) D-Fructose"
+    },
+    {
+      "q": 66,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./neet-2025-pc48/q066.webp",
+      "text_en": "(3) D-Glucose (4) D-Fructose\nQ.66 Total number of possible isomers (both structural as well as stereoisomers) of cyclic ethers\nof molecular formula C H O is :\n4 8\n(1) 10 (2) 11\n(3) 6 (4) 8"
+    },
+    {
+      "q": 67,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./neet-2025-pc48/q067.webp",
+      "text_en": "(3) 6 (4) 8\nQ.67 For the reactionA(g) 2 B( g), the backward reaction rate constant is higher than the\nforward reaction rate constant by a factor of 2500 , at 1000 K .\nK for the reaction at 1000 K is\np\n(1) 0.033 (2) 0.021\n(3) 83.1 (4) 2.077 105"
+    },
+    {
+      "q": 68,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./neet-2025-pc48/q068.webp",
+      "text_en": "Q.68 The ratio of the wavelengths of the light absorbed by a Hydrogen atom when it undergoes\nn = 2 → n = 3 and n = 4 → n = 6 transitions, respectively, is\n1 1\n(1) (2)\n9 4\n1 1\n(3) (4)\n36 16"
+    },
+    {
+      "q": 69,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./neet-2025-pc48/q069.webp",
+      "text_en": "Q.69 If the molar conductivity ( )of a 0.050 mol L–1 solution of a monobasic weak acid is 90\nm\nS cm2 mol–1, its extent (degree) of dissociation will be\n[Assume o =349.6 S cm2 mol–1 and o =50.4 S cm2 mol–1]\n+ −\n(1) 0.225 (2) 0.215\n(3) 0.115 (4) 0.125"
+    },
+    {
+      "q": 70,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./neet-2025-pc48/q070.webp",
+      "text_en": "Q.70 5 moles of liquid X and 10 moles of liquid Y make a solution having a vapour pressure of\n70 torr. The vapour pressures of pure X and Y are 63 torr and 78 torr respectively. Which\nof the following is true regarding the described solution?\n(1) The solution is ideal.\n(2) The solution has volume greater than the sum of individual volumes.\n(3) The solution shows positive deviation.\n(4) The solution shows negative deviation."
+    },
+    {
+      "q": 71,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./neet-2025-pc48/q071.webp",
+      "text_en": "Q.71 Among the following, choose the ones with equal number of atoms.\nA. 212 g of Na CO (s) [molar mass = 106 g]\n2 3\nB. 248 g of Na O(s) [molar mass = 62g]\n2\nC. 240 g of NaOH(s) [molar mass = 40 g]\nD. 12 g of H (g) [ molar mass = 2 g]\n2\nE. 220 g of CO (g) [molar mass = 44 g]\n2\nChoose the correct answer from the options given below :\n(1) B, C, and D only (2) B, D, and E only\n(3) A, B , and C only (4) A, B, and D only"
+    },
+    {
+      "q": 72,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./neet-2025-pc48/q072.webp",
+      "text_en": "Q.72 Which of the following are paramagnetic?\nA. NiCl 2− B. Ni(CO)\n4 4\nC. Ni(CN) 2− D. Ni(H O) 2+\n4 2 6\nE. Ni(PPh )\n3 4\nChoose the correct answer from the options given below:\n(1) A and D only (2) A, D and E only\n(3) A and C only (4) B and E only"
+    },
+    {
+      "q": 73,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./neet-2025-pc48/q073.webp",
+      "text_en": "Q.73 If the half-life (t ) for a first order reaction is 1 minute, then the time required for 99.9%\n1/2\ncompletion of the reaction is closest to :\n(1) 5 minutes (2) 10 minutes\n(3) 2 minutes (4) 4 minutes"
+    },
+    {
+      "q": 74,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./neet-2025-pc48/q074.webp",
+      "text_en": "Q.74 Energy and radius of first Bohr orbit of He+ and Li2+ are\n[Given R =2.18 10−18 J,a =52.9pm]\nH 0\n(1) E (Li2+)=−19.62 10−16 J; (2) E ( Li2+) =−8.72 10−16 J;\nn n\nr (Li2+)=17.6pm r\n( Li2+)\n=17.6pm\nn n\nE (He+)=−8.72 10−16 J; E ( He+) =−19.62 10−16 J;\nn n\nr\n( He+)\n=26.4pm r\n( He+)\n=17.6pm\nn n\n(3) E ( Li2+) =−19.62 10−18 J; (4) E ( Li2+) =−8.72 10−18 J\nn n\nr\n( Li2+)\n=17.6pm r\n( Li2+)\n=26.4pm\nn n\nE ( He+) =−8.72 10−18 J; E ( He+) =−19.62 10−18 J;\nn n\nr\n( He+)\n=26.4pm r\n( He+)\n=17.6pm\nn n"
+    },
+    {
+      "q": 75,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./neet-2025-pc48/q075.webp",
+      "text_en": "Q.75 Among the given compounds I-III, the correct order of bond dissociation energy of C –H\nbond marked with * is :\n(1) III > II > I (2) II > III > I\n(3) II > I > III (4) I > II > III"
+    },
+    {
+      "q": 76,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./neet-2025-pc48/q076.webp",
+      "text_en": "(3) II > I > III (4) I > II > III\nQ.76 Dalton's Atomic theory could not explain which of the following?\n(1) Law of multiple proportion (2) Law of gaseous volume\n(3) Law of conservation of mass (4) Law of constant proportion"
+    },
+    {
+      "q": 77,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./neet-2025-pc48/q077.webp",
+      "text_en": "(3) Law of conservation of mass (4) Law of constant proportion\nQ.77 Identify the correct orders against the property mentioned\nA. H O NH CHCl - dipole moment\n2 3 3\nB. XeF XeO XeF - number of lone pairs on central atom\n4 3 2\nC. O−H C−H N−O - bond length\nD. N O H - bond enthalpy\n2 2 2\nChoose the correct answer from the options given below :\n(1) A, C only (2) B, C only\n(3) A, D only (4) B, D only"
+    },
+    {
+      "q": 78,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./neet-2025-pc48/q078.webp",
+      "text_en": "(3) A, D only (4) B, D only\nQ.78 Match List I with List II.\nList I (Name of Vitamin) List II (Deficiency disease)\nA. Vitamin B I. Cheilosis\n12\nB. Vitamin D II. Convulsions\nC. Vitamin B III. Rickets\n2\nD. Vitamin B IV. Pernicious anaemia\n6\nChoose the correct answer from the options given below :\n(1) A-II, B-III, C-I, D-IV (2) A-IV, B-III, C-II, D-I\n(3) A-I, B-III, C-II, D-IV (4) A-IV, B-III, C-I, D-II"
+    },
+    {
+      "q": 79,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./neet-2025-pc48/q079.webp",
+      "text_en": "(3) A-I, B-III, C-II, D-IV (4) A-IV, B-III, C-I, D-II\nQ.79 The correct order of decreasing basic strength of the given amines is :\n(1) N-ethylethanamine > ethanamine > N -methylaniline > benzenamine\n(2) benzenamine > ethanamine > N -methylaniline > N- ethylethanamine\n(3) N -methylaniline > benzenamine > ethanamine > N-ethylethanamine\n(4) N -ethylethanamine > ethanamine > benzenamine > N-methylaniline"
+    },
+    {
+      "q": 80,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./neet-2025-pc48/q080.webp",
+      "text_en": "(4) N -ethylethanamine > ethanamine > benzenamine > N-methylaniline\nQ.80 The correct order of the wavelength of light absorbed by the following complexes is,\nA. Co(NH ) 3+ B. Co(CN) 3−\n3 6 6\nC. Cu(H O) 2+ D. Ti(H O) 3+\n2 4 2 6\nChoose the correct answer from the options given below:\n(1) C < D < A < B (2) C < A < D < B\n(3) B < D < A < C (4) B < A < D < C"
+    },
+    {
+      "q": 81,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./neet-2025-pc48/q081.webp",
+      "text_en": "(3) B < D < A < C (4) B < A < D < C\nQ.81 Which one of the following compounds does not decolourize bromine water?\n(1) (2)\n(3) (4)"
+    },
+    {
+      "q": 82,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./neet-2025-pc48/q082.webp",
+      "text_en": "Q.82 Predict the major product ' P ' in the following sequence of reactions –\n(1) (2)\n(3) (4)"
+    },
+    {
+      "q": 83,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./neet-2025-pc48/q083.webp",
+      "text_en": "Q.83 Match List I with List II\nList I List II\n(Mixture) (Separation)\nA. CHCl +C H NH 1. Distillation under reduced pressure\n3 6 5 2\nB. Crude oil in petroleum industry II. Steam distillation\nC. Glycerol from spent-lye III. Fractional distillation\nD. Aniline-water IV. Simple distillation\nChoose the correct answer from the options given below:\n(1) A-III, B-IV, C-I, D-II (2) A-III, B-IV, C-II, D-I\n(3) A-IV, B-III, C-I, D-II (4) A-IV, B-III, C-II, D-I"
+    },
+    {
+      "q": 84,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./neet-2025-pc48/q084.webp",
+      "text_en": "Q.84 Which among the following electronic configurations belong to main group elements?\nA. [Ne]3 s1 B. [Ar]3 d34 s2\nC. [Kr]4 d105 s25p5 D. [Ar]3 d104 s1\nE. [Rn]5f06d27s2\nChoose the correct answer from the option given below :\n(1) D and E only (2) A, C and D only\n(3) B and E only (4) A and C only"
+    },
+    {
+      "q": 85,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./neet-2025-pc48/q085.webp",
+      "text_en": "Q.85 Which one of the following compounds can exist as cis-trans isomers?\n(1) 1,1-Dimethylcyclopropane (2) 1,2-Dimethylcyclohexane\n(3) Pent-1-ene (4) 2-Methylhex-2-ene"
+    },
+    {
+      "q": 86,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./neet-2025-pc48/q086.webp",
+      "text_en": "(3) Pent-1-ene (4) 2-Methylhex-2-ene\nQ.86 Phosphoric acid ionizes in three steps with their ionization constant values\nK · K and K ,respectively while K is the overall ionization constant. Which of the\na1 a2 a3\nfollowing statements are true?\nA. logK=logK +logK +logK\na1 a2 a3\nB. H PO is a stronger acid than H PO− and HPO2−\n3 4 2 4 4\nC. K K K\na1 a2 a3\nK +K\nD. K = a 3 a 2\na 1 2\nChoose the correct answer from the options given below:\n(1) B, C and D only (2) A, B and C only\n(3) A and B only (4) A and C only"
+    },
+    {
+      "q": 87,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./neet-2025-pc48/q087.webp",
+      "text_en": "Q.87 Match List I with List II\nList-I (Ion) List-II (Group Number in Cation Analysis)\nA. Co2+ I. Group-I\nB. Mg2+ II. Group-III\nC. Pb2+ III. Group-IV\nD. Al3+ IV. Group-VI\nChoose the correct answer from the options given below :\n(1) A-III, B-II, C-IV, D-I (2) A-III, B-II, C-i, D-IV\n(3) A-III, B-IV, C-II, D-I (4) A-III, B-IV, C-I, D-II"
+    },
+    {
+      "q": 88,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./neet-2025-pc48/q088.webp",
+      "text_en": "Q.88 Higher yield of NO in N ( g)+O ( g) 2NO( g) can be obtained at\n2 2\n[ H of the reaction = +180.7 kJ mol–1]\nA. higher temperature B. lower temperature\nC. higher concentration of N D. higher concentration of O\n2 2\nChoose the correct answer from the options given below:\n(1) B, C, D only (2) A, C, D only\n(3) A, D only (4) B, C only"
+    },
+    {
+      "q": 89,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./neet-2025-pc48/q089.webp",
+      "text_en": "Q.89 Given below are two statements :\nStatement I : Benzenediazonium salt is prepared by the reaction of aniline with nitrous\nacid at 273–278 K. It decomposes easily in the dry state.\nStatement II : Insertion of iodine into the benzene ring is difficult and hence iodobenzene\nis prepared through the reaction of benzenediazonium salt with KI.\nIn the light of the above statements, choose the most appropriate answer from the options\ngiven below :\n(1) Statement I is correct but Statement II is incorrect\n(2) Statement I is incorrect but Statement II is correct\n(3) Both Statement I and Statement II are correct\n(4) Both Statement I and Statement II are incorrect"
+    },
+    {
+      "q": 90,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./neet-2025-pc48/q090.webp",
+      "text_en": "Q.90 The major product of the following reaction is :\n(1) (2)\n(3) (4)\nBIOLOGY"
+    },
+    {
+      "q": 91,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./neet-2025-pc48/q091.webp",
+      "text_en": "Q.91\nIn the above represented plasmid an alien piece of DNA is inserted at EcoRI site. Which\nof the following strategies will be chosen to select the recombinant colonies?\n(1) White color colonies will be selected.\n(2) Blue color colonies grown on ampicillin plates can be selected.\n(3) Using ampicillin & tetracycline containing medium plate.\n(4) Blue color colonies will be selected."
+    },
+    {
+      "q": 92,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./neet-2025-pc48/q092.webp",
+      "text_en": "(4) Blue color colonies will be selected.\nQ.92 The protein portion of an enzyme is called:\n(1) Apoenzyme (2) Prosthetic group\n(3) Cofactor (4) Coenzyme"
+    },
+    {
+      "q": 93,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./neet-2025-pc48/q093.webp",
+      "text_en": "(3) Cofactor (4) Coenzyme\nQ.93 Given below are two statements :\nStatement I: The primary source of energy in an ecosystem is solar energy.\nStatement II: The rate of production of organic matter during photosynthesis in an\necosystem is called net primary productivity (NPP).\nIn the light of the above statements, choose the most appropriate answer from the options\ngiven below :\n(1) Statement I is correct but statement II is incorrect.\n(2) Statement I is incorrect but statement II is correct.\n(3) Both statement I and statement II are correct.\n(4) Both statement I and statement II are incorrect."
+    },
+    {
+      "q": 94,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./neet-2025-pc48/q094.webp",
+      "text_en": "(4) Both statement I and statement II are incorrect.\nQ.94 Given below are two statements: One is labelled as Assertion (A) and the other is labelled\nas Reason (R).\nAssertion (A) : A typical unfertilised, angiosperm embryo sac at maturity is 8 nucleate and\n7-celled.\nReason (R) : The egg apparatus has 2 polar nuclei.\nIn the light of the above statements, choose the correct answer from the options given\nbelow:\n(1) A is true but R is false\n(2) A is false but R is true\n(3) Both A and R are true and R is the correct explanation of A\n(4) Both A and R are true but R is NOT the correct explanation of A"
+    },
+    {
+      "q": 95,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./neet-2025-pc48/q095.webp",
+      "text_en": "(4) Both A and R are true but R is NOT the correct explanation of A\nQ.95 Neoplastic characteristics of cells refer to :\nA. A mass of proliferating cell B. Rapid growth of cells\nC. Invasion and damage to the surrounding tissue\nD. Those confined to original location Choose the correct answer from the options given\nbelow:\n(1) A, B, D only (2) B, C, D only\n(3) A, B only (4) A, B, C only"
+    },
+    {
+      "q": 96,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./neet-2025-pc48/q096.webp",
+      "text_en": "(3) A, B only (4) A, B, C only\nQ.96 Which one of the following is the characteristic feature of gymnosperms?\n(1) Seeds are absent.\n(2) Gymnosperms have flowers for reproduction.\n(3) Seeds are enclosed in fruits.\n(4) Seeds are naked."
+    },
+    {
+      "q": 97,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "1 or 3",
+      "img": "./neet-2025-pc48/q097.webp",
+      "text_en": "Q.97 Match List - I with List - II.\nList – I List - II\nA. Progesterone I. Pars intermedia\nB. Relaxin II. Ovary\nC. Melanocyte stimulating hormone III. Adrenal Medulla\nD. Catecholamines IV. Corpus luteum\nChoose the correct IV. Corpus luteum given below:\n(1) A-II, B-IV, C-I, D-III (2) A-III, B-II, C-IV, D-I\n(3) A-IV, B-II, C-I, D-III (4) A-IV, B-II, C-III, D-I"
+    },
+    {
+      "q": 98,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./neet-2025-pc48/q098.webp",
+      "text_en": "Q.98 Which chromosome in the human genome has the highest number of genes?\n(1) Chromosome 1 (2) Chromosome 10\n(3) Chromosome X (4) Chromosome Y"
+    },
+    {
+      "q": 99,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./neet-2025-pc48/q099.webp",
+      "text_en": "Q.99 Which of the following statements about RuBisCO is true?\n(1) It is an enzyme involved in the photolysis of water.\n(2) It catalyzes the carboxylation of RuBP.\n(3) It is active only in the dark.\n(4) It has higher affinity for oxygen than carbon dioxide."
+    },
+    {
+      "q": 100,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./neet-2025-pc48/q100.webp",
+      "text_en": "Q.100 The first menstruation is called :\n(1) Diapause (2) Ovulation\n(3) Menopause (4) Menarche"
+    },
+    {
+      "q": 101,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./neet-2025-pc48/q101.webp",
+      "text_en": "Q.101 Which of the following genetically engineered organisms was used by Eli Lilly to prepare\nhuman insulin?\n(1) Virus (2) Phage\n(3) Bacterium (4) Yeast"
+    },
+    {
+      "q": 102,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./neet-2025-pc48/q102.webp",
+      "text_en": "(3) Bacterium (4) Yeast\nQ.102 Given below are two statements: one is labelled as Assertion (A) and the other is labelled\nas Reason (R).\nAssertion (A) : All vertebrates are chordates but all chordates are not vertebrate.\nReason (R): The members of subphylum vertebrata possess notochord during the\nembryonic period, the notochord is replaced by a cartilaginous or bony vertebral column\nin adults.\nIn the light of the above statements, choose the correct answer from the options given\nbelow :\n(1) A is true but R is false\n(2) A is false but R is true\n(3) Both A and R are true and R is the correct explanation of A\n(4) Both A and R are true but R is not the correct explanation of A"
+    },
+    {
+      "q": 103,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./neet-2025-pc48/q103.webp",
+      "text_en": "Q.103 What is the main function of the spindle fit during mitosis?\n(1) To repair damaged DNA (2) To regulate cell growth\n(3) To separate the chromosomes (4) To synthesize new DNA"
+    },
+    {
+      "q": 104,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./neet-2025-pc48/q104.webp",
+      "text_en": "Q.104 Match List I with List II :\nList-I List-II\nA. Alfred Hershey and Martha Chase I. Streptococcus pneumoniae\nB. Euchromatin II. Densely packed and dark-stained\nC. Frederick Griffith III. Loosely packed and light-stained\nD. Heterochromatin IV. DNA as genetic material confirmation\nChoose the correct answer from the options given below :\n(1) A-IV, B-III, C-I, D-II (2) A-III, B-II, C-IV, D-I\n(3) A-II, B-IV, C-I, D-III (4) A-IV, B-II, C-I, D-III"
+    },
+    {
+      "q": 105,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./neet-2025-pc48/q105.webp",
+      "text_en": "Q.105 Match List I with List II.\nList-I List-II\nA. Adenosine I. Nitrogen base\nB. Adenylic acid II. Nucleotide\nC. Adenine III. Nucleoside\nD. Alanine IV. Amino acid\nChoose the option with all correct matches.\n(1) A-III, B-II, C-I, D-IV (2) A-II, B-III, C-I, D-IV\n(3) A-III, B-IV, C-II, D-I (4) A-III, B-II, C-IV, D-I"
+    },
+    {
+      "q": 106,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./neet-2025-pc48/q106.webp",
+      "text_en": "(3) A-III, B-IV, C-II, D-I (4) A-III, B-II, C-IV, D-I\nQ.106 In frog, the Renal portal system is a special venous connection that acts to link :\n(1) Kidney and intestine (2) Kidney and lower part of body\n(3) Liver and intestine (4) Liver and kidney"
+    },
+    {
+      "q": 107,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./neet-2025-pc48/q107.webp",
+      "text_en": "(3) Liver and intestine (4) Liver and kidney\nQ.107 Which of the following are the posttranscriptional events in an eukaryotic cell?\nA. Transport of pre-mRNA to cytoplasm prior to splicing.\nB. Removal of introns and joining of exons.\nC. Addition of methyl group at 5' end of hnRNA.\nD. Addition of adenine residues at 3’ end of hnRNA.\nE. Base pairing of two complementary RNAs.\nChoose the correct answer from the options given below :\n(1) B, C, E only (2) C, D, E only\n(3) A, B, C only (4) B, C, D only"
+    },
+    {
+      "q": 108,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./neet-2025-pc48/q108.webp",
+      "text_en": "(3) A, B, C only (4) B, C, D only\nQ.108 Polymerase chain reaction (PCR) amplifies DNA following the equation.\n2\n(1) 2n+1 (2) 2 N\n(3) N 2 (4) 2 n"
+    },
+    {
+      "q": 109,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./neet-2025-pc48/q109.webp",
+      "text_en": "Q.109 Given below are two statements : One is labelled as Assertion (A) and the other is labelled\nas Reason (R).\nAssertion (A) : Both wind and water pollinated flowers are not very colourful and do not\nproduce nectar.\nReason (R) : The flowers produce enormous amount of pollen grains in wind and water\npollinated flowers.\nIn the light of the above statements, choose the correct answer from the options given\nbelow :\n(1) A is true but R is false\n(2) A is false but R is true\n(3) Both A and R are true and R is the correct explanation of A\n(4) Both A and R are true but R is NOT the correct explanation of A"
+    },
+    {
+      "q": 110,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./neet-2025-pc48/q110.webp",
+      "text_en": "(4) Both A and R are true but R is NOT the correct explanation of A\nQ.110 Epiphytes that are growing on a mango branch is an example of which of the following?\n(1) Predation (2) Amensalism\n(3) Commensalism (4) Mutualism"
+    },
+    {
+      "q": 111,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./neet-2025-pc48/q111.webp",
+      "text_en": "(3) Commensalism (4) Mutualism\nQ.111 Find the correct statements :\nA. In human pregnancy, the major organ systems are formed at the end of 12 weeks.\nB. In human pregnancy the major organ systems are formed at the end of 8 weeks.\nC. In human pregnancy heart is formed after one month of gestation.\nD. In human pregnancy, limbs and digits develop by the end of second month.\nE. In human pregnancy the appearance of hair is usually observed in the fifth month.\nChoose the correct answer from the options given below :\n(1) B, C, D and E Only (2) A, C, D and E Only\n(3) A and E Only (4) B and C Only"
+    },
+    {
+      "q": 112,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./neet-2025-pc48/q112.webp",
+      "text_en": "Q.112 Identify the part of a bio-reactor which is used as a foam braker from the given figure.\n(1) D (2) C\n(3) A (4) B"
+    },
+    {
+      "q": 113,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./neet-2025-pc48/q113.webp",
+      "text_en": "Q.113 Frogs respire in water by skin and buccal cavity and on land by skin, buccal cavity and\nlungs. Choose the correct answer from the following :\n(1) The statement is false for water but true for land\n(2) The statement is false for both the environment\n(3) The statement is true for water but false for land\n(4) The statement is true for both the environment"
+    },
+    {
+      "q": 114,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./neet-2025-pc48/q114.webp",
+      "text_en": "Q.114 Consider the following statements regarding function of adrenal medullary hormones:\nA. It causes pupilary constriction\nB. It is a hyperglycemic hormone\nC. It causes piloerection\nD. It increases strength of heart contraction\nChoose the correct answer from the options given below :\n(1) A, C and D Only (2) D Only\n(3) C and D Only (4) B, C and D Only"
+    },
+    {
+      "q": 115,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./neet-2025-pc48/q115.webp",
+      "text_en": "Q.115 Read the following statements on plant growth and development.\nA. Parthenocarpy can be induced by auxins.\nB. Plant growth regulators can be involved in promotion as well as inthibition of growth.\nC. Dedifferentiation is a pre-requisite for redifferentiation.\nD. Abscisic acid is a plant growth promoter.\nE. Apical dominance promotes the growth of lateral buds.\nChoose the option with all correct statements.\n(1) A, D, E only (2) B, D, E only\n(3) A, B, C only (4) A, C, E only"
+    },
+    {
+      "q": 116,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./neet-2025-pc48/q116.webp",
+      "text_en": "(3) A, B, C only (4) A, C, E only\nQ.116 Which of the following hormones released from the pituitary is actually synthesized in the\nhypothalamus?\n(1) Follicle-stimulating hormone (FSH) (2) Adenocorticotrophic hormone (ACTH)\n(3) Luteinizing hormone (LH) (4) Anti-diuretic hormone (ADH)"
+    },
+    {
+      "q": 117,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./neet-2025-pc48/q117.webp",
+      "text_en": "(3) Luteinizing hormone (LH) (4) Anti-diuretic hormone (ADH)\nQ.117 Which of the following is an example of nondistilled alcoholic beverage produced by\nyeast?\n(1) Beer (2) Rum\n(3) Whisky (4) Brandy"
+    },
+    {
+      "q": 118,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./neet-2025-pc48/q118.webp",
+      "text_en": "Q.118 What is the pattern of inheritance for polygenic trait?\n(1) Autosomal dominant pattern\n(2) X-linked recessive inheritance pattern\n(3) Mendelian inheritance pattern\n(4) Non-mendelian inheritance pattern"
+    },
+    {
+      "q": 119,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./neet-2025-pc48/q119.webp",
+      "text_en": "Q.119 Match List - I with List - II.\nList – I List - II\nA. Head I. Enzymes\nB. Middle piece II. Sperm motility\nC. Acrosome III. Energy\nD. Tail IV. Genetic material\nChoose the correct answer from the options given below :\n(1) A-III, B-IV, C-II, D-I (2) A-III, B-II, C-I, D-IV\n(3) A-IV, B-III, C-I, D-II (4) A-IV, B-III, C-II, D-I"
+    },
+    {
+      "q": 120,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./neet-2025-pc48/q120.webp",
+      "text_en": "Q.120 Which of the following is an example of a zygomorphic flower?\n(1) Pea (2) Chilli\n(3) Petunia (4) Datura"
+    },
+    {
+      "q": 121,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./neet-2025-pc48/q121.webp",
+      "text_en": "Q.121 Which of following organisms cannot fix nitrogen?\nA. Azotobacter B. Oscillatoria\nC. Anabaena D. Volvox\nE. Nostoc\nChoose the correct answer from the options given below:\n(1) B only (2) E only\n(3) A only (4) D only"
+    },
+    {
+      "q": 122,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./neet-2025-pc48/q122.webp",
+      "text_en": "Q.122 Which one of the following is an example of exsitu conservation?\n(1) Zoos and botanical gardens (2) Protected areas\n(3) National Park (4) Wildlife Sanctuary"
+    },
+    {
+      "q": 123,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./neet-2025-pc48/q123.webp",
+      "text_en": "Q.123 Who is known as the father of Ecology in India?\n(1) Ram Udar (2) Birbal Sahni\n(3) S. R. Kashyap (4) Ramdeo Misra"
+    },
+    {
+      "q": 124,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./neet-2025-pc48/q124.webp",
+      "text_en": "Q.124 Given below are two statements :\nStatement I : In the RNA world, RNA is considered the first genetic material evolved to\ncarry out essential life processes. RNA acts as a genetic material and also as a catalyst for\nsome important biochemical reactions in living systems. Being reactive, RNA is unstable.\nStatement II : DNA evolved from RNA and is a more stable genetic material. Its double\nhelical strands being complementary, resist changes by evolving repairing mechanism.\nIn the light of the above statements, choose the most appropriate answer from the options\ngiven below :\n(1) Statement I is correct but statement II is incorrect\n(2) Statement I is incorrect but statement II is correct\n(3) Both statement I and statement II are correct\n(4) Both statement I and statement II are incorrect"
+    },
+    {
+      "q": 125,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./neet-2025-pc48/q125.webp",
+      "text_en": "Q.125 Given below are two statements :\nStatement I : Transfer RNAs and ribosomal RNA do not interact with mRNA.\nStatement II : RNA interference (RNAi) takes place in all eukaryotic organisms as a\nmethod of cellular defence.\nIn the light of the above statements, choose the most appropriate answer from the options\ngiven below :\n(1) Statement I is correct but Statement II is incorrect\n(2) Statement I is incorrect but Statement II is correct\n(3) Both Statement I and Statement II are correct\n(4) Both Statement I and Statement II are incorrect"
+    },
+    {
+      "q": 126,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./neet-2025-pc48/q126.webp",
+      "text_en": "Q.126 Match List -I with List - II.\nList – I List - II\nA. Heart I. Erythropoietin\nB. Kidney II. Aldosterone\nC. Gastro-intestinal III. Atrial natriuretic tract factor\nD. Adrenal Cortex IV. Secretin\nChoose the correct answer from the options given below:\n(1) A-I, B-III, C-IV, D-II (2) A-III, B-I, C-IV, D-II\n(3) A-II, B-I, C-III, D-IV (4) A-IV, B-III, C-II, D-I"
+    },
+    {
+      "q": 127,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./neet-2025-pc48/q127.webp",
+      "text_en": "(3) A-II, B-I, C-III, D-IV (4) A-IV, B-III, C-II, D-I\nQ.127 All living members of the class Cyclostomata are:\n(1) Symbiotic (2) Ectoparasite\n(3) Free living (4) Endoparasite"
+    },
+    {
+      "q": 128,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./neet-2025-pc48/q128.webp",
+      "text_en": "(3) Free living (4) Endoparasite\nQ.128 Streptohinase produced by bacterium Streptococcus is used for\n(1) Liver disease treatment (2) Removing clots from blood vessels\n(3) Curd production (4) Ethanol production"
+    },
+    {
+      "q": 129,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./neet-2025-pc48/q129.webp",
+      "text_en": "(3) Curd production (4) Ethanol production\nQ.129 Role of the water vascular system in Echinoderms is :\nA. Respiration and Locomotion B. Excretion and Locomotion\nC. Capture and transport of food D. Digestion and Respiration\nE. Digestion and Excretion\nChoose the correct answer from the options given below :\n(1) B and C Only (2) B, D and E Only\n(3) A and B Only (4) A and C Only"
+    },
+    {
+      "q": 130,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./neet-2025-pc48/q130.webp",
+      "text_en": "(3) A and B Only (4) A and C Only\nQ.130 Match List-I with List-II\nList-I List-II\nA. Pteridophyte I. Salvia\nB. Bryophyte II. Ginkgo\nC. Angiosperm III. Polytrichum\nD. Gymnosperm IV. Salvinia\nChoose the option with all correct matches.\n(1) A-III, B-IV, C - I, D-II (2) A-IV, B-III, C-II, D-I\n(3) A-III, B-IV, C-II, D-I (4) A-IV, B-III, C-I, D-II"
+    },
+    {
+      "q": 131,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./neet-2025-pc48/q131.webp",
+      "text_en": "(3) A-III, B-IV, C-II, D-I (4) A-IV, B-III, C-I, D-II\nQ.131 Which are correct:\nA. Computed tomography and magnetic resonance imaging detect cancers of internal\norgans.\nB. Chemotherapeutics drugs are used to kill non-cancerous cells.\nC. -interferon activate the cancer patients' immune system and helps in destroying the\ntumour.\nD. Chemotherapeutic drugs are biological response modifiers.\nE. In the case of leukaemia blood cell counts are decreased.\nChoose the correct answer from the options given below:\n(1) C and D only (2) A and C only\n(3) B and D only (4) D and E only"
+    },
+    {
+      "q": 132,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./neet-2025-pc48/q132.webp",
+      "text_en": "(3) B and D only (4) D and E only\nQ.132 What are the potential drawbacks in adoption of the IVF method?\nA. High fatality risk to mother B. Expensive instruments and reagents\nC. Husband/wife necessary for being donors\nD. Less adoption of orphans E. Not available in India\nF. Possibility that the early embryo does not survive\nChoose the correct answer from the options given below:\n(1) A, B, C, D only (2) A, B, C, E, F only\n(3) B, D, F only (4) A, C, D, F only"
+    },
+    {
+      "q": 133,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./neet-2025-pc48/q133.webp",
+      "text_en": "Q.133 Consider the following :\nA. The reductive division for the human female gametogenesis starts earlier than that of\nthe male gametogenesis.\nB. The gap between the first meiotic division and the second meiotic division is much\nshorter for males compared to females.\nC. The first polar body is associated with the formation of the primary oocyte.\nD. Luteinizing Hormone (LH) surge leads to disintegration of the endometrium and onset\nof menstrual bleeding.\nChoose the correct answer from the options given below:\n(1) B and D are true (2) B and C are true\n(3) A and B are true (4) A and C are true"
+    },
+    {
+      "q": 134,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./neet-2025-pc48/q134.webp",
+      "text_en": "(3) A and B are true (4) A and C are true\nQ.134 In bryophytes, the gemmae help in which one of the following?\n(1) Nutrient absorption (2) Gaseous exchange\n(3) Sexual reproduction (4) Asexual reproduction"
+    },
+    {
+      "q": 135,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./neet-2025-pc48/q135.webp",
+      "text_en": "(3) Sexual reproduction (4) Asexual reproduction\nQ.135 Given below are two statements : one is labelled as Assertion (A) and the other is labelled\nas Reason (R).\nAssertion (A) : The primary function of the Golgi apparatus is to package the materials\nmade by the endoplasmic reticulum and deliver it to intracellular targets and outside the\ncell.\nReason (R) : Vesicles containing materials made by the endoplasmic reticulum fuse with\nthe cis face of the Golgi apparatus, and they are modified and released from the trans face\nof the Golgi apparatus.\nIn the light of the above statements, choose the correct answer from the options given\nbelow :\n(1) A is true but R is false\n(2) A is false but R is true\n(3) Both A and R are true and R is the correct explanation of A\n(4) Both A and R are true but R is not the correct explanation of A"
+    },
+    {
+      "q": 136,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./neet-2025-pc48/q136.webp",
+      "text_en": "(4) Both A and R are true but R is not the correct explanation of A\nQ.136 Which one of the following statements refers to Reductionist Biology?\n(1) Chemical approach to study and understand living organisms.\n(2) Behavioural approach to study and understand living organisms.\n(3) Physico-chemieal approach to study and understand living organisms.\n(4) Physiological approach to study and understand living organisms."
+    },
+    {
+      "q": 137,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./neet-2025-pc48/q137.webp",
+      "text_en": "(4) Physiological approach to study and understand living organisms.\nQ.137 After maturation, in primary lymphoid organs, the lymphocytes migrate for interaction with\nantigens to secondary lymphoid organ(s) / tissue(s) like:\nA. thymus B. bone marrow\nC. spleen D. lymph nodes\nE. Peyer's patches\nChoose the correct answer from the options given below:\n(1) E. A, B only (2) C, D, E only\n(3) B, C, D only (4) A, B, C only"
+    },
+    {
+      "q": 138,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./neet-2025-pc48/q138.webp",
+      "text_en": "(3) B, C, D only (4) A, B, C only\nQ.138 Match List I with List II:\nList I List II\nA. The Evil Quartet I. Cryopreservation\nB. Ex situ conservation II. Alien species invasion\nC. Lantana camara III. Causes of biodiversity losses\nD. Dodo IV. Extinction\nChoose the option with all correct matches.\n(1) A-III, B-IV, C-II, D-I (2) A-III, B-II, C-IV, D-I\n(3) A-III, B-II, C-I, D-IV (4) A-III, B-I, C-II, D-IV"
+    },
+    {
+      "q": 139,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./neet-2025-pc48/q139.webp",
+      "text_en": "Q.139 How many meiotic and mitotic divisions need to occur for the development of a mature female\ngametophyte from the megaspore mother cell in an angiosperm plant?\n(1) 1 Meiosis and 3 Mitosis (2) No Meiosis and 2 Mitosis\n(3) 2 Meiosis and 3 Mitosis (4) 1 Meiosis and 2 Mitosis"
+    },
+    {
+      "q": 140,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./neet-2025-pc48/q140.webp",
+      "text_en": "(3) 2 Meiosis and 3 Mitosis (4) 1 Meiosis and 2 Mitosis\nQ.140 Which of the following type of immunity is present at the time of birth and is a non-specific\ntype of defence in the human body?\n(1) Cell-mediated Immunity (2) Humoral Immunity\n(3) Acquired Immunity (4) Innate Immunity"
+    },
+    {
+      "q": 141,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./neet-2025-pc48/q141.webp",
+      "text_en": "Q.141 Given below are two statements:\nStatement I: Fig fruit is a non-vegetarian fruit as it has enclosed fig wasps in it.\nStatement II: Fig wasp and fig tree exhibit mutual relationship as fig wasp completes its life\ncycle in fig fruit and fig fruit gets pollinated by fig wasp.\nIn the light of the above statements. choose the most appropriate answer from the options given\nbelow:\n(1) Statement I is correct but statement II is incorrect\n(2) Statement I is incorrect but statement II is correct\n(3) Both statement I and statement II are correct\n(4) Both statement I and statement II are incorrect"
+    },
+    {
+      "q": 142,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./neet-2025-pc48/q142.webp",
+      "text_en": "(4) Both statement I and statement II are incorrect\nQ.142 Given below are two statements: One is labelled as Assertion (A) and the other is labelled as\nReason (R).\nAssertion (A): Cells of the tapetum possess dense cytoplasm and generally have more than one\nnucleus.\nReason (R): Presence of more than one nucleus in the tapetum increases the efficiency of\nnourishing the developing microspore mother cells.\nIn light of the above statements, choose the most appropriate answer from the options given\nbelow:\n(1) A is true but R is false\n(2) A is false but R is true\n(3) Both A and R are true but R is the correct explanation of A\n(4) Both A and R are true but R is NOT the correct explanation of A"
+    },
+    {
+      "q": 143,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./neet-2025-pc48/q143.webp",
+      "text_en": "Q.143 From the statements given below choose the correct option:\nA. The eukaryotic ribosomes are 80 S and prokaryotic ribosomes are 70 S.\nB. Each ribosome has two sub-units.\nC. The two sub-units of 80 S ribosome are 60 S and 40 S while that of 70 S are 50 S and 30S.\nD. The two sub-units of 80 S ribosome are 60 S and 20 S and that of 70 S are 50 S and 20 S.\nE. The two sub-units of 80 S are 60 S and 30 S and that of 70 S are 50 S and 30 S.\n(1) A, B, E are true (2) B, D, E are true\n(3) A, B, C are true (4) A, B, D are true"
+    },
+    {
+      "q": 144,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./neet-2025-pc48/q144.webp",
+      "text_en": "Q.144 Which one of the following enzymes contains \"Haem\" as the prosthetic group\"?\n(1) Succinate dehydrogenase\n(2) Catalase\n(3) Rubisco\n(4) Carbonic anhydrase"
+    },
+    {
+      "q": 145,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./neet-2025-pc48/q145.webp",
+      "text_en": "(4) Carbonic anhydrase\nQ.145 What is the name of the blood vessel that carries deoxygenated blood from the body to the heart\nin a frog?\n(1) Pulmonary vein (3) Aorta\n(2) Vena cava (4) Pulmonary artery"
+    },
+    {
+      "q": 146,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./neet-2025-pc48/q146.webp",
+      "text_en": "Q.146 Given below are the stages in the life cycle of pteridophytes. Arrange the following stages in\nthe correct sequence.\nA. Prothallus stage\nB. Meiosis in spore mother cells\nC. Fertilisation\nD. Formation of archegonia and antheridia in - gametophyte.\nE. Transfer of antherozoids to the archegonia in presence of water.\nChoose the correct answer from the options given below:\n(1) D, E, C, A, B (2) E, D, C, B, A\n(3) B, A, D, E, C (4) B, A, E, C, D"
+    },
+    {
+      "q": 147,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./neet-2025-pc48/q147.webp",
+      "text_en": "(3) B, A, D, E, C (4) B, A, E, C, D\nQ.147 The blue and white selectable markers have been developed which differentiate recombinant\ncolonies from non-recombinant colonies on the basis of their ability to produce colour in the\npresence of a chromogenic substrate.\nGiven below are two statements about this method:\nStatement I: The blue coloured colonies have DNA insert in the plasmid and they are identified\nas recombinant colonies.\nStatement II: The colonies without blue colour have DNA insert in the plasmid and are\nidentified as recombinant colonies.\nIn the light of the above statements, choose the most appropriate answer from the options given\nbelow:\n(1) Statement I is correct but Statement II is incorrect.\n(2) Statement I is incorrect but Statement II is correct.\n(3) Both Statement I and Statement II are correct.\n(4) Both Statement I and Statement II are incorrect."
+    },
+    {
+      "q": 148,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./neet-2025-pc48/q148.webp",
+      "text_en": "Q.148 Which of the following microbes is NOT involved in the preparation of household products?\nA. Aspergillus niger\nB. Lactohacillus\nC. Trichoderma polysporum\nD. Saccharombees cerevisiae\nE. Propionibactorium sharmanii\nChoose the correct answer from the options given below:\n(1) C and D only (2) C and E only\n(3) A and B only (4) A and C only"
+    },
+    {
+      "q": 149,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./neet-2025-pc48/q149.webp",
+      "text_en": "Q.149 Silencing of specific mRNA is possible via RNAi because of -\n(1) Complementary tRNA (2) Non-complementary ssRNA\n(3) Complementary dsRNA (4) Inhibitory ssRNA"
+    },
+    {
+      "q": 150,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./neet-2025-pc48/q150.webp",
+      "text_en": "Q.150 The complex II of mitochondrial electron transport chain is also known as\n(1) Cytochrome c oxidase\n(2) NADH dehydrogenase\n(3) Cytochrome bc\n1\n(4) Succinate dehydrogenase"
+    },
+    {
+      "q": 151,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./neet-2025-pc48/q151.webp",
+      "text_en": "(4) Succinate dehydrogenase\nQ.151 While trying to find out the characteristic of a newly found animal, a researcher did the\nhistology of adult animal and observed a cavity with presence of mesodermal tissue towards\nthe body wall but no mesodermal tissue was observed towards the alimentary canal. What could\nbe the possible coelome of that animal?\n(1) Schizocoelomate (2) Spongocoelomate\n(3) Acoelomate (4) Pseudocoelomate"
+    },
+    {
+      "q": 152,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./neet-2025-pc48/q152.webp",
+      "text_en": "Q.152 Given below are two statements:\nStatement I: In a floral formula stands for zygomorphic nature of the flower, and G stands\nfor inferior ovary.\nStatement II: In a floral formula stands for actinomorphic nature of the flower and G\nstands for superior ovary.\nIn the light of the above statements, choose the correct answer from the options given below:\n(1) Statement I is correct but Statement II is incorrect.\n(2) Statement I is incorrect but Statement II is correct.\n(3) Both Statement I and Statement II are correct.\n(4) Both Statement I and Statement II are incorrect."
+    },
+    {
+      "q": 153,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./neet-2025-pc48/q153.webp",
+      "text_en": "Q.153 Given below are two statements:\nStatement I: In ecosystem, there is unidirectional flow of energy of sun from producers to\nconsumers.\nStatement II: Ecosystems are exempted from 2nd law of thermodynamics.\nIn the light of the above statements, choose the most appropriate answer from the options given\nbelow:\n(1) Statement I is correct but statement II is incorrect.\n(2) Statement I is incorrect but statement II is correct.\n(3) Both statement I and statement II are correct.\n(4) Both statement I and statement II are incorrect."
+    },
+    {
+      "q": 154,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./neet-2025-pc48/q154.webp",
+      "text_en": "Q154 Which of the following is the unit of productivity of an Ecosystem?\n(1) KCalm−3 (2) ( KCalm−2) yr−1\n(3) gm−2 (4) KCalm−2"
+    },
+    {
+      "q": 155,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./neet-2025-pc48/q155.webp",
+      "text_en": "Q.155 With the help of given pedigree, find out the probability for the birth of a child having no disease\nand being a carrier (has the disease mutation in one allele of the gene) in F generation.\n3\n(1) 1/8 (2) Zero\n(3) 1/4 (4) 1/2"
+    },
+    {
+      "q": 156,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./neet-2025-pc48/q156.webp",
+      "text_en": "(3) 1/4 (4) 1/2\nQ.156 In the seeds of cereals, the outer covering of endosperm separates the embryo by a protein rich\nlayer called:\n(1) Integument (2) Aleurone layer\n(3) Coleoptile (4) Coleorhiza"
+    },
+    {
+      "q": 157,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./neet-2025-pc48/q157.webp",
+      "text_en": "Q.157 Match List I with List II:\nList I List II\nA. Chlorophyll a I. Yellow-green\nB. Chlorophyll b II. Yellow\nC. Xanthophylls III. Blue-green\nD. Carotenoids IV. Yellow to Yellow-orange\nChoose the option with all correct matches.\n(1) A-I, B-II, C-IV, D-III (2) A-I, B-IV, C-III, D-II\n(3) A-III, B-IV, C-II, D-I (4) A-III, B-I, C-II, D-IV"
+    },
+    {
+      "q": 158,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./neet-2025-pc48/q158.webp",
+      "text_en": "Q.158 Who proposed that the genetic code for amino acids should be made up of three nucleotides?\n(1) Jacque Monod (2) Franklin Stahl\n(3) George Gamow (4) Francis Crick"
+    },
+    {
+      "q": 159,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./neet-2025-pc48/q159.webp",
+      "text_en": "Q.159 Histones are enriched with -\n(1) Phenylalanine & Leucine (2) Phenylalanine & Arginine\n(3) Lysine & Arginine (4) Leucine & Lysine"
+    },
+    {
+      "q": 160,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./neet-2025-pc48/q160.webp",
+      "text_en": "Q.160 Which of the following enzyme(s) are NOT essential for gene cloning?\nA. Restriction enzymes B. DNA ligase\nC. DNA mutase D. DNA recombinase\nE. DNA polymerase\nChoose the correct answer from the options given below:\n(1) D and E only (2) B and C only\n(3) C and D only (4) A and B only"
+    },
+    {
+      "q": 161,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./neet-2025-pc48/q161.webp",
+      "text_en": "(3) C and D only (4) A and B only\nQ.161 A specialised membranous structure in a prokaryotic cell which helps in cell wall formation,\nDNA replication and respiration is:\n(1) Cristae (2) Endoplasmic Reticulum\n(3) Mesosome (4) Chromatophores"
+    },
+    {
+      "q": 162,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./neet-2025-pc48/q162.webp",
+      "text_en": "Q.162 Which factor is important for termination of transcription?\n(1) (rho) (2) (gamma)\n(3) (alpha) (4) (sigma)"
+    },
+    {
+      "q": 163,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./neet-2025-pc48/q163.webp",
+      "text_en": "Q.163 Which of the following statement is correct about location of the male frog copulatory pad?\n(1) Second digit of fore limb\n(2) First digit of the fore limb\n(3) First and Second digit of fore limb\n(4) First digit of hind limb"
+    },
+    {
+      "q": 164,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./neet-2025-pc48/q164.webp",
+      "text_en": "(4) First digit of hind limb\nQ.164 Which of the following diagrams is correct with regard to the proximal (P) and distal (D) tubule\nof the Nephron.\n(1) (2)\n(3) (4)"
+    },
+    {
+      "q": 165,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./neet-2025-pc48/q165.webp",
+      "text_en": "Q.165 Identify the statement that is NOT correct.\n(1) Antigen binding site is located at C-terminal region of antibody molecules.\n(2) Constant region of heavy and light chains are located at C-terminus of antibody molecules.\n(3) Each antibody has two light and two heavy chains.\n(4) The heavy and light chains are held together by disulfide bonds."
+    },
+    {
+      "q": 166,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./neet-2025-pc48/q166.webp",
+      "text_en": "Q.166 Match List I with List II :\nList I List II\nA. Scutellum I. Persistent nucellus\nB. Non-albuminous seed II. Cotyledon of Monocot seed\nC. Epiblast III. Groundnut\nD. Perisperm IV. Rudimentary cotyledon\nChoose the option with all correct matches.\n(1) A-IV, B-III, C-I, D-II (2) A-II, B-IV, C-III, D-I\n(3) A-II, B-III, C-IV, D-I (4) A-IV, B-III, C-II, D-I"
+    },
+    {
+      "q": 167,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./neet-2025-pc48/q167.webp",
+      "text_en": "Q.167 Find the statement that is NOT correct with regard to the structure of monocot stem.\n(1) Vascular bundles are conjoint and closed.\n(2) Phloem parenchyma is absent.\n(3) Hypodermis is parenchymatous.\n(4) Vascular bundles are scattered."
+    },
+    {
+      "q": 168,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./neet-2025-pc48/q168.webp",
+      "text_en": "(4) Vascular bundles are scattered.\nQ.168 Twins are born to a family that lives next door to you. The twins are a boy and a girl. Which of\nthe following must be true?\n(1) They were conceived through in vitro fertilization.\n(2) They have 75 % identical genetic content.\n(3) They are monozygotic twins.\n(4) They are fraternal twins."
+    },
+    {
+      "q": 169,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./neet-2025-pc48/q169.webp",
+      "text_en": "Q.169 Sweet potato and potato represent a certain type of evolution. Select the correct combination of\nterms to explain the evolution.\n(1) Homology, convergent (2) Analogy, divergent\n(3) Analogy, convergent (4) Homology, divergent"
+    },
+    {
+      "q": 170,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./neet-2025-pc48/q170.webp",
+      "text_en": "(3) Analogy, convergent (4) Homology, divergent\nQ.170 Which one of the following phytohormones promotes nutrient mobilization which helps in the\ndelay of leaf senescence in plants?\n(1) Gibberellin (2) Cytokinin\n(3) Ethylene (4) Abscisic acid"
+    },
+    {
+      "q": 171,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./neet-2025-pc48/q171.webp",
+      "text_en": "Q.171 Why can't insulin be given orally to diabetic patients?\n(1) Because of structural variation\n(2) Its bioavailability will be increased\n(3) Human body will elicit strong immune response\n(4) It will be digested in Gastro-Intestinal (GI) tract"
+    },
+    {
+      "q": 172,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./neet-2025-pc48/q172.webp",
+      "text_en": "Q.172 Name the class of enzyme that usually catalyze the following reaction :\nS−G+S# → S+S#−G\nWhere, G → a group other than hydrogen\nS → a substrate\nS# → another substrate\n(1) Transferase (2) Ligase\n(3) Hydrolase (4) Lyase"
+    },
+    {
+      "q": 173,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./neet-2025-pc48/q173.webp",
+      "text_en": "Q.173 Given below are two statements :\nStatement I: The DNA fragments extracted from gel electrophoresis can be used in\nconstruction of recombinant DNA.\nStatement II: Smaller size DNA fragments are observed near anode while larger fragments are\nfound near the wells in an agarose gel.\nIn the light of the above statements, choose the most appropriate answer from the options given\nbelow :\n(1) Statement I is correct but statement II is incorrect\n(2) Statement I is incorrect but statement II is correct\n(3) Both statement I and statement II are correct\n(4) Both statement I and statement II are incorrect"
+    },
+    {
+      "q": 174,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./neet-2025-pc48/q174.webp",
+      "text_en": "Q.174 The correct sequence of events in the life cycle of bryophytes is\nA. Fusion of antherozoid with egg.\nB. Attachment of gametophyte to substratum.\nC. Reduction division to produce haploid spores.\nD. Formation of sporophyte.\nE. Release of antherozoids into water.\nChoose the correct answer from the options given below:\n(1) B, E, A, D, C (2) D, E, A, B, C\n(3) D, E, A, C, B (4) B, E, A, C, D"
+    },
+    {
+      "q": 175,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./neet-2025-pc48/q175.webp",
+      "text_en": "Q.175 Genes R and Y follow independent assortment.\nIf RRYY produce round yellow seeds and rryy produce wrinkled green seeds, what will be the\nphenotypic ratio of the F2 generation?\n(1) Phenotypic ratio -9: 3: 3: 1 (2) Phenotypic ratio -9: 7\n(3) Phenotypic ratio -1: 2: 1 (4) Phenotypic ratio -3: 1"
+    },
+    {
+      "q": 176,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./neet-2025-pc48/q176.webp",
+      "text_en": "(3) Phenotypic ratio -1: 2: 1 (4) Phenotypic ratio -3: 1\nQ.176 Each of the following characteristics represent a Kingdom proposed by Whittaker. Arrange the\nfollowing in increasing order of complexity of body organization.\nA. Multicellular heterotrophs with cell wall made of chitin.\nB. Heterotrophs with tissue/organ/organ system level of body organization.\nC. Prokaryotes with cell wall made of polysaccharides and amino acids.\nD. Eukaryotic autotrophs with tissue/organ level of body organization.\nE. Eukaryotes with cellular body organization.\nChoose the correct answer from the options given below:\n(1) A, C, E, D, B (2) C, E, A, B, D\n(3) A, C, E, B, D (4) C, E, A, D, B"
+    },
+    {
+      "q": 177,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./neet-2025-pc48/q177.webp",
+      "text_en": "Q.177 Match List - I with List - II.\nList – I List - II\nA. Centromere I. Mitochondrion\nB. Cilium II. Cell division\nC. Cristae III. Cell movement\nD. Cell membrane IV. Phospholipid Bilayer\nChoose the correct answer from the options given below:\n(1) A-IV, B-II, C-III, D-I\n(2) A-II, B-III, C-I, D-IV\n(3) A-I, B-II, C-III, D-IV\n(4) A-II, B-I, C-IV, D-III"
+    },
+    {
+      "q": 178,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./neet-2025-pc48/q178.webp",
+      "text_en": "Q.178 Which one of the following equations represents the Verhulst-Pearl Logistic Growth of\npopulation?\ndN N−K dN r−K\n(1) =rN (2) = N\ndt N dt K\ndN K −N dN K−N\n(3) =r (4) =rN\ndt K dt K"
+    },
+    {
+      "q": 179,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./neet-2025-pc48/q179.webp",
+      "text_en": "Q.179 Match List - I with List - II.\nList – I List - II\nA. Emphysema I. Rapid spasms in muscle due to low Ca++ in\nbody fluid\nB. Angina Pectoris II. Damaged alveolar walls and decreased\nrespiratory surface\nC. Glomerulonephritis III. Acute chest pain when not enough oxygen is\nreaching to heart muscle\nD. Tetany IV. Inflammation of glomeruli of kidney\nChoose the correct answer from the options given below:\n(1) A-II, B-IV, C-III, D-I (2) A-II, B-III, C-IV, D-I\n(3) A-III, B-I, C-IV, D-II (4) A-III, B-I, C-II, D-IV"
+    },
+    {
+      "q": 180,
+      "subject": "Biology",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./neet-2025-pc48/q180.webp",
+      "text_en": "Q.180 Cardiac activities of the heart are regulated by :\nA. Nodal tissue\nB. A special neural centre in the medulla oblongata\nC. Adrenal medullary hormones\nD. Adrenal cortical hormones\nChoose the correct answer from the options given below:\n(1) A, C and D Only (2) A, B and D Only\n(3) A, B and C Only (4) A, B, C and D"
+    }
+  ]
+}

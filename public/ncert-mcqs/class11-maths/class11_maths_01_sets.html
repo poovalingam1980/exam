@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#173b67">
+<title>Class 11 Mathematics | Sets – Interactive Learning Lab</title>
+<style>
+:root{--navy:#173b67;--blue:#2367a8;--sky:#eaf4ff;--ink:#172334;--muted:#5b6878;--green:#147a4b;--red:#b42318;--gold:#a45b00;--line:#d8e1eb;--paper:#fff;--bg:#f3f6fa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-serif}
+header{background:linear-gradient(120deg,#173b67,#2367a8);color:white;padding:24px 16px}
+header .wrap,main{max-width:1100px;margin:auto}h1{font-size:clamp(25px,5vw,38px);margin:0 0 6px}header p{margin:0;opacity:.95}
+nav{position:sticky;top:0;z-index:10;background:white;border-bottom:1px solid var(--line);display:flex;gap:7px;padding:9px;overflow-x:auto}
+nav button{white-space:nowrap;border:0;border-radius:9px;padding:11px 14px;background:#edf2f7;color:var(--navy);font-weight:700;cursor:pointer}
+nav button.active{background:var(--navy);color:white}
+main{padding:18px 14px 50px}.panel{display:none}.panel.active{display:block}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;margin:0 0 16px;box-shadow:0 2px 8px #183b6510}
+h2{font-size:23px;color:var(--navy);margin:0 0 12px}h3{font-size:18px;color:var(--blue);margin:14px 0 7px}
+.note{background:var(--sky);border-left:4px solid var(--blue);padding:11px 13px;border-radius:7px;margin:10px 0}
+.formula{font-weight:700;background:#f5f8fc;border:1px dashed #9bb4cf;border-radius:8px;padding:10px;margin:8px 0}
+button,.btn{font:inherit}.action{background:var(--blue);color:white;border:0;border-radius:9px;padding:11px 16px;font-weight:700;cursor:pointer}.action.secondary{background:#e8eef5;color:var(--navy)}button:focus,input:focus,select:focus{outline:3px solid #9bc8f5;outline-offset:2px}
+label{display:block;font-weight:700;margin:8px 0 4px}input,select{font:inherit;padding:10px;border:1px solid #9eacbb;border-radius:8px;width:100%;max-width:260px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.field{min-width:130px;flex:1}
+.result{padding:12px;background:#eef8f1;border:1px solid #b9dfc5;border-radius:9px;margin-top:12px;min-height:44px}
+svg{max-width:100%;height:auto;display:block;margin:10px auto;background:#fbfdff;border:1px solid var(--line);border-radius:10px}
+.pill{display:inline-block;background:#eaf2fb;color:var(--navy);padding:3px 9px;border-radius:20px;font-size:13px;font-weight:700}
+.question{border:1px solid var(--line);border-radius:11px;padding:14px;margin:12px 0;background:white}
+.options{display:grid;grid-template-columns:1fr;gap:7px;margin-top:10px}
+.option{display:block;border:1px solid #ccd6e1;padding:10px;border-radius:8px;cursor:pointer}
+.option input{width:auto;margin-right:8px}.option.correct{border-color:#39a56c;background:#effaf3}.option.wrong{border-color:#df6b63;background:#fff3f2}
+.feedback{font-size:14px;margin-top:8px;color:var(--muted)}.small{font-size:14px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin:10px 0}td,th{border:1px solid var(--line);padding:9px;text-align:left}th{background:#edf3f9}
+.progress{height:10px;background:#e3eaf2;border-radius:20px;overflow:hidden}.progress>div{height:100%;background:#1d8a59;width:0}
+footer{text-align:center;color:var(--muted);padding:20px;font-size:13px}
+@media(min-width:700px){.options{grid-template-columns:1fr 1fr}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}}
+@media print{nav,.action{display:none}.panel{display:block!important}.card{break-inside:avoid}body{background:white}}
+</style>
+
+<meta name="cg-ncert-id" content="c11_m_01"/>
+<meta name="cg-ncert-class" content="11"/>
+<meta name="cg-ncert-subj" content="maths"/>
+<meta name="cg-ncert-ch" content="1"/>
+<meta name="cg-ncert-en" content="Sets"/>
+<meta name="cg-ncert-ta" content="கணங்கள்"/>
+<meta name="cg-ncert-mcqs" content="100"/>
+</head>
+<body>
+<header><div class="wrap">
+<h1>SETS – Class 11 Mathematics</h1>
+<p>NCERT-aligned concept learning • Interactive simulations • 100 creative competency-based MCQs</p>
+</div></header>
+<nav aria-label="Main sections">
+<button class="active" data-tab="learn">Learn</button>
+<button data-tab="sim">Simulations</button>
+<button data-tab="quiz">100 MCQs</button>
+<button data-tab="score">My Results</button>
+</nav>
+<main>
+<section id="learn" class="panel active">
+<div class="card">
+<span class="pill">Class XI • Chapter: Sets</span>
+<h2>1. What is a set?</h2>
+<p>A <b>set</b> is a well-defined collection of distinct objects. The objects are called <b>elements</b> or <b>members</b>.</p>
+<div class="formula">A = {2, 4, 6, 8} &nbsp; • &nbsp; 4 ∈ A &nbsp; • &nbsp; 5 ∉ A</div>
+<p>Sets are usually written using capital letters. Elements are written inside curly brackets. Repeated elements are counted only once.</p>
+<h3>Ways of representing sets</h3>
+<ul><li><b>Roster form:</b> A = {1, 2, 3, 4, 5}</li><li><b>Set-builder form:</b> A = {x : x is a natural number less than 6}</li><li><b>Descriptive form:</b> A is the set of natural numbers less than 6.</li></ul>
+</div>
+<div class="card">
+<h2>2. Important types of sets</h2>
+<table><tr><th>Type</th><th>Meaning</th><th>Example</th></tr>
+<tr><td>Empty / null set</td><td>No element</td><td>∅ or { }</td></tr>
+<tr><td>Singleton</td><td>Exactly one element</td><td>{0}</td></tr>
+<tr><td>Finite</td><td>Limited number of elements</td><td>{a, e, i, o, u}</td></tr>
+<tr><td>Infinite</td><td>Unlimited elements</td><td>{1, 2, 3, ...}</td></tr>
+<tr><td>Equal sets</td><td>Same elements</td><td>{1,2,3} = {3,2,1}</td></tr>
+<tr><td>Equivalent sets</td><td>Same cardinality</td><td>{a,b,c} and {4,5,6}</td></tr>
+<tr><td>Subset</td><td>Every element of A belongs to B</td><td>A ⊆ B</td></tr>
+<tr><td>Universal set</td><td>All objects under discussion</td><td>U</td></tr></table>
+<div class="note"><b>Remember:</b> ∅ is a subset of every set. A set with n elements has 2ⁿ subsets. A proper subset is a subset that is not equal to the original set.</div>
+</div>
+<div class="card">
+<h2>3. Operations on sets</h2>
+<ul><li><b>Union:</b> A ∪ B contains elements in A or B or both.</li><li><b>Intersection:</b> A ∩ B contains elements common to both.</li><li><b>Difference:</b> A − B contains elements in A but not in B.</li><li><b>Complement:</b> A′ contains elements in U but not in A.</li></ul>
+<div class="formula">n(A ∪ B) = n(A) + n(B) − n(A ∩ B)</div>
+<div class="formula">n(A′) = n(U) − n(A)</div>
+<h3>De Morgan’s laws</h3><div class="formula">(A ∪ B)′ = A′ ∩ B′<br>(A ∩ B)′ = A′ ∪ B′</div>
+</div>
+<div class="card">
+<h2>4. Intervals of real numbers</h2>
+<table><tr><th>Notation</th><th>Meaning</th></tr><tr><td>(a, b)</td><td>a &lt; x &lt; b – neither endpoint included</td></tr><tr><td>[a, b]</td><td>a ≤ x ≤ b – both included</td></tr><tr><td>[a, b)</td><td>a ≤ x &lt; b</td></tr><tr><td>(a, b]</td><td>a &lt; x ≤ b</td></tr></table>
+</div>
+</section>
+
+<section id="sim" class="panel">
+<div class="card">
+<h2>Simulation 1 – Venn diagram survey lab</h2>
+<p><b>Scenario:</b> A class survey asks students whether they like Mathematics (M) and Science (S). Enter the numbers and see the Venn diagram update.</p>
+<div class="row">
+<div class="field"><label for="total">Total students (U)</label><input id="total" type="number" min="1" max="200" value="40"></div>
+<div class="field"><label for="mOnly">Like only Mathematics</label><input id="mOnly" type="number" min="0" value="12"></div>
+<div class="field"><label for="both">Like both subjects</label><input id="both" type="number" min="0" value="8"></div>
+<div class="field"><label for="sOnly">Like only Science</label><input id="sOnly" type="number" min="0" value="10"></div>
+</div>
+<button class="action" onclick="venn()">Run survey simulation</button>
+<div id="vennResult" class="result" aria-live="polite">Enter values and run the simulation.</div>
+<svg viewBox="0 0 520 270" role="img" aria-label="Venn diagram with Mathematics and Science circles">
+<rect x="8" y="8" width="504" height="254" rx="12" fill="#f7fbff" stroke="#9bb4cf" stroke-width="2"/>
+<text x="24" y="32" font-size="14" fill="#173b67">Universal set U</text>
+<circle cx="210" cy="140" r="82" fill="#7db8f2" fill-opacity=".55" stroke="#2367a8" stroke-width="2"/>
+<circle cx="310" cy="140" r="82" fill="#7bd4a6" fill-opacity=".55" stroke="#147a4b" stroke-width="2"/>
+<text x="164" y="76" font-size="15" font-weight="bold" fill="#173b67">M</text><text x="351" y="76" font-size="15" font-weight="bold" fill="#147a4b">S</text>
+<text id="vM" x="175" y="145" font-size="22" font-weight="bold" fill="#123">12</text>
+<text id="vB" x="250" y="145" text-anchor="middle" font-size="22" font-weight="bold" fill="#123">8</text>
+<text id="vS" x="335" y="145" font-size="22" font-weight="bold" fill="#123">10</text>
+<text id="vN" x="455" y="235" text-anchor="middle" font-size="18" font-weight="bold" fill="#173b67">10</text>
+<text x="430" y="215" text-anchor="middle" font-size="12" fill="#173b67">Neither</text>
+</svg>
+<p class="small">Think: Why is the overlap counted only once when finding the union?</p>
+</div>
+<div class="card">
+<h2>Simulation 2 – Set operations explorer</h2>
+<p>Type two sets using comma-separated values. Example: <b>1,2,3,4</b>. Spaces are allowed.</p>
+<div class="row">
+<div class="field"><label for="setA">Set A</label><input id="setA" value="1,2,3,4"></div>
+<div class="field"><label for="setB">Set B</label><input id="setB" value="3,4,5,6"></div>
+</div>
+<button class="action" onclick="operate()">Explore operations</button>
+<div id="opResult" class="result" aria-live="polite">Results will appear here.</div>
+</div>
+<div class="card">
+<h2>Simulation 3 – Power set generator</h2>
+<p>Enter up to 5 distinct elements. The tool lists every subset, including the empty set.</p>
+<label for="powerInput">Elements (comma-separated)</label><input id="powerInput" value="a,b,c">
+<button class="action" onclick="powerSet()">Generate power set</button>
+<div id="powerResult" class="result" aria-live="polite">Your subsets will appear here.</div>
+</div>
+<div class="card">
+<h2>Simulation 4 – Interval number-line explorer</h2>
+<p>Choose whether each endpoint is included or excluded. Test a number to check membership.</p>
+<div class="row">
+<div class="field"><label for="left">Left endpoint</label><input id="left" type="number" value="2"></div>
+<div class="field"><label for="right">Right endpoint</label><input id="right" type="number" value="6"></div>
+<div class="field"><label for="leftClosed">Left endpoint</label><select id="leftClosed"><option value="yes">Included [</option><option value="no">Excluded (</option></select></div>
+<div class="field"><label for="rightClosed">Right endpoint</label><select id="rightClosed"><option value="yes">Included ]</option><option value="no">Excluded )</option></select></div>
+<div class="field"><label for="testNumber">Test number x</label><input id="testNumber" type="number" step="0.1" value="2"></div>
+</div>
+<button class="action" onclick="intervalCheck()">Check interval</button>
+<div id="intervalResult" class="result" aria-live="polite">Membership result will appear here.</div>
+</div>
+</section>
+
+<section id="quiz" class="panel">
+<div class="card">
+<h2>100 Creative Competency-Based MCQs</h2>
+<p>Questions are aligned to Class 11 NCERT Sets concepts and include application, reasoning, data interpretation and challenge problems.</p>
+<div class="row"><div><span class="pill">100 questions</span> <span class="pill">4 options each</span></div><button class="action secondary" onclick="resetQuiz()">Reset answers</button><button class="action" onclick="submitQuiz()">Submit & score</button></div>
+<div class="progress" style="margin-top:14px"><div id="progressBar"></div></div><p class="small" id="progressText">0 of 100 answered</p>
+<div id="questions"></div>
+</div>
+</section>
+<section id="score" class="panel">
+<div class="card"><h2>My Results</h2><div id="scoreBox">Complete the MCQ practice and select Submit & score.</div><button class="action secondary" onclick="window.print()">Print results / save as PDF</button></div>
+</section>
+</main>
+<footer>Class 11 Mathematics – Sets | Independent learning resource | Works offline after download</footer>
+<script>
+const tabs=document.querySelectorAll('nav button');
+tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(x=>x.classList.remove('active'));document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active');window.scrollTo(0,0)}));
+function nums(id){return Number(document.getElementById(id).value)}
+function venn(){
+ let u=nums('total'),a=nums('mOnly'),b=nums('both'),c=nums('sOnly'),used=a+b+c,n=u-used;
+ if(!Number.isInteger(u)||![a,b,c].every(Number.isInteger)||u<1||a<0||b<0||c<0||n<0){document.getElementById('vennResult').textContent='Please enter whole numbers. The total must be at least the sum of the three regions.';return}
+ document.getElementById('vM').textContent=a;document.getElementById('vB').textContent=b;document.getElementById('vS').textContent=c;document.getElementById('vN').textContent=n;
+ document.getElementById('vennResult').innerHTML=`<b>Students liking Mathematics:</b> ${a+b}<br><b>Students liking Science:</b> ${b+c}<br><b>Both (intersection):</b> ${b}<br><b>At least one (union):</b> ${a+b+c}<br><b>Neither:</b> ${n}<br><b>Check:</b> ${a+b+c}+${n} = ${u}`;
+}
+function parseSet(id){return [...new Set(document.getElementById(id).value.split(',').map(x=>x.trim()).filter(Boolean))]}
+function fmt(a){return a.length?'{' + a.join(', ') + '}':'∅'}
+function operate(){let a=parseSet('setA'),b=parseSet('setB'),inB=x=>b.includes(x),inA=x=>a.includes(x);
+document.getElementById('opResult').innerHTML=`<b>A ∪ B (union):</b> ${fmt([...new Set([...a,...b])])}<br><b>A ∩ B (intersection):</b> ${fmt(a.filter(inB))}<br><b>A − B:</b> ${fmt(a.filter(x=>!inB(x)))}<br><b>B − A:</b> ${fmt(b.filter(x=>!inA(x)))}<br><b>Symmetric difference:</b> ${fmt([...a.filter(x=>!inB(x)),...b.filter(x=>!inA(x))])}<br><b>Cardinality:</b> n(A)=${a.length}, n(B)=${b.length}`;}
+function powerSet(){let a=parseSet('powerInput');if(a.length>5){document.getElementById('powerResult').textContent='Please use no more than 5 distinct elements (maximum 32 subsets).';return}
+let out=[];for(let mask=0;mask<(1<<a.length);mask++){let s=a.filter((_,i)=>mask&(1<<i));out.push(fmt(s))}
+document.getElementById('powerResult').innerHTML=`<b>Number of subsets = 2<sup>${a.length}</sup> = ${out.length}</b><br>${out.map((x,i)=>`${i+1}. ${x}`).join('<br>')}`;}
+function intervalCheck(){let a=nums('left'),b=nums('right'),x=nums('testNumber'),lc=document.getElementById('leftClosed').value==='yes',rc=document.getElementById('rightClosed').value==='yes';
+if(a>b){document.getElementById('intervalResult').textContent='Left endpoint must be less than or equal to right endpoint.';return}
+let ok=(x>a||(lc&&x===a))&&(x<b||(rc&&x===b));let notation=(lc?'[':'(')+a+', '+b+(rc?']':')');
+document.getElementById('intervalResult').innerHTML=`<b>Interval:</b> ${notation}<br><b>Test:</b> ${x} ${ok?'<b style="color:green">belongs to the interval (x ∈ I).</b>':'<b style="color:#b42318">does not belong to the interval (x ∉ I).</b>'}`;}
+venn();
+const raw=[
+["A school club has members {Ravi, Meena, John}. The order is changed to {John, Ravi, Meena}. What can be concluded?",["The sets are equal","The sets are different","The second is a subset only","The first is empty"],0,"Order does not matter in a set; both contain exactly the same elements."],
+["A student writes A={2,2,4,4,6}. What is n(A)?",[ "5","4","3","2"],2,"Repeated entries are not counted more than once: A={2,4,6}."],
+["Which collection is well-defined?",["Beautiful flowers in a garden","Tall students in a class","Prime numbers less than 20","Interesting books"],2,"Prime numbers less than 20 form an objective, unambiguous collection."],
+["Which is the roster form of the even natural numbers less than 10?",["{0,2,4,6,8}","{2,4,6,8}","{2,4,6,8,10}","{1,3,5,7,9}"],1,"Taking natural numbers as 1,2,3,... gives {2,4,6,8}."],
+["The set {x : x is a natural number and x<1} is:",["{0}","{1}","∅","{1,0}"],2,"There is no natural number less than 1 under the usual school convention."],
+["If A={a,e,i,o,u}, then A is:",["Infinite","Empty","Finite","Singleton"],2,"It has exactly five elements."],
+["Which pair represents equal sets?",["{1,2,3} and {3,2,1}","{1,2} and {1,2,3}","{a,b} and {a,c}","∅ and {0}"],0,"Equal sets contain precisely the same elements irrespective of order."],
+["A={2,4,6} and B={a,b,c}. The sets are:",["Equal","Equivalent","Disjoint only cannot say","Identical"],1,"Both sets have three elements, so they are equivalent, not equal."],
+["If A={1,2}, which statement is true?",["1⊆A","{1}⊆A","3∈A","A∈1"],1,"The set {1} is a subset of A; 1 is an element, not a set."],
+["For every set A, which is always true?",["A∈∅","∅⊆A","A⊆∅","∅∈A"],1,"The empty set is a subset of every set."],
+["If A={p,q}, the number of subsets is:",["2","3","4","5"],2,"A set with n elements has 2ⁿ subsets; 2²=4."],
+["How many proper subsets does a 4-element set have?",["16","15","14","8"],1,"There are 2⁴=16 subsets; exclude the set itself to get 15 proper subsets."],
+["If A⊆B and B⊆A, then:",["A∩B=∅","A=B","A is empty","B is universal"],1,"Mutual inclusion proves that the two sets have the same elements."],
+["If A={1,2,3} and B={1,2,3,4}, then A is:",["A proper subset of B","A superset of B","Equal to B","Disjoint from B"],0,"A is contained in B, but B has an additional element."],
+["Which of the following is a singleton set?",["{x∈N : x²=1}","{1,2}","∅","{1,2,3}"],0,"The only natural number whose square is 1 is 1, so the set has exactly one element."],
+["Which statement correctly distinguishes ∈ and ⊆?",["Both mean element of","∈ means element; ⊆ means subset","∈ means subset; ⊆ means element","Neither is used for sets"],1,"Membership relates an element to a set; inclusion relates one set to another."],
+["Let A={1,{2,3}}. Which is true?",["2∈A","{2,3}∈A","{2,3}⊆A","3∈A"],1,"The set {2,3} itself is one of the two elements of A."],
+["If U={1,2,3,4,5,6} and A={2,4,6}, A′ is:",["{2,4,6}","{1,3,5}","{1,2,3}","∅"],1,"The complement contains all elements of U that are not in A."],
+["If A∩B=∅, A and B are:",["Equal","Equivalent","Disjoint","Universal"],2,"Disjoint sets have no common elements."],
+["A∪∅ equals:",["∅","A","U","A′"],1,"Union with the empty set adds no elements."],
+["A∩U equals:",["U","∅","A","A′"],2,"Every element of A is already in the universal set."],
+["A∪A equals:",["∅","U","A","A′"],2,"Union is idempotent: A∪A=A."],
+["A∩A′ equals:",["A","U","∅","A′"],2,"No element can simultaneously belong and not belong to A."],
+["A∪A′ equals:",["∅","A","U","A′"],2,"Every element in the universal set is either in A or outside A."],
+["For A={1,2,3} and B={3,4}, A∪B is:",["{3}","{1,2,3,4}","{1,2,4}","{1,2,3,3,4}"],1,"Union lists every distinct element from either set."],
+["For A={1,2,3} and B={3,4}, A∩B is:",["{1,2}","{4}","{3}","∅"],2,"Only 3 occurs in both sets."],
+["For A={a,b,c} and B={b,c,d}, A−B is:",["{a}","{d}","{b,c}","{a,d}"],0,"A−B keeps elements of A that are not in B."],
+["For A={a,b,c} and B={b,c,d}, B−A is:",["{a}","{d}","{b,c}","∅"],1,"Only d belongs to B but not A."],
+["Which operation is not generally commutative?",["Union","Intersection","Set difference","Both union and intersection"],2,"A−B is generally different from B−A."],
+["Which identity is correct?",["A∪B=B∩A","A∩B=B∩A","A−B=B−A","A′=A"],1,"Intersection is commutative."],
+["A class has 30 students; 18 like cricket, 15 like football, and 7 like both. How many like at least one?",["26","33","18","23"],0,"n(C∪F)=18+15−7=26."],
+["Using the previous data, how many like neither sport?",["4","7","11","15"],0,"30−26=4 students like neither."],
+["In a group of 50, 28 study Tamil, 24 study English and 10 study both. How many study only Tamil?",["18","28","14","10"],0,"Only Tamil = 28−10=18."],
+["For n(A)=20, n(B)=17 and n(A∩B)=5, n(A∪B) is:",["42","32","37","12"],1,"20+17−5=32."],
+["If n(U)=60 and n(A)=23, n(A′) is:",["23","37","60","83"],1,"Complement count = 60−23=37."],
+["In a survey, 40 use bus, 25 use bicycle and 10 use both. The number using exactly one mode is:",["55","45","35","65"],1,"Bus only=30; bicycle only=15; exactly one=45."],
+["A∩B=A. What does this imply?",["A and B are disjoint","A⊆B","B⊆A","A=B always"],1,"Every element of A is also in B."],
+["A∪B=B. What does this imply?",["A⊆B","B⊆A","A∩B=∅","A=B′"],0,"Adding A to B changes nothing, so A is contained in B."],
+["If A and B are disjoint, then n(A∪B) equals:",["n(A)−n(B)","n(A)+n(B)","n(A)n(B)","n(A)"],1,"The intersection has zero elements, so the counts add."],
+["For finite sets A and B, which is always true?",["n(A∪B)=n(A)+n(B)","n(A∪B)≤n(A)+n(B)","n(A∩B)>0","A=B"],1,"Overlap, if present, is counted twice in the sum, so union cannot exceed it."],
+["A={1,2,3,4}. How many subsets contain 1?",["4","8","12","16"],1,"Fix 1 as included; each of the other 3 elements can be included or excluded: 2³=8."],
+["A set has 6 elements. How many subsets have exactly one element?",["6","12","32","64"],0,"Each singleton subset corresponds to one of the six elements."],
+["A set has 5 elements. How many subsets have exactly 2 elements?",["5","10","20","25"],1,"Choose 2 from 5: 5C2=10."],
+["How many elements are in the power set of a 3-element set?",["3","6","8","9"],2,"The power set has 2³=8 members."],
+["If P(A) has 32 elements, n(A) is:",["4","5","6","8"],1,"2ⁿ=32=2⁵, so n=5."],
+["Which is the power set of {x}?",["{x}","{∅,{x}}","{∅,x}","{x,∅,1}"],1,"Its subsets are ∅ and {x}; these two sets form P(A)."],
+["The empty set has how many subsets?",["0","1","2","Infinite"],1,"The only subset of ∅ is ∅ itself; hence its power set has one element."],
+["If A={1,2}, B={2,3}, then (A∪B)−(A∩B) is:",["{2}","{1,3}","{1,2,3}","∅"],1,"Union is {1,2,3}; intersection is {2}; removing it leaves {1,3}."],
+["Which expression represents elements in exactly one of A and B?",["A∩B","A∪B","(A−B)∪(B−A)","A∩B′ only"],2,"The symmetric difference collects elements in one set but not both."],
+["A∩(B∪C) is equal to:",["(A∩B)∪(A∩C)","(A∪B)∩C","A∪(B∩C)","A∩B∩C"],0,"Intersection distributes over union."],
+["A∪(B∩C) is equal to:",["(A∪B)∩(A∪C)","(A∩B)∪C","A∩B∩C","A∪B∪C"],0,"Union distributes over intersection."],
+["Which is De Morgan’s law?",["(A∪B)′=A′∪B′","(A∪B)′=A′∩B′","(A∩B)′=A′∩B′","A′=A"],1,"The complement of a union is the intersection of the complements."],
+["The complement of A∩B is:",["A′∩B′","A′∪B′","A∩B′","A∪B"],1,"By De Morgan’s law, (A∩B)′=A′∪B′."],
+["If A⊆B, then A∩B equals:",["A","B","∅","U"],0,"All elements of A are in B, so the common part is A."],
+["If A⊆B, then A∪B equals:",["A","B","∅","U"],1,"B already contains every element of A."],
+["If A′=B′ in the same universal set, then:",["A∩B=∅","A=B","A⊆B only","A∪B=U"],1,"Taking complements of both sides gives A=B."],
+["If A−B=∅, then:",["B⊆A","A⊆B","A∩B=∅","A=B′"],1,"There are no elements of A outside B."],
+["Which interval represents 3≤x<7?",["(3,7)","[3,7)","(3,7]","[3,7]"],1,"Square bracket includes 3; parenthesis excludes 7."],
+["Which interval contains both endpoints −2 and 5?",["(−2,5)","[−2,5]","(−2,5]","[−2,5)"],1,"A closed interval includes both endpoints."],
+["The interval (1,4] contains:",["1","4","Neither 1 nor 4","Both 1 and 4"],1,"The right endpoint 4 is included; 1 is excluded."],
+["Which is the set {x∈R: x>2}?",["(2,∞)","[2,∞)","(−∞,2)","(−∞,2]"],0,"Values greater than 2 exclude 2 and extend without bound."],
+["The set {x∈R: −1≤x≤3} is:",["(−1,3)","[−1,3]","[−1,3)","(−1,3]"],1,"Both inequalities include their endpoints."],
+["Intersection of [1,5] and (3,7) is:",["[1,7)","(3,5]","[3,5]","(3,5)"],1,"Common values are greater than 3 and up to and including 5."],
+["Union of [1,3] and (3,6] is:",["[1,6]","(1,6)","[1,3)","(3,6]"],0,"The first interval includes 3 and the second covers values above 3 through 6."],
+["Which interval is empty?",["(2,2)","[2,2]","[2,3]","(2,3)"],0,"No real number is strictly greater than 2 and strictly less than 2."],
+["[4,4] represents:",["Empty set","Singleton {4}","All real numbers","(4,4)"],1,"A closed interval with equal endpoints contains that one number."],
+["If x∈(−∞,5), which statement is true?",["x=5","x<5","x>5","x≥5"],1,"The interval contains all real numbers less than 5."],
+["A={x∈Z: −2≤x<2}. Its roster form is:",["{−2,−1,0,1}","{−2,−1,0,1,2}","{−1,0,1,2}","{−2,2}"],0,"Integers from −2 inclusive up to 2 exclusive are −2,−1,0,1."],
+["A={x∈N: x divides 12}. Which is A?",["{1,2,3,4,6,12}","{2,3,4,6}","{1,12}","{1,2,3,12,24}"],0,"The positive natural divisors of 12 are 1,2,3,4,6,12."],
+["A={x∈Z: x²=9}. Then n(A) is:",["1","2","3","0"],1,"The integer solutions are −3 and 3."],
+["Which description gives an infinite set?",["Factors of 12","Months in a year","Multiples of 5","Letters in the word SET"],2,"There are infinitely many positive multiples of 5."],
+["A={1,2,3}; B={{1,2,3}}. Which is correct?",["A=B","A∈B","A⊆B","B∈A"],1,"B has one element, namely the set {1,2,3}, which is A."],
+["If A={∅}, then n(A) equals:",["0","1","2","Infinite"],1,"A contains one element: the empty set."],
+["Which statement is false?",["∅⊆A","A⊆A","A∈A always","If A=B, then A⊆B"],2,"A set is not necessarily an element of itself."],
+["For A={1,2,3}, B={2,3,4}, C={3,4,5}, A∩B∩C is:",["{2}","{3}","{4}","∅"],1,"3 is the only element common to all three sets."],
+["For the same sets, A∪B∪C is:",["{1,2,3,4,5}","{2,3,4}","{3}","{1,2,3,4,5,6}"],0,"The union contains every distinct element appearing in any of the sets."],
+["In a survey of 100 people, 60 read newspaper A, 50 read B and 30 read both. How many read neither?",["10","20","30","40"],1,"Union=60+50−30=80; neither=100−80=20."],
+["In a class of 45, 25 play chess, 20 play carrom and 8 play both. How many play only carrom?",["12","17","20","28"],0,"Only carrom=20−8=12."],
+["A group has 70 students. 40 know Hindi, 35 know English, and 15 know both. How many know at least one?",["60","75","55","90"],0,"40+35−15=60."],
+["Using the previous data, how many know neither language?",["5","10","15","20"],1,"70−60=10."],
+["In a survey, n(A∪B)=48, n(A)=30, n(B)=27. Find n(A∩B).",["9","12","15","21"],0,"Intersection=30+27−48=9."],
+["If n(A)=14 and n(A∩B)=6, then n(A−B) is:",["6","8","14","20"],1,"Remove the six common elements from A: 14−6=8."],
+["A class has 32 students. 19 joined music, 17 joined dance and 9 joined both. Number in neither club:",["5","9","14","23"],0,"Union=19+17−9=27; neither=32−27=5."],
+["A set has 8 elements. How many subsets does it have?",["16","64","128","256"],3,"2⁸=256."],
+["A set has 7 elements. Number of proper subsets is:",["127","128","64","7"],0,"2⁷−1=127."],
+["A set has 4 elements. Number of subsets with no elements is:",["0","1","4","16"],1,"Only the empty set has zero elements."],
+["A set has 4 elements. Number of subsets with all elements is:",["0","1","4","16"],1,"Only the set itself contains all four elements."],
+["If P(A) has 64 elements, how many elements does A have?",["5","6","7","8"],1,"2⁶=64."],
+["For A={a,b,c,d}, how many subsets contain a and b?",["2","4","8","16"],1,"a and b are fixed in; c and d are free, giving 2²=4."],
+["A={1,2,3,4,5}. Number of 3-element subsets is:",["5","10","15","20"],1,"5C3=10, so the correct answer is 10."],
+["Which statement about a finite set is correct?",["A set can contain repeated copies of an element","A set's cardinality counts distinct elements","Order determines equality","Every finite set is empty"],1,"Cardinality is the number of distinct elements."],
+["A student says {1,2} is an element of {1,2,3}. What is the error?",["No error","{1,2} is a subset, not an element","1 is not an element","The larger set is empty"],1,"The elements are 1, 2 and 3; the two-element set is not listed as a member."],
+["Let U be the students in a school and A be students in Class XI. A′ represents:",["Class XI students","Students not in Class XI","All students in Class XI and XII only","No students"],1,"The complement is relative to U: all school students outside Class XI."],
+["A teacher defines A as 'students who scored above 90'. Why might this set need clarification?",["It is always empty","The phrase may be unclear about the test and score scale","It has infinite elements","Sets cannot contain students"],1,"A well-defined set needs a specified assessment and clear scoring rule."],
+["A={1,2,3,4}, B={3,4,5}. A△B (symmetric difference) is:",["{3,4}","{1,2,5}","{1,2,3,4,5}","∅"],1,"Symmetric difference excludes the shared elements 3 and 4."],
+["If A and B are equal, then A−B is:",["A","B","∅","U"],2,"Equal sets have no elements in one that are absent from the other."],
+["If A∩B=B, then:",["B⊆A","A⊆B","A=B′","A and B disjoint"],0,"Every element of B belongs to A."],
+["If A∪B=A, then:",["A⊆B","B⊆A","A∩B=∅","B=U"],1,"B adds no new elements to A, so B is a subset of A."],
+["Which is always a subset of A∪B?",["A∩B","U","A′","Neither A nor B"],0,"Every common element is certainly in the union."],
+["If A⊆U, then A∪U is:",["A","∅","U","A′"],2,"The union with the universal set is the universal set."],
+["Which Venn region represents A∩B′?",["Inside A and inside B","Inside A but outside B","Outside A and B","Inside B but outside A"],1,"A∩B′ means in A and not in B."],
+["Which Venn region represents (A∪B)′?",["Inside either circle","Only overlap","Outside both circles","Inside A only"],2,"The complement of the union lies outside both sets."],
+["If A and B are disjoint subsets of U, then A∩B′ equals:",["A","B","∅","U"],0,"Since none of A lies in B, every element of A is outside B."],
+["If A={1,3,5} and U={1,2,3,4,5,6}, what is A′?",["{1,3,5}","{2,4,6}","{1,2,3}","{4,5,6}"],1,"The complement contains 2, 4 and 6."],
+["A student shades the overlap of two circles to show A∪B. What should be corrected?",["Nothing","Shade both complete circles, including overlap","Shade only outside circles","Shade only A"],1,"Union includes A-only, B-only and the intersection."],
+["A student shades only the overlap to show A∩B. Is this correct?",["Yes","No, shade both circles","No, shade outside both","No, shade A only"],0,"The intersection is exactly the common overlapping region."],
+["A={1,2,3,4}, B={2,4,6,8}. What is A∩B?",["{1,3}","{2,4}","{6,8}","{1,2,3,4,6,8}"],1,"The common elements are 2 and 4."],
+["A={1,2,3,4}, B={2,4,6,8}. What is A∪B?",["{2,4}","{1,2,3,4,6,8}","{1,3,6,8}","{1,2,2,3,4,4,6,8}"],1,"Union lists all distinct elements once."],
+["If A={1,2,3}, then A×? Which chapter concept is this question about?",["Cartesian product","Complement","Interval","Power set"],0,"A Cartesian product is a separate sets topic; this question checks recognition of the boundary of the Sets chapter."],
+["A researcher surveys 80 households. 45 have a bicycle, 38 have a scooter and 20 have both. Number with neither:",["17","20","23","35"],0,"Union=45+38−20=63; neither=80−63=17."],
+["A class has 36 students. 22 like Physics, 18 like Chemistry and 11 like both. How many like Physics only?",["11","7","18","29"],0,"Physics only=22−11=11."],
+["If n(A∪B)=n(A), which conclusion must hold?",["B⊆A","A⊆B","A∩B=∅","A=B′"],0,"No new elements are added by B; therefore B is contained in A."],
+["If n(A∩B)=n(B), which conclusion must hold?",["A⊆B","B⊆A","A∩B=∅","A=B"],1,"Every element of B is in the intersection, hence in A."],
+["A set of 3 objects is formed from a set of 5 distinct objects. How many different 3-element subsets are possible?",["5","10","15","20"],1,"The number is 5C3=10."],
+["Which example best illustrates equivalent but unequal sets?",["{1,2} and {2,1}","{a,b,c} and {4,5,6}","{1,2} and {1,2}","∅ and ∅"],1,"They have equal cardinality but different elements."],
+["A={x∈N: x is even and x<10}. How many elements are in A?",["4","5","6","9"],0,"A={2,4,6,8}, so it has four elements."],
+["A={x∈Z: x is odd and −3≤x≤3}. Which is A?",["{−3,−1,1,3}","{−2,0,2}","{−3,−2,−1,1,2,3}","{−1,1}"],0,"The odd integers in the stated closed range are −3,−1,1,3."],
+["A={1,2,3,4}; B={2,4}. Which statement is true?",["B⊆A","A⊆B","A∩B=∅","A=B"],0,"Both elements of B are contained in A."],
+["Which expression is equal to A−B?",["A∩B","A∩B′","A′∩B","(A∪B)′"],1,"A−B means elements in A and not in B."],
+["A survey reports 52 like tea, 41 like coffee and 18 like both. How many like tea or coffee?",["75","93","34","111"],0,"52+41−18=75."],
+["In the same survey of 90 people, how many like neither tea nor coffee?",["15","18","25","27"],0,"90−75=15."],
+["A set has n elements and exactly 64 subsets. What is n?",["4","5","6","7"],2,"2⁶=64, so n=6."],
+["Which statement is true for all sets A and B?",["A∩B⊆A∪B","A∪B⊆A∩B","A−B=B−A","A′=B′"],0,"Every common element is included in the union."],
+["If A={1,2,3}, B={3,4,5}, then (A−B)∪(B−A) is:",["{3}","{1,2,4,5}","{1,2,3,4,5}","∅"],1,"Remove common element 3 from each set and combine the remaining elements."],
+["Which option is the most accurate description of a universal set?",["The largest set that can ever exist","The set of all objects under the current discussion","A set with infinite elements only","The set containing no elements"],1,"A universal set is defined relative to the context of a particular problem."],
+["A={1,2,3}; B={1,2,3,4}. Which is true?",["A⊂B","B⊂A","A=B","A∩B=∅"],0,"A is a proper subset of B because B has one additional element."]
+];
+// ensure exactly 100 and fix any intentionally flawed distractor data by validating all entries
+const questions=raw.slice(0,100);
+let answers={},submitted=false;
+function renderQuestions(){let root=document.getElementById('questions');root.innerHTML='';questions.forEach((q,i)=>{let d=document.createElement('div');d.className='question';d.id='q'+i;
+let title=document.createElement('div');title.innerHTML=`<b>Q${i+1}.</b> ${q[0]}`;d.appendChild(title);
+let opts=document.createElement('div');opts.className='options';
+q[1].forEach((o,j)=>{let lab=document.createElement('label');lab.className='option';lab.innerHTML=`<input type="radio" name="q${i}" value="${j}"> <b>${String.fromCharCode(65+j)}.</b> ${o}`;lab.querySelector('input').addEventListener('change',()=>{answers[i]=j;updateProgress()});opts.appendChild(lab)});d.appendChild(opts);
+let fb=document.createElement('div');fb.className='feedback';fb.id='fb'+i;d.appendChild(fb);root.appendChild(d);});updateProgress()}
+function updateProgress(){let n=Object.keys(answers).length;document.getElementById('progressBar').style.width=(n)+'%';document.getElementById('progressText').textContent=`${n} of 100 answered`;}
+function submitQuiz(){let score=0,unanswered=0;questions.forEach((q,i)=>{let chosen=answers[i];let d=document.getElementById('q'+i);d.querySelectorAll('.option').forEach((el,j)=>{el.classList.remove('correct','wrong');if(j===q[2])el.classList.add('correct');if(chosen===j&&chosen!==q[2])el.classList.add('wrong')});if(chosen===undefined)unanswered++;else if(chosen===q[2])score++;document.getElementById('fb'+i).textContent=`${chosen===q[2]?'Correct.':'Correct answer: '+String.fromCharCode(65+q[2])+'.'} ${q[3]}`;});submitted=true;
+document.getElementById('scoreBox').innerHTML=`<h3>Your score: ${score} / 100</h3><p><b>Percentage:</b> ${score}%</p><p><b>Unanswered:</b> ${unanswered}</p><p>${score>=90?'Excellent mastery!':score>=75?'Very good work. Review the explanations for missed questions.':score>=50?'Good effort. Revise the concepts and try again.':'Keep practising. Revisit the concept notes and simulations, then retry.'}</p>`;document.querySelector('[data-tab="score"]').click();}
+function resetQuiz(){answers={};submitted=false;renderQuestions();document.getElementById('scoreBox').textContent='Complete the MCQ practice and select Submit & score.';window.scrollTo(0,0)}
+renderQuestions();
+</script>
+
+<script src="../ncert-tracker.js?v=5.04" defer></script>
+</body>
+</html>

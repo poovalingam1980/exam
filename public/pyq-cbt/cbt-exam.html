@@ -1,0 +1,1814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Previous Year CBT Practice Exam | CG SVG — Sivagangai</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png" />
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --navy: #0f172a;
+      --blue: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --teal: #0f766e;
+      --teal-bg: #f0fdfa;
+      --green: #15803d;
+      --green-bg: #dcfce7;
+      --red: #b91c1c;
+      --red-bg: #fee2e2;
+      --purple: #6d28d9;
+      --purple-bg: #ede9fe;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .cbt-topbar {
+      background: linear-gradient(135deg, #0b1120 0%, #1e3a8a 100%);
+      color: #fff;
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.28);
+    }
+    .cbt-brand { display: flex; align-items: center; gap: 10px; }
+    .cbt-brand img { width: 34px; height: 34px; border-radius: 8px; border: 1.5px solid #facc15; }
+    .cbt-title { font-size: 1rem; font-weight: 800; line-height: 1.2; color: #fef08a; }
+    .cbt-sub { font-size: 0.74rem; color: #cbd5e1; }
+    .cbt-top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .save-pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #bbf7d0;
+      background: rgba(22, 163, 74, 0.22);
+      border: 1px solid rgba(74, 222, 128, 0.5);
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: none;
+    }
+    .btn-lang {
+      background: rgba(20, 184, 166, 0.22);
+      color: #ccfbf1;
+      border: 1.5px solid #2dd4bf;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-weight: 800;
+      font-size: 0.8rem;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn-lang:hover { background: rgba(20, 184, 166, 0.36); }
+    .cbt-timer {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1.5px solid #38bdf8;
+      color: #e0f2fe;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .cbt-timer.warn { border-color: #facc15; color: #fef08a; }
+    .cbt-timer.danger { border-color: #f87171; background: #7f1d1d; color: #fff; }
+
+    /* Network Status Banner */
+    .net-banner {
+      display: none;
+      padding: 10px 18px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-align: center;
+      position: sticky;
+      top: 56px;
+      z-index: 55;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.14);
+      line-height: 1.45;
+    }
+    .net-banner.offline {
+      display: block;
+      background: #991b1b;
+      color: #ffffff;
+      border-bottom: 2px solid #fca5a5;
+    }
+    .net-banner.online {
+      display: block;
+      background: #15803d;
+      color: #ffffff;
+      border-bottom: 2px solid #86efac;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-back { background: rgba(255,255,255,0.14); color: #fff; text-decoration: none; }
+    .btn-back:hover { background: rgba(255,255,255,0.24); }
+    .btn-submit { background: #16a34a; color: #fff; }
+    .btn-submit:hover { background: #15803d; }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-primary:hover { background: #1e40af; }
+    .btn-review { background: var(--purple); color: #fff; }
+    .btn-review:hover { background: #5b21b6; }
+    .btn-outline { background: #fff; color: var(--navy); border: 1.5px solid var(--border); }
+    .btn-outline:hover { background: #f8fafc; }
+
+    /* Mode / Start Screen */
+    .start-wrap {
+      max-width: 820px;
+      margin: 26px auto;
+      padding: 0 14px 30px;
+      width: 100%;
+    }
+    .start-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 26px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      border-top: 5px solid #1d4ed8;
+    }
+    .start-card h1 { margin: 0 0 6px; font-size: 1.38rem; color: #0f172a; }
+    .start-card .ta-sub { color: #1e40af; font-weight: 700; font-size: 0.96rem; margin-bottom: 16px; }
+
+    /* Resume Saved Progress Card */
+    .resume-box {
+      display: none;
+      background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%);
+      border: 2px solid #16a34a;
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(22, 163, 74, 0.12);
+    }
+    .resume-box.visible { display: block; }
+    .resume-head { font-weight: 900; font-size: 1rem; color: #14532d; margin-bottom: 6px; }
+    .resume-meta { font-size: 0.86rem; color: #1e293b; margin-bottom: 12px; line-height: 1.5; }
+    .resume-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .meta-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+    .meta-box .val { font-size: 1.15rem; font-weight: 800; color: #1e3a8a; }
+    .meta-box .lbl { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+    .rules-list { margin: 0 0 18px; padding-left: 20px; font-size: 0.88rem; color: #334155; line-height: 1.65; }
+
+    /* Language Selector on Start Screen (JEE Main only) */
+    .lang-section {
+      display: none;
+      background: #f0fdfa;
+      border: 1.5px solid #5eead4;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .lang-section.visible { display: block; }
+    .lang-sec-title { font-weight: 800; font-size: 0.9rem; color: #115e59; margin-bottom: 10px; }
+    .mode-picker { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }
+    .mode-picker.single-col { grid-template-columns: 1fr; }
+    .mode-opt {
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 14px;
+      cursor: pointer;
+      background: #fff;
+      text-align: left;
+    }
+    .mode-opt.active { border-color: #1d4ed8; background: #eff6ff; }
+    .mode-opt.active-teal { border-color: #0f766e; background: #ccfbf1; }
+    .mode-opt .m-title { font-weight: 800; font-size: 0.95rem; color: #0f172a; }
+    .mode-opt .m-desc { font-size: 0.78rem; color: #475569; margin-top: 4px; }
+
+    /* Main CBT Layout */
+    .cbt-shell {
+      display: none;
+      flex: 1;
+      max-width: 1380px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 12px;
+      gap: 14px;
+    }
+    .cbt-shell.active { display: grid; grid-template-columns: minmax(0, 1fr) 310px; align-items: start; }
+    .cbt-main {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+    }
+    .subj-tabs {
+      display: flex;
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+      overflow-x: auto;
+    }
+    .subj-tab {
+      flex: 1;
+      min-width: 120px;
+      border: none;
+      background: transparent;
+      padding: 11px 14px;
+      font-weight: 800;
+      font-size: 0.86rem;
+      color: #475569;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .subj-tab.active { color: #1d4ed8; background: #fff; border-bottom-color: #1d4ed8; }
+    .subj-cnt { font-size: 0.72rem; background: #e2e8f0; color: #334155; padding: 2px 7px; border-radius: 999px; }
+    .subj-tab.active .subj-cnt { background: #dbeafe; color: #1d4ed8; }
+
+    .q-header {
+      padding: 12px 18px;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #ffffff;
+    }
+    .q-badge { font-weight: 800; font-size: 0.95rem; color: #0f172a; }
+    .q-meta-pill {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #334155;
+    }
+    .q-meta-pill.multi { background: #ede9fe; color: #5b21b6; }
+    .q-body { padding: 18px; min-height: 240px; }
+    .q-img-wrap {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 14px;
+      text-align: center;
+      position: relative;
+    }
+    .q-img-wrap img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+    .img-retry-box {
+      display: none;
+      padding: 16px;
+      background: #fef2f2;
+      border: 1px dashed #f87171;
+      border-radius: 8px;
+      color: #991b1b;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    /* Tamil Bilingual Companion Card */
+    .q-tamil-box {
+      display: none;
+      background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%);
+      border: 1.5px solid #99f6e4;
+      border-left: 5px solid #0f766e;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+    .q-tamil-box.visible { display: block; }
+    .q-tamil-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #115e59;
+      margin-bottom: 6px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed #99f6e4;
+    }
+    .q-tamil-note { font-weight: 600; color: #475569; font-size: 0.72rem; }
+    .q-tamil-text {
+      font-size: 0.94rem;
+      line-height: 1.65;
+      color: #0f172a;
+      white-space: pre-line;
+      word-break: break-word;
+    }
+    .q-tamil-loading { color: #0f766e; font-style: italic; font-size: 0.86rem; }
+
+    .multi-hint {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #5b21b6;
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      padding: 7px 12px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    .mcq-options {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .opt-btn {
+      border: 2px solid #cbd5e1;
+      background: #fff;
+      border-radius: 10px;
+      padding: 13px 10px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #0f172a;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .opt-btn:hover { border-color: #3b82f6; background: #eff6ff; }
+    .opt-btn.selected { border-color: #1d4ed8; background: #1d4ed8; color: #fff; }
+    .opt-btn.selected-multi { border-color: #6d28d9; background: #6d28d9; color: #fff; }
+    .opt-btn.correct { border-color: #15803d; background: #dcfce7; color: #14532d; }
+    .opt-btn.wrong { border-color: #b91c1c; background: #fee2e2; color: #7f1d1d; }
+
+    .num-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .num-input {
+      font-size: 1.15rem;
+      font-weight: 800;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 2px solid #94a3b8;
+      width: 210px;
+      outline: none;
+    }
+    .num-input:focus { border-color: #1d4ed8; }
+    .instant-feedback {
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: none;
+    }
+    .instant-feedback.ok { display: block; background: var(--green-bg); color: var(--green); border: 1px solid #86efac; }
+    .instant-feedback.bad { display: block; background: var(--red-bg); color: var(--red); border: 1px solid #fca5a5; }
+
+    .q-footer {
+      padding: 12px 18px;
+      border-top: 1px solid #e2e8f0;
+      background: #f8fafc;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .q-footer-left, .q-footer-right { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    /* Palette Sidebar */
+    .cbt-palette {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      border: 1px solid #e2e8f0;
+      padding: 14px;
+      position: sticky;
+      top: 72px;
+    }
+    .pal-title { font-weight: 800; font-size: 0.9rem; margin: 0 0 10px; color: #0f172a; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .pal-legend {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      font-size: 0.72rem;
+      color: #475569;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .leg-item { display: flex; align-items: center; gap: 6px; }
+    .leg-dot { width: 14px; height: 14px; border-radius: 4px; display: inline-block; flex-shrink: 0; }
+    .pal-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+    }
+    .pal-btn {
+      height: 36px;
+      border-radius: 8px;
+      border: 1.5px solid #cbd5e1;
+      background: #f1f5f9;
+      color: #334155;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+      position: relative;
+    }
+    .pal-btn.current { outline: 2.5px solid #0f172a; outline-offset: 1px; }
+    .pal-btn.visited { background: #fee2e2; border-color: #f87171; color: #991b1b; }
+    .pal-btn.answered { background: #16a34a; border-color: #15803d; color: #fff; }
+    .pal-btn.review { background: #7c3aed; border-color: #6d28d9; color: #fff; }
+    .pal-btn.ans-review { background: #7c3aed; border-color: #6d28d9; color: #fff; }
+    .pal-btn.ans-review::after {
+      content: "";
+      position: absolute;
+      bottom: 2px;
+      right: 2px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ade80;
+      border: 1px solid #fff;
+    }
+
+    /* Result Screen */
+    .result-wrap {
+      display: none;
+      max-width: 1000px;
+      margin: 22px auto;
+      padding: 0 14px 40px;
+      width: 100%;
+    }
+    .result-wrap.active { display: block; }
+    .res-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      border-top: 5px solid #16a34a;
+      margin-bottom: 18px;
+    }
+    .score-hero {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin: 16px 0;
+    }
+    .score-kpi {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .score-kpi .k-val { font-size: 1.45rem; font-weight: 900; color: #0f172a; }
+    .score-kpi .k-lbl { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+    .res-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.88rem; }
+    .res-table th, .res-table td { border: 1px solid #e2e8f0; padding: 9px 10px; text-align: center; }
+    .res-table th { background: #f1f5f9; font-weight: 800; color: #0f172a; }
+    .sync-status { margin-top: 12px; font-size: 0.84rem; font-weight: 700; color: #15803d; }
+    .key-notice {
+      margin-top: 14px;
+      background: #fffbeb;
+      border: 1.5px solid #f59e0b;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.86rem;
+      color: #78350f;
+      line-height: 1.55;
+      display: none;
+    }
+
+    .rev-filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .rev-item {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-left: 5px solid #94a3b8;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .rev-item.ok { border-left-color: #16a34a; }
+    .rev-item.bad { border-left-color: #dc2626; }
+    .rev-item.att { border-left-color: #1d4ed8; }
+    .rev-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-weight: 800; font-size: 0.88rem; margin-bottom: 10px; }
+    .rev-item img { max-width: 100%; height: auto; border-radius: 6px; border: 1px solid #f1f5f9; }
+    .rev-ta {
+      margin-top: 10px;
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 0.86rem;
+      color: #115e59;
+      white-space: pre-line;
+      line-height: 1.55;
+    }
+    .rev-sol {
+      margin-top: 10px;
+      background: #ecfdf5;
+      border: 1.5px solid #6ee7b7;
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .rev-sol-title {
+      font-size: 0.8rem;
+      font-weight: 900;
+      color: #065f46;
+      margin-bottom: 6px;
+    }
+    .rev-sol img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+      background: #ffffff;
+      border: 1px solid #a7f3d0;
+      padding: 6px;
+      display: block;
+    }
+
+    @media (max-width: 900px) {
+      .cbt-shell.active { grid-template-columns: 1fr; }
+      .cbt-palette { position: static; }
+      .mcq-options { grid-template-columns: repeat(2, 1fr); }
+      .mode-picker { grid-template-columns: 1fr; }
+    }
+    @media print {
+      .cbt-topbar, .net-banner, .rev-filters, .no-print { display: none !important; }
+      body { background: #fff; }
+      .res-card { box-shadow: none; border: 1px solid #cbd5e1; }
+    }
+  </style>
+</head>
+<body>
+  <header class="cbt-topbar">
+    <div class="cbt-brand">
+      <img src="../icon-192.png" alt="CG SVG" />
+      <div>
+        <div class="cbt-title" id="topExamTitle">Previous Year CBT Exam</div>
+        <div class="cbt-sub">CG SVG • Chief Educational Office, Sivagangai</div>
+      </div>
+    </div>
+    <div class="cbt-top-actions">
+      <span class="save-pill" id="savePill">💾 Auto-Saved</span>
+      <button type="button" class="btn-lang" id="btnLangToggle" onclick="toggleExamLang()">🌐 EN + தமிழ்</button>
+      <div class="cbt-timer" id="timerBadge" style="display:none;">⏱️ 03:00:00</div>
+      <button type="button" class="btn btn-submit" id="btnTopSubmit" style="display:none;" onclick="confirmSubmit()">✅ Submit Exam</button>
+      <a class="btn btn-back" id="btnBackHub" href="../07_resources_external_portals.html#sec-pyq-cbt-hub" onclick="return handleBackToHub(event)">⬅️ Back to Hub</a>
+    </div>
+  </header>
+
+  <!-- Network Status Banner -->
+  <div class="net-banner" id="netStatusBanner" role="status" aria-live="polite"></div>
+
+  <!-- Start / Instructions Screen -->
+  <main class="start-wrap" id="startScreen">
+    <div class="start-card">
+      <h1 id="startTitle">Loading Question Paper...</h1>
+      <div class="ta-sub" id="startTitleTa">வினாத்தாள் ஏற்றப்படுகிறது...</div>
+
+      <!-- Resume Saved Session Card -->
+      <div class="resume-box" id="resumeCard">
+        <div class="resume-head">⏯️ பாதியில் நிறுத்தப்பட்ட தேர்வு கண்டறியப்பட்டது (Unfinished Exam Found)</div>
+        <div class="resume-meta" id="resumeMetaText"></div>
+        <div class="resume-actions">
+          <button type="button" class="btn btn-submit" onclick="resumeExam()" style="padding:10px 18px; font-size:0.92rem;">
+            ▶️ விட்ட நேரத்திலிருந்து தொடரவும் (Resume Exam)
+          </button>
+          <button type="button" class="btn btn-outline" onclick="discardAndReset()">
+            🔄 புதிதாகத் தொடங்குக (Start Fresh)
+          </button>
+        </div>
+      </div>
+
+      <div class="meta-grid">
+        <div class="meta-box"><div class="val" id="metaQCount">—</div><div class="lbl">Total Questions</div></div>
+        <div class="meta-box"><div class="val" id="metaMarks">—</div><div class="lbl">Max Marks</div></div>
+        <div class="meta-box"><div class="val" id="metaTime">180 Min</div><div class="lbl">Exam Duration</div></div>
+        <div class="meta-box"><div class="val" id="metaMarkingVal">+4 / -1</div><div class="lbl" id="metaMarkingLbl">NTA Marking Scheme</div></div>
+      </div>
+      <ul class="rules-list" id="rulesList">
+        <li><strong>Subjects:</strong> Mathematics, Physics, and Chemistry.</li>
+        <li><strong>Auto-Save &amp; Resume:</strong> உங்கள் பதில்களும் மீதமுள்ள நேரமும் ஒவ்வொரு 5 வினாடிகளுக்கும் தானாகவே சேமிக்கப்படும். இடையே வெளியேறினாலும் மீண்டும் விட்ட நேரத்திலிருந்து தொடரலாம்.</li>
+        <li><strong>Offline Safety:</strong> இணைய இணைப்பு துண்டிக்கப்பட்டாலும் தேர்வு நிற்காது; இணைப்பு திரும்பியவுடன் தானாகவே தொடரும்.</li>
+      </ul>
+
+      <!-- JEE Main Bilingual Language Selector (Hidden for JEE Advanced) -->
+      <div class="lang-section" id="langSection">
+        <div class="lang-sec-title">🌐 தேர்வு மொழியைத் தேர்ந்தெடுக்கவும் (Select Exam Language):</div>
+        <div class="mode-picker" style="margin-bottom:0;">
+          <div class="mode-opt active-teal" id="langBiBtn" onclick="selectLang('bilingual')">
+            <div class="m-title">🇮🇳 இருமொழி (English + தமிழ்)</div>
+            <div class="m-desc">அசல் வினாப் படத்துடன் தமிழ் மொழிபெயர்ப்பு மற்றும் தமிழ் தேர்வு இடைமுகம் (NTA Bilingual Mode).</div>
+          </div>
+          <div class="mode-opt" id="langEnBtn" onclick="selectLang('en')">
+            <div class="m-title">🇬🇧 English Only</div>
+            <div class="m-desc">Standard English-only NTA CBT exam interface.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mode-picker" id="modePicker">
+        <div class="mode-opt active" id="modeExamBtn" onclick="selectMode('exam')">
+          <div class="m-title" id="modeExamTitle">⏱️ Real CBT Exam Mode</div>
+          <div class="m-desc" id="modeExamDesc">3-hour countdown timer. Answers are hidden until you submit the exam.</div>
+        </div>
+        <div class="mode-opt" id="modePracticeBtn" onclick="selectMode('practice')">
+          <div class="m-title">📖 Instant Practice Mode</div>
+          <div class="m-desc">Check the correct answer immediately after each question while practicing.</div>
+        </div>
+      </div>
+      <button type="button" class="btn btn-primary" id="btnStartExam" style="width:100%; justify-content:center; padding:13px; font-size:1rem;" disabled onclick="startExam(false)">
+        🚀 Start CBT Exam • தேர்வைத் தொடங்குக
+      </button>
+    </div>
+  </main>
+
+  <!-- Active CBT Shell -->
+  <section class="cbt-shell" id="cbtShell">
+    <div class="cbt-main">
+      <div class="subj-tabs" id="subjTabs"></div>
+      <div class="q-header">
+        <div class="q-badge" id="qBadge">Question 1</div>
+        <div class="q-meta-pill" id="qMetaPill">MCQ • +4 / -1</div>
+      </div>
+      <div class="q-body">
+        <div class="q-img-wrap">
+          <img id="qImage" src="" alt="Question" />
+          <div class="img-retry-box" id="imgRetryBox">
+            📡 இணைய இணைப்பு இல்லாததால் இந்த வினாப் படம் ஏற்றப்படவில்லை. இணையம் திரும்பியவுடன் தானாகவே ஏற்றப்படும்.
+            <div style="margin-top:8px;">
+              <button type="button" class="btn btn-outline" onclick="retryCurrentImage()">🔄 மீண்டும் முயற்சி செய்க (Retry Image)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tamil Bilingual Translation Companion (JEE Main Bilingual Mode) -->
+        <div class="q-tamil-box" id="qTamilBox">
+          <div class="q-tamil-head">
+            <span>🇮🇳 தமிழ் மொழிபெயர்ப்பு (Tamil Translation)</span>
+            <span class="q-tamil-note">சமன்பாடுகள் / படங்களுக்கு மேலே உள்ள அசல் வினாவைப் பார்க்கவும்</span>
+          </div>
+          <div class="q-tamil-text" id="qTamilText"></div>
+        </div>
+
+        <div id="answerArea"></div>
+        <div class="instant-feedback" id="instantFeedback"></div>
+      </div>
+      <div class="q-footer">
+        <div class="q-footer-left">
+          <button type="button" class="btn btn-outline" id="btnPrevQ" onclick="prevQuestion()">⬅️ Previous</button>
+          <button type="button" class="btn btn-outline" id="btnClearQ" onclick="clearResponse()">🧹 Clear</button>
+          <button type="button" class="btn btn-review" id="btnMarkQ" onclick="markForReview()">🔖 Mark &amp; Next</button>
+        </div>
+        <div class="q-footer-right">
+          <button type="button" class="btn btn-primary" id="btnNextQ" onclick="saveAndNext()">Save &amp; Next ➡️</button>
+        </div>
+      </div>
+    </div>
+
+    <aside class="cbt-palette">
+      <div class="pal-title">
+        <span id="palHeading">Question Palette</span>
+        <span id="palAnsweredCount" style="font-size:0.78rem; color:#15803d;">0 / 75</span>
+      </div>
+      <div class="pal-legend" id="palLegend">
+        <div class="leg-item"><span class="leg-dot" style="background:#16a34a;"></span><span id="legAns">Answered</span></div>
+        <div class="leg-item"><span class="leg-dot" style="background:#fee2e2; border:1px solid #f87171;"></span><span id="legNotAns">Not Answered</span></div>
+        <div class="leg-item"><span class="leg-dot" style="background:#7c3aed;"></span><span id="legMarked">Marked</span></div>
+        <div class="leg-item"><span class="leg-dot" style="background:#f1f5f9; border:1px solid #cbd5e1;"></span><span id="legNotVis">Not Visited</span></div>
+      </div>
+      <div class="pal-grid" id="palGrid"></div>
+      <button type="button" class="btn btn-submit" id="btnPalSubmit" style="width:100%; justify-content:center; margin-top:14px;" onclick="confirmSubmit()">
+        ✅ Finish &amp; View Summary
+      </button>
+    </aside>
+  </section>
+
+  <!-- Result & Review Screen -->
+  <section class="result-wrap" id="resultScreen">
+    <div class="res-card">
+      <h2 id="resHeading" style="margin:0 0 6px; color:#0f172a;">🏆 Exam Result &amp; Performance Summary</h2>
+      <div id="resPaperTitle" style="color:#475569; font-size:0.9rem; font-weight:700;"></div>
+      <div class="score-hero" id="scoreHero"></div>
+      <table class="res-table" id="resSubjTable">
+        <thead id="resSubjHead"></thead>
+        <tbody></tbody>
+      </table>
+      <div class="key-notice" id="keyNoticeBox"></div>
+      <div class="sync-status" id="syncStatus"></div>
+      <div class="no-print" style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary" onclick="window.location.reload()">🔄 Retake Exam</button>
+        <button type="button" class="btn btn-outline" onclick="window.print()">🖨️ Print / Save Response Sheet</button>
+        <a class="btn btn-outline" href="../07_resources_external_portals.html#sec-pyq-cbt-hub" style="text-decoration:none;">⬅️ Back to CBT Practice Hub</a>
+      </div>
+    </div>
+
+    <div class="res-card" style="border-top-color:#1d4ed8;">
+      <h3 id="revHeading" style="margin:0 0 12px;">📋 Question-by-Question Answer Review</h3>
+      <div class="rev-filters no-print" id="revFilters"></div>
+      <div id="reviewList"></div>
+    </div>
+  </section>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const paperSlug = (params.get("paper") || "jee-main-2026-02apr-s1").replace(/[^a-zA-Z0-9_-]/g, "");
+    const PROGRESS_KEY = "cg_cbt_progress_" + paperSlug;
+    const PENDING_SCORES_KEY = "cg_cbt_pending_scores_v1";
+    const LANG_PREF_KEY = "cg_cbt_lang_pref_v1";
+    const TA_CACHE_KEY = "cg_cbt_ta_cache_" + paperSlug;
+
+    const SUBJ_TA = {
+      Mathematics: "கணிதம்",
+      Physics: "இயற்பியல்",
+      Chemistry: "வேதியியல்",
+      Biology: "உயிரியல்",
+      Botany: "தாவரவியல்",
+      Zoology: "விலங்கியல்"
+    };
+
+    let paper = null;
+    let hasAnswerKey = true;
+    let isBilingualSupported = false;
+    let examLang = "en"; // 'bilingual' | 'en'
+    let examMode = "exam"; // 'exam' | 'practice'
+    let currentIdx = 0;
+    let activeSubject = "";
+    let responses = {};   // q -> string
+    let visited = {};     // q -> true
+    let marked = {};      // q -> true
+    let secondsLeft = 180 * 60;
+    let timerHandle = null;
+    let tickCounter = 0;
+    let examStarted = false;
+    let submitted = false;
+    let allowLeave = false;
+    let imageFailedOffline = false;
+    let savedProgressCache = null;
+    let onlineBannerTimer = null;
+    let taCache = {};
+    const inflightTa = {};
+
+    function isTaUI() {
+      return isBilingualSupported && examLang === "bilingual";
+    }
+
+    function subjLabel(subj) {
+      if (isTaUI() && SUBJ_TA[subj]) return `${subj} • ${SUBJ_TA[subj]}`;
+      return subj;
+    }
+
+    function loadTaCache() {
+      try {
+        taCache = JSON.parse(localStorage.getItem(TA_CACHE_KEY) || "{}") || {};
+      } catch (e) { taCache = {}; }
+    }
+
+    function saveTaCache() {
+      try {
+        localStorage.setItem(TA_CACHE_KEY, JSON.stringify(taCache));
+      } catch (e) {}
+    }
+
+    function formatHMS(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const r = s % 60;
+      return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+    }
+
+    // ---------- Bilingual Tamil Translation Engine ----------
+    async function translateViaGoogleDirect(src) {
+      const gUrl = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=ta&dt=t&q=" + encodeURIComponent(src);
+      const resp = await fetch(gUrl);
+      if (!resp.ok) return "";
+      const data = await resp.json();
+      if (Array.isArray(data) && Array.isArray(data[0])) {
+        return data[0].map(seg => (Array.isArray(seg) && seg[0] ? String(seg[0]) : "")).join("").trim();
+      }
+      return "";
+    }
+
+    async function translateViaWorker(src) {
+      const resp = await fetch("/api/translate-ta", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: src })
+      });
+      if (!resp.ok) return "";
+      const data = await resp.json();
+      return (data && data.ok && data.ta) ? String(data.ta).trim() : "";
+    }
+
+    async function translateViaMyMemory(src) {
+      const clean = src.replace(/\s+/g, " ").trim().slice(0, 480);
+      const mUrl = "https://api.mymemory.translated.net/get?q=" + encodeURIComponent(clean) + "&langpair=en|ta";
+      const resp = await fetch(mUrl);
+      if (!resp.ok) return "";
+      const data = await resp.json();
+      const ta = data && data.responseData && data.responseData.translatedText ? String(data.responseData.translatedText).trim() : "";
+      if (!ta || ta.toUpperCase().includes("MYMEMORY WARNING")) return "";
+      return ta;
+    }
+
+    async function fetchTamilTranslation(qObj) {
+      if (!qObj) return "";
+      if (qObj.text_ta) return qObj.text_ta;
+      const key = String(qObj.q);
+      if (taCache[key]) return taCache[key];
+      const src = String(qObj.text_en || "").trim();
+      if (!src) return "";
+      if (inflightTa[key]) return inflightTa[key];
+
+      inflightTa[key] = (async () => {
+        const providers = [translateViaGoogleDirect, translateViaWorker, translateViaMyMemory];
+        for (const fn of providers) {
+          try {
+            const ta = await fn(src);
+            if (ta) {
+              taCache[key] = ta;
+              saveTaCache();
+              return ta;
+            }
+          } catch (e) {}
+        }
+        return "";
+      })();
+
+      const out = await inflightTa[key];
+      delete inflightTa[key];
+      return out;
+    }
+
+    function prefetchUpcomingTamil(idx) {
+      if (!isTaUI() || !paper || !navigator.onLine) return;
+      for (let i = 1; i <= 2; i++) {
+        const nq = paper.questions[idx + i];
+        if (nq && !nq.text_ta && !taCache[String(nq.q)] && nq.text_en) {
+          fetchTamilTranslation(nq);
+        }
+      }
+    }
+
+    function applyStaticUIText() {
+      const bi = isTaUI();
+      const langBtn = document.getElementById("btnLangToggle");
+      if (langBtn) {
+        langBtn.style.display = (isBilingualSupported && examStarted && !submitted) ? "inline-flex" : "none";
+        langBtn.textContent = bi ? "🌐 EN + தமிழ் ✓" : "🌐 English Only (தமிழ்)";
+      }
+      document.getElementById("btnTopSubmit").textContent = bi ? "✅ சமர்ப்பி (Submit)" : "✅ Submit Exam";
+      document.getElementById("btnPrevQ").textContent = bi ? "⬅️ முந்தைய வினா" : "⬅️ Previous";
+      document.getElementById("btnClearQ").textContent = bi ? "🧹 அழி" : "🧹 Clear";
+      document.getElementById("btnMarkQ").textContent = bi ? "🔖 குறித்து அடுத்து" : "🔖 Mark & Next";
+      document.getElementById("btnNextQ").textContent = bi ? "சேமி & அடுத்து ➡️" : "Save & Next ➡️";
+      document.getElementById("legAns").textContent = bi ? "பதிலளித்தவை" : "Answered";
+      document.getElementById("legNotAns").textContent = bi ? "பதிலளிக்காதவை" : "Not Answered";
+      document.getElementById("legMarked").textContent = bi ? "குறித்தவை" : "Marked";
+      document.getElementById("legNotVis").textContent = bi ? "பார்க்காதவை" : "Not Visited";
+      document.getElementById("btnPalSubmit").textContent = bi ? "✅ தேர்வை முடித்து மதிப்பெண் காண்க" : "✅ Finish & View Summary";
+    }
+
+    function selectLang(lang) {
+      if (!isBilingualSupported) return;
+      examLang = lang === "bilingual" ? "bilingual" : "en";
+      try { localStorage.setItem(LANG_PREF_KEY, examLang); } catch (e) {}
+      document.getElementById("langBiBtn").classList.toggle("active-teal", examLang === "bilingual");
+      document.getElementById("langEnBtn").classList.toggle("active-teal", examLang === "en");
+    }
+
+    function toggleExamLang() {
+      if (!isBilingualSupported) return;
+      examLang = examLang === "bilingual" ? "en" : "bilingual";
+      try { localStorage.setItem(LANG_PREF_KEY, examLang); } catch (e) {}
+      applyStaticUIText();
+      if (examStarted && !submitted) {
+        renderQuestion(currentIdx);
+      }
+    }
+
+    // ---------- Network Status & Offline Auto-Resume ----------
+    function showNetBanner(state) {
+      const banner = document.getElementById("netStatusBanner");
+      if (!banner) return;
+      if (onlineBannerTimer) { clearTimeout(onlineBannerTimer); onlineBannerTimer = null; }
+      if (state === "offline") {
+        banner.className = "net-banner offline";
+        banner.textContent = "📡 இணைய இணைப்பு துண்டிக்கப்பட்டுள்ளது! (Internet Disconnected) — கவலைப்பட வேண்டாம்: உங்கள் பதில்களும் நேரமும் பாதுகாப்பாகச் சேமிக்கப்படுகின்றன. இணையம் திரும்பியவுடன் தேர்வு தானாகவே தொடரும்.";
+      } else if (state === "online") {
+        banner.className = "net-banner online";
+        banner.textContent = "✅ இணைய இணைப்பு மீண்டும் கிடைத்துவிட்டது! (Back Online) — உங்கள் தேர்வு தடையின்றித் தொடர்கிறது.";
+        onlineBannerTimer = setTimeout(() => {
+          banner.className = "net-banner";
+          banner.textContent = "";
+        }, 4500);
+      }
+    }
+
+    window.addEventListener("offline", () => {
+      if (examStarted && !submitted) saveProgress();
+      showNetBanner("offline");
+    });
+
+    window.addEventListener("online", () => {
+      showNetBanner("online");
+      if (examStarted && !submitted && imageFailedOffline) {
+        retryCurrentImage();
+      }
+      if (examStarted && !submitted) {
+        preloadUpcomingImages(currentIdx);
+        if (isTaUI()) renderTamilCompanion(paper.questions[currentIdx]);
+      }
+      flushPendingScores();
+    });
+
+    // ---------- Exit Warning (Back to Hub & Tab Close) ----------
+    function handleBackToHub(e) {
+      if (examStarted && !submitted) {
+        if (e) e.preventDefault();
+        saveProgress();
+        const ansCnt = Object.keys(responses).filter(k => responses[k] !== "").length;
+        const msg =
+          "⚠️ எச்சரிக்கை: தேர்வு தற்போது நடந்து கொண்டிருக்கிறது!\n" +
+          `பதிலளித்த வினாக்கள்: ${ansCnt} / ${paper ? paper.questions.length : 0} | மீதமுள்ள நேரம்: ${formatHMS(secondsLeft)}\n\n` +
+          "நீங்கள் இப்போது வெளியேறினாலும், உங்கள் பதில்களும் மீதமுள்ள நேரமும் பாதுகாப்பாகச் சேமிக்கப்படும். பின்னர் மீண்டும் இதே வினாத்தாளைத் திறந்து விட்ட நேரத்திலிருந்து தொடரலாம்.\n\n" +
+          "இப்போது வெளியேறி CBT Hub-க்குத் திரும்ப வேண்டுமா? (Leave exam and return to Hub?)";
+        if (confirm(msg)) {
+          allowLeave = true;
+          window.location.href = "../07_resources_external_portals.html#sec-pyq-cbt-hub";
+        }
+        return false;
+      }
+      return true;
+    }
+
+    window.addEventListener("beforeunload", (e) => {
+      if (examStarted && !submitted && !allowLeave) {
+        saveProgress();
+        e.preventDefault();
+        e.returnValue = "";
+      }
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden" && examStarted && !submitted) {
+        saveProgress();
+      }
+    });
+
+    window.addEventListener("pagehide", () => {
+      if (examStarted && !submitted) saveProgress();
+    });
+
+    // ---------- Auto-Save & Resume Progress ----------
+    function saveProgress() {
+      if (!paper || !examStarted || submitted) return;
+      try {
+        const payload = {
+          paperId: paper.id,
+          examMode,
+          examLang,
+          currentIdx,
+          activeSubject,
+          responses,
+          visited,
+          marked,
+          secondsLeft,
+          savedAt: new Date().toISOString()
+        };
+        localStorage.setItem(PROGRESS_KEY, JSON.stringify(payload));
+        const pill = document.getElementById("savePill");
+        if (pill) {
+          pill.style.display = "inline-flex";
+          pill.textContent = navigator.onLine ? "💾 Auto-Saved" : "💾 Saved Locally (Offline)";
+        }
+      } catch (e) {}
+    }
+
+    function loadSavedProgress() {
+      try {
+        const raw = localStorage.getItem(PROGRESS_KEY);
+        if (!raw) return null;
+        const data = JSON.parse(raw);
+        if (!data || typeof data.secondsLeft !== "number" || data.secondsLeft <= 0) return null;
+        return data;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function clearSavedProgress() {
+      try { localStorage.removeItem(PROGRESS_KEY); } catch (e) {}
+      savedProgressCache = null;
+      const pill = document.getElementById("savePill");
+      if (pill) pill.style.display = "none";
+    }
+
+    function discardAndReset() {
+      const saved = savedProgressCache;
+      const ansCnt = saved && saved.responses ? Object.keys(saved.responses).filter(k => saved.responses[k] !== "").length : 0;
+      if (ansCnt > 0) {
+        if (!confirm(`சேமிக்கப்பட்ட ${ansCnt} பதில்களையும் அழித்துவிட்டு புதிதாகத் தொடங்க வேண்டுமா? (Clear saved progress and start fresh?)`)) {
+          return;
+        }
+      }
+      clearSavedProgress();
+      document.getElementById("resumeCard").classList.remove("visible");
+    }
+
+    function resumeExam() {
+      if (!paper || !savedProgressCache) return;
+      const s = savedProgressCache;
+      examMode = (s.examMode === "practice" && hasAnswerKey) ? "practice" : "exam";
+      if (isBilingualSupported && s.examLang) {
+        examLang = s.examLang === "en" ? "en" : "bilingual";
+      }
+      responses = s.responses || {};
+      visited = s.visited || {};
+      marked = s.marked || {};
+      secondsLeft = Math.max(5, Math.min((paper.duration_min || 180) * 60, s.secondsLeft));
+      currentIdx = Math.max(0, Math.min(paper.questions.length - 1, s.currentIdx || 0));
+      activeSubject = s.activeSubject || paper.questions[currentIdx].subject;
+      startExam(true);
+    }
+
+    // ---------- Load Paper ----------
+    async function loadPaper() {
+      loadTaCache();
+      if (!navigator.onLine) showNetBanner("offline");
+      flushPendingScores();
+      try {
+        const res = await fetch(`./${paperSlug}/paper.json?v=5.04`);
+        if (!res.ok) throw new Error("Paper not found");
+        paper = await res.json();
+        hasAnswerKey = paper.has_answer_key !== false;
+        isBilingualSupported = paper.bilingual === true;
+
+        if (isBilingualSupported) {
+          let pref = "bilingual";
+          try {
+            const savedPref = localStorage.getItem(LANG_PREF_KEY);
+            if (savedPref === "en" || savedPref === "bilingual") pref = savedPref;
+          } catch (e) {}
+          examLang = pref;
+          document.getElementById("langSection").classList.add("visible");
+          selectLang(examLang);
+        } else {
+          examLang = "en";
+          document.getElementById("langSection").classList.remove("visible");
+        }
+
+        document.title = `${paper.title} | CG SVG CBT`;
+        document.getElementById("topExamTitle").textContent = paper.title;
+        document.getElementById("startTitle").textContent = paper.title;
+        document.getElementById("startTitleTa").textContent = paper.title_ta || paper.exam;
+        document.getElementById("metaQCount").textContent = paper.questions.length;
+        document.getElementById("metaMarks").textContent = paper.total_marks;
+        document.getElementById("metaTime").textContent = `${paper.duration_min} Min`;
+        secondsLeft = (paper.duration_min || 180) * 60;
+        activeSubject = paper.subjects[0] || "Mathematics";
+
+        const rulesEl = document.getElementById("rulesList");
+        if (hasAnswerKey) {
+          document.getElementById("metaMarkingVal").textContent = "+4 / -1";
+          document.getElementById("metaMarkingLbl").textContent = "NTA Marking Scheme";
+          const subjSummary = paper.subjects.map(s => SUBJ_TA[s] ? `${s} (${SUBJ_TA[s]})` : s).join(", ");
+          const numCount = paper.questions.filter(q => q.type === "num").length;
+          const mcqCount = paper.questions.length - numCount;
+          const typeDesc = numCount > 0 ? `${mcqCount} MCQs + ${numCount} Numerical` : `${mcqCount} MCQs`;
+          rulesEl.innerHTML = `
+            <li><strong>Subjects / பாடங்கள்:</strong> ${subjSummary} — ${typeDesc}.</li>
+            <li><strong>Bilingual Support (இருமொழி வசதி):</strong> ${paper.exam || "CBT"} தேர்வுக்கு <strong>English + தமிழ்</strong> இருமொழி வசதி உள்ளது; தேர்வு நடக்கும்போதும் மேலே உள்ள 🌐 பொத்தான் மூலம் மொழியை மாற்றலாம்.</li>
+            <li><strong>Scoring:</strong> சரியான விடைக்கு +4 மதிப்பெண்கள், தவறான விடைக்கு −1 மதிப்பெண், பதிலளிக்காத வினாவுக்கு 0 மதிப்பெண்.</li>
+            <li><strong>Auto-Save &amp; Offline Safety:</strong> பதில்களும் மீதமுள்ள நேரமும் தானாகச் சேமிக்கப்படும்; இணையம் துண்டிக்கப்பட்டாலும் தேர்வு தொடரும்.</li>
+          `;
+        } else {
+          document.getElementById("metaMarkingVal").textContent = "IIT Pattern";
+          document.getElementById("metaMarkingLbl").textContent = "Single / Multi / Num";
+          document.getElementById("modePracticeBtn").style.display = "none";
+          document.getElementById("modePicker").classList.add("single-col");
+          document.getElementById("modeExamTitle").textContent = "⏱️ Official IIT JEE Advanced Timed CBT Mode";
+          document.getElementById("modeExamDesc").textContent = "3-hour countdown timer with Single Correct (A–D), Multi-Correct (One or More), and Numerical Value inputs + Printable Response Sheet.";
+          rulesEl.innerHTML = `
+            <li><strong>Subjects:</strong> ${paper.subjects.join(", ")} — Official IIT JEE Advanced Question Paper (${paper.questions.length} Questions).</li>
+            <li><strong>Question Types:</strong> Single Correct (A/B/C/D), One or More Correct (Multi-Select A/B/C/D), and Numerical / Integer Value questions.</li>
+            <li><strong>Auto-Save &amp; Resume:</strong> உங்கள் பதில்களும் மீதமுள்ள நேரமும் தானாகவே சேமிக்கப்படும். இடையே வெளியேறினாலும் மீண்டும் விட்ட நேரத்திலிருந்து தொடரலாம்.</li>
+            <li><strong>Self-Verification:</strong> தேர்வு முடிந்தவுடன் உங்கள் முழு Response Sheet காட்டப்படும்; அதிகாரப்பூர்வ IIT JEE Advanced Answer Key இணைப்பு வழியாக உடனே சரிபார்த்துக் கொள்ளலாம்.</li>
+          `;
+        }
+
+        // Check for unfinished saved progress
+        savedProgressCache = loadSavedProgress();
+        if (savedProgressCache) {
+          const ansCnt = Object.keys(savedProgressCache.responses || {}).filter(k => savedProgressCache.responses[k] !== "").length;
+          const qNum = paper.questions[savedProgressCache.currentIdx] ? paper.questions[savedProgressCache.currentIdx].q : 1;
+          let savedWhen = "";
+          try {
+            savedWhen = new Date(savedProgressCache.savedAt).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" });
+          } catch (e) {}
+          document.getElementById("resumeMetaText").innerHTML =
+            `மீதமுள்ள நேரம் (Remaining Time): <strong>${formatHMS(savedProgressCache.secondsLeft)}</strong> • ` +
+            `பதிலளித்தவை (Answered): <strong>${ansCnt} / ${paper.questions.length}</strong> • ` +
+            `கடைசி வினா: <strong>Q${qNum}</strong>` +
+            (savedWhen ? ` <span style="color:#475569;">(${savedWhen})</span>` : "");
+          document.getElementById("resumeCard").classList.add("visible");
+        }
+
+        document.getElementById("btnStartExam").disabled = false;
+      } catch (err) {
+        document.getElementById("startTitle").textContent = "Unable to load question paper";
+        document.getElementById("startTitleTa").textContent = navigator.onLine
+          ? String(err.message || err)
+          : "இணைய இணைப்பு இல்லை. இணையம் கிடைத்தவுடன் பக்கத்தை Refresh செய்யவும்.";
+      }
+    }
+
+    function selectMode(mode) {
+      if (!hasAnswerKey) mode = "exam";
+      examMode = mode;
+      document.getElementById("modeExamBtn").classList.toggle("active", mode === "exam");
+      document.getElementById("modePracticeBtn").classList.toggle("active", mode === "practice");
+    }
+
+    function startExam(isResuming) {
+      if (!paper) return;
+      if (!isResuming) {
+        clearSavedProgress();
+        responses = {};
+        visited = {};
+        marked = {};
+        currentIdx = 0;
+        activeSubject = paper.subjects[0] || "Mathematics";
+        secondsLeft = (paper.duration_min || 180) * 60;
+      }
+      examStarted = true;
+      submitted = false;
+      allowLeave = false;
+
+      document.getElementById("startScreen").style.display = "none";
+      document.getElementById("cbtShell").classList.add("active");
+      document.getElementById("btnTopSubmit").style.display = "inline-flex";
+      applyStaticUIText();
+
+      if (timerHandle) clearInterval(timerHandle);
+      if (examMode === "exam") {
+        document.getElementById("timerBadge").style.display = "inline-flex";
+        updateTimerText();
+        tickCounter = 0;
+        timerHandle = setInterval(() => {
+          secondsLeft--;
+          tickCounter++;
+          updateTimerText();
+          if (tickCounter % 5 === 0) saveProgress();
+          if (secondsLeft <= 0) {
+            clearInterval(timerHandle);
+            submitExam();
+          }
+        }, 1000);
+      }
+      renderQuestion(currentIdx);
+      saveProgress();
+    }
+
+    function updateTimerText() {
+      const el = document.getElementById("timerBadge");
+      el.textContent = `⏱️ ${formatHMS(secondsLeft)}`;
+      el.classList.remove("warn", "danger");
+      if (secondsLeft <= 300) el.classList.add("danger");
+      else if (secondsLeft <= 900) el.classList.add("warn");
+    }
+
+    function renderSubjectTabs() {
+      const wrap = document.getElementById("subjTabs");
+      wrap.innerHTML = paper.subjects.map(subj => {
+        const subQs = paper.questions.filter(x => x.subject === subj);
+        const ansCnt = subQs.filter(x => responses[x.q] !== undefined && responses[x.q] !== "").length;
+        const isAct = subj === activeSubject;
+        return `<button type="button" class="subj-tab ${isAct ? "active" : ""}" onclick="switchSubject('${subj}')">
+          <span>${subjLabel(subj)}</span>
+          <span class="subj-cnt">${ansCnt}/${subQs.length}</span>
+        </button>`;
+      }).join("");
+    }
+
+    function switchSubject(subj) {
+      activeSubject = subj;
+      const firstIdx = paper.questions.findIndex(x => x.subject === subj);
+      if (firstIdx >= 0) renderQuestion(firstIdx);
+    }
+
+    function renderPalette() {
+      const subQs = paper.questions.filter(x => x.subject === activeSubject);
+      document.getElementById("palHeading").textContent = isTaUI()
+        ? `${SUBJ_TA[activeSubject] || activeSubject} — வினாப் பட்டியல்`
+        : `${activeSubject} Palette`;
+      const totalAns = Object.keys(responses).filter(k => responses[k] !== "").length;
+      document.getElementById("palAnsweredCount").textContent = isTaUI()
+        ? `${totalAns} / ${paper.questions.length} பதிலளித்தவை`
+        : `${totalAns} / ${paper.questions.length} Answered`;
+      const grid = document.getElementById("palGrid");
+      grid.innerHTML = subQs.map(qObj => {
+        const idx = paper.questions.findIndex(x => x.q === qObj.q);
+        const hasAns = responses[qObj.q] !== undefined && responses[qObj.q] !== "";
+        const isRev = !!marked[qObj.q];
+        const isVis = !!visited[qObj.q];
+        let cls = "pal-btn";
+        if (hasAns && isRev) cls += " ans-review";
+        else if (isRev) cls += " review";
+        else if (hasAns) cls += " answered";
+        else if (isVis) cls += " visited";
+        if (idx === currentIdx) cls += " current";
+        return `<button type="button" class="${cls}" onclick="renderQuestion(${idx})">${qObj.q}</button>`;
+      }).join("");
+    }
+
+    function normalizeNum(v) {
+      const s = String(v == null ? "" : v).trim();
+      if (!s) return "";
+      const n = Number(s);
+      return Number.isFinite(n) ? String(n) : s.toLowerCase();
+    }
+
+    function isCorrectAnswer(qObj, userVal) {
+      if (!hasAnswerKey || !qObj.answer) return false;
+      if (userVal === undefined || userVal === "") return false;
+      if (qObj.type === "mcq" || qObj.type === "mcq_abcd" || qObj.type === "multi_abcd") {
+        const u = String(userVal).trim().toUpperCase();
+        const validSet = String(qObj.answer).toUpperCase().split(/\s+OR\s+|\|/).map(s => s.trim()).filter(Boolean);
+        return validSet.includes(u);
+      }
+      return normalizeNum(userVal) === normalizeNum(qObj.answer);
+    }
+
+    function preloadUpcomingImages(idx) {
+      if (!paper || !navigator.onLine) return;
+      for (let i = 1; i <= 3; i++) {
+        const nextQ = paper.questions[idx + i];
+        if (nextQ && nextQ.img) {
+          const im = new Image();
+          im.src = nextQ.img;
+        }
+      }
+    }
+
+    function retryCurrentImage() {
+      if (!paper) return;
+      const qObj = paper.questions[currentIdx];
+      const imgEl = document.getElementById("qImage");
+      const retryBox = document.getElementById("imgRetryBox");
+      retryBox.style.display = "none";
+      imgEl.style.display = "block";
+      imageFailedOffline = false;
+      imgEl.src = qObj.img + (qObj.img.includes("?") ? "&" : "?") + "r=" + Date.now();
+    }
+
+    async function renderTamilCompanion(qObj) {
+      const box = document.getElementById("qTamilBox");
+      const txtEl = document.getElementById("qTamilText");
+      if (!isTaUI() || !qObj || (!qObj.text_ta && !qObj.text_en)) {
+        box.classList.remove("visible");
+        return;
+      }
+      box.classList.add("visible");
+      const cached = qObj.text_ta || taCache[String(qObj.q)];
+      if (cached) {
+        txtEl.className = "q-tamil-text";
+        txtEl.textContent = cached;
+        return;
+      }
+      if (!navigator.onLine) {
+        txtEl.className = "q-tamil-loading";
+        txtEl.textContent = "📡 ஆஃப்லைன் நிலை — இணைய இணைப்பு கிடைத்தவுடன் இந்த வினாவின் தமிழ் மொழிபெயர்ப்பு தானாகவே தோன்றும்.";
+        return;
+      }
+      txtEl.className = "q-tamil-loading";
+      txtEl.textContent = "⏳ தமிழ் மொழிபெயர்ப்பு ஏற்றப்படுகிறது...";
+      const targetQ = qObj.q;
+      const ta = await fetchTamilTranslation(qObj);
+      if (!paper || paper.questions[currentIdx].q !== targetQ || !isTaUI()) return;
+      if (ta) {
+        txtEl.className = "q-tamil-text";
+        txtEl.textContent = ta;
+      } else {
+        txtEl.className = "q-tamil-loading";
+        txtEl.innerHTML = 'ℹ️ தமிழ் மொழிபெயர்ப்பு தற்போது கிடைக்கவில்லை — மேலே உள்ள அசல் வினாவைப் பார்த்துப் பதிலளிக்கவும். <button type="button" class="btn btn-outline" style="padding:4px 10px; font-size:0.76rem; margin-left:6px;" onclick="renderTamilCompanion(paper.questions[currentIdx])">🔄 மீண்டும் முயற்சி செய்க</button>';
+      }
+    }
+
+    function renderQuestion(idx) {
+      currentIdx = idx;
+      const qObj = paper.questions[idx];
+      activeSubject = qObj.subject;
+      visited[qObj.q] = true;
+      const bi = isTaUI();
+
+      const paperQLabel = qObj.paper_q ? ` (Sec Q${qObj.paper_q})` : "";
+      document.getElementById("qBadge").textContent = bi
+        ? `வினா ${qObj.q} / ${paper.questions.length} • ${subjLabel(qObj.subject)}`
+        : `Question ${qObj.q} of ${paper.questions.length}${paperQLabel} • ${qObj.subject}`;
+
+      const pill = document.getElementById("qMetaPill");
+      pill.className = "q-meta-pill";
+      if (qObj.type === "mcq") {
+        pill.textContent = bi ? "ஒரு சரியான விடை (MCQ) • +4 / -1" : "Single Correct MCQ • +4 / -1";
+      } else if (qObj.type === "mcq_abcd") {
+        pill.textContent = "Single Correct (A–D) • IIT Pattern";
+      } else if (qObj.type === "multi_abcd") {
+        pill.className = "q-meta-pill multi";
+        pill.textContent = "One or More Correct (A–D) • Multi-Select";
+      } else {
+        pill.textContent = hasAnswerKey
+          ? (bi ? "எண் மதிப்பு வினா (Numerical) • +4 / -1" : "Numerical Value • +4 / -1")
+          : "Numerical / Integer Value • IIT Pattern";
+      }
+
+      const imgEl = document.getElementById("qImage");
+      const retryBox = document.getElementById("imgRetryBox");
+      imageFailedOffline = false;
+      retryBox.style.display = "none";
+      imgEl.style.display = "block";
+      imgEl.onerror = () => {
+        imageFailedOffline = true;
+        imgEl.style.display = "none";
+        retryBox.style.display = "block";
+      };
+      imgEl.onload = () => {
+        imageFailedOffline = false;
+        retryBox.style.display = "none";
+        imgEl.style.display = "block";
+      };
+      imgEl.src = qObj.img;
+      preloadUpcomingImages(idx);
+
+      renderTamilCompanion(qObj);
+      prefetchUpcomingTamil(idx);
+
+      const ansArea = document.getElementById("answerArea");
+      const curVal = responses[qObj.q] || "";
+      const fb = document.getElementById("instantFeedback");
+      fb.className = "instant-feedback";
+      fb.textContent = "";
+
+      if (qObj.type === "mcq") {
+        ansArea.innerHTML = `<div class="mcq-options">
+          ${["1","2","3","4"].map(opt => {
+            let cls = "opt-btn" + (curVal === opt ? " selected" : "");
+            const lbl = bi ? `விருப்பம் (${opt})` : `Option (${opt})`;
+            return `<button type="button" class="${cls}" onclick="pickMcq(${qObj.q}, '${opt}')">${lbl}</button>`;
+          }).join("")}
+        </div>`;
+        if (hasAnswerKey && examMode === "practice" && curVal) showPracticeFeedback(qObj, curVal);
+      } else if (qObj.type === "mcq_abcd") {
+        ansArea.innerHTML = `<div class="mcq-options">
+          ${["A","B","C","D"].map(opt => {
+            let cls = "opt-btn" + (curVal === opt ? " selected" : "");
+            return `<button type="button" class="${cls}" onclick="pickMcq(${qObj.q}, '${opt}')">Option (${opt})</button>`;
+          }).join("")}
+        </div>`;
+      } else if (qObj.type === "multi_abcd") {
+        const picked = curVal ? curVal.split(",") : [];
+        ansArea.innerHTML = `
+          <div class="multi-hint">☑️ ஒன்று அல்லது அதற்கு மேற்பட்ட சரியான விடைகளைத் தேர்ந்தெடுக்கலாம் (Select One or More Correct Options)</div>
+          <div class="mcq-options">
+            ${["A","B","C","D"].map(opt => {
+              const isSel = picked.includes(opt);
+              const cls = "opt-btn" + (isSel ? " selected-multi" : "");
+              return `<button type="button" class="${cls}" onclick="toggleMultiMcq(${qObj.q}, '${opt}')">${isSel ? "☑️ " : "⬜ "}Option (${opt})</button>`;
+            }).join("")}
+          </div>`;
+      } else {
+        const numLbl = bi ? "உங்கள் எண் மதிப்பு விடை (Numerical Answer):" : "Your Numerical Answer:";
+        const chkLbl = bi ? "விடையைச் சரிபார்க்க" : "Check Answer";
+        ansArea.innerHTML = `<div class="num-box">
+          <label for="numInput" style="font-weight:800; color:#0f172a;">${numLbl}</label>
+          <input id="numInput" class="num-input" type="text" inputmode="decimal" placeholder="e.g. 42 or 3.14" value="${curVal.replace(/"/g, '&quot;')}" oninput="setNumerical(${qObj.q}, this.value)" />
+          ${(hasAnswerKey && examMode === "practice") ? `<button type="button" class="btn btn-primary" onclick="checkNumericalPractice(${qObj.q})">${chkLbl}</button>` : ""}
+        </div>`;
+      }
+
+      renderSubjectTabs();
+      renderPalette();
+      saveProgress();
+    }
+
+    function showPracticeFeedback(qObj, val) {
+      if (!hasAnswerKey) return;
+      const fb = document.getElementById("instantFeedback");
+      const bi = isTaUI();
+      const ansText = qObj.type === "mcq"
+        ? (bi ? `விருப்பம் (${qObj.answer})` : `Option (${qObj.answer})`)
+        : qObj.answer;
+      if (isCorrectAnswer(qObj, val)) {
+        fb.className = "instant-feedback ok";
+        fb.textContent = bi
+          ? `✅ சரியான விடை! (+4 மதிப்பெண்கள்) — அதிகாரப்பூர்வ விடை: ${ansText}`
+          : `✅ Correct! (+4 marks) — Official Answer: ${ansText}`;
+      } else {
+        fb.className = "instant-feedback bad";
+        fb.textContent = bi
+          ? `❌ தவறான விடை (−1 மதிப்பெண்) — சரியான விடை: ${ansText}`
+          : `❌ Incorrect (-1 mark) — Correct Answer: ${ansText}`;
+      }
+    }
+
+    function pickMcq(qNum, opt) {
+      responses[qNum] = opt;
+      renderQuestion(currentIdx);
+    }
+
+    function toggleMultiMcq(qNum, opt) {
+      const cur = responses[qNum] ? responses[qNum].split(",").filter(Boolean) : [];
+      const i = cur.indexOf(opt);
+      if (i >= 0) cur.splice(i, 1);
+      else cur.push(opt);
+      cur.sort();
+      if (cur.length === 0) delete responses[qNum];
+      else responses[qNum] = cur.join(",");
+      renderQuestion(currentIdx);
+    }
+
+    function setNumerical(qNum, val) {
+      const clean = String(val || "").trim();
+      if (clean === "") delete responses[qNum];
+      else responses[qNum] = clean;
+      renderSubjectTabs();
+      renderPalette();
+      saveProgress();
+    }
+
+    function checkNumericalPractice(qNum) {
+      const qObj = paper.questions.find(x => x.q === qNum);
+      if (qObj && responses[qNum]) showPracticeFeedback(qObj, responses[qNum]);
+    }
+
+    function clearResponse() {
+      const qObj = paper.questions[currentIdx];
+      delete responses[qObj.q];
+      delete marked[qObj.q];
+      renderQuestion(currentIdx);
+    }
+
+    function markForReview() {
+      const qObj = paper.questions[currentIdx];
+      marked[qObj.q] = true;
+      saveProgress();
+      if (currentIdx + 1 < paper.questions.length) renderQuestion(currentIdx + 1);
+      else renderPalette();
+    }
+
+    function saveAndNext() {
+      saveProgress();
+      if (currentIdx + 1 < paper.questions.length) renderQuestion(currentIdx + 1);
+      else renderPalette();
+    }
+
+    function prevQuestion() {
+      if (currentIdx > 0) renderQuestion(currentIdx - 1);
+    }
+
+    function confirmSubmit() {
+      const ansCnt = Object.keys(responses).filter(k => responses[k] !== "").length;
+      if (confirm(`தேர்வை இப்போது சமர்ப்பிக்க வேண்டுமா? (Submit exam now?)\nபதிலளித்தவை (Answered): ${ansCnt} / ${paper.questions.length} வினாக்கள்.`)) {
+        submitExam();
+      }
+    }
+
+    async function submitExam() {
+      if (submitted) return;
+      submitted = true;
+      examStarted = false;
+      allowLeave = true;
+      if (timerHandle) clearInterval(timerHandle);
+      clearSavedProgress();
+
+      document.getElementById("cbtShell").classList.remove("active");
+      document.getElementById("btnTopSubmit").style.display = "none";
+      document.getElementById("btnLangToggle").style.display = "none";
+      document.getElementById("timerBadge").style.display = "none";
+      document.getElementById("resultScreen").classList.add("active");
+
+      const heroEl = document.getElementById("scoreHero");
+      const headEl = document.getElementById("resSubjHead");
+      const tbodyEl = document.querySelector("#resSubjTable tbody");
+      const filtersEl = document.getElementById("revFilters");
+      const keyNotice = document.getElementById("keyNoticeBox");
+      const bi = isTaUI();
+
+      if (hasAnswerKey) {
+        document.getElementById("resHeading").textContent = bi
+          ? "🏆 தேர்வு முடிவு & மதிப்பெண் பகுப்பாய்வு (Exam Result)"
+          : "🏆 Exam Result & Performance Summary";
+        document.getElementById("revHeading").textContent = bi
+          ? "📋 வினா வாரியான விடை மீளாய்வு (Question-by-Question Review)"
+          : "📋 Question-by-Question Answer Review";
+        let totalCorrect = 0, totalWrong = 0, totalUnatt = 0, totalScore = 0;
+        const subjRows = paper.subjects.map(subj => {
+          const subQs = paper.questions.filter(x => x.subject === subj);
+          let c = 0, w = 0, u = 0, sc = 0;
+          subQs.forEach(qObj => {
+            const val = responses[qObj.q];
+            if (val === undefined || val === "") { u++; }
+            else if (isCorrectAnswer(qObj, val)) { c++; sc += 4; }
+            else { w++; sc -= 1; }
+          });
+          totalCorrect += c; totalWrong += w; totalUnatt += u; totalScore += sc;
+          return { subj, total: subQs.length, c, w, u, sc };
+        });
+
+        const attempted = totalCorrect + totalWrong;
+        const acc = attempted ? Math.round((totalCorrect * 100) / attempted) : 0;
+
+        document.getElementById("resPaperTitle").textContent =
+          `${paper.title} • ${examMode === "exam" ? "NTA Timed CBT Mode" : "Practice Mode"}${bi ? " • இருமொழி (EN + தமிழ்)" : ""}`;
+        heroEl.innerHTML = `
+          <div class="score-kpi"><div class="k-val" style="color:#1d4ed8;">${totalScore} / ${paper.total_marks}</div><div class="k-lbl">${bi ? "மொத்த மதிப்பெண்" : "Total Score"}</div></div>
+          <div class="score-kpi"><div class="k-val" style="color:#15803d;">${totalCorrect}</div><div class="k-lbl">${bi ? "சரியானவை (+4)" : "Correct (+4)"}</div></div>
+          <div class="score-kpi"><div class="k-val" style="color:#b91c1c;">${totalWrong}</div><div class="k-lbl">${bi ? "தவறானவை (-1)" : "Wrong (-1)"}</div></div>
+          <div class="score-kpi"><div class="k-val" style="color:#64748b;">${totalUnatt}</div><div class="k-lbl">${bi ? "பதிலளிக்காதவை" : "Unattempted (0)"}</div></div>
+          <div class="score-kpi"><div class="k-val" style="color:#7c3aed;">${acc}%</div><div class="k-lbl">${bi ? "துல்லியம் (Accuracy)" : "Accuracy"}</div></div>
+        `;
+        headEl.innerHTML = bi
+          ? `<tr><th>பாடம் (Subject)</th><th>வினாக்கள்</th><th>சரி (+4)</th><th>தவறு (-1)</th><th>பதிலளிக்காதவை</th><th>மதிப்பெண்</th></tr>`
+          : `<tr><th>Subject</th><th>Questions</th><th>Correct</th><th>Wrong</th><th>Unattempted</th><th>Score</th></tr>`;
+        tbodyEl.innerHTML = subjRows.map(r => `
+          <tr>
+            <td style="font-weight:800;">${subjLabel(r.subj)}</td>
+            <td>${r.total}</td>
+            <td style="color:#15803d; font-weight:700;">${r.c}</td>
+            <td style="color:#b91c1c; font-weight:700;">${r.w}</td>
+            <td>${r.u}</td>
+            <td style="font-weight:900; color:#1d4ed8;">${r.sc} / ${r.total * 4}</td>
+          </tr>
+        `).join("");
+        keyNotice.style.display = "none";
+        filtersEl.innerHTML = `
+          <button type="button" class="btn btn-primary" onclick="renderReview('all')">${bi ? `அனைத்தும் (${paper.questions.length})` : `All (${paper.questions.length})`}</button>
+          <button type="button" class="btn btn-outline" onclick="renderReview('wrong')">${bi ? "தவறானவை மட்டும்" : "Wrong Only"}</button>
+          <button type="button" class="btn btn-outline" onclick="renderReview('correct')">${bi ? "சரியானவை மட்டும்" : "Correct Only"}</button>
+          <button type="button" class="btn btn-outline" onclick="renderReview('unattempted')">${bi ? "பதிலளிக்காதவை" : "Unattempted"}</button>
+        `;
+        renderReview("all");
+        await syncScoreToPortal(totalScore);
+      } else {
+        document.getElementById("resHeading").textContent = "📋 Official Timed CBT Response Sheet";
+        document.getElementById("revHeading").textContent = "📝 Question-by-Question Recorded Responses";
+        let totalAtt = 0, totalMarked = 0, totalUnatt = 0;
+        const subjRows = paper.subjects.map(subj => {
+          const subQs = paper.questions.filter(x => x.subject === subj);
+          let a = 0, m = 0, u = 0;
+          subQs.forEach(qObj => {
+            const val = responses[qObj.q];
+            if (val !== undefined && val !== "") a++;
+            else u++;
+            if (marked[qObj.q]) m++;
+          });
+          totalAtt += a; totalMarked += m; totalUnatt += u;
+          return { subj, total: subQs.length, a, m, u };
+        });
+        const totalDurSec = (paper.duration_min || 180) * 60;
+        const usedSec = Math.max(0, totalDurSec - secondsLeft);
+
+        document.getElementById("resPaperTitle").textContent = `${paper.title} • Official IIT JEE Advanced CBT Practice`;
+        heroEl.innerHTML = `
+          <div class="score-kpi"><div class="k-val" style="color:#15803d;">${totalAtt} / ${paper.questions.length}</div><div class="k-lbl">Attempted</div></div>
+          <div class="score-kpi"><div class="k-val" style="color:#7c3aed;">${totalMarked}</div><div class="k-lbl">Marked for Review</div></div>
+          <div class="score-kpi"><div class="k-val" style="color:#64748b;">${totalUnatt}</div><div class="k-lbl">Unattempted</div></div>
+          <div class="score-kpi"><div class="k-val" style="color:#1d4ed8;">${formatHMS(usedSec)}</div><div class="k-lbl">Time Used</div></div>
+        `;
+        headEl.innerHTML = `<tr><th>Subject</th><th>Total Questions</th><th>Attempted</th><th>Marked for Review</th><th>Unattempted</th></tr>`;
+        tbodyEl.innerHTML = subjRows.map(r => `
+          <tr>
+            <td style="font-weight:800;">${r.subj}</td>
+            <td>${r.total}</td>
+            <td style="color:#15803d; font-weight:700;">${r.a}</td>
+            <td style="color:#7c3aed; font-weight:700;">${r.m}</td>
+            <td>${r.u}</td>
+          </tr>
+        `).join("");
+
+        const keyUrl = paper.official_key_url || "https://jeeadv.ac.in/archive.html";
+        keyNotice.style.display = "block";
+        keyNotice.innerHTML = `
+          <strong>🔑 Official IIT Answer Key Verification:</strong> இந்த JEE Advanced வினாத்தாளில் அனைத்துப் பதில்களும் கீழே வரிசையாகப் பதிவு செய்யப்பட்டுள்ளன. அதிகாரப்பூர்வ IIT JEE Advanced விடைக்குறிப்புடன் (Official Answer Key) ஒப்பிட்டுச் சரிபார்க்க:
+          <div style="margin-top:8px;">
+            <a href="${keyUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="text-decoration:none; font-size:0.82rem;">🔗 Open Official JEE Advanced Answer Keys (jeeadv.ac.in)</a>
+          </div>
+        `;
+        document.getElementById("syncStatus").textContent = "";
+        filtersEl.innerHTML = `
+          <button type="button" class="btn btn-primary" onclick="renderReview('all')">All (${paper.questions.length})</button>
+          <button type="button" class="btn btn-outline" onclick="renderReview('attempted')">Attempted (${totalAtt})</button>
+          <button type="button" class="btn btn-outline" onclick="renderReview('marked')">Marked (${totalMarked})</button>
+          <button type="button" class="btn btn-outline" onclick="renderReview('unattempted')">Unattempted (${totalUnatt})</button>
+        `;
+        renderReview("all");
+      }
+    }
+
+    function queuePendingScore(payload) {
+      try {
+        const list = JSON.parse(localStorage.getItem(PENDING_SCORES_KEY) || "[]");
+        list.push(payload);
+        localStorage.setItem(PENDING_SCORES_KEY, JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    async function flushPendingScores() {
+      if (!navigator.onLine) return;
+      try {
+        const raw = localStorage.getItem("cg_student_session_v1");
+        if (!raw) return;
+        const sess = JSON.parse(raw);
+        if (!sess || !sess.token || (sess.role && sess.role !== "student")) return;
+        const list = JSON.parse(localStorage.getItem(PENDING_SCORES_KEY) || "[]");
+        if (!list.length) return;
+        const remaining = [];
+        let syncedAny = false;
+        for (const item of list) {
+          try {
+            const resp = await fetch("/api/mcq-score", {
+              method: "POST",
+              headers: { "Content-Type": "application/json", "Authorization": "Bearer " + sess.token },
+              body: JSON.stringify(item)
+            });
+            const data = await resp.json();
+            if (resp.ok && data.ok) syncedAny = true;
+            else remaining.push(item);
+          } catch (e) {
+            remaining.push(item);
+          }
+        }
+        if (remaining.length) localStorage.setItem(PENDING_SCORES_KEY, JSON.stringify(remaining));
+        else localStorage.removeItem(PENDING_SCORES_KEY);
+        if (syncedAny && submitted) {
+          const statusEl = document.getElementById("syncStatus");
+          if (statusEl) {
+            statusEl.style.color = "#15803d";
+            statusEl.textContent = "✅ இணையம் திரும்பியவுடன் உங்கள் மதிப்பெண் CG SVG Dashboard-இல் பாதுகாப்பாகப் பதிவேற்றப்பட்டது!";
+          }
+        }
+      } catch (e) {}
+    }
+
+    async function syncScoreToPortal(netScore) {
+      const statusEl = document.getElementById("syncStatus");
+      try {
+        const raw = localStorage.getItem("cg_student_session_v1");
+        if (!raw) {
+          statusEl.style.color = "#475569";
+          statusEl.textContent = "ℹ️ Tip: Log in via Student Login on the portal to save your CBT scores to your School & District progress.";
+          return;
+        }
+        const sess = JSON.parse(raw);
+        if (!sess || !sess.token || (sess.role && sess.role !== "student")) {
+          statusEl.style.color = "#475569";
+          statusEl.textContent = "ℹ️ Practice completed (cloud score sync applies to logged-in Student accounts).";
+          return;
+        }
+        const payload = {
+          chapter_id: paper.id,
+          class_name: paper.exam || "JEE Main",
+          subject: (paper.exam === "NEET-UG" ? "PCB Full Paper" : "PCM Full Paper"),
+          chapter_title: paper.title,
+          score: Math.max(0, Math.min(paper.total_marks, netScore)),
+          total: paper.total_marks,
+          mode: (paper.exam === "NEET-UG" ? (examMode === "exam" ? "NEET CBT" : "NEET Practice") : (examMode === "exam" ? "JEE CBT" : "JEE Practice"))
+        };
+        if (!navigator.onLine) {
+          queuePendingScore(payload);
+          statusEl.style.color = "#b45309";
+          statusEl.textContent = "📡 இணைய இணைப்பு இல்லாததால் மதிப்பெண் தற்காலிகமாகச் சேமிக்கப்பட்டுள்ளது — இணையம் கிடைத்தவுடன் தானாகவே Dashboard-இல் பதிவேற்றப்படும்.";
+          return;
+        }
+        const resp = await fetch("/api/mcq-score", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Authorization": "Bearer " + sess.token },
+          body: JSON.stringify(payload)
+        });
+        const data = await resp.json();
+        if (resp.ok && data.ok) {
+          statusEl.style.color = "#15803d";
+          statusEl.textContent = "✅ Your score has been saved to your CG SVG Student & School Dashboard!";
+        } else {
+          queuePendingScore(payload);
+        }
+      } catch (e) {
+        statusEl.style.color = "#b45309";
+        statusEl.textContent = "📡 இணைய இணைப்புச் சிக்கலால் மதிப்பெண் தற்காலிகமாகச் சேமிக்கப்பட்டுள்ளது — இணையம் கிடைத்தவுடன் தானாகவே பதிவேற்றப்படும்.";
+      }
+    }
+
+    function fmtAnswer(qObj, val) {
+      if (val === undefined || val === "") return "—";
+      if (qObj.type === "mcq" || qObj.type === "mcq_abcd") return `Option (${val})`;
+      if (qObj.type === "multi_abcd") return `Options (${val})`;
+      return String(val);
+    }
+
+    function renderReview(filter) {
+      const wrap = document.getElementById("reviewList");
+      const items = paper.questions.filter(qObj => {
+        const val = responses[qObj.q];
+        const hasVal = val !== undefined && val !== "";
+        const isMk = !!marked[qObj.q];
+        if (hasAnswerKey) {
+          const ok = hasVal && isCorrectAnswer(qObj, val);
+          if (filter === "correct") return ok;
+          if (filter === "wrong") return hasVal && !ok;
+          if (filter === "unattempted") return !hasVal;
+          return true;
+        } else {
+          if (filter === "attempted") return hasVal;
+          if (filter === "marked") return isMk;
+          if (filter === "unattempted") return !hasVal;
+          return true;
+        }
+      });
+      if (!items.length) {
+        wrap.innerHTML = `<p style="color:#64748b; font-weight:700;">No questions in this filter.</p>`;
+        return;
+      }
+      const bi = isTaUI();
+      wrap.innerHTML = items.map(qObj => {
+        const val = responses[qObj.q];
+        const hasVal = val !== undefined && val !== "";
+        const yourFmt = fmtAnswer(qObj, val);
+        const typeLabel = qObj.type === "multi_abcd" ? "MULTI-SELECT" : (qObj.type === "mcq_abcd" ? "SINGLE MCQ" : qObj.type.toUpperCase());
+        const taCached = bi ? (qObj.text_ta || taCache[String(qObj.q)] || "") : "";
+        const taHtml = taCached ? `<div class="rev-ta"><strong>🇮🇳 தமிழ்:</strong> ${taCached.replace(/</g, "&lt;")}</div>` : "";
+        if (hasAnswerKey) {
+          const ok = hasVal && isCorrectAnswer(qObj, val);
+          const cls = !hasVal ? "" : (ok ? "ok" : "bad");
+          const badge = !hasVal ? "⚪ Unattempted (0)" : (ok ? "✅ Correct (+4)" : "❌ Wrong (-1)");
+          const ansFmt = fmtAnswer(qObj, qObj.answer);
+          const solHtml = qObj.sol_img
+            ? `<div class="rev-sol"><div class="rev-sol-title">💡 Step-by-Step Solution • விளக்க விடை</div><img src="${qObj.sol_img}" alt="Solution Q${qObj.q}" loading="lazy" /></div>`
+            : "";
+          return `<div class="rev-item ${cls}">
+            <div class="rev-head">
+              <span>Q${qObj.q} • ${subjLabel(qObj.subject)} (${typeLabel})</span>
+              <span>${badge} | Your Answer: <strong>${yourFmt}</strong> | Official Key: <strong style="color:#15803d;">${ansFmt}</strong></span>
+            </div>
+            <img src="${qObj.img}" alt="Q${qObj.q}" loading="lazy" />
+            ${taHtml}
+            ${solHtml}
+          </div>`;
+        } else {
+          const cls = hasVal ? "att" : "";
+          const badge = hasVal ? "🟦 Attempted" : "⚪ Unattempted";
+          const mkTag = marked[qObj.q] ? " • 🔖 Marked" : "";
+          const pq = qObj.paper_q ? ` (Sec Q${qObj.paper_q})` : "";
+          return `<div class="rev-item ${cls}">
+            <div class="rev-head">
+              <span>Q${qObj.q}${pq} • ${qObj.subject} (${typeLabel})</span>
+              <span>${badge}${mkTag} | Your Response: <strong style="color:#1d4ed8;">${yourFmt}</strong></span>
+            </div>
+            <img src="${qObj.img}" alt="Q${qObj.q}" loading="lazy" />
+          </div>`;
+        }
+      }).join("");
+    }
+
+    loadPaper();
+  </script>
+</body>
+</html>

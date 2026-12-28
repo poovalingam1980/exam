@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0"/>
+<title>Class 11 Physics — Gravitation | NCERT NEET/JEE Notes &amp; MCQs</title>
+<meta name="cg-ncert-id" content="c11_p_07"/>
+<meta name="cg-ncert-class" content="11"/>
+<meta name="cg-ncert-subj" content="physics"/>
+<meta name="cg-ncert-ch" content="7"/>
+<meta name="cg-ncert-en" content="Gravitation"/>
+<meta name="cg-ncert-ta" content="ஈர்ப்பியல்"/>
+<meta name="cg-ncert-mcqs" content="60"/>
+<style>
+  :root {
+    --bg: #f1f5f9; --card: #ffffff; --ink: #0f172a; --muted: #475569;
+    --primary: #0284c7; --primary-dark: #0369a1; --indigo: #4f46e5;
+    --green: #059669; --red: #dc2626; --amber: #d97706; --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: system-ui, -apple-system, 'Noto Sans Tamil', sans-serif; line-height: 1.6; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 18px 14px 48px; }
+  .hero {
+    background: linear-gradient(135deg, #0c4a6e 0%, #0284c7 60%, #4f46e5 100%);
+    color: #fff; border-radius: 18px; padding: 22px 20px; margin-bottom: 16px;
+    box-shadow: 0 10px 24px rgba(2, 132, 199, 0.22);
+  }
+  .hero .tag { font-size: 12px; font-weight: 800; background: rgba(255,255,255,0.18); padding: 4px 10px; border-radius: 999px; display: inline-block; margin-bottom: 8px; }
+  .hero h1 { margin: 0 0 4px; font-size: clamp(1.3rem, 2.6vw, 1.8rem); }
+  .hero .ta-sub { font-size: 0.95rem; color: #e0f2fe; font-weight: 600; }
+  .mode-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+  .mode-btn {
+    flex: 1; min-width: 200px; padding: 12px 16px; border-radius: 12px; border: 2px solid #cbd5e1;
+    background: #fff; color: #1e293b; font-size: 14.5px; font-weight: 800; cursor: pointer;
+    font-family: inherit; transition: all 0.15s;
+  }
+  .mode-btn.active { background: #0f172a; color: #fff; border-color: #0f172a; box-shadow: 0 6px 14px rgba(15,23,42,0.18); }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .quiz-toolbar {
+    background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px;
+    margin-bottom: 14px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+    position: sticky; top: 52px; z-index: 50; box-shadow: 0 4px 12px rgba(15,23,42,0.06);
+  }
+  .stat-pill { background: #eff6ff; color: #1e3a8a; border: 1px solid #bfdbfe; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+  .btn { border: none; border-radius: 10px; padding: 9px 16px; font-size: 13.5px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .btn-submit { background: linear-gradient(90deg, #059669, #10b981); color: #fff; }
+  .btn-reset { background: #e2e8f0; color: #0f172a; }
+  #scoreBox {
+    display: none; background: #fff; border-radius: 16px; padding: 18px; margin-bottom: 16px;
+    border: 2px solid #10b981; box-shadow: 0 8px 20px rgba(16,185,129,0.12);
+  }
+  .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .f-btn { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; border-radius: 999px; padding: 6px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .f-btn.active { background: #1e3a8a; color: #fff; border-color: #1e3a8a; }
+  .q-card {
+    background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+    margin-bottom: 12px; box-shadow: 0 2px 6px rgba(15,23,42,0.03);
+  }
+  .q-card.is-correct { border-left: 5px solid var(--green); background: #f0fdf4; }
+  .q-card.is-wrong { border-left: 5px solid var(--red); background: #fef2f2; }
+  .q-head { font-weight: 700; font-size: 15px; margin-bottom: 10px; color: var(--ink); }
+  .opt-lbl {
+    display: flex; align-items: flex-start; gap: 9px; padding: 8px 11px; margin-bottom: 6px;
+    border-radius: 10px; border: 1px solid #e2e8f0; background: #f8fafc; cursor: pointer; font-size: 14px;
+    transition: background 0.12s;
+  }
+  .opt-lbl:hover { background: #eff6ff; border-color: #93c5fd; }
+  .opt-lbl.opt-right { background: #dcfce7 !important; border-color: #22c55e !important; font-weight: 700; }
+  .opt-lbl.opt-wrong { background: #fee2e2 !important; border-color: #ef4444 !important; }
+  .q-fb { margin-top: 8px; padding: 9px 12px; border-radius: 10px; font-size: 13px; display: none; }
+  .q-fb.ok { background: #dcfce7; color: #166534; }
+  .q-fb.err { background: #fee2e2; color: #991b1b; }
+  .notes-card {
+    background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 22px;
+    box-shadow: 0 4px 12px rgba(15,23,42,0.04);
+  }
+  .sec-h3 { color: #0c4a6e; border-bottom: 2px solid #bae6fd; padding-bottom: 5px; margin: 22px 0 10px; font-size: 1.08rem; }
+  .sec-h4 { color: #1e3a8a; margin: 16px 0 6px; font-size: 0.98rem; }
+  .note-ul { margin: 6px 0 12px 20px; padding: 0; }
+  .note-ul li { margin-bottom: 5px; font-size: 14.2px; }
+  .notes-card p { margin: 0 0 10px; font-size: 14.3px; color: #1e293b; }
+  .note-callout { padding: 10px 14px; border-radius: 10px; margin: 12px 0 6px; font-size: 13.8px; }
+  .box-formula { background: #eff6ff; border-left: 4px solid #2563eb; color: #1e3a8a; }
+  .box-alert { background: #fef3c7; border-left: 4px solid #d97706; color: #92400e; }
+  .box-example { background: #ecfdf5; border-left: 4px solid #059669; color: #065f46; }
+  .box-remember { background: #f5f3ff; border-left: 4px solid #7c3aed; color: #4c1d95; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <span class="tag">Class 11 NCERT Physics • Chapter 7 • NEET / JEE</span>
+    <h1>Gravitation</h1>
+    <div class="ta-sub">ஈர்ப்பியல் — 60 Interactive MCQs + முழுப் பாடக்குறிப்புகள்</div>
+  </header>
+
+  <div class="mode-tabs">
+    <button type="button" class="mode-btn active" id="tabQuizBtn" onclick="switchMode('quiz')">📝 Online MCQ தேர்வு &amp; மீளாய்வு (60 வினாக்கள்)</button>
+    <button type="button" class="mode-btn" id="tabNotesBtn" onclick="switchMode('notes')">📘 முழுப் பாடக்குறிப்புகள் &amp; சூத்திரங்கள் (Study Notes)</button>
+  </div>
+
+  <section id="panelQuiz" class="panel active">
+    <div class="quiz-toolbar">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <span class="stat-pill" id="attCount">பதிலளித்தவை: 0 / 60</span>
+        <span class="stat-pill" id="timerPill">⏱️ 00:00</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-submit" onclick="submitQuiz()">✅ விடைகளைச் சரிபார் (Submit)</button>
+        <button type="button" class="btn btn-reset" onclick="resetQuiz()">🔄 மீண்டும் தொடங்கு</button>
+      </div>
+    </div>
+
+    <div id="scoreBox"></div>
+    <div id="quizQuestions"></div>
+  </section>
+
+  <section id="panelNotes" class="panel">
+    <div class="notes-card">
+      <ul class="note-ul">
+<li>Kepler&#x27;s laws, Newton&#x27;s law of gravitation, universal constant G</li>
+<li>Acceleration due to gravity: variation with height, depth, latitude and rotation</li>
+<li>Gravitational field, potential, potential energy, shell and solid sphere results</li>
+<li>Escape speed, orbital speed, satellites, geostationary and polar orbits, energy of a</li>
+</ul>
+<p>satellite</p>
+<ul class="note-ul">
+<li>30+ solved numericals, 60 MCQs with hints and a revision sheet</li>
+</ul>
+<p>1. KEPLER&#x27;S LAWS OF PLANETARY MOTION Johannes Kepler analysed the careful observations of Tycho Brahe and formulated three laws describing planetary motion around the Sun. Law Statement Meaning / consequence 1. Law of orbits Every planet moves in an ellipse with the Sun at one focus. Perihelion = nearest point; aphelion = farthest point; semi-major axis a = (rmin + rmax)/2. 2. Law of areas The line joining the Sun and a planet sweeps out equal areas in equal times: dA/dt = constant. dA/dt = L/(2m): conservation of angular momentum. A planet moves faster at perihelion and slower at aphelion (vprp = vara). 3. Law of periods The square of the time period is proportional to the cube of the semi-major axis: T2 ∝ a3 T12/T22 = a13/a23; for a circular orbit T2 = 4π2r3/(GM).</p>
+<div class="note-callout box-remember"><strong>REMEMBER What the laws imply</strong></div>
+<ul class="note-ul">
+<li>The central force is directed along the line to the Sun, so the torque about the Sun is</li>
+</ul>
+<p>zero and L is conserved. • The planet&#x27;s total energy is conserved. • Orbit period depends only on the semi-major axis, not on the planet&#x27;s mass.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Period from radius</strong></div>
+<p>Q. A planet&#x27;s orbit radius is 4 times Earth&#x27;s. Its period? Sol. T = 1 yr × 43/2 = 8 years.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Perihelion and aphelion</strong></div>
+<p>Q. A comet&#x27;s distance from the Sun at perihelion is 1 AU and at aphelion 9 AU. Speed ratio vp/va? Sol. vprp = vara ⇒ 9. Semi-major axis = 5 AU, period = 51.5 = 11.2 years. 2. NEWTON&#x27;S UNIVERSAL LAW OF GRAVITATION</p>
+<div class="note-callout box-formula"><strong>KEY FORMULA Law</strong></div>
+<p>F = G m1m2/r2, attractive, along the line joining the two point masses. G = 6.67 × 10-11 N m2 kg-2 (universal constant; dimension [M-1 L3 T-2]; measured by Cavendish in 1798). Vector form: F12 = -(G m1m2/r2) r-hat12. Obeys Newton&#x27;s third law; conservative, central, the weakest of the four fundamental forces; independent of the medium; superposition principle holds for many bodies.</p>
+<ul class="note-ul">
+<li>For extended spherical bodies of uniform density (or spherically</li>
+</ul>
+<p>symmetric), the force on an outside object is the same as if all the mass were at the centre.</p>
+<ul class="note-ul">
+<li>Two bodies of masses 1 kg each at 1 m: F = 6.67 × 10-11 N (very small); that is why</li>
+</ul>
+<p>gravity is noticed only when a huge mass such as the Earth is involved.</p>
+<ul class="note-ul">
+<li>F is not affected by the presence of other bodies between them (no shielding).</li>
+<li>G is a universal constant; g is not (it varies with place).</li>
+</ul>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Force between masses</strong></div>
+<p>Q. Two 10 kg masses are 10 cm apart. Force? Sol. F = 6.67 × 10-11 × 100/0.01 = 6.67 × 10-7 N.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Superposition</strong></div>
+<p>Q. Three equal masses m are at the vertices of an equilateral triangle of side a. Net force on one? Sol. Each force = Gm2/a2 at 60°; resultant = 2F cos30° = √3 Gm2/a2 toward the centroid.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Zero force point</strong></div>
+<p>Q. Masses M and 4M are 12 m apart. Where on the line between them is the net field zero? Sol. GM/x2 = 4GM/(12 - x)2 ⇒ 12 - x = 2x ⇒ x = 4 m from M. 3. ACCELERATION DUE TO GRAVITY (g) The acceleration produced in a freely falling body by the Earth&#x27;s attraction. At the surface, mg = GMm/R2:</p>
+<div class="note-callout box-formula"><strong>KEY FORMULA g at the surface</strong></div>
+<p>g = GM/R2 = 9.8 m s-2; in terms of density: g = (4/3)πGρR; so M = gR2/G = 6 × 1024 kg. g is independent of the mass of the falling body. It is the same as the gravitational field strength at that point (N kg-1).</p>
+<h4 class="sec-h4">3.1 Variation of g</h4>
+<p>Case Expression Remarks Height h above the surface gh = g R2/(R + h)2 = g (1 + h/R)-2 For h &lt;&lt; R: gh ≈ g(1 - 2h/R). At h = R: g/4. Depth d below the surface gd = g (1 - d/R) Linear decrease; zero at the centre (d = R). At d = R/2: g/2. Case Expression Remarks Latitude λ (rotation of Earth) gλ = g - Rω2 cos2λ Minimum at the equator (g - Rω2), maximum at the poles (g). Rω2 = 0.034 m s-2. Shape of Earth Equatorial radius &gt; polar radius (by 21 km) So g is more at the poles for two reasons (rotation and smaller radius). Rotation speed If Earth spun with ω&#x27; such that g at the equator = 0 Rω&#x27;2 = g gives ω&#x27; = 1.25 × 10-3 rad s-1 (day = 1.4 h)</p>
+<div class="note-callout box-alert"><strong>NEET / JEE ALERT Facts that matter</strong></div>
+<ul class="note-ul">
+<li>Weight W = mg is maximum at the poles, minimum at the equator; the mass is the</li>
+</ul>
+<p>same everywhere. • At the centre of the Earth g = 0 but mass is non-zero. • At the equator, the effective g is less by Rω2: if ω were zero, a body at the equator would weigh slightly more. • Weightlessness in a satellite occurs because both satellite and body fall freely (apparent weight zero) while gravity still acts.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Height</strong></div>
+<p>Q. At what height above the Earth&#x27;s surface is g one-fourth of its surface value? Sol. (R/(R + h))2 = 1/4 ⇒ R + h = 2R ⇒ h = R = 6400 km.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Depth</strong></div>
+<p>Q. g at a depth of 3200 km? Sol. gd = g(1 - 0.5) = 4.9 m s-2.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Another planet</strong></div>
+<p>Q. A planet has twice the mass and twice the radius of Earth. g on it? Sol. g&#x27; = G(2M)/(2R)2 = g/2 = 4.9 m s-2.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Latitude</strong></div>
+<p>Q. Weight of a 60 kg person at the equator versus the poles (g = 9.8, Rω2 = 0.034)? Sol. Pole: 588 N; equator: 60(9.8 - 0.034) = 585.96 N.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Small change in radius</strong></div>
+<p>Q. If the Earth&#x27;s radius decreased by 2 % (mass unchanged), g changes by? Sol. g ∝ 1/R2: increases by about 4 %.</p>
+<h3 class="sec-h3">4. GRAVITATIONAL FIELD, POTENTIAL AND</h3>
+<p>POTENTIAL ENERGY</p>
+<div class="note-callout box-formula"><strong>KEY FORMULA Field and potential</strong></div>
+<p>Gravitational field E = F/m = GM/r2 (N kg-1), directed towards the mass M. Gravitational potential V = -GM/r (J kg-1): work done per unit mass in bringing a body from infinity; zero at infinity and negative everywhere else. Potential energy U = -GMm/r; E = -dV/dr; F = -dU/dr. For two masses: U = -Gm1m2/r. For a system of particles, U is the sum over all pairs.</p>
+<div class="note-callout box-formula"><strong>KEY FORMULA Spherical bodies (mass M, radius R)</strong></div>
+<p>Thin spherical shell: outside (r ≥ R): E = GM/r2, V = -GM/r. Inside: E = 0, V = -GM/R (constant). Solid sphere: outside: same as a point mass. Inside (r &lt; R): E = GMr/R3 (linear in r); V = -GM(3R2 - r2)/(2R3); V at the centre = -3GM/2R. The field is maximum at the surface (r = R) and decreases both inside and outside.</p>
+<div class="note-callout box-formula"><strong>KEY FORMULA Potential energy near the surface</strong></div>
+<p>Change in PE in going from the surface to height h: ΔU = GMm h/(R(R + h)) = mgh/(1 + h/R), which is mgh for h &lt;&lt; R. Work to take a mass from the surface to infinity = GMm/R = mgR. To raise it to height R: mgR/2.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Potential energy</strong></div>
+<p>Q. Work needed to take a 1 kg body from the Earth&#x27;s surface to a height equal to R? Sol. ΔU = GMm/2R = mgR/2 = 9.8 × 6.4 × 106/2 = 3.14 × 107 J.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Field of a shell</strong></div>
+<p>Q. Field at the centre of a hollow shell and at a point inside it? Sol. Zero everywhere inside; potential is constant = -GM/R there.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Solid sphere inside</strong></div>
+<p>Q. Field at r = R/2 inside a solid uniform sphere (surface field g)? Sol. E = GMr/R3 = g/2.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Potential energy of three masses</strong></div>
+<p>Q. Three masses m at the corners of an equilateral triangle of side a. Total PE? Sol. Three pairs: U = -3Gm2/a.</p>
+<h3 class="sec-h3">5. ESCAPE SPEED AND ORBITAL SPEED</h3>
+<h4 class="sec-h4">5.1 Escape speed</h4>
+<div class="note-callout box-formula"><strong>KEY FORMULA Escape speed</strong></div>
+<p>Minimum speed to escape the Earth&#x27;s gravity (total energy zero at infinity): ½mve2 - GMm/R = 0. ve = √(2GM/R) = √(2gR) = R√(8πGρ/3) = 11.2 km s-1 for the Earth. Independent of the mass and direction of projection (if no air resistance). For the Moon ve = 2.4 km s-1; for the Sun 618 km s-1. Escape speed from height h: v = √(2GM/(R + h)). If the body is projected with v &lt; ve it returns (or orbits); with v &gt; ve it escapes with speed √(v2 - ve2) at infinity.</p>
+<div class="note-callout box-remember"><strong>REMEMBER Why the Moon has no atmosphere</strong></div>
+<p>The Moon&#x27;s escape speed (2.4 km s-1) is less than the rms speed of gas molecules at lunar surface temperatures, so gases escape. Light gases (H2, He) escape from Earth over time since their speeds are a significant fraction of 11.2 km s-1.</p>
+<h4 class="sec-h4">5.2 Orbital speed</h4>
+<div class="note-callout box-formula"><strong>KEY FORMULA Satellite in circular orbit of radius r = R + h</strong></div>
+<p>Gravity provides the centripetal force: GMm/r2 = mv02/r ⇒ v0 = √(GM/r) = √(g R2/(R + h)). Near the Earth (h ≈ 0): v0 = √(gR) = 7.9 km s-1; ve = √2 v0. Orbital speed decreases as r increases (v0 ∝ r-1/2) and is independent of the satellite&#x27;s mass.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Planet escape</strong></div>
+<p>Q. A planet has 1/10 of Earth&#x27;s mass and 1/2 of its radius. Escape speed? Sol. ve ∝ √(M/R) = √(0.1/0.5) = 0.447: 5.0 km s-1.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Escape with extra speed</strong></div>
+<p>Q. A body is launched from Earth with 14 km s-1. Its speed far away? Sol. v∞ = √(142 - 11.22) = √(196 - 125.4) = 8.4 km s-1.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Orbital speed at height</strong></div>
+<p>Q. Orbital speed at height equal to the Earth&#x27;s radius? Sol. v = √(GM/2R) = 7.9/√2 = 5.6 km s-1.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Escape if g and R change</strong></div>
+<p>Q. A planet with gp = 2g and Rp = R/2. ve? Sol. √(2gpRp) = √(2gR) = 11.2 km s-1 (same as Earth).</p>
+<h3 class="sec-h3">6. EARTH SATELLITES</h3>
+<div class="note-callout box-formula"><strong>KEY FORMULA Satellite formulae (orbit radius r = R + h)</strong></div>
+<p>Time period T = 2π√(r3/GM) = 2π√((R + h)3/(gR2)); for a near-Earth orbit T = 2π√(R/g) = 84.6 min ≈ 85 min (1.4 hours). Kinetic energy K = GMm/2r; potential energy U = -GMm/r; total energy E = -GMm/2r. So K = -E, U = 2E = -2K. Binding energy = GMm/2r (energy needed to free the satellite). Angular momentum L = m√(GMr). Centripetal acceleration = GM/r2 = g(R/r)2.</p>
+<ul class="note-ul">
+<li>The total energy of a bound satellite is negative; E = 0 means just escaping; E &gt; 0</li>
+</ul>
+<p>means unbound.</p>
+<ul class="note-ul">
+<li>In a higher orbit the total energy is greater (less negative), KE is less, PE is more</li>
+</ul>
+<p>(less negative): energy must be supplied to raise the orbit.</p>
+<ul class="note-ul">
+<li>Air drag on a low satellite reduces its energy; it spirals in but its speed increases</li>
+</ul>
+<p>(since v ∝ r-1/2).</p>
+<ul class="note-ul">
+<li>Inside a satellite, bodies are weightless: the satellite and its contents have the</li>
+</ul>
+<p>same acceleration; a pendulum clock stops, a spring balance reads zero, water cannot be poured by gravity.</p>
+<h4 class="sec-h4">6.1 Geostationary and polar satellites</h4>
+<p>Property Geostationary (communication) satellite Polar satellite Time period 24 h (same as Earth&#x27;s rotation) About 100 minutes (low orbit, ~800 km) Orbit Circular, in the equatorial plane, west to east Passes over the north and south poles Property Geostationary (communication) satellite Polar satellite Height About 36,000 km above the surface (radius 42,400 km) 500 to 800 km Appears Fixed in the sky from a point on Earth Scans the entire Earth over successive passes Uses TV, telecommunication, weather Remote sensing, spying, mapping, IRS series (India)</p>
+<div class="note-callout box-remember"><strong>REMEMBER Indian satellites</strong></div>
+<p>INSAT and GSAT are geostationary communication satellites; IRS and Cartosat are polar sun-synchronous remote sensing satellites; Aryabhata (1975) was India&#x27;s first satellite; Chandrayaan, Mangalyaan (Mars Orbiter) and Aditya-L1 are interplanetary/solar missions.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Near-Earth period</strong></div>
+<p>Q. Period of a satellite just above the Earth (R = 6.4 × 106 m)? Sol. T = 2π√(6.4 × 106/9.8) = 2π × 808 = 5077 s = 84.6 min.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Energy of a satellite</strong></div>
+<p>Q. A 100 kg satellite in an orbit of radius 2R (g = 9.8, R = 6.4 × 106 m). Find KE, PE, total energy. Sol. K = GMm/4R = mgR/4 = 100 × 9.8 × 6.4 × 106/4 = 1.57 × 109 J; U = -3.14 × 109 J; E = -1.57 × 109 J.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Raising the orbit</strong></div>
+<p>Q. Energy needed to move a satellite of mass m from radius R to 2R? Sol. ΔE = -GMm/4R - (-GMm/2R) = GMm/4R = mgR/4.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Two satellites</strong></div>
+<p>Q. Two satellites at radii r and 4r. Ratio of their periods and speeds? Sol. T ∝ r3/2: 1 : 8; v ∝ r-1/2: 2 : 1.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Geostationary radius</strong></div>
+<p>Q. Check rgeo from the Moon: Tmoon = 27.3 days at 3.84 × 105 km. rgeo = 3.84 × 105 × (1/27.3)2/3 = 3.84 × 105 × 0.1106 = 42,500 km.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Tunnel through the Earth</strong></div>
+<p>A frictionless tunnel through the Earth&#x27;s centre: gd = gx/R is a restoring force ∝ x; the body does SHM with T = 2π√(R/g) = 84.6 min, equal to a near-Earth satellite period. 7. PRACTICE MCQs (NEET / JEE PATTERN) Attempt all 60 questions. The answer key with hints follows the questions.</p>
+    </div>
+  </section>
+</div>
+
+<script>
+const QUESTIONS = [{"q": "Kepler's second law is a consequence of conservation of", "o": ["angular momentum", "mass", "energy", "linear momentum"], "a": 0, "e": "Central force: τ = 0."}, {"q": "A planet's orbital radius is 4 times the Earth's. Its period is", "o": ["4 years", "8 years", "2 years", "16 years"], "a": 1, "e": "T ∝ r3/2."}, {"q": "The force between two 1 kg masses at 1 m is", "o": ["6.67 N", "9.8 N", "1 N", "6.67 × 10-11 N"], "a": 3, "e": "F = G."}, {"q": "g at a height equal to the radius of the Earth is", "o": ["2g", "g/8", "g/4", "g/2"], "a": 2, "e": "(R/2R)2."}, {"q": "g at a depth R/2 below the surface is", "o": ["2g", "g/√2", "g/2", "g/4"], "a": 2, "e": "g(1 - d/R)."}, {"q": "The acceleration due to gravity at the centre of the Earth is", "o": ["g", "infinite", "g/2", "zero"], "a": 3, "e": "d = R."}, {"q": "The escape speed from the Earth is", "o": ["7.9 km s-1", "11.2 km s-1", "15 km s-1", "9.8 km s-1"], "a": 1, "e": "√(2gR)."}, {"q": "The orbital speed near the Earth's surface is", "o": ["7.9 km s-1", "11.2 km s-1", "3 km s-1", "2.4 km s-1"], "a": 0, "e": "√(gR)."}, {"q": "The ratio of escape speed to orbital speed near the surface is", "o": ["2", "1/√2", "1", "√2"], "a": 3, "e": "√(2gR)/√(gR)."}, {"q": "The time period of a geostationary satellite is", "o": ["12 h", "24 h", "48 h", "6 h"], "a": 1, "e": "Matches Earth's rotation."}, {"q": "The period of a near-Earth satellite is about", "o": ["24 h", "10 min", "84.6 min", "6 h"], "a": 2, "e": "2π√(R/g)."}, {"q": "The total energy of a satellite in a circular orbit of radius r is", "o": ["-GMm/2r", "GMm/r", "+GMm/2r", "-GMm/r"], "a": 0, "e": "K + U."}, {"q": "For a satellite, kinetic energy is", "o": ["twice the total energy", "zero", "equal to the negative of total energy", "equal to the total energy"], "a": 2, "e": "K = -E."}, {"q": "For a satellite, potential energy equals", "o": ["-K", "K", "2K", "-2K"], "a": 3, "e": "U = -2K."}, {"q": "The dimensional formula of G is", "o": ["[M-1L3T-2]", "[M L T-2]", "[M L3T-2]", "[M-1L2T-2]"], "a": 0, "e": "From F = Gm1m2/r2."}, {"q": "Weight of a body is least at", "o": ["latitude 45°", "the centre", "the poles", "the equator"], "a": 1, "e": "Weight is zero at the centre; among surface points it is least at the equator."}, {"q": "If the Earth stopped rotating, g at the equator would", "o": ["not change", "increase slightly", "become zero", "decrease"], "a": 1, "e": "No centrifugal term."}, {"q": "g at latitude λ is", "o": ["g cosλ", "g + Rω2cos2λ", "g - Rω2cos2λ", "g - Rω2cosλ"], "a": 2, "e": "Standard result."}, {"q": "A planet has twice the mass and twice the radius of Earth. g is", "o": ["g/4", "g", "2g", "g/2"], "a": 3, "e": "M/R2."}, {"q": "The gravitational field inside a hollow spherical shell is", "o": ["zero", "infinite", "GM/R", "GM/R2"], "a": 0, "e": "Shell theorem."}, {"q": "Inside a uniform solid sphere the field varies with r as", "o": ["r", "constant", "1/r2", "1/r"], "a": 0, "e": "E = GMr/R3."}, {"q": "The gravitational potential at the Earth's surface is", "o": ["zero", "GM/R", "-GM/R2", "-GM/R"], "a": 3, "e": "V = -GM/r."}, {"q": "The binding energy of a satellite is", "o": ["-GMm/2r", "2GMm/r", "GMm/2r", "GMm/r"], "a": 2, "e": "-E."}, {"q": "The escape speed of a body depends on", "o": ["its mass", "mass and radius of the planet", "its shape", "its direction"], "a": 1, "e": "√(2GM/R)."}, {"q": "The escape speed from the Moon is about", "o": ["2.4 km s-1", "11.2 km s-1", "7.9 km s-1", "5 km s-1"], "a": 0, "e": "Moon data."}, {"q": "A man in an orbiting satellite feels", "o": ["heavier", "weightless", "lighter by 50 %", "double weight"], "a": 1, "e": "Free fall."}, {"q": "If the orbit radius of a satellite is made 4 times, its orbital speed becomes", "o": ["double", "one-fourth", "same", "half"], "a": 3, "e": "v ∝ r-1/2."}, {"q": "The gravitational potential energy of two masses is always", "o": ["positive", "infinite", "negative", "zero"], "a": 2, "e": "-Gm1m2/r."}, {"q": "The work done to take a mass m from the Earth's surface to infinity is", "o": ["mgR", "2mgR", "zero", "mgR/2"], "a": 0, "e": "GMm/R."}, {"q": "A planet has 1/10 the Earth's mass and 1/2 the radius. Its escape speed is about", "o": ["11.2 km s-1", "5 km s-1", "2.5 km s-1", "7.9 km s-1"], "a": 1, "e": "11.2 √0.2."}, {"q": "The density of a planet ρ and radius R give g =", "o": ["4πGρR2", "(4/3)πGρR2", "GρR", "(4/3)πGρR"], "a": 3, "e": "g = GM/R2."}, {"q": "If the radius of the Earth shrinks by 1 % with mass fixed, g", "o": ["increases by 1 %", "decreases by 2 %", "increases by 2 %", "does not change"], "a": 2, "e": "g ∝ R-2."}, {"q": "A geostationary satellite is at about", "o": ["360,000 km", "3,600 km", "360 km", "36,000 km above the surface"], "a": 3, "e": "Orbit radius 42,400 km."}, {"q": "A polar satellite", "o": ["has a 24 h period", "is stationary", "passes over the poles", "orbits in the equatorial plane"], "a": 2, "e": "Definition."}, {"q": "A comet moves faster at", "o": ["equal speed always", "perihelion", "the midpoint", "aphelion"], "a": 1, "e": "L conserved."}, {"q": "If the distance between two bodies is halved, the gravitational force becomes", "o": ["four times", "two times", "one-fourth", "half"], "a": 0, "e": "F ∝ 1/r2."}, {"q": "The orbital speed of a satellite is independent of", "o": ["G", "mass of the satellite", "radius of the orbit", "mass of the planet"], "a": 1, "e": "v = √(GM/r)."}, {"q": "When a satellite moves to a higher orbit its total energy", "o": ["decreases", "stays the same", "increases", "becomes positive"], "a": 2, "e": "Less negative."}, {"q": "The change in PE in lifting a mass m to a height h << R is", "o": ["GMm/R", "mg/h", "zero", "mgh"], "a": 3, "e": "Approximation."}, {"q": "The Earth attracts the Moon with a force F. The Moon attracts the Earth with a force", "o": ["F", "zero", "F/81", "81F"], "a": 0, "e": "Newton's third law."}, {"q": "The mass of the Earth can be found from", "o": ["G R2/g", "g G/R2", "g R2/G", "g R/G"], "a": 2, "e": "g = GM/R2."}, {"q": "For h << R, g at height h is about", "o": ["g(1 + 2h/R)", "g(1 - h/R)", "g(1 - h/2R)", "g(1 - 2h/R)"], "a": 3, "e": "Binomial."}, {"q": "g on the Moon is about", "o": ["equal", "1/6 of Earth's", "1/3 of Earth's", "6 times Earth's"], "a": 1, "e": "Lunar data."}, {"q": "At a height R/2 above the surface g equals", "o": ["4g/9", "g/2", "2g/3", "g/4"], "a": 0, "e": "(R/1.5R)2."}, {"q": "The centripetal acceleration of a satellite at r is", "o": ["GM/r", "G/r", "GM/r2", "GMm/r2"], "a": 2, "e": "Field at r."}, {"q": "If the radius doubles with the same density, ve becomes", "o": ["2 times", "same", "4 times", "√2 times"], "a": 0, "e": "ve ∝ R√ρ."}, {"q": "The period of a satellite is proportional to", "o": ["r", "r2", "r-1/2", "r3/2"], "a": 3, "e": "T2 ∝ r3."}, {"q": "The gravitational force is", "o": ["repulsive", "conservative", "zero in vacuum", "non-conservative"], "a": 1, "e": "Work independent of path."}, {"q": "Which is the weakest fundamental force?", "o": ["electromagnetic", "strong", "gravitational", "weak nuclear"], "a": 2, "e": "Gravity."}, {"q": "The value of G was first measured by", "o": ["Newton", "Kepler", "Galileo", "Cavendish"], "a": 3, "e": "Torsion balance."}, {"q": "A body in a tunnel through the Earth's centre executes SHM with period about", "o": ["24 h", "84.6 min", "5 min", "12 h"], "a": 1, "e": "2π√(R/g)."}, {"q": "At the centre of the Earth the weight of a body is", "o": ["zero", "equal to the surface weight", "maximum", "half"], "a": 0, "e": "g = 0."}, {"q": "If g becomes 4 times with R unchanged, escape speed becomes", "o": ["√2 times", "4 times", "same", "2 times"], "a": 3, "e": "√(2gR)."}, {"q": "The orbital speed of a satellite at height h is", "o": ["√(GM/h)", "√(gh)", "√(GM/(R + h))", "√(2GM/(R + h))"], "a": 2, "e": "Circular orbit."}, {"q": "The ratio of orbital periods of two satellites at radii r and 4r is", "o": ["1 : 8", "1 : 2", "1 : 4", "1 : 16"], "a": 0, "e": "r3/2."}, {"q": "A body is projected upward with 14 km s-1 from Earth. Its speed at infinity is about", "o": ["2.8 km s-1", "8.4 km s-1", "11.2 km s-1", "zero"], "a": 1, "e": "√(196 - 125)."}, {"q": "The energy required to raise a satellite from r to 2r (orbits) is", "o": ["GMm/4r", "GMm/2r", "GMm/r", "3GMm/4r"], "a": 0, "e": "E changes from -GMm/2r to -GMm/4r."}, {"q": "Two particles of mass M and 4M are 12 m apart. The point of zero field lies from M at", "o": ["8 m", "6 m", "4 m", "3 m"], "a": 2, "e": "1/x = 2/(12 - x)."}, {"q": "Gravitational potential V and field E are related by", "o": ["E = V/r", "E = dV/dr", "E = -V2", "E = -dV/dr"], "a": 3, "e": "Gradient."}, {"q": "A satellite's angular momentum about the Earth's centre", "o": ["changes with time", "is constant", "increases", "is zero"], "a": 1, "e": "Central force. 8. QUICK REVISION SHEET: GRAVITATION KEY FORMULA Formula sheet • F = Gm1m2/r2; g = GM/R2; gh = g(R/(R + h))2 ≈ g(1 - 2h/R); gd = g(1 - d/R); gλ = g - Rω2cos2λ. • V = -GM/r; U = -GMm/r; ve = √(2GM/R) = √(2gR) = 11.2 km s-1; v0 = √(GM/r), ve = √2 v0. • T = 2π√(r3/GM); K = GMm/2r, U = -GMm/r, E = -GMm/2r. • Kepler: T2 ∝ a3; dA/dt = L/2m. • Shell: E = 0 inside; solid sphere: E ∝ r inside, 1/r2 outside. NEET / JEE ALERT Top traps 1. g varies, G does not. 2. Mass is the same everywhere; weight varies. 3. For a satellite, total energy is negative; speed increases when it loses energy to drag. 4. Inside a hollow shell field is zero but potential is not zero. 5. Weightlessness is not absence of gravity. 6. Escape speed does not depend on the mass of the projectile."}];
+const LETTERS = ['A', 'B', 'C', 'D'];
+let submitted = false;
+let secElapsed = 0;
+let timerId = setInterval(() => {
+  if (submitted) return;
+  secElapsed++;
+  const m = String(Math.floor(secElapsed / 60)).padStart(2, '0');
+  const s = String(secElapsed % 60).padStart(2, '0');
+  const el = document.getElementById('timerPill');
+  if (el) el.textContent = '⏱️ ' + m + ':' + s;
+}, 1000);
+
+function esc(s) {
+  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function switchMode(mode) {
+  document.getElementById('panelQuiz').classList.toggle('active', mode === 'quiz');
+  document.getElementById('panelNotes').classList.toggle('active', mode === 'notes');
+  document.getElementById('tabQuizBtn').classList.toggle('active', mode === 'quiz');
+  document.getElementById('tabNotesBtn').classList.toggle('active', mode === 'notes');
+}
+
+function updateAttempted() {
+  let n = 0;
+  for (let i = 0; i < QUESTIONS.length; i++) {
+    if (document.querySelector('input[name="q' + i + '"]:checked')) n++;
+  }
+  document.getElementById('attCount').textContent = 'பதிலளித்தவை: ' + n + ' / ' + QUESTIONS.length;
+}
+
+function renderQuiz() {
+  const box = document.getElementById('quizQuestions');
+  box.innerHTML = QUESTIONS.map((q, i) => `
+    <div class="q-card" id="qcard_${i}" data-status="unanswered">
+      <div class="q-head">Q${i + 1}. ${esc(q.q)}</div>
+      ${q.o.map((opt, j) => `
+        <label class="opt-lbl" id="lbl_${i}_${j}">
+          <input type="radio" name="q${i}" value="${j}" onchange="updateAttempted()"/>
+          <span><strong>(${LETTERS[j]})</strong> ${esc(opt)}</span>
+        </label>
+      `).join('')}
+      <div class="q-fb" id="fb_${i}"></div>
+    </div>
+  `).join('');
+}
+
+function submitQuiz() {
+  submitted = true;
+  let correct = 0, wrong = 0, skipped = 0;
+  QUESTIONS.forEach((q, i) => {
+    const card = document.getElementById('qcard_' + i);
+    const fb = document.getElementById('fb_' + i);
+    const sel = document.querySelector('input[name="q' + i + '"]:checked');
+    card.classList.remove('is-correct', 'is-wrong');
+    for (let j = 0; j < 4; j++) {
+      const lb = document.getElementById('lbl_' + i + '_' + j);
+      if (lb) lb.classList.remove('opt-right', 'opt-wrong');
+    }
+    const rightLbl = document.getElementById('lbl_' + i + '_' + q.a);
+    if (rightLbl) rightLbl.classList.add('opt-right');
+
+    if (!sel) {
+      skipped++;
+      card.dataset.status = 'skipped';
+      fb.className = 'q-fb err';
+      fb.innerHTML = '⏭️ பதிலளிக்கவில்லை — சரியான விடை: <strong>(' + LETTERS[q.a] + ') ' + esc(q.o[q.a]) + '</strong><br>💡 விளக்கம்: ' + esc(q.e);
+    } else {
+      const chosen = parseInt(sel.value, 10);
+      if (chosen === q.a) {
+        correct++;
+        card.dataset.status = 'correct';
+        card.classList.add('is-correct');
+        fb.className = 'q-fb ok';
+        fb.innerHTML = '✅ சரியான விடை! 💡 விளக்கம்: ' + esc(q.e);
+      } else {
+        wrong++;
+        card.dataset.status = 'wrong';
+        card.classList.add('is-wrong');
+        const wLbl = document.getElementById('lbl_' + i + '_' + chosen);
+        if (wLbl) wLbl.classList.add('opt-wrong');
+        fb.className = 'q-fb err';
+        fb.innerHTML = '❌ தவறு — சரியான விடை: <strong>(' + LETTERS[q.a] + ') ' + esc(q.o[q.a]) + '</strong><br>💡 விளக்கம்: ' + esc(q.e);
+      }
+    }
+    fb.style.display = 'block';
+  });
+
+  const total = QUESTIONS.length;
+  const pct = Math.round((correct * 100) / total);
+  const grade = pct >= 80 ? '🌟 மிகச் சிறப்பு!' : (pct >= 60 ? '👍 நன்று!' : '💪 மேலும் பயிற்சி தேவை!');
+  const sb = document.getElementById('scoreBox');
+  sb.style.display = 'block';
+  sb.innerHTML = `
+    <div style="font-size:1.15rem;font-weight:800;color:#065f46;margin-bottom:4px;">${grade} Score: ${correct} / ${total} (${pct}%)</div>
+    <div style="font-size:13.5px;color:#334155;">✅ சரி: <strong>${correct}</strong> &nbsp;|&nbsp; ❌ தவறு: <strong>${wrong}</strong> &nbsp;|&nbsp; ⏭️ விடுபட்டவை: <strong>${skipped}</strong></div>
+    <div class="filter-bar">
+      <button type="button" class="f-btn active" onclick="filterRes('all', this)">📋 அனைத்தும் (${total})</button>
+      <button type="button" class="f-btn" onclick="filterRes('wrong', this)">❌ தவறானவை (${wrong})</button>
+      <button type="button" class="f-btn" onclick="filterRes('skipped', this)">⏭️ விடுபட்டவை (${skipped})</button>
+      <button type="button" class="f-btn" onclick="filterRes('correct', this)">✅ சரியானவை (${correct})</button>
+    </div>
+  `;
+  sb.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function filterRes(mode, btn) {
+  document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  QUESTIONS.forEach((_, i) => {
+    const card = document.getElementById('qcard_' + i);
+    const st = card.dataset.status;
+    card.style.display = (mode === 'all' || st === mode) ? '' : 'none';
+  });
+}
+
+function resetQuiz() {
+  submitted = false;
+  secElapsed = 0;
+  document.getElementById('scoreBox').style.display = 'none';
+  renderQuiz();
+  updateAttempted();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+renderQuiz();
+</script>
+<script src="../ncert-tracker.js?v=5.04" defer></script>
+</body>
+</html>

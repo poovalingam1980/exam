@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0"/>
+<title>Class 11 Physics — Motion in a Straight Line | NCERT NEET/JEE Notes &amp; MCQs</title>
+<meta name="cg-ncert-id" content="c11_p_02"/>
+<meta name="cg-ncert-class" content="11"/>
+<meta name="cg-ncert-subj" content="physics"/>
+<meta name="cg-ncert-ch" content="2"/>
+<meta name="cg-ncert-en" content="Motion in a Straight Line"/>
+<meta name="cg-ncert-ta" content="நேர்க்கோட்டு இயக்கம்"/>
+<meta name="cg-ncert-mcqs" content="51"/>
+<style>
+  :root {
+    --bg: #f1f5f9; --card: #ffffff; --ink: #0f172a; --muted: #475569;
+    --primary: #0284c7; --primary-dark: #0369a1; --indigo: #4f46e5;
+    --green: #059669; --red: #dc2626; --amber: #d97706; --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: system-ui, -apple-system, 'Noto Sans Tamil', sans-serif; line-height: 1.6; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 18px 14px 48px; }
+  .hero {
+    background: linear-gradient(135deg, #0c4a6e 0%, #0284c7 60%, #4f46e5 100%);
+    color: #fff; border-radius: 18px; padding: 22px 20px; margin-bottom: 16px;
+    box-shadow: 0 10px 24px rgba(2, 132, 199, 0.22);
+  }
+  .hero .tag { font-size: 12px; font-weight: 800; background: rgba(255,255,255,0.18); padding: 4px 10px; border-radius: 999px; display: inline-block; margin-bottom: 8px; }
+  .hero h1 { margin: 0 0 4px; font-size: clamp(1.3rem, 2.6vw, 1.8rem); }
+  .hero .ta-sub { font-size: 0.95rem; color: #e0f2fe; font-weight: 600; }
+  .mode-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+  .mode-btn {
+    flex: 1; min-width: 200px; padding: 12px 16px; border-radius: 12px; border: 2px solid #cbd5e1;
+    background: #fff; color: #1e293b; font-size: 14.5px; font-weight: 800; cursor: pointer;
+    font-family: inherit; transition: all 0.15s;
+  }
+  .mode-btn.active { background: #0f172a; color: #fff; border-color: #0f172a; box-shadow: 0 6px 14px rgba(15,23,42,0.18); }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .quiz-toolbar {
+    background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px;
+    margin-bottom: 14px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+    position: sticky; top: 52px; z-index: 50; box-shadow: 0 4px 12px rgba(15,23,42,0.06);
+  }
+  .stat-pill { background: #eff6ff; color: #1e3a8a; border: 1px solid #bfdbfe; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+  .btn { border: none; border-radius: 10px; padding: 9px 16px; font-size: 13.5px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .btn-submit { background: linear-gradient(90deg, #059669, #10b981); color: #fff; }
+  .btn-reset { background: #e2e8f0; color: #0f172a; }
+  #scoreBox {
+    display: none; background: #fff; border-radius: 16px; padding: 18px; margin-bottom: 16px;
+    border: 2px solid #10b981; box-shadow: 0 8px 20px rgba(16,185,129,0.12);
+  }
+  .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .f-btn { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; border-radius: 999px; padding: 6px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .f-btn.active { background: #1e3a8a; color: #fff; border-color: #1e3a8a; }
+  .q-card {
+    background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+    margin-bottom: 12px; box-shadow: 0 2px 6px rgba(15,23,42,0.03);
+  }
+  .q-card.is-correct { border-left: 5px solid var(--green); background: #f0fdf4; }
+  .q-card.is-wrong { border-left: 5px solid var(--red); background: #fef2f2; }
+  .q-head { font-weight: 700; font-size: 15px; margin-bottom: 10px; color: var(--ink); }
+  .opt-lbl {
+    display: flex; align-items: flex-start; gap: 9px; padding: 8px 11px; margin-bottom: 6px;
+    border-radius: 10px; border: 1px solid #e2e8f0; background: #f8fafc; cursor: pointer; font-size: 14px;
+    transition: background 0.12s;
+  }
+  .opt-lbl:hover { background: #eff6ff; border-color: #93c5fd; }
+  .opt-lbl.opt-right { background: #dcfce7 !important; border-color: #22c55e !important; font-weight: 700; }
+  .opt-lbl.opt-wrong { background: #fee2e2 !important; border-color: #ef4444 !important; }
+  .q-fb { margin-top: 8px; padding: 9px 12px; border-radius: 10px; font-size: 13px; display: none; }
+  .q-fb.ok { background: #dcfce7; color: #166534; }
+  .q-fb.err { background: #fee2e2; color: #991b1b; }
+  .notes-card {
+    background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 22px;
+    box-shadow: 0 4px 12px rgba(15,23,42,0.04);
+  }
+  .sec-h3 { color: #0c4a6e; border-bottom: 2px solid #bae6fd; padding-bottom: 5px; margin: 22px 0 10px; font-size: 1.08rem; }
+  .sec-h4 { color: #1e3a8a; margin: 16px 0 6px; font-size: 0.98rem; }
+  .note-ul { margin: 6px 0 12px 20px; padding: 0; }
+  .note-ul li { margin-bottom: 5px; font-size: 14.2px; }
+  .notes-card p { margin: 0 0 10px; font-size: 14.3px; color: #1e293b; }
+  .note-callout { padding: 10px 14px; border-radius: 10px; margin: 12px 0 6px; font-size: 13.8px; }
+  .box-formula { background: #eff6ff; border-left: 4px solid #2563eb; color: #1e3a8a; }
+  .box-alert { background: #fef3c7; border-left: 4px solid #d97706; color: #92400e; }
+  .box-example { background: #ecfdf5; border-left: 4px solid #059669; color: #065f46; }
+  .box-remember { background: #f5f3ff; border-left: 4px solid #7c3aed; color: #4c1d95; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <span class="tag">Class 11 NCERT Physics • Chapter 2 • NEET / JEE</span>
+    <h1>Motion in a Straight Line</h1>
+    <div class="ta-sub">நேர்க்கோட்டு இயக்கம் — 51 Interactive MCQs + முழுப் பாடக்குறிப்புகள்</div>
+  </header>
+
+  <div class="mode-tabs">
+    <button type="button" class="mode-btn active" id="tabQuizBtn" onclick="switchMode('quiz')">📝 Online MCQ தேர்வு &amp; மீளாய்வு (51 வினாக்கள்)</button>
+    <button type="button" class="mode-btn" id="tabNotesBtn" onclick="switchMode('notes')">📘 முழுப் பாடக்குறிப்புகள் &amp; சூத்திரங்கள் (Study Notes)</button>
+  </div>
+
+  <section id="panelQuiz" class="panel active">
+    <div class="quiz-toolbar">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <span class="stat-pill" id="attCount">பதிலளித்தவை: 0 / 51</span>
+        <span class="stat-pill" id="timerPill">⏱️ 00:00</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-submit" onclick="submitQuiz()">✅ விடைகளைச் சரிபார் (Submit)</button>
+        <button type="button" class="btn btn-reset" onclick="resetQuiz()">🔄 மீண்டும் தொடங்கு</button>
+      </div>
+    </div>
+
+    <div id="scoreBox"></div>
+    <div id="quizQuestions"></div>
+  </section>
+
+  <section id="panelNotes" class="panel">
+    <div class="notes-card">
+      <ul class="note-ul">
+<li>Dimensional analysis: cannot give constants, cannot handle sums, cannot handle</li>
+</ul>
+<p>trigonometric / exponential functions.</p>
+<ul class="note-ul">
+<li>Same dimension groups: (work, energy, torque), (momentum, impulse), (pressure,</li>
+</ul>
+<p>stress, moduli, energy density), (surface tension, spring constant), (frequency, ω, velocity gradient).</p>
+<div class="note-callout box-alert"><strong>NEET / JEE ALERT Top 10 guaranteed-type questions</strong></div>
+<p>1. Dimensional formula of a given constant or ratio (van der Waals a, b; μ0ε0; E/B; L/R; h). 2. Percentage error in a composite formula (power rule). 3. Significant figures in addition and multiplication. 4. Least count of vernier / screw gauge and zero correction. 5. Pairs of quantities with the same dimensions. 6. Unit conversion between systems (e.g. new unit of energy). 7. Dimensional validity of a given equation. 8. Order of magnitude / range of sizes, masses and times. 9. Light year, parsec, AU relations. 10. Definition of base units, including the 2019 redefinition. Next chapters in this Class 11 series: Chapter 2 Motion in a Straight Line, Chapter 3 Motion in a Plane, Chapter 4 Laws of Motion, Chapter 5 Work, Energy and Power, Chapter 6 System of Particles and Rotational Motion, Chapter 7 Gravitation, and onwards. MOTION IN A STRAIGHT LINE NEET / JEE Notes</p>
+<ul class="note-ul">
+<li>Position, path length, displacement, velocity, speed, acceleration with clear</li>
+</ul>
+<p>definitions</p>
+<ul class="note-ul">
+<li>Complete graph analysis (x-t, v-t, a-t) with slope and area rules</li>
+<li>Equations of motion (derived by calculus), free fall, variable acceleration (JEE)</li>
+<li>Relative motion, stopping distance, catch-up problems, two-stage motion</li>
+<li>25+ solved numericals, 50 MCQs with hints and a revision sheet</li>
+</ul>
+<h3 class="sec-h3">1. INTRODUCTION TO MOTION</h3>
+<p>Mechanics is the branch of physics dealing with the motion of bodies and the causes of motion. It has two parts: kinematics (describes motion without asking why it happens) and dynamics (the causes: forces). This chapter is about kinematics in a straight line (one dimension, 1-D), also called rectilinear motion.</p>
+<h4 class="sec-h4">1.1 Rest and motion are relative</h4>
+<p>A body is at rest if its position does not change with time with respect to its surroundings, and in motion if it does. Rest and motion are relative: a passenger sitting in a moving bus is at rest relative to the bus but in motion relative to the road.</p>
+<h4 class="sec-h4">1.2 Frame of reference</h4>
+<p>To describe motion we need a frame of reference: a set of coordinate axes (origin and directions) together with a clock. In 1-D a single axis (say the x-axis) with a chosen origin and a positive direction is enough.</p>
+<ul class="note-ul">
+<li>The origin and positive direction are chosen by us. Positions on one side are</li>
+</ul>
+<p>positive, on the other negative.</p>
+<ul class="note-ul">
+<li>A frame in which Newton&#x27;s first law holds (no acceleration of its own) is an inertial</li>
+</ul>
+<p>frame.</p>
+<ul class="note-ul">
+<li>The Earth is taken as an inertial frame for most problems.</li>
+</ul>
+<h4 class="sec-h4">1.3 Point object approximation</h4>
+<p>If the size of an object is much smaller than the distance it moves, we can treat it as a point object. A train travelling 500 km, the Earth going round the Sun (Earth&#x27;s radius is about 6400 km, orbit radius is 1.5 × 108 km) are treated as point masses. A point object has no rotation or size to worry about.</p>
+<h3 class="sec-h3">2. POSITION, PATH LENGTH AND DISPLACEMENT</h3>
+<h4 class="sec-h4">2.1 Position</h4>
+<p>The position x of an object is its coordinate on the chosen axis at a given time, e.g. x = +5 m or x = -3 m. Position can be positive, negative or zero. Its SI unit is the metre.</p>
+<h4 class="sec-h4">2.2 Path length (distance)</h4>
+<p>Path length (distance travelled) is the total length of the actual path covered by the object between two instants. It is a scalar, always positive (or zero), and never decreases with time.</p>
+<h4 class="sec-h4">2.3 Displacement</h4>
+<p>Displacement is the change in position: Δx = x2 - x1. It is a vector (in 1-D it has a sign) and depends only on the initial and final positions, not on the path. Feature Distance (path length) Displacement Nature Scalar Vector Value Always ≥ 0 Positive, negative or zero Depends on path? Yes No (only end points) Relation Distance ≥ |displacement| |Displacement| ≤ distance For a round trip Non-zero Zero Can it decrease with time? Never Yes (when moving back toward the start)</p>
+<div class="note-callout box-alert"><strong>NEET / JEE ALERT When is |displacement| = distance?</strong></div>
+<p>Only when the object moves along a straight line without changing direction. In all other cases |displacement| &lt; distance. Example: a man walks 4 m east then 3 m west. Distance = 7 m, displacement = 1 m east.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Round trip</strong></div>
+<p>Q. A car goes 60 km east from A to B and returns 20 km toward A. Find the distance and displacement. Sol. Distance = 60 + 20 = 80 km. Taking east positive, position changes from 0 to +60 to +40 km, so displacement = +40 km (40 km east of A).</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Circular track</strong></div>
+<p>Q. An athlete completes one full lap of a circular track of radius r. Find distance and displacement. And after half a lap? Sol. One lap: distance = 2πr, displacement = 0. Half lap: distance = πr, displacement = 2r (the diameter).</p>
+<h3 class="sec-h3">3. VELOCITY AND SPEED</h3>
+<h4 class="sec-h4">3.1 Average velocity</h4>
+<div class="note-callout box-formula"><strong>KEY FORMULA Average velocity</strong></div>
+<p>vavg = Δx / Δt = (x2 - x1) / (t2 - t1) Vector quantity. Unit: m s-1. Dimension [L T-1]. Graphically it is the slope of the chord joining two points on the x-t graph.</p>
+<h4 class="sec-h4">3.2 Instantaneous velocity</h4>
+<p>The velocity at one particular instant is the limit of the average velocity as the interval tends to zero:</p>
+<div class="note-callout box-formula"><strong>KEY FORMULA Instantaneous velocity</strong></div>
+<p>v = limΔt→0 Δx/Δt = dx/dt Graphically it is the slope of the tangent to the x-t curve at that instant.</p>
+<h4 class="sec-h4">3.3 Average speed and instantaneous speed</h4>
+<div class="note-callout box-formula"><strong>KEY FORMULA Speed</strong></div>
+<p>Average speed = total path length / total time (scalar, always ≥ 0) Instantaneous speed = |instantaneous velocity| = |dx/dt| Property Average speed Average velocity Definition Total distance / time Displacement / time Nature Scalar Vector Can be zero? Only if the body never moves Zero for a round trip Relation Average speed ≥ |average velocity| Equal only for straight-line motion without reversal</p>
+<div class="note-callout box-remember"><strong>REMEMBER Instantaneous speed equals |instantaneous velocity| always</strong></div>
+<p>But average speed is NOT the magnitude of average velocity in general. For a round trip, average velocity is zero while average speed is not. Two important average speed results</p>
+<div class="note-callout box-formula"><strong>KEY FORMULA Speed over two parts</strong></div>
+<ul class="note-ul">
+<li>Equal distances covered at speeds v1 and v2 (e.g. going and returning): vavg =</li>
+</ul>
+<p>2v1v2/(v1 + v2) (harmonic mean).</p>
+<ul class="note-ul">
+<li>Equal times at speeds v1 and v2: vavg = (v1 + v2)/2 (arithmetic mean).</li>
+<li>For three equal distances: vavg = 3v1v2v3 / (v1v2 + v2v3 + v3v1).</li>
+</ul>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Going and coming back</strong></div>
+<p>Q. A car goes from A to B at 40 km h-1 and returns at 60 km h-1. Find its average speed and average velocity. Sol. Average speed = 2 × 40 × 60 /(40 + 60) = 48 km h-1 (not 50!). Average velocity = 0 since displacement is zero.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Half time, half distance</strong></div>
+<p>Q. A body travels first half of its time at 30 m s-1 and the other half at 50 m s-1. Average speed? Sol. Equal times, so vavg = (30 + 50)/2 = 40 m s-1.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Man on a straight road with a return</strong></div>
+<p>Q. A man walks 10 m east in 5 s then 6 m west in 3 s. Find average speed and average velocity for the whole journey. Sol. Distance = 16 m, time = 8 s: average speed = 2 m s-1. Displacement = 10 - 6 = 4 m east: average velocity = 4/8 = 0.5 m s-1 east.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Average speed with a position function</strong></div>
+<p>Q. The position of a particle is x = 4t - 2t2 (SI). Find the velocity at t = 0 and the time and position when it momentarily stops. Sol. v = dx/dt = 4 - 4t. At t = 0, v = 4 m s-1. v = 0 at t = 1 s; there x = 4 - 2 = 2 m. After this it returns (velocity negative).</p>
+<h3 class="sec-h3">4. ACCELERATION</h3>
+<h4 class="sec-h4">4.1 Definition</h4>
+<div class="note-callout box-formula"><strong>KEY FORMULA Average and instantaneous acceleration</strong></div>
+<p>aavg = Δv / Δt; a = dv/dt = d2x/dt2 Dimension [L T-2], SI unit m s-2. In terms of position: a = v dv/dx (very useful when velocity is given as a function of x).</p>
+<ul class="note-ul">
+<li>If velocity and acceleration have the same sign, the speed increases (the body</li>
+</ul>
+<p>speeds up).</p>
+<ul class="note-ul">
+<li>If they have opposite signs, the speed decreases (the body slows down, called</li>
+</ul>
+<p>retardation or deceleration).</p>
+<ul class="note-ul">
+<li>Acceleration can be zero while velocity is non-zero (uniform motion). Velocity can</li>
+</ul>
+<p>be zero while acceleration is non-zero (at the top of a vertical throw).</p>
+<ul class="note-ul">
+<li>Negative acceleration does not always mean slowing down: it depends on the sign</li>
+</ul>
+<p>of velocity as well. v a Motion + + Speeding up in the + direction + - Slowing down while moving in the + direction</p>
+<ul class="note-ul">
+<li>Speeding up in the - direction</li>
+<li>+ Slowing down while moving in the - direction</li>
+</ul>
+<div class="note-callout box-alert"><strong>NEET / JEE ALERT Common traps</strong></div>
+<ul class="note-ul">
+<li>A body can have zero velocity but non-zero acceleration (e.g. the highest point of</li>
+</ul>
+<p>a ball thrown up: v = 0, a = g).</p>
+<ul class="note-ul">
+<li>A body moving with constant speed can still accelerate if direction changes (covered</li>
+</ul>
+<p>in circular motion).</p>
+<ul class="note-ul">
+<li>In 1-D, acceleration is constant if v-t graph is a straight line, even if it passes through v</li>
+</ul>
+<p>= 0.</p>
+<h4 class="sec-h4">4.2 Uniform motion and uniformly accelerated motion</h4>
+<p>Type Condition Graph shape Uniform motion a = 0, v constant x-t straight line; v-t horizontal line Uniformly accelerated a = constant ≠ 0 v-t straight inclined line; x-t parabola Type Condition Graph shape Non-uniformly accelerated a varies with time v-t curved; need calculus</p>
+<h3 class="sec-h3">5. GRAPHS OF MOTION (VERY IMPORTANT FOR</h3>
+<p>NEET AND JEE)</p>
+<h4 class="sec-h4">5.1 Position-time (x-t) graph</h4>
+<div class="note-callout box-formula"><strong>KEY FORMULA Rules for the x-t graph</strong></div>
+<p>Slope of the x-t graph = velocity. Slope of the chord = average velocity. Slope of the tangent = instantaneous velocity. Curvature (how slope changes) tells the sign of acceleration: curving up (concave up) = a positive, curving down = a negative.</p>
+<ul class="note-ul">
+<li>A straight line parallel to the time axis: body at rest (v = 0).</li>
+<li>A straight inclined line: uniform velocity; steeper line = greater speed. Negative</li>
+</ul>
+<p>slope = moving toward the origin.</p>
+<ul class="note-ul">
+<li>Parabola: uniform acceleration.</li>
+<li>Intersection of two x-t graphs: the two bodies are at the same position at that</li>
+</ul>
+<p>time (they meet).</p>
+<ul class="note-ul">
+<li>Impossible graphs: a vertical line (infinite speed), a graph with two positions at</li>
+</ul>
+<p>the same time (loops) or one going backward in time.</p>
+<h4 class="sec-h4">5.2 Velocity-time (v-t) graph</h4>
+<div class="note-callout box-formula"><strong>KEY FORMULA Rules for the v-t graph</strong></div>
+<p>Slope = acceleration (a = dv/dt). Area under the curve between t1 and t2 = displacement (areas above the axis are positive, below negative). Total distance = sum of the magnitudes of the areas (take all areas positive). Average velocity = total (signed) area / total time; average speed = total unsigned area / total time. A line crossing the time axis (v changes sign) shows reversal of direction.</p>
+<h4 class="sec-h4">5.3 Acceleration-time (a-t) graph</h4>
+<ul class="note-ul">
+<li>Area under the a-t graph = change in velocity (Δv = v - u).</li>
+<li>A horizontal a-t line: constant acceleration. The slope of the a-t graph is the jerk</li>
+</ul>
+<p>(da/dt), asked in some JEE problems.</p>
+<ul class="note-ul">
+<li>For a-t crossing the axis, the v-t slope changes sign (a maximum or minimum of</li>
+</ul>
+<p>velocity).</p>
+<h4 class="sec-h4">5.4 Summary table of graph relations</h4>
+<p>Graph Slope gives Area gives Position-time (x-t) Velocity No physical meaning Velocity-time (v-t) Acceleration Displacement Acceleration-time (a-t) Jerk Change in velocity Graph Slope gives Area gives Velocity-position (v-x) dv/dx = a/v v dx has no use here (but a = v dv/dx)</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Area under a v-t graph</strong></div>
+<p>Q. A car accelerates uniformly from rest to 20 m s-1 in 10 s, moves at this speed for 20 s, then decelerates uniformly to rest in 5 s. Find the total distance and average speed. Sol. Trapezium: Area = ½ × 10 × 20 + 20 × 20 + ½ × 5 × 20 = 100 + 400 + 50 = 550 m. Total time = 35 s, so average speed = 550/35 = 15.7 m s-1.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE v-t with reversal</strong></div>
+<p>Q. A particle&#x27;s velocity goes from +10 m s-1 linearly to -10 m s-1 in 10 s. Find displacement and distance. Sol. It reverses at t = 5 s. Area above = ½ × 5 × 10 = 25 m; area below = -25 m. Displacement = 0; distance = 50 m.</p>
+<div class="note-callout box-alert"><strong>EXAM TIP Reading a v-t graph in seconds</strong></div>
+<ul class="note-ul">
+<li>Steepest part of v-t: greatest acceleration. • Highest point: maximum speed. • Where</li>
+</ul>
+<p>line crosses the axis: instant of turning. • Region below the axis: motion in the negative direction.</p>
+<h3 class="sec-h3">6. EQUATIONS OF MOTION FOR UNIFORM</h3>
+<p>ACCELERATION</p>
+<h4 class="sec-h4">6.1 The three equations</h4>
+<div class="note-callout box-formula"><strong>KEY FORMULA Kinematic equations (valid only for CONSTANT acceleration in</strong></div>
+<p>a straight line) (1) v = u + a t (2) s = u t + ½ a t2 (3) v2 = u2 + 2 a s (4) s = ½(u + v) t (average velocity = (u + v)/2, true only for constant a) (5) sn = u + a(2n - 1)/2 (distance covered in the nth second) u = initial velocity, v = final velocity, a = acceleration, t = time, s = displacement (x - x0).</p>
+<h4 class="sec-h4">6.2 Derivation by calculus</h4>
+<p>Start from the definition a = dv/dt with constant a.</p>
+<ul class="note-ul">
+<li>(1) dv = a dt ⇒ ∫uv dv = a ∫0t dt ⇒ v = u + at.</li>
+<li>(2) v = dx/dt = u + at ⇒ ∫ dx = ∫(u + at) dt ⇒ x - x0 = ut + ½at2, i.e. s = ut +</li>
+</ul>
+<p>½at2.</p>
+<ul class="note-ul">
+<li>(3) a = dv/dt = (dv/dx)(dx/dt) = v dv/dx ⇒ ∫ v dv = a ∫ dx ⇒ ½(v2 - u2) = a s, i.e. v2</li>
+</ul>
+<p>= u2 + 2as. Graphical derivation On the v-t graph (a straight line from u to v in time t), the slope is a = (v - u)/t giving v = u + at. The area under the line is a trapezium: s = ½(u + v)t = ½(u + u + at)t = ut + ½at2. Eliminating t gives v2 = u2 + 2as.</p>
+<h4 class="sec-h4">6.3 Distance in the nth second</h4>
+<p>Displacement in the nth second = s(n) - s(n-1) = [un + ½an2] - [u(n-1) + ½a(n-1)2] = u + (a/2)(2n - 1).</p>
+<div class="note-callout box-remember"><strong>REMEMBER Starting from rest (u = 0)</strong></div>
+<ul class="note-ul">
+<li>Distance in n seconds: s = ½a n2, so s ∝ t2.</li>
+<li>Distances in successive equal intervals are in the ratio 1 : 3 : 5 : 7 ... (Galileo&#x27;s</li>
+</ul>
+<p>odd-number rule).</p>
+<ul class="note-ul">
+<li>Total distances in 1 s, 2 s, 3 s, ... are in the ratio 1 : 4 : 9 : 16.</li>
+<li>Velocity v ∝ t; and v ∝ √s.</li>
+</ul>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Distance in the 5th second</strong></div>
+<p>Q. A car starts from rest with a = 2 m s-2. How far does it travel in the 5th second? Sol. s5 = 0 + (2/2)(2 × 5 - 1) = 9 m.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Braking distance</strong></div>
+<p>Q. A car at 72 km h-1 is brought to rest by a uniform retardation of 4 m s-2. Find the stopping distance and time. Sol. u = 20 m s-1, v = 0, a = -4. s = u2/(2|a|) = 400/8 = 50 m. t = u/|a| = 5 s.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Finding u and a</strong></div>
+<p>Q. A body covers 20 m in the 3rd second and 30 m in the 5th second. Find u and a. Sol. u + 2.5a = 20 and u + 4.5a = 30. Subtract: 2a = 10, a = 5 m s-2; u = 20 - 12.5 =</p>
+<h4 class="sec-h4">7.5 m s-1.</h4>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Time and speed from rest</strong></div>
+<p>Q. A body starting from rest has a = 2 m s-2. In how many seconds does it cover 100 m and what is its velocity then? Sol. 100 = ½(2)t2 ⇒ t = 10 s; v = at = 20 m s-1.</p>
+<div class="note-callout box-alert"><strong>NEET / JEE ALERT Sign convention</strong></div>
+<p>Choose a positive direction first. Substitute u, a, s with signs. A deceleration is a negative number if u is positive. s from equation (2) is displacement, not distance, if the body reverses. When the body reverses (like a vertical throw) split the motion or use signed values consistently.</p>
+<h3 class="sec-h3">7. MOTION UNDER GRAVITY (FREE FALL)</h3>
+<p>A body released or thrown near the Earth&#x27;s surface, with only gravity acting (air resistance neglected), moves with constant acceleration g = 9.8 m s-2 (taken 10 m s-2 in many JEE and NEET problems unless 9.8 is given) directed vertically downward. It is the same for all bodies (a feather and a stone fall together in vacuum: Galileo, and the Apollo 15 hammer-feather experiment on the Moon).</p>
+<h4 class="sec-h4">7.1 Body dropped from rest at height h</h4>
+<p>Quantity Formula Time to reach the ground t = √(2h/g) Speed on reaching the ground v = √(2gh) Distance fallen in t seconds y = ½ g t2 Distance in the nth second (g/2)(2n - 1) Distances in successive equal seconds 1 : 3 : 5 : ... Average speed during fall v/2 = ½√(2gh)</p>
+<h4 class="sec-h4">7.2 Body thrown vertically upward with speed u</h4>
+<div class="note-callout box-formula"><strong>KEY FORMULA Vertical throw (up positive, a = -g)</strong></div>
+<p>Time of ascent tup = u/g; Maximum height H = u2/(2g); Time of flight (back to the starting point) T = 2u/g; returns with the same speed u (downward). At the top: v = 0 but a = g (not zero!). Position at time t: y = ut - ½gt2; velocity: v = u - gt; v2 = u2 - 2gy. Time spent at height h above the throw point: t = [u ± √(u2 - 2gh)]/g; the two times add to 2u/g and multiply to 2h/g.</p>
+<ul class="note-ul">
+<li>Time taken to go up equals time to come down (symmetry), ignoring air resistance.</li>
+<li>At any height the speed going up equals the speed coming down.</li>
+<li>Distance covered in the last second before reaching the top equals g/2 (= 4.9 m)</li>
+</ul>
+<p>irrespective of u.</p>
+<ul class="note-ul">
+<li>Displacement after time t is y = ut - ½gt2; if y is negative the body is below the</li>
+</ul>
+<p>starting point.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Stone thrown upward</strong></div>
+<p>Q. A stone is thrown up at 30 m s-1 (g = 10). Find (a) maximum height, (b) time to return, (c) velocity after 4 s, (d) height after 4 s. Sol. (a) H = 900/20 = 45 m. (b) T = 2 × 30/10 = 6 s. (c) v = 30 - 40 = -10 m s-1 (10 m s-1 downward). (d) y = 30(4) - 5(16) = 120 - 80 = 40 m.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Dropped from a tower</strong></div>
+<p>Q. A ball dropped from a 80 m tower (g = 10). Find time of fall, final speed, and distance covered in the last second. Sol. t = √(160/10) = 4 s; v = 40 m s-1. Distance in 4th second = (10/2)(7) = 35 m.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Ball passing a window twice</strong></div>
+<p>Q. A ball is thrown upward at 20 m s-1 (g = 10). At what times is it 15 m above the ground? Sol. 15 = 20t - 5t2 ⇒ t2 - 4t + 3 = 0 ⇒ t = 1 s (going up) and 3 s (coming down). Sum = 4 = 2u/g, product = 3 = 2h/g. ✓</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Drop from a rising balloon</strong></div>
+<p>Q. A balloon rises at 10 m s-1 and when at 75 m a stone is dropped from it (g = 10). Find the time to reach the ground. Sol. The stone leaves with u = +10 m s-1 upward (same as balloon). Taking up positive, displacement = -75: -75 = 10t - 5t2 ⇒ t2 - 2t - 15 = 0 ⇒ t = 5 s.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Two stones</strong></div>
+<p>Q. A stone is dropped from the top of a 100 m tower and at the same instant another is thrown up from the ground with 50 m s-1. When and where do they meet? Sol. Relative speed = 50 (accelerations cancel). t = 100/50 = 2 s. First stone fallen = ½(10)(4) = 20 m, so they meet 80 m above ground (check: 50(2) - 20 = 80 m ✓).</p>
+<div class="note-callout box-alert"><strong>NEET / JEE ALERT Free fall facts frequently tested</strong></div>
+<ul class="note-ul">
+<li>Mass of the body does not affect fall (no air). • Velocity at the top = 0 but acceleration</li>
+</ul>
+<p>= g. • Equal distances in equal successive seconds grow as 1 : 3 : 5. • For a body released from rest, distance fallen in the nth second = (2n - 1) g/2. • If the downward and upward velocity at a point are v, then speed is equal; the &#x27;average velocity&#x27; for whole round trip is zero. • Time taken to fall the first half of the height is 1/√2 of total time.</p>
+<h3 class="sec-h3">8. VARIABLE ACCELERATION (CALCULUS</h3>
+<p>METHODS FOR JEE) The equations of motion fail when acceleration changes. Then use the three definitions: v = dx/dt, a = dv/dt and a = v dv/dx, and integrate. Given Find Method x(t) v, a Differentiate: v = dx/dt, a = dv/dt a(t) v, x Integrate: v = v0 + ∫a dt; x = x0 + ∫v dt a(x) or v(x) v(x) or t Use a = v dv/dx; or dt = dx/v a(v) v(t) or x(v) a = dv/dt = f(v) gives dt = dv/f(v); a = v dv/dx gives dx = v dv/f(v)</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Position cubic in time</strong></div>
+<p>Q. x = 2t3 - 9t2 + 12t + 1 (SI). Find the times when v = 0, and the acceleration then. Sol. v = 6t2 - 18t + 12 = 6(t - 1)(t - 2) ⇒ v = 0 at t = 1 s and 2 s. a = 12t - 18: at t = 1, a = -6; at t = 2, a = +6 m s-2.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Acceleration given as function of time</strong></div>
+<p>Q. a = 6t (SI), particle starts at x = 0 with v = 2 m s-1. Find v and x at t = 2 s. Sol. v = 2 + 3t2 = 14 m s-1. x = ∫(2 + 3t2)dt = 2t + t3 = 4 + 8 = 12 m.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Velocity depends on position</strong></div>
+<p>Q. v = α√x. Show that acceleration is constant. Sol. a = v dv/dx = α√x × α/(2√x) = α2/2, a constant.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Retardation proportional to velocity</strong></div>
+<p>Q. A body has a = -kv. Find v(t) and the distance before stopping. Sol. dv/v = -k dt ⇒ v = v0e-kt (exponential decay, never exactly zero). Use a = v dv/dx = -kv: dv/dx = -k ⇒ x = (v0 - v)/k, so the total distance is v0/k (finite).</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Retardation proportional to square of velocity</strong></div>
+<p>Q. a = -kv2. Find v as a function of x. Sol. v dv/dx = -kv2 ⇒ dv/v = -k dx ⇒ v = v0 e-kx.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Velocity-time quadratic</strong></div>
+<p>Q. v = 3t2 - 6t (SI). Find the distance travelled in the first 3 s. Sol. v = 3t(t - 2): negative for 0 &lt; t &lt; 2, positive after. x(t) = t3 - 3t2. x(2) = 8 - 12 = -4 m; x(3) = 27 - 27 = 0. Distance = |x(2) - x(0)| + |x(3) - x(2)| = 4 + 4 = 8 m (displacement is 0).</p>
+<div class="note-callout box-remember"><strong>REMEMBER Distance vs displacement from calculus</strong></div>
+<p>Displacement = ∫v dt. Distance = ∫|v| dt: find the instant(s) where v = 0, split the integral there and add magnitudes.</p>
+<h3 class="sec-h3">9. RELATIVE VELOCITY IN ONE DIMENSION</h3>
+<div class="note-callout box-formula"><strong>KEY FORMULA Relative velocity</strong></div>
+<p>Velocity of A relative to B: vAB = vA - vB (all velocities measured in the same frame, e.g. the ground, signs included). Also vBA = -vAB. Relative acceleration aAB = aA - aB. Same direction: speeds subtract. Opposite directions: speeds add. Situation Relative speed Two trains moving in the same direction at v1 and v2 |v1 - v2| Two trains moving toward each other v1 + v2 Man walking in a moving train / lift Add or subtract according to direction Two bodies both in free fall Relative acceleration is zero: relative speed is constant</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Two trains crossing</strong></div>
+<p>Q. Two trains of lengths 100 m and 150 m move toward each other at 54 km h-1 and 36 km h-1. How long to pass each other completely? Sol. Speeds 15 m s-1 and 10 m s-1; relative speed = 25 m s-1. Distance = 250 m. t = 10 s. (If same direction, relative speed 5 m s-1, t = 50 s.)</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Overtaking</strong></div>
+<p>Q. A car A at 20 m s-1 is 100 m behind car B moving at 15 m s-1 in the same direction. When does A overtake B? Sol. Relative speed = 5 m s-1; time = 100/5 = 20 s.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Person on an escalator</strong></div>
+<p>Q. A man walks up a moving escalator in 20 s; standing on it he takes 30 s. How long will he take walking on a stationary escalator? Sol. Let length L. Escalator speed L/30, man&#x27;s speed L/t, sum: L/20 = L/30 + L/t ⇒ 1/t = 1/20 - 1/30 = 1/60. So t = 60 s.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Stone dropped from a moving train</strong></div>
+<p>Q. A stone is dropped from a train moving at 10 m s-1. In 1-D vertical motion, what is the stone&#x27;s relative horizontal speed with respect to the train after release? Sol. It keeps the train&#x27;s horizontal velocity (no horizontal force), so the relative horizontal speed is zero; it lands directly below the dropping point as seen from the train (ignoring air).</p>
+<h3 class="sec-h3">10. TWO-BODY AND MULTI-STAGE PROBLEMS</h3>
+<h4 class="sec-h4">10.1 Catch-up (police and thief) problems</h4>
+<p>Approach: write the position of each body as a function of time, equate to find meeting time, check that the time is physically valid (positive).</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Catch-up with acceleration</strong></div>
+<p>Q. A thief runs at 6 m s-1. A policeman 30 m behind starts from rest at the same instant with a = 2 m s-2. When does he catch the thief? Sol. Policeman: x = t2; thief: x = 30 + 6t. t2 - 6t - 30 = 0 ⇒ t = [6 + √(36 + 120)]/2 = 3 + 6.24 = 9.2 s. The negative root is rejected.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Will they collide?</strong></div>
+<p>Q. A car moving at 20 m s-1 sees a truck 50 m ahead moving at 10 m s-1. The car brakes with 2 m s-2. Does it collide? Sol. Relative velocity 10 m s-1, relative retardation 2. The relative stopping distance = 102/(2 × 2) = 25 m &lt; 50 m, so no collision. The gap shrinks to 25 m.</p>
+<div class="note-callout box-alert"><strong>EXAM TIP Condition for collision</strong></div>
+<p>Collision occurs if relative stopping distance urel2/(2arel) ≥ initial gap.</p>
+<h4 class="sec-h4">10.2 Accelerate then decelerate (train between two stations)</h4>
+<div class="note-callout box-formula"><strong>KEY FORMULA Train starting from rest with acceleration α and stopping with</strong></div>
+<p>retardation β Maximum speed vm reached; t1 = vm/α, t2 = vm/β. Total time T = vm(1/α + 1/β). Total distance S = ½ vm T (area of triangle). So vm = √(2Sαβ/(α + β)) and T = √(2S(α + β)/(αβ)). Average speed = vm/2 for the whole trip.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Station to station</strong></div>
+<p>Q. A train accelerates at 1 m s-2 from rest and brakes at 3 m s-2 to stop, covering 1200 m in total (no constant speed phase). Find the time and maximum speed. Sol. T = √(2 × 1200 × 4/3) = √3200 ≈ 56.6 s; vm = √(2 × 1200 × 3/4) = √1800 ≈ 42.4 m s-1.</p>
+<h4 class="sec-h4">10.3 Equal intervals of time or distance</h4>
+<ul class="note-ul">
+<li>A body moving from rest with uniform acceleration covers distances in 1 : 3 : 5 in</li>
+</ul>
+<p>equal successive times.</p>
+<ul class="note-ul">
+<li>Times to cover equal successive distances from rest are in the ratio 1 : (√2 - 1)</li>
+</ul>
+<p>: (√3 - √2) : ....</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Bullet through a plank</strong></div>
+<p>Q. A bullet at speed v stops after penetrating 12 cm of wood (uniform retardation). What is its speed after penetrating 3 cm? Sol. vx2 = v2 - 2ax with 2a = v2/12. At x = 3 cm: vx2 = v2(1 - 3/12) = 0.75 v2, so speed = 0.866 v. Also, stopping distance ∝ v2: with half the speed it stops in 12/4 = 3 cm.</p>
+<h4 class="sec-h4">10.4 Stopping distance, reaction time and road safety</h4>
+<p>The total stopping distance of a vehicle = reaction distance + braking distance. During the driver&#x27;s reaction time tr, the car moves at constant speed v; then it decelerates:</p>
+<div class="note-callout box-formula"><strong>KEY FORMULA Stopping distance</strong></div>
+<p>d = v tr + v2/(2a) Braking distance is proportional to the square of the speed: doubling the speed quadruples the braking distance. Speed (m s-1) Reaction distance (tr = 0.7 s) Braking distance (a = 5 m s-2) Total (m) 10 7 10 17 20 14 40 54 30 21 90 111 40 28 160 188</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Car stopping</strong></div>
+<p>Q. A car travelling at 54 km h-1 (15 m s-1) has a reaction time of 0.6 s and brakes with a = 5 m s-2. Total stopping distance? Sol. d = 15 × 0.6 + 225/10 = 9 + 22.5 = 31.5 m.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Reaction time of a person</strong></div>
+<p>Q. A ruler is dropped and caught after falling 20 cm. Estimate the reaction time (g = 10). Sol. t = √(2h/g) = √(0.4/10) = 0.2 s.</p>
+<h3 class="sec-h3">11. MORE PRACTICE NUMERICALS</h3>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE 1. Average velocity from a v-t equation</strong></div>
+<p>A particle moves with constant acceleration for 10 s, velocity going from 4 m s-1 to 24 m s-1. Average velocity = (4 + 24)/2 = 14 m s-1; displacement = 140 m; a = 2 m s-2.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE 2. Finding a from distances</strong></div>
+<p>A body covers 12 m in the 5th second and 18 m in the 8th second. Then 3a = 6, a = 2, and u + 4.5(2) = 12 ⇒ u = 3 m s-1.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE 3. Bullet decelerating</strong></div>
+<p>A bullet moving at 250 m s-1 penetrates a 5 cm thick plank and emerges at 100 m s-1. a = (v2 - u2)/2s = (10000 - 62500)/(0.1) = -5.25 × 105 m s-2. Time in the plank = (250 - 100)/5.25 × 105 ≈ 2.9 × 10-4 s.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE 4. Equal distances in last seconds</strong></div>
+<p>A freely falling body covers 25 m in its last second (g = 10). Let total time = t: ½g(2t - 1) = 25 ⇒ 5(2t - 1) = 25 ⇒ t = 3 s; height = 45 m.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE 5. Ratio of distances</strong></div>
+<p>A stone is dropped from a building. The ratio of the distances covered in the 3rd second to that in the 4th second = 5 : 7.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE 6. Average speed over unequal stages</strong></div>
+<p>A car moves for 1 hour at 40 km h-1, then 2 hours at 70 km h-1. Average speed = 180/3 = 60 km h-1.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE 7. Jerk</strong></div>
+<p>If a = 2t2 then the jerk da/dt = 4t. At t = 3 s, jerk = 12 m s-3.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE 8. Time to cover two halves</strong></div>
+<p>From rest with uniform acceleration the time to cover first half of a distance is t1 and the next half is t2: t1/t2 = 1/(√2 - 1) = √2 + 1 = 2.41.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE 9. Lift problem (relative)</strong></div>
+<p>A bolt falls from the ceiling of a lift moving up with uniform a = 2 m s-2; ceiling height 2.5 m (g = 10). Relative acceleration of bolt w.r.t. lift = g + a = 12. 2.5 = ½(12)t2 ⇒ t =</p>
+<h4 class="sec-h4">0.65 s.</h4>
+<p>12. PRACTICE MCQs (NEET / JEE PATTERN) Attempt all 51 questions. The answer key with hints follows the questions.</p>
+    </div>
+  </section>
+</div>
+
+<script>
+const QUESTIONS = [{"q": "A man walks 5 m east and then 3 m west. His distance and displacement are", "o": ["2 m, 2 m", "2 m, 8 m", "8 m, 2 m", "8 m, 8 m"], "a": 2, "e": "Distance adds the path; displacement = 5 - 3."}, {"q": "A car goes from A to B at 40 km h-1 and returns at 60 km h-1. Average speed is", "o": ["52 km h-1", "48 km h-1", "50 km h-1", "45 km h-1"], "a": 1, "e": "2v1v2/(v1+v2) = 4800/100."}, {"q": "The average velocity of a particle over a complete round trip is", "o": ["zero", "always positive", "infinite", "equal to the average speed"], "a": 0, "e": "Net displacement is zero."}, {"q": "x = 3t2 + 2t (SI). Velocity at t = 2 s is", "o": ["16 m s-1", "10 m s-1", "12 m s-1", "14 m s-1"], "a": 3, "e": "v = 6t + 2."}, {"q": "v = 3t2 - 4t (SI). Acceleration at t = 2 s is", "o": ["12 m s-2", "8 m s-2", "4 m s-2", "6 m s-2"], "a": 1, "e": "a = 6t - 4."}, {"q": "A stone is dropped from 80 m (g = 10 m s-2). Time to reach the ground is", "o": ["2 s", "8 s", "4 s", "16 s"], "a": 2, "e": "t = √(2h/g) = √16."}, {"q": "A ball is thrown up at 20 m s-1 (g = 10). Maximum height is", "o": ["20 m", "10 m", "40 m", "5 m"], "a": 0, "e": "H = u2/2g."}, {"q": "For the same throw, the time to return to the thrower is", "o": ["8 s", "2 s", "6 s", "4 s"], "a": 3, "e": "T = 2u/g."}, {"q": "At the highest point of a vertical throw the acceleration of the body is", "o": ["g downward", "zero", "infinite", "g upward"], "a": 0, "e": "Gravity still acts; only velocity is zero."}, {"q": "A car starts from rest with a = 2 m s-2. Distance travelled in the 3rd second is", "o": ["9 m", "4 m", "5 m", "3 m"], "a": 2, "e": "(a/2)(2n - 1) = 1 × 5."}, {"q": "The area under a velocity-time graph gives", "o": ["speed", "displacement", "acceleration", "jerk"], "a": 1, "e": "Signed area = displacement."}, {"q": "The slope of a position-time graph gives", "o": ["displacement", "acceleration", "force", "velocity"], "a": 3, "e": "dx/dt."}, {"q": "A body from rest with uniform acceleration covers 10 m in 2 s. The distance covered in the next 2 s is", "o": ["40 m", "20 m", "10 m", "30 m"], "a": 3, "e": "s ∝ t2: 40 m in 4 s, so next 2 s gives 30 m."}, {"q": "If the speed of a car is doubled, its braking distance (same retardation) becomes", "o": ["4 times", "8 times", "2 times", "same"], "a": 0, "e": "d = v2/2a."}, {"q": "Two stones are dropped 1 s apart from the same height. After the second has fallen for 1 s (the first for 2 s) the separation (g = 10) is", "o": ["10 m", "20 m", "15 m", "25 m"], "a": 2, "e": "20 - 5 = 15 m."}, {"q": "If v = α√x, the acceleration is", "o": ["α2", "α2/2", "α/2", "2α2"], "a": 1, "e": "a = v dv/dx."}, {"q": "A body reaches 10 m when thrown up (g = 10). Its initial speed is about", "o": ["14.1 m s-1", "5 m s-1", "20 m s-1", "10 m s-1"], "a": 0, "e": "u = √(2gH) = √200."}, {"q": "If x ∝ t2, the particle has", "o": ["uniform velocity", "variable acceleration", "zero acceleration", "uniform acceleration"], "a": 3, "e": "Second derivative is constant."}, {"q": "Two trains each 100 m long move in opposite directions at 36 km h-1 each. Time to cross is", "o": ["40 s", "5 s", "10 s", "20 s"], "a": 2, "e": "Relative speed 20 m s-1, distance 200 m."}, {"q": "The x-t graph of a body in uniform motion is", "o": ["a straight line parallel to t axis", "a straight inclined line", "a parabola", "a curve"], "a": 1, "e": "Constant slope."}, {"q": "A body decelerates as a = -kv. The distance travelled before it stops is", "o": ["infinite", "2v0/k", "v0/k", "v0/2k"], "a": 2, "e": "v dv/dx = -kv ⇒ x = v0/k."}, {"q": "A body falls freely from rest for 5 s. Distance in the last second (g = 10) is", "o": ["45 m", "35 m", "25 m", "50 m"], "a": 0, "e": "(g/2)(2 × 5 - 1)."}, {"q": "A body falls from height h in time t. The time to fall the first h/2 is", "o": ["t/4", "t/√2", "t/2", "t/√3"], "a": 1, "e": "t ∝ √h."}, {"q": "The relation vavg = (u + v)/2 is valid only when", "o": ["motion is circular", "speed is zero", "velocity is constant", "acceleration is constant"], "a": 3, "e": "Uniform a gives linear v-t."}, {"q": "A particle accelerates from rest to 10 m s-1 in 5 s then decelerates uniformly to rest in 5 s. Distance covered is", "o": ["50 m", "25 m", "75 m", "100 m"], "a": 0, "e": "Triangle area = ½ × 10 × 10."}, {"q": "x = t3 - 6t2 + 9t. The velocity is zero at", "o": ["t = 0 and 3 s", "t = 1 s only", "t = 1 s and 3 s", "t = 2 s only"], "a": 2, "e": "v = 3(t - 1)(t - 3)."}, {"q": "A balloon rises at 5 m s-1 and releases a stone at 30 m height (g = 10). Time to hit ground", "o": ["4 s", "6 s", "2 s", "3 s"], "a": 3, "e": "-30 = 5t - 5t2."}, {"q": "A body has v = -5 m s-1 and a = +2 m s-2. Its speed is", "o": ["increasing", "decreasing", "constant", "zero"], "a": 1, "e": "Opposite signs of v and a."}, {"q": "Which is true?", "o": ["Average speed ≥ |average velocity|", "They are always equal", "Average speed is a vector", "Average speed < |average velocity|"], "a": 0, "e": "Distance ≥ |displacement|."}, {"q": "Car A at 20 m s-1 is 50 m behind car B at 10 m s-1 (same direction). A overtakes B after", "o": ["2.5 s", "7.5 s", "10 s", "5 s"], "a": 3, "e": "50/(20 - 10)."}, {"q": "The dimensional formula of jerk (da/dt) is", "o": ["[L T-2]", "[L2 T-3]", "[L T-3]", "[L T-1]"], "a": 2, "e": "a/t."}, {"q": "Distances covered by a freely falling body in 1st, 2nd and 3rd seconds are in ratio", "o": ["1 : 4 : 9", "1 : 3 : 5", "1 : 1 : 1", "1 : 2 : 3"], "a": 1, "e": "Galileo's odd numbers."}, {"q": "A ball thrown vertically upward returns after 6 s (g = 10). Maximum height is", "o": ["60 m", "90 m", "45 m", "30 m"], "a": 2, "e": "Ascent 3 s: H = ½(10)(9)."}, {"q": "A car moving at 20 m s-1 stops uniformly in 4 s. Distance covered is", "o": ["20 m", "80 m", "10 m", "40 m"], "a": 3, "e": "s = (u/2)t."}, {"q": "Particles thrown up with speeds u and 2u. Ratio of maximum heights is", "o": ["1 : 2", "1 : 4", "2 : 1", "1 : 8"], "a": 1, "e": "H ∝ u2."}, {"q": "For the same two particles the ratio of times of flight is", "o": ["1 : 2", "2 : 1", "1 : 4", "1 : 1"], "a": 0, "e": "T ∝ u."}, {"q": "A body is dropped from h and reaches speeds v1 after h and v2 after 4h. v1 : v2 =", "o": ["2 : 1", "1 : 4", "1 : 2", "1 : 1"], "a": 2, "e": "v ∝ √h."}, {"q": "a = 3t2 + 2, starting from rest. Velocity at t = 2 s is", "o": ["12 m s-1", "10 m s-1", "16 m s-1", "8 m s-1"], "a": 0, "e": "v = t3 + 2t."}, {"q": "A ball hits a wall at 10 m s-1 east and rebounds at 10 m s-1 west in 0.005 s. Magnitude of average acceleration:", "o": ["1000 m s-2", "4000 m s-2", "2000 m s-2", "0"], "a": 1, "e": "Δv = 20, a = 20/0.005."}, {"q": "A car at 20 m s-1, reaction time 0.5 s, retardation 5 m s-2. Total stopping distance is", "o": ["40 m", "60 m", "45 m", "50 m"], "a": 3, "e": "10 + 400/10 = 50 m."}, {"q": "x-t graph is an upward-opening parabola starting from the origin at rest. The body has", "o": ["variable acceleration", "zero acceleration", "constant negative acceleration", "constant positive acceleration"], "a": 3, "e": "x = ½at2."}, {"q": "x = 5 + 8t - 2t2. The maximum position reached is", "o": ["5 m", "21 m", "13 m", "8 m"], "a": 2, "e": "v = 0 at t = 2: x = 5 + 16 - 8."}, {"q": "The area under an acceleration-time graph gives", "o": ["change in velocity", "displacement", "jerk", "speed"], "a": 0, "e": "∫a dt = Δv."}, {"q": "A body dropped from 45 m (g = 10) hits the ground with speed", "o": ["20 m s-1", "30 m s-1", "45 m s-1", "90 m s-1"], "a": 1, "e": "v = √(2gh) = √900."}, {"q": "A ball thrown up is at the same height at t = 1 s and 3 s (g = 10). Maximum height reached is", "o": ["40 m", "20 m", "10 m", "25 m"], "a": 1, "e": "2u/g = 4 ⇒ u = 20; H = 400/20."}, {"q": "A body from rest has speed 8 m s-1 after 4 m. Speed after 16 m is", "o": ["12 m s-1", "32 m s-1", "16 m s-1", "24 m s-1"], "a": 2, "e": "v ∝ √s."}, {"q": "A man covers equal distances at 3 m s-1 and 6 m s-1. Average speed is", "o": ["4 m s-1", "4.5 m s-1", "5 m s-1", "3 m s-1"], "a": 0, "e": "2 × 3 × 6/9."}, {"q": "The slope of the v-t graph at an instant gives", "o": ["distance", "average velocity", "displacement", "instantaneous acceleration"], "a": 3, "e": "a = dv/dt."}, {"q": "A particle with a = 4 m s-2 starts at 6 m s-1. Displacement in 3 s is", "o": ["18 m", "36 m", "27 m", "45 m"], "a": 1, "e": "ut + ½at2 = 18 + 18."}, {"q": "Two bodies thrown vertically upward are in free flight. Relative acceleration between them is", "o": ["2g", "g", "g/2", "zero"], "a": 3, "e": "Both have acceleration g downward."}, {"q": "A body covers 10 m in 2nd second and 20 m in 4th second. Acceleration is", "o": ["2.5 m s-2", "4 m s-2", "5 m s-2", "10 m s-2"], "a": 2, "e": "2a = 10 between 2nd and 4th second."}];
+const LETTERS = ['A', 'B', 'C', 'D'];
+let submitted = false;
+let secElapsed = 0;
+let timerId = setInterval(() => {
+  if (submitted) return;
+  secElapsed++;
+  const m = String(Math.floor(secElapsed / 60)).padStart(2, '0');
+  const s = String(secElapsed % 60).padStart(2, '0');
+  const el = document.getElementById('timerPill');
+  if (el) el.textContent = '⏱️ ' + m + ':' + s;
+}, 1000);
+
+function esc(s) {
+  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function switchMode(mode) {
+  document.getElementById('panelQuiz').classList.toggle('active', mode === 'quiz');
+  document.getElementById('panelNotes').classList.toggle('active', mode === 'notes');
+  document.getElementById('tabQuizBtn').classList.toggle('active', mode === 'quiz');
+  document.getElementById('tabNotesBtn').classList.toggle('active', mode === 'notes');
+}
+
+function updateAttempted() {
+  let n = 0;
+  for (let i = 0; i < QUESTIONS.length; i++) {
+    if (document.querySelector('input[name="q' + i + '"]:checked')) n++;
+  }
+  document.getElementById('attCount').textContent = 'பதிலளித்தவை: ' + n + ' / ' + QUESTIONS.length;
+}
+
+function renderQuiz() {
+  const box = document.getElementById('quizQuestions');
+  box.innerHTML = QUESTIONS.map((q, i) => `
+    <div class="q-card" id="qcard_${i}" data-status="unanswered">
+      <div class="q-head">Q${i + 1}. ${esc(q.q)}</div>
+      ${q.o.map((opt, j) => `
+        <label class="opt-lbl" id="lbl_${i}_${j}">
+          <input type="radio" name="q${i}" value="${j}" onchange="updateAttempted()"/>
+          <span><strong>(${LETTERS[j]})</strong> ${esc(opt)}</span>
+        </label>
+      `).join('')}
+      <div class="q-fb" id="fb_${i}"></div>
+    </div>
+  `).join('');
+}
+
+function submitQuiz() {
+  submitted = true;
+  let correct = 0, wrong = 0, skipped = 0;
+  QUESTIONS.forEach((q, i) => {
+    const card = document.getElementById('qcard_' + i);
+    const fb = document.getElementById('fb_' + i);
+    const sel = document.querySelector('input[name="q' + i + '"]:checked');
+    card.classList.remove('is-correct', 'is-wrong');
+    for (let j = 0; j < 4; j++) {
+      const lb = document.getElementById('lbl_' + i + '_' + j);
+      if (lb) lb.classList.remove('opt-right', 'opt-wrong');
+    }
+    const rightLbl = document.getElementById('lbl_' + i + '_' + q.a);
+    if (rightLbl) rightLbl.classList.add('opt-right');
+
+    if (!sel) {
+      skipped++;
+      card.dataset.status = 'skipped';
+      fb.className = 'q-fb err';
+      fb.innerHTML = '⏭️ பதிலளிக்கவில்லை — சரியான விடை: <strong>(' + LETTERS[q.a] + ') ' + esc(q.o[q.a]) + '</strong><br>💡 விளக்கம்: ' + esc(q.e);
+    } else {
+      const chosen = parseInt(sel.value, 10);
+      if (chosen === q.a) {
+        correct++;
+        card.dataset.status = 'correct';
+        card.classList.add('is-correct');
+        fb.className = 'q-fb ok';
+        fb.innerHTML = '✅ சரியான விடை! 💡 விளக்கம்: ' + esc(q.e);
+      } else {
+        wrong++;
+        card.dataset.status = 'wrong';
+        card.classList.add('is-wrong');
+        const wLbl = document.getElementById('lbl_' + i + '_' + chosen);
+        if (wLbl) wLbl.classList.add('opt-wrong');
+        fb.className = 'q-fb err';
+        fb.innerHTML = '❌ தவறு — சரியான விடை: <strong>(' + LETTERS[q.a] + ') ' + esc(q.o[q.a]) + '</strong><br>💡 விளக்கம்: ' + esc(q.e);
+      }
+    }
+    fb.style.display = 'block';
+  });
+
+  const total = QUESTIONS.length;
+  const pct = Math.round((correct * 100) / total);
+  const grade = pct >= 80 ? '🌟 மிகச் சிறப்பு!' : (pct >= 60 ? '👍 நன்று!' : '💪 மேலும் பயிற்சி தேவை!');
+  const sb = document.getElementById('scoreBox');
+  sb.style.display = 'block';
+  sb.innerHTML = `
+    <div style="font-size:1.15rem;font-weight:800;color:#065f46;margin-bottom:4px;">${grade} Score: ${correct} / ${total} (${pct}%)</div>
+    <div style="font-size:13.5px;color:#334155;">✅ சரி: <strong>${correct}</strong> &nbsp;|&nbsp; ❌ தவறு: <strong>${wrong}</strong> &nbsp;|&nbsp; ⏭️ விடுபட்டவை: <strong>${skipped}</strong></div>
+    <div class="filter-bar">
+      <button type="button" class="f-btn active" onclick="filterRes('all', this)">📋 அனைத்தும் (${total})</button>
+      <button type="button" class="f-btn" onclick="filterRes('wrong', this)">❌ தவறானவை (${wrong})</button>
+      <button type="button" class="f-btn" onclick="filterRes('skipped', this)">⏭️ விடுபட்டவை (${skipped})</button>
+      <button type="button" class="f-btn" onclick="filterRes('correct', this)">✅ சரியானவை (${correct})</button>
+    </div>
+  `;
+  sb.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function filterRes(mode, btn) {
+  document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  QUESTIONS.forEach((_, i) => {
+    const card = document.getElementById('qcard_' + i);
+    const st = card.dataset.status;
+    card.style.display = (mode === 'all' || st === mode) ? '' : 'none';
+  });
+}
+
+function resetQuiz() {
+  submitted = false;
+  secElapsed = 0;
+  document.getElementById('scoreBox').style.display = 'none';
+  renderQuiz();
+  updateAttempted();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+renderQuiz();
+</script>
+<script src="../ncert-tracker.js?v=5.04" defer></script>
+</body>
+</html>

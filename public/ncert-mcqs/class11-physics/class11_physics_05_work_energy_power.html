@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0"/>
+<title>Class 11 Physics — Work, Energy and Power | NCERT NEET/JEE Notes &amp; MCQs</title>
+<meta name="cg-ncert-id" content="c11_p_05"/>
+<meta name="cg-ncert-class" content="11"/>
+<meta name="cg-ncert-subj" content="physics"/>
+<meta name="cg-ncert-ch" content="5"/>
+<meta name="cg-ncert-en" content="Work, Energy and Power"/>
+<meta name="cg-ncert-ta" content="வேலை, ஆற்றல் மற்றும் திறன்"/>
+<meta name="cg-ncert-mcqs" content="61"/>
+<style>
+  :root {
+    --bg: #f1f5f9; --card: #ffffff; --ink: #0f172a; --muted: #475569;
+    --primary: #0284c7; --primary-dark: #0369a1; --indigo: #4f46e5;
+    --green: #059669; --red: #dc2626; --amber: #d97706; --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: system-ui, -apple-system, 'Noto Sans Tamil', sans-serif; line-height: 1.6; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 18px 14px 48px; }
+  .hero {
+    background: linear-gradient(135deg, #0c4a6e 0%, #0284c7 60%, #4f46e5 100%);
+    color: #fff; border-radius: 18px; padding: 22px 20px; margin-bottom: 16px;
+    box-shadow: 0 10px 24px rgba(2, 132, 199, 0.22);
+  }
+  .hero .tag { font-size: 12px; font-weight: 800; background: rgba(255,255,255,0.18); padding: 4px 10px; border-radius: 999px; display: inline-block; margin-bottom: 8px; }
+  .hero h1 { margin: 0 0 4px; font-size: clamp(1.3rem, 2.6vw, 1.8rem); }
+  .hero .ta-sub { font-size: 0.95rem; color: #e0f2fe; font-weight: 600; }
+  .mode-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+  .mode-btn {
+    flex: 1; min-width: 200px; padding: 12px 16px; border-radius: 12px; border: 2px solid #cbd5e1;
+    background: #fff; color: #1e293b; font-size: 14.5px; font-weight: 800; cursor: pointer;
+    font-family: inherit; transition: all 0.15s;
+  }
+  .mode-btn.active { background: #0f172a; color: #fff; border-color: #0f172a; box-shadow: 0 6px 14px rgba(15,23,42,0.18); }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .quiz-toolbar {
+    background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px;
+    margin-bottom: 14px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+    position: sticky; top: 52px; z-index: 50; box-shadow: 0 4px 12px rgba(15,23,42,0.06);
+  }
+  .stat-pill { background: #eff6ff; color: #1e3a8a; border: 1px solid #bfdbfe; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+  .btn { border: none; border-radius: 10px; padding: 9px 16px; font-size: 13.5px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .btn-submit { background: linear-gradient(90deg, #059669, #10b981); color: #fff; }
+  .btn-reset { background: #e2e8f0; color: #0f172a; }
+  #scoreBox {
+    display: none; background: #fff; border-radius: 16px; padding: 18px; margin-bottom: 16px;
+    border: 2px solid #10b981; box-shadow: 0 8px 20px rgba(16,185,129,0.12);
+  }
+  .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .f-btn { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; border-radius: 999px; padding: 6px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .f-btn.active { background: #1e3a8a; color: #fff; border-color: #1e3a8a; }
+  .q-card {
+    background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+    margin-bottom: 12px; box-shadow: 0 2px 6px rgba(15,23,42,0.03);
+  }
+  .q-card.is-correct { border-left: 5px solid var(--green); background: #f0fdf4; }
+  .q-card.is-wrong { border-left: 5px solid var(--red); background: #fef2f2; }
+  .q-head { font-weight: 700; font-size: 15px; margin-bottom: 10px; color: var(--ink); }
+  .opt-lbl {
+    display: flex; align-items: flex-start; gap: 9px; padding: 8px 11px; margin-bottom: 6px;
+    border-radius: 10px; border: 1px solid #e2e8f0; background: #f8fafc; cursor: pointer; font-size: 14px;
+    transition: background 0.12s;
+  }
+  .opt-lbl:hover { background: #eff6ff; border-color: #93c5fd; }
+  .opt-lbl.opt-right { background: #dcfce7 !important; border-color: #22c55e !important; font-weight: 700; }
+  .opt-lbl.opt-wrong { background: #fee2e2 !important; border-color: #ef4444 !important; }
+  .q-fb { margin-top: 8px; padding: 9px 12px; border-radius: 10px; font-size: 13px; display: none; }
+  .q-fb.ok { background: #dcfce7; color: #166534; }
+  .q-fb.err { background: #fee2e2; color: #991b1b; }
+  .notes-card {
+    background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 22px;
+    box-shadow: 0 4px 12px rgba(15,23,42,0.04);
+  }
+  .sec-h3 { color: #0c4a6e; border-bottom: 2px solid #bae6fd; padding-bottom: 5px; margin: 22px 0 10px; font-size: 1.08rem; }
+  .sec-h4 { color: #1e3a8a; margin: 16px 0 6px; font-size: 0.98rem; }
+  .note-ul { margin: 6px 0 12px 20px; padding: 0; }
+  .note-ul li { margin-bottom: 5px; font-size: 14.2px; }
+  .notes-card p { margin: 0 0 10px; font-size: 14.3px; color: #1e293b; }
+  .note-callout { padding: 10px 14px; border-radius: 10px; margin: 12px 0 6px; font-size: 13.8px; }
+  .box-formula { background: #eff6ff; border-left: 4px solid #2563eb; color: #1e3a8a; }
+  .box-alert { background: #fef3c7; border-left: 4px solid #d97706; color: #92400e; }
+  .box-example { background: #ecfdf5; border-left: 4px solid #059669; color: #065f46; }
+  .box-remember { background: #f5f3ff; border-left: 4px solid #7c3aed; color: #4c1d95; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <span class="tag">Class 11 NCERT Physics • Chapter 5 • NEET / JEE</span>
+    <h1>Work, Energy and Power</h1>
+    <div class="ta-sub">வேலை, ஆற்றல் மற்றும் திறன் — 61 Interactive MCQs + முழுப் பாடக்குறிப்புகள்</div>
+  </header>
+
+  <div class="mode-tabs">
+    <button type="button" class="mode-btn active" id="tabQuizBtn" onclick="switchMode('quiz')">📝 Online MCQ தேர்வு &amp; மீளாய்வு (61 வினாக்கள்)</button>
+    <button type="button" class="mode-btn" id="tabNotesBtn" onclick="switchMode('notes')">📘 முழுப் பாடக்குறிப்புகள் &amp; சூத்திரங்கள் (Study Notes)</button>
+  </div>
+
+  <section id="panelQuiz" class="panel active">
+    <div class="quiz-toolbar">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <span class="stat-pill" id="attCount">பதிலளித்தவை: 0 / 61</span>
+        <span class="stat-pill" id="timerPill">⏱️ 00:00</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-submit" onclick="submitQuiz()">✅ விடைகளைச் சரிபார் (Submit)</button>
+        <button type="button" class="btn btn-reset" onclick="resetQuiz()">🔄 மீண்டும் தொடங்கு</button>
+      </div>
+    </div>
+
+    <div id="scoreBox"></div>
+    <div id="quizQuestions"></div>
+  </section>
+
+  <section id="panelNotes" class="panel">
+    <div class="notes-card">
+      <ul class="note-ul">
+<li>Work by constant and variable forces, work-energy theorem</li>
+<li>Kinetic and potential energy, conservative forces, potential energy curves,</li>
+</ul>
+<p>equilibrium</p>
+<ul class="note-ul">
+<li>Conservation of mechanical energy with spring, pendulum, loop-the-loop and</li>
+</ul>
+<p>inclines</p>
+<ul class="note-ul">
+<li>Power, efficiency, collisions in 1-D and 2-D, coefficient of restitution, ballistic</li>
+</ul>
+<p>pendulum</p>
+<ul class="note-ul">
+<li>35+ solved numericals, 60 MCQs with hints and a revision sheet</li>
+</ul>
+<h3 class="sec-h3">1. WORK</h3>
+<h4 class="sec-h4">1.1 Work done by a constant force</h4>
+<p>In physics, work is done when a force produces a displacement of the body in the direction of (a component of) the force. If a constant force F acts on a body and the body is displaced by d, the work done is:</p>
+<div class="note-callout box-formula"><strong>KEY FORMULA Work</strong></div>
+<p>W = F · d = F d cosθ (θ = angle between force and displacement) Scalar quantity. SI unit joule (J) = N m = kg m2 s-2. CGS: erg (1 J = 107 erg). Dimension [M L2 T-2]. In components: W = FxΔx + FyΔy + FzΔz. Angle θ Work Example 0° ≤ θ &lt; 90° Positive Pulling a box forward; gravity on a falling body θ = 90° Zero Centripetal force; weight while moving horizontally; normal force on a horizontal surface; a porter carrying a load on the head walking on level ground 90° &lt; θ ≤ 180° Negative Friction; gravity on a rising body; brakes; air drag Displacement zero Zero Pushing a wall; carrying a load and returning to the same point; a body in a closed loop under a conservative force</p>
+<div class="note-callout box-alert"><strong>NEET / JEE ALERT Work done by a force vs work done against a force</strong></div>
+<p>Work done by gravity in lifting a body = -mgh (negative). Work done against gravity (by you) = +mgh. In NCERT and exams: read the wording carefully; &quot;work done by the man in lifting&quot; is +mgh.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Pulling at an angle</strong></div>
+<p>Q. A 10 N force pulls a box 5 m along a floor at 60° above the horizontal. Work? Sol. W = 10 × 5 × cos60° = 25 J.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Work by gravity on an incline</strong></div>
+<p>Q. A 2 kg block slides down a 30° smooth incline of length 4 m (g = 10). Work done by gravity? Sol. W = mg sinθ × d = 20(0.5)(4) = 40 J (equal to mgh with h = 2 m).</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Work done by friction</strong></div>
+<p>Q. A 5 kg block slides 3 m on a rough floor (μ = 0.4, g = 10). Work by friction? Sol. f = 0.4 × 50 = 20 N; W = -20 × 3 = -60 J.</p>
+<h4 class="sec-h4">1.2 Work done by a variable force</h4>
+<div class="note-callout box-formula"><strong>KEY FORMULA Variable force</strong></div>
+<p>W = ∫ F dx (1-D) = area under the F-x graph between x1 and x2. In 3-D: W = ∫ F · dr = ∫(Fxdx + Fydy + Fzdz).</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Force F = (3x2 + 2x) N</strong></div>
+<p>Q. Work done from x = 0 to x = 2 m? Sol. W = ∫02(3x2 + 2x)dx = [x3 + x2] = 8 + 4 = 12 J.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Spring force</strong></div>
+<p>Q. Work needed to stretch a spring (k = 200 N m-1) from 0 to 0.1 m? Sol. W = ½kx2 = ½(200)(0.01) = 1 J. From 0.1 m to 0.2 m: ½(200)(0.04 - 0.01) = 3 J.</p>
+<div class="note-callout box-formula"><strong>EXAM TIP Spring work formulas</strong></div>
+<p>Work done by the spring force from x1 to x2: W = ½k(x12 - x22). Work done by external agent to stretch slowly: W = ½k(x22 - x12).</p>
+<h3 class="sec-h3">2. KINETIC ENERGY AND THE WORK-ENERGY</h3>
+<p>THEOREM</p>
+<div class="note-callout box-formula"><strong>KEY FORMULA Kinetic energy</strong></div>
+<p>K = ½ m v2 = p2/(2m); scalar, always ≥ 0, depends on the frame of reference. p = √(2mK); for the same momentum, a lighter body has more K; for the same K, a heavier body has more momentum.</p>
+<div class="note-callout box-formula"><strong>KEY FORMULA Work-energy (W-E) theorem</strong></div>
+<p>Wnet = ΔK = ½mv2 - ½mu2 The net work done by all forces (conservative and non-conservative) on a particle equals the change in its kinetic energy. It follows from F = ma and is valid in inertial frames; it is not an independent law.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Stopping distance by W-E theorem</strong></div>
+<p>Q. A 1000 kg car moving at 20 m s-1 is stopped by a constant friction force of 4000 N. Stopping distance? Sol. -F s = 0 - ½(1000)(400) ⇒ s = 200000/4000 = 50 m.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Bullet and plank</strong></div>
+<p>Q. A bullet of 20 g at 200 m s-1 penetrates 10 cm into a wooden block before stopping. Average resistive force? Sol. F × 0.1 = ½(0.02)(40000) = 400 ⇒ F = 4000 N. With the same speed, it would penetrate distance ∝ v2: halving the speed gives 2.5 cm.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Free fall</strong></div>
+<p>Q. A ball of mass 0.5 kg is dropped from 20 m (g = 10). Its kinetic energy just before hitting? Sol. K = mgh = 0.5 × 10 × 20 = 100 J; v = 20 m s-1.</p>
+<div class="note-callout box-remember"><strong>REMEMBER Relation between K and p</strong></div>
+<p>If momentum increases by 10 %, K increases by 21 % (K ∝ p2). If K is doubled at fixed mass, momentum increases by factor √2. Percentage change in K for a small change: ΔK/K ≈ 2Δp/p.</p>
+<h3 class="sec-h3">3. POTENTIAL ENERGY AND CONSERVATIVE</h3>
+<p>FORCES</p>
+<h4 class="sec-h4">3.1 Conservative and non-conservative forces</h4>
+<p>Conservative force Non-conservative force Work done depends only on initial and final positions, not on the path Work depends on the path Work in a closed path is zero Work in a closed path is non-zero Potential energy can be defined No potential energy Gravity, spring force, electrostatic force, all central forces Friction, viscous force, air drag, tension with dissipation, motor force</p>
+<h4 class="sec-h4">3.2 Potential energy</h4>
+<div class="note-callout box-formula"><strong>KEY FORMULA Potential energy U</strong></div>
+<p>F = -dU/dx (in 3-D F = -∇U); ΔU = -Wconservative = -∫F dx. Gravitational PE near the Earth: U = mgh (relative to the reference level; reference is arbitrary). Elastic PE of a spring: U = ½kx2 (zero at natural length). Gravitational PE (general, Chapter 7): U = -GMm/r.</p>
+<ul class="note-ul">
+<li>Only changes in potential energy have physical meaning; the zero level is a</li>
+</ul>
+<p>choice.</p>
+<ul class="note-ul">
+<li>Work done by a conservative force = -ΔU = decrease in PE.</li>
+<li>The potential energy of a body of mass m at height h from the ground (g constant)</li>
+</ul>
+<p>is mgh. If a body falls, PE converts to KE.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Stack of bricks</strong></div>
+<p>Q. Ten identical bricks (each 1 kg, thickness 0.1 m) lie flat on the floor. Work needed to stack them? Sol. The centre of mass of brick n is raised by (n - 1)(0.1) m. W = mg(0.1)(0 + 1 + ... + 9) = 10(0.1)(45) = 45 J (g = 10).</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Chain on a table</strong></div>
+<p>Q. A uniform chain of length L and mass M has 1/n of its length hanging over the edge of a smooth table. Work to pull it up? Sol. Hanging mass M/n with centre of mass at L/(2n) below the table: W = (M/n) g (L/2n) = MgL/(2n2).</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Lifting a rod</strong></div>
+<p>Q. A uniform rod of mass m and length l lies on the ground. Work to stand it up vertically? Sol. The centre of mass rises by l/2: W = mgl/2.</p>
+<h4 class="sec-h4">3.3 Potential energy curve and equilibrium</h4>
+<p>The slope of the U-x graph gives the force: F = -dU/dx. Equilibrium points are where F = 0, i.e. dU/dx = 0. Type of equilibrium Condition Description Stable dU/dx = 0, d2U/dx2 &gt; 0 (U minimum) A small displacement produces a restoring force; the body returns (e.g. bottom of a bowl). Small oscillations are SHM. Unstable dU/dx = 0, d2U/dx2 &lt; 0 (U maximum) A small displacement produces a force away from equilibrium (a ball on top of a hill) Neutral dU/dx = 0 over a region, U constant No force after small displacement (ball on a horizontal table)</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Reading a U-x graph</strong></div>
+<p>Q. If U = x2 - 4x (J, x in m), find equilibrium position and nature. Sol. F = -(2x - 4) = 0 ⇒ x = 2 m. d2U/dx2 = 2 &gt; 0, so stable equilibrium; Umin = -4 J.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Force from potential</strong></div>
+<p>Q. U = 5x2 + 3x (J). Force at x = 2 m? Sol. F = -dU/dx = -(10x + 3) = -23 N (toward -x).</p>
+<h3 class="sec-h3">4. CONSERVATION OF MECHANICAL ENERGY</h3>
+<div class="note-callout box-formula"><strong>KEY FORMULA Law</strong></div>
+<p>If only conservative forces do work, the total mechanical energy E = K + U is constant: K1 + U1 = K2 + U2. With non-conservative forces: Wnc = ΔK + ΔU = ΔE; for friction, energy lost to heat = μN × (sliding distance). The total energy of an isolated system (including heat, sound, etc.) is always conserved.</p>
+<h4 class="sec-h4">4.1 Standard results</h4>
+<p>Situation Result Free fall from height h v = √(2gh); at height y: v = √(2g(h - y)) Body thrown up with speed u At height h: v2 = u2 - 2gh; max height u2/2g; K = U at height h = u2/4g Simple pendulum released from angle θ vlowest = √(2gL(1 - cosθ)); tension at the bottom T = mg(3 - 2cosθ) Block sliding down smooth incline from height h v = √(2gh) regardless of the angle of the incline Block compressing a spring ½mv2 = ½kx2 (maximum compression x = v√(m/k)) Mass hung on a spring (released from natural length) Maximum extension x = 2mg/k (the equilibrium position is mg/k) Body at the top of a smooth sphere (radius R) Leaves the surface when cosθ = 2/3 (θ from the vertical), i.e. at height 2R/3 above the centre; speed there v = √(2gR/3) Loop-the-loop (sliding without friction) Minimum release height h = 5R/2 above the bottom Vertical circle with string vbottom = √(5gr) minimum; TB - TT = 6mg</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Pendulum</strong></div>
+<p>Q. A pendulum of length 1 m with a 0.2 kg bob is released from 60° to the vertical (g = 10). Speed and tension at the lowest point? Sol. v = √(2 × 10 × 1 × (1 - 0.5)) = √10 =</p>
+<h4 class="sec-h4">3.16 m s-1. T = mg(3 - 2cos60°) = 0.2(10)(2) = 4 N.</h4>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Block and spring</strong></div>
+<p>Q. A 2 kg block moving at 3 m s-1 hits a spring (k = 200 N m-1) on a smooth floor. Maximum compression? Sol. ½(2)(9) = ½(200)x2 ⇒ x2 = 0.09 ⇒ x = 0.3 m.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Dropping onto a spring</strong></div>
+<p>Q. A 1 kg mass is dropped from 0.5 m above a spring (k = 400 N m-1). Maximum compression x (g = 10)? Sol. mg(h + x) = ½kx2 ⇒ 10(0.5 + x) = 200x2 ⇒ 200x2 - 10x - 5 = 0 ⇒ x = [10 + √(100 + 4000)]/400 = 0.185 m.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Slide on a rough incline</strong></div>
+<p>Q. A 2 kg block slides 5 m down a 30° incline with μ = 0.2 from rest (g = 10). Final speed? Sol. Wnet = mg sinθ(5) - μmg cosθ(5) = 50 - 0.2 × 17.32 × 5 = 50 - 17.3 = 32.7 J = ½(2)v2 ⇒ v = 5.7 m s-1.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Loop the loop</strong></div>
+<p>Q. A small body slides down a frictionless track and completes a loop of radius 0.4 m (g = 10). Minimum starting height? Sol. h = 2.5R = 1 m.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Sphere</strong></div>
+<p>Q. A particle slides from the top of a smooth hemisphere of radius R. At what height above the base does it leave the surface? Sol. It leaves where N = 0: mg cosθ = mv2/R and v2 = 2gR(1 - cosθ) ⇒ cosθ = 2/3. Height above the base = R cosθ = 2R/3.</p>
+<div class="note-callout box-alert"><strong>NEET / JEE ALERT Non-conservative forces: heat produced</strong></div>
+<p>On a rough surface the mechanical energy decreases by fk × (relative sliding distance); this appears as heat. For a block sliding to rest on a rough floor: ½mu2 = μmg s, independent of mass for the stopping distance s = u2/(2μg).</p>
+<h3 class="sec-h3">5. POWER</h3>
+<div class="note-callout box-formula"><strong>KEY FORMULA Power</strong></div>
+<p>Average power Pavg = W/t; instantaneous power P = dW/dt = F · v = F v cosθ Unit watt (W) = J s-1; dimension [M L2 T-3]. 1 horse power (hp) = 746 W; 1 kWh = 3.6 × 106 J (a unit of energy, not power). Efficiency η = (useful output)/(input) × 100 % = Pout/Pin. Application Power expression Lifting water / load through height h at rate (dm/dt) P = (dm/dt) g h Vehicle at speed v with driving force F P = F v; on level ground at constant speed F = resistive force Vehicle moving up an incline at constant speed P = (mg sinθ + f) v Accelerating vehicle P = (f + ma) v Lift (mass M, acceleration a, speed v) P = M(g + a)v Body falling freely P = mg × gt = mg2t (increasing with time) Constant power P from rest v = √(2Pt/m); x = (2/3)√(2P/m) t3/2: v ∝ t1/2, x ∝ t3/2 Waterfall / dam turbine P = ρ Q g h × η (Q = volume flow rate) Wind turbine P = ½ ρ A v3 (kinetic energy of air per second)</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Water pump</strong></div>
+<p>Q. A pump lifts 1000 kg of water per minute from a well 10 m deep (g = 10). Power? Sol. P = mgh/t = 1000 × 10 × 10/60 = 1667 W (2.2 hp).</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Car on a level road</strong></div>
+<p>Q. A car at constant 20 m s-1 against a resistance of 500 N. Power? Sol. P = 500 × 20 = 10 kW. If it accelerates at 1 m s-2 (m = 1000 kg): F = 1500 N, P = 30 kW.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Car on an incline</strong></div>
+<p>Q. A 1000 kg car climbs a 30° smooth incline at 10 m s-1 (g = 10). Power? Sol. P = mg sinθ × v = 10000(0.5)(10) = 50 kW.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Power and kinetic energy</strong></div>
+<p>Q. A constant 100 W engine accelerates a 2 kg body from rest. Speed after 4 s? Sol. ½mv2 = Pt ⇒ v = √(2 × 100 × 4/2) = 20 m s-1.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Lift motor</strong></div>
+<p>Q. A lift of 1000 kg moves up at constant 2 m s-1 against 2000 N friction. Motor power (g = 10)? Sol. P = (mg + f)v = (10000 + 2000)(2) = 24 kW.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Efficiency</strong></div>
+<p>Q. A motor of 5 hp lifts 100 kg through 20 m in 10 s. Efficiency? Sol. Output = 100(10)(20)/10 = 2000 W; input = 5 × 746 = 3730 W; η = 53.6 %.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Falling body</strong></div>
+<p>Q. Average power of gravity on a 2 kg body falling from rest for 3 s (g = 10). Sol. Work = mg(½gt2) = 20(45) = 900 J; Pavg = 300 W; instantaneous P at 3 s = mg × gt = 20 × 30 = 600 W.</p>
+<h3 class="sec-h3">6. COLLISIONS</h3>
+<p>A collision is a short-duration interaction between bodies in which large forces act and momentum is exchanged. During a collision the total linear momentum of the system is always conserved (if no external impulsive force); kinetic energy may or may not be conserved. Type Linear momentum Kinetic energy Coefficient of restitution e Perfectly elastic Conserved Conserved e = 1 Inelastic Conserved Decreases 0 &lt; e &lt; 1 Perfectly inelastic (bodies stick) Conserved Maximum loss (consistent with momentum conservation) e = 0</p>
+<div class="note-callout box-formula"><strong>KEY FORMULA Coefficient of restitution</strong></div>
+<p>e = (relative speed of separation)/(relative speed of approach) = (v2 - v1)/(u1 - u2) along the line of collision Dimensionless, 0 ≤ e ≤ 1; depends on the materials of the colliding bodies.</p>
+<h4 class="sec-h4">6.1 Head-on collisions in one dimension</h4>
+<div class="note-callout box-formula"><strong>KEY FORMULA Elastic (e = 1)</strong></div>
+<p>v1 = [(m1 - m2)u1 + 2m2u2]/(m1 + m2) v2 = [(m2 - m1)u2 + 2m1u1]/(m1 + m2)</p>
+<ul class="note-ul">
+<li>Equal masses (m1 = m2): the bodies exchange velocities: v1 = u2, v2 = u1.</li>
+<li>Heavy body hits a light body at rest (m1 &gt;&gt; m2, u2 = 0): heavy body continues</li>
+</ul>
+<p>at nearly u1; light body goes at nearly 2u1.</p>
+<ul class="note-ul">
+<li>Light body hits a heavy body at rest: the light body rebounds with nearly the</li>
+</ul>
+<p>same speed (-u1); the heavy body stays nearly at rest.</p>
+<ul class="note-ul">
+<li>Collision with a wall (elastic): the ball returns with the same speed.</li>
+</ul>
+<div class="note-callout box-formula"><strong>KEY FORMULA Perfectly inelastic collision</strong></div>
+<p>v = (m1u1 + m2u2)/(m1 + m2) (velocity of the centre of mass); Loss of kinetic energy ΔK = ½ (m1m2/(m1 + m2)) (u1 - u2)2. With u2 = 0, fraction of KE lost = m2/(m1 + m2).</p>
+<div class="note-callout box-formula"><strong>KEY FORMULA General inelastic collision (restitution e)</strong></div>
+<p>v1 = [(m1 - e m2)u1 + m2(1 + e)u2]/(m1 + m2) v2 = [(m2 - e m1)u2 + m1(1 + e)u1]/(m1 + m2) Loss of KE = ½ μ (1 - e2)(u1 - u2)2, with μ = m1m2/(m1 + m2) (reduced mass).</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Elastic head-on</strong></div>
+<p>Q. A 2 kg body at 6 m s-1 collides elastically head-on with a 4 kg body at rest. Find the final velocities. Sol. v1 = (2 - 4)(6)/6 = -2 m s-1; v2 = 2(2)(6)/6 = 4 m s-1. (KE: 36 J before; 4 + 16 = 20 ... check: ½(2)(4) + ½(4)(16) = 4 + 32 = 36 J ✓).</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Perfectly inelastic</strong></div>
+<p>Q. A 3 kg body at 4 m s-1 hits and sticks to a 1 kg body at rest. Final speed and KE lost? Sol. v = 12/4 = 3 m s-1; ΔK = 24 - 18 = 6 J (25 % loss = m2/(m1 + m2)).</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Finding e</strong></div>
+<p>Q. A ball dropped from 1 m rebounds to 0.64 m. Find e. Sol. e = √(h2/h1) = √0.64 = 0.8.</p>
+<h4 class="sec-h4">6.2 Bouncing ball</h4>
+<div class="note-callout box-formula"><strong>KEY FORMULA Ball dropped from height h onto the floor (coefficient e)</strong></div>
+<p>Speed after first rebound v1 = e√(2gh); after n rebounds vn = en√(2gh). Height after n rebounds: hn = e2n h. Total time to come to rest: t = √(2h/g) × (1 + e)/(1 - e); total distance: s = h(1 + e2)/(1 - e2). Fractional loss of KE per bounce = 1 - e2.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Bounces</strong></div>
+<p>Q. A ball with e = 0.5 is dropped from 2 m. Height after the 2nd rebound? Sol. h2 = 2(0.5)4 = 0.125 m. Total distance = 2(1 + 0.25)/(1 - 0.25) = 3.33 m.</p>
+<h4 class="sec-h4">6.3 Collision with a spring and ballistic pendulum</h4>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Two blocks and a spring</strong></div>
+<p>Q. A 1 kg block at 4 m s-1 strikes a 1 kg block at rest attached to a spring (k = 100 N m-1) on a smooth floor. Maximum compression? Sol. At maximum compression both move with the common speed 2 m s-1. ½(1)(16) - ½(2)(4) = ½(100)x2 ⇒ 4 = 50x2 ⇒ x =</p>
+<h4 class="sec-h4">0.28 m.</h4>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Ballistic pendulum</strong></div>
+<p>Q. A 20 g bullet embeds in a 1.98 kg block hanging by strings; the block rises 0.2 m (g = 10). Speed of the bullet? Sol. V = √(2gh) = 2 m s-1; 0.02 v = 2.0 × 2 ⇒ v = 200 m s-1. Energy lost = 99 % of the bullet&#x27;s KE.</p>
+<h4 class="sec-h4">6.4 Collisions in two dimensions</h4>
+<ul class="note-ul">
+<li>Momentum is conserved separately along x and y.</li>
+<li>For an oblique collision of a ball with a smooth wall: the component parallel to</li>
+</ul>
+<p>the wall is unchanged; the normal component becomes e times (reversed). If e = 1, angle of reflection = angle of incidence.</p>
+<ul class="note-ul">
+<li>Elastic collision of two equal masses, one at rest (not head-on): after collision</li>
+</ul>
+<p>the two bodies move at 90° to each other.</p>
+<ul class="note-ul">
+<li>Impulse during a collision is along the line joining the centres (for smooth spheres).</li>
+</ul>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Oblique bounce</strong></div>
+<p>Q. A 0.5 kg ball hits a smooth wall at 10 m s-1 at 60° to the wall&#x27;s normal; e = 1. Impulse? Sol. |Δp| = 2mv cos60° = 2(0.5)(10)(0.5) = 5 N s, normal to the wall.</p>
+<h3 class="sec-h3">7. MORE NUMERICALS</h3>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE 1. Work from F-x graph</strong></div>
+<p>A force rises linearly from 0 to 10 N over 4 m then stays constant for 2 m. W = ½(4)(10) + 2(10) = 20 + 20 = 40 J.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE 2. Mass stretched with a spring</strong></div>
+<p>A force of 50 N stretches a spring by 5 cm. k = 1000 N m-1; PE stored = ½(1000)(0.0025) = 1.25 J.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE 3. Stopping a train</strong></div>
+<p>A 2 × 105 kg train at 15 m s-1 is stopped by brakes over 150 m. Average force = ½mv2/s = (0.5 × 2 × 105 × 225)/150 = 1.5 × 105 N.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE 4. Energy at half height</strong></div>
+<p>A body falls from height h. At h/2: K = U = mgh/2. At height h/4 above ground (3h/4 fallen): K = 3mgh/4.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE 5. Rope and block</strong></div>
+<p>A 5 kg block is lifted by a rope with acceleration 2 m s-2 through 10 m (g = 10). Tension = 5 × 12 = 60 N. Work by tension = 600 J; work by gravity = -500 J; net = 100 J = K gained = ½(5)v2 with v2 = 40. ✓</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE 6. Roller coaster</strong></div>
+<p>A cart starts at rest from height 20 m on a frictionless track. At a point 5 m high, v = √(2 × 10 × 15) = 17.3 m s-1.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE 7. Heat produced</strong></div>
+<p>A 2 kg block moving at 5 m s-1 stops on a rough floor. Heat produced = initial K = 25 J.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE 8. Work by a variable force</strong></div>
+<p>F = (4x - 2) N from x = 1 m to 3 m: W = [2x2 - 2x]13 = (18 - 6) - (2 - 2) = 12 J.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE 9. Mass-energy hint</strong></div>
+<p>Einstein&#x27;s relation E = mc2: 1 kg of mass converted fully gives 9 × 1016 J. 1 u gives 931.5 MeV. This is the origin of nuclear energy (NCERT mentions it in this chapter).</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE 10. Water falling</strong></div>
+<p>A waterfall 50 m high delivers 100 kg of water per second (g = 10). Power available = 100 × 10 × 50 = 50 kW; with 60 % efficiency 30 kW. 8. PRACTICE MCQs (NEET / JEE PATTERN) Attempt all 61 questions. The answer key with hints follows the questions.</p>
+    </div>
+  </section>
+</div>
+
+<script>
+const QUESTIONS = [{"q": "The work done by the centripetal force in uniform circular motion is", "o": ["zero", "negative", "positive", "mv2/r"], "a": 0, "e": "Force ⊥ displacement."}, {"q": "A force of 10 N moves a body 5 m at 60° to the force. Work done is", "o": ["43.3 J", "zero", "25 J", "50 J"], "a": 2, "e": "Fd cos60°."}, {"q": "The SI unit of power is", "o": ["pascal", "watt", "joule", "newton"], "a": 1, "e": "J s-1."}, {"q": "The kinetic energy of a 2 kg body moving at 3 m s-1 is", "o": ["18 J", "6 J", "3 J", "9 J"], "a": 3, "e": "½mv2."}, {"q": "If the momentum of a body increases by 20 %, its kinetic energy increases by", "o": ["20 %", "10 %", "44 %", "40 %"], "a": 2, "e": "K ∝ p2: 1.22 = 1.44."}, {"q": "Work done in stretching a spring (k = 200 N m-1) by 0.1 m from natural length is", "o": ["1 J", "2 J", "10 J", "0.5 J"], "a": 0, "e": "½kx2."}, {"q": "A 1000 kg car at 20 m s-1 is brought to rest. Work done on it is", "o": ["2 × 105 J", "zero", "-4 × 105 J", "-2 × 105 J"], "a": 3, "e": "ΔK = -½mv2."}, {"q": "The potential energy of a 5 kg mass at 10 m (g = 10) is", "o": ["5 J", "500 J", "5000 J", "50 J"], "a": 1, "e": "mgh."}, {"q": "Which of the following is a non-conservative force?", "o": ["friction", "spring force", "electrostatic force", "gravity"], "a": 0, "e": "Work depends on path."}, {"q": "Stable equilibrium corresponds to", "o": ["maximum of U", "minimum of U", "constant U with F ≠ 0", "zero U"], "a": 1, "e": "d2U/dx2 > 0."}, {"q": "U = 3x2 (J). The force at x = 1 m is", "o": ["-3 N", "3 N", "6 N", "-6 N"], "a": 3, "e": "F = -dU/dx."}, {"q": "A pendulum of length 1 m released from 60° (g = 10). Speed at the lowest point is", "o": ["4.47 m s-1", "2 m s-1", "3.16 m s-1", "10 m s-1"], "a": 2, "e": "√(2gL(1 - cos60°))."}, {"q": "A block slides from rest down a smooth surface from 5 m height (g = 10). Speed at the bottom is", "o": ["10 m s-1", "5 m s-1", "20 m s-1", "7.07 m s-1"], "a": 0, "e": "√(2gh)."}, {"q": "Minimum height for completing a loop of radius R (sliding, frictionless) is", "o": ["3R", "2.5R", "5R", "2R"], "a": 1, "e": "h = 5R/2."}, {"q": "1 horse power equals", "o": ["550 W", "764 W", "1000 W", "746 W"], "a": 3, "e": "Definition."}, {"q": "A car moves at 20 m s-1 against 500 N resistance. Power is", "o": ["25 W", "100 W", "10 kW", "1 kW"], "a": 2, "e": "Fv."}, {"q": "A pump lifts 1000 kg of water per minute through 10 m (g = 10). Power is about", "o": ["16667 W", "100 W", "1000 W", "1667 W"], "a": 3, "e": "mgh/t."}, {"q": "With constant power, velocity of a body from rest varies as", "o": ["t1/2", "t", "t2", "t3/2"], "a": 0, "e": "½mv2 = Pt."}, {"q": "In an elastic collision of two equal masses (one at rest), the bodies", "o": ["stop", "exchange velocities", "stick together", "move at 45°"], "a": 1, "e": "Head-on elastic."}, {"q": "The coefficient of restitution e is", "o": ["momentum ratio", "energy ratio", "relative speed of separation/approach", "relative speed of approach/separation"], "a": 2, "e": "Definition."}, {"q": "In a perfectly inelastic collision e equals", "o": ["1", "∞", "0", "0.5"], "a": 2, "e": "Bodies stick."}, {"q": "A ball dropped from 1 m rebounds 0.64 m. e =", "o": ["0.4", "0.8", "0.32", "0.64"], "a": 1, "e": "√(0.64)."}, {"q": "A body at rest with mass m hits mass m at rest..., fraction of KE lost when equal masses stick (one initially at rest) is", "o": ["3/4", "zero", "1/4", "1/2"], "a": 3, "e": "m2/(m1 + m2) = 1/2."}, {"q": "The ballistic pendulum is used to find", "o": ["the speed of a bullet", "friction", "the mass of a bullet", "g"], "a": 0, "e": "Momentum then energy conservation."}, {"q": "A light ball hits a heavy stationary wall elastically. After collision the speed is", "o": ["half", "zero", "doubled", "same magnitude, reversed"], "a": 3, "e": "e = 1."}, {"q": "In an elastic oblique collision of equal masses (one at rest) the final velocities are at", "o": ["45°", "90°", "180°", "30°"], "a": 1, "e": "Momentum and energy conservation."}, {"q": "The work done by friction is", "o": ["always zero", "always positive", "always negative or zero", "depends on mass only"], "a": 2, "e": "Opposes relative motion (kinetic)."}, {"q": "A 4 N force acts perpendicular to a 3 m displacement. Work is", "o": ["zero", "12 J", "1.33 J", "7 J"], "a": 0, "e": "cos90° = 0."}, {"q": "A 2 kg body is accelerated from 0 to 10 m s-1 and then from 10 to 20 m s-1. Ratio of works is", "o": ["1 : 1", "1 : 4", "1 : 2", "1 : 3"], "a": 3, "e": "100 J and 300 J."}, {"q": "If a spring is stretched from x to 2x, its potential energy becomes", "o": ["same", "8 times", "4 times", "2 times"], "a": 2, "e": "U ∝ x2."}, {"q": "A particle leaves a smooth hemisphere at cosθ =", "o": ["1/3", "2/3", "3/4", "1/2"], "a": 1, "e": "Normal force vanishes. 9. QUICK REVISION SHEET: WORK, ENERGY AND POWER KEY FORMULA Formula sheet • W = Fd cosθ; W = ∫F dx; Wnet = ΔK; K = ½mv2 = p2/2m. • Ug = mgh; Uspring = ½kx2; F = -dU/dx. • P = dW/dt = Fv; η = Pout/Pin; constant power: v ∝ t1/2. • Elastic 1-D: v1 = [(m1 - m2)u1 + 2m2u2]/(m1 + m2); equal masses exchange velocities. • Perfectly inelastic: v = (m1u1 + m2u2)/(m1 + m2); e = separation/approach; hn = e2nh. NEET / JEE ALERT Top traps"}, {"q": "A heavy ball of mass M with speed u hits a light stationary ball m elastically (M >> m). The light ball moves at about", "o": ["2u", "u/2", "u", "zero"], "a": 0, "e": "v2 = 2Mu/(M + m)."}, {"q": "Two bodies of masses 1 kg and 4 kg have the same kinetic energy. Ratio of momenta is", "o": ["1 : 16", "1 : 4", "1 : 2", "4 : 1"], "a": 2, "e": "p = √(2mK)."}, {"q": "If the time is quadrupled for a constant-power engine (from rest) the speed becomes", "o": ["2 times", "4 times", "16 times", "same"], "a": 0, "e": "v ∝ √t."}, {"q": "Efficiency of a machine is", "o": ["output × input", "input/output", "work × time", "output/input"], "a": 3, "e": "Definition."}, {"q": "The dimensional formula of power is", "o": ["[M L2 T-2]", "[M L2 T-3]", "[M L2 T-1]", "[M L T-3]"], "a": 1, "e": "Work/time."}, {"q": "A ball (e = 0.5) is dropped from 2 m. Height after the 2nd bounce is", "o": ["0.125 m", "0.5 m", "1 m", "0.25 m"], "a": 0, "e": "h e4."}, {"q": "A 2 kg block moving at 3 m s-1 compresses a spring (k = 200 N m-1). Maximum compression is", "o": ["0.1 m", "0.5 m", "0.03 m", "0.3 m"], "a": 3, "e": "½mv2 = ½kx2."}, {"q": "A force F = 2x N acts from x = 0 to 3 m. Work done is", "o": ["3 J", "6 J", "9 J", "18 J"], "a": 2, "e": "∫2x dx = x2."}, {"q": "A 1000 kg car climbs a 30° incline at 10 m s-1 (no friction, g = 10). Power required is", "o": ["25 kW", "50 kW", "100 kW", "5 kW"], "a": 1, "e": "mg sinθ v."}, {"q": "A body of mass m falls through height h. Its kinetic energy at the bottom is", "o": ["mg/h", "gh/m", "mh/g", "mgh"], "a": 3, "e": "Energy conservation."}, {"q": "Work done in lifting a 20 kg mass through 5 m at constant speed (g = 10) is", "o": ["200 J", "1000 J", "500 J", "100 J"], "a": 1, "e": "mgh."}, {"q": "A lift of 100 kg moves up 10 m with a = 2 m s-2 (g = 10). Work done by the cable tension is", "o": ["12000 J", "8000 J", "2000 J", "10000 J"], "a": 0, "e": "m(g + a)h."}, {"q": "Mechanical energy is conserved when", "o": ["an external agent pushes", "friction acts", "only conservative forces do work", "air resistance acts"], "a": 2, "e": "Definition."}, {"q": "A body is projected upward. At half its maximum height the kinetic energy is", "o": ["maximum", "equal to the potential energy", "twice PE", "zero"], "a": 1, "e": "K = U = E/2."}, {"q": "A spring stores 4 J when stretched 0.2 m. Its spring constant is", "o": ["20 N m-1", "400 N m-1", "200 N m-1", "100 N m-1"], "a": 2, "e": "k = 2U/x2."}, {"q": "A block pushed at 2 m s-1 on a rough floor (μ = 0.2, g = 10). Distance before stopping is", "o": ["1 m", "4 m", "2 m", "0.5 m"], "a": 0, "e": "v2/2μg."}, {"q": "A 1 kg body at 3 m s-1 hits a stationary 2 kg body and sticks. Final speed is", "o": ["2 m s-1", "3 m s-1", "1.5 m s-1", "1 m s-1"], "a": 3, "e": "3/3."}, {"q": "The kinetic energy lost in the above collision is", "o": ["1.5 J", "3 J", "zero", "4.5 J"], "a": 1, "e": "4.5 - 1.5."}, {"q": "The work done by gravity on a body that returns to its starting point is", "o": ["zero", "2mgh", "mgh", "-mgh"], "a": 0, "e": "Conservative closed path."}, {"q": "K = p2/2m. If p is the same for two bodies, the heavier has", "o": ["more K", "equal K", "zero K", "less K"], "a": 3, "e": "K ∝ 1/m."}, {"q": "The CGS unit of work is", "o": ["dyne", "joule", "erg", "watt"], "a": 2, "e": "1 J = 107 erg."}, {"q": "If the speed of a car doubles with the same braking force, the stopping distance becomes", "o": ["8 times", "4 times", "same", "2 times"], "a": 1, "e": "s ∝ v2."}, {"q": "A 10 N force along the displacement does 25 J of work. Displacement is", "o": ["2.5 m", "5 m", "250 m", "0.4 m"], "a": 0, "e": "W/F."}, {"q": "The graph of kinetic energy versus speed is", "o": ["a straight line", "a hyperbola", "a circle", "a parabola"], "a": 3, "e": "K ∝ v2."}, {"q": "Power delivered by a 10 N force at speed 2 m s-1 making 60° with the velocity is", "o": ["20 W", "17.3 W", "10 W", "5 W"], "a": 2, "e": "Fv cos60°."}, {"q": "A man carries a load across a level road. The work done by gravity on the load is", "o": ["negative", "mgh", "zero", "positive"], "a": 2, "e": "Displacement ⊥ weight."}, {"q": "In an elastic head-on collision of masses m and 2m, m moving at u and 2m at rest, the velocity of m after is", "o": ["u/3", "-u/3", "u", "-u"], "a": 1, "e": "(m - 2m)u/(3m)."}, {"q": "A spring (k) is cut into two equal halves. The spring constant of each half is", "o": ["2k", "k", "4k", "k/2"], "a": 0, "e": "k ∝ 1/length."}, {"q": "A particle moves under a force F = -kx. Its potential energy is", "o": ["kx2", "-½kx2", "kx", "½kx2"], "a": 3, "e": "U = -∫F dx."}, {"q": "The area under the force-displacement graph gives", "o": ["work", "momentum", "power", "impulse"], "a": 0, "e": "∫F dx."}];
+const LETTERS = ['A', 'B', 'C', 'D'];
+let submitted = false;
+let secElapsed = 0;
+let timerId = setInterval(() => {
+  if (submitted) return;
+  secElapsed++;
+  const m = String(Math.floor(secElapsed / 60)).padStart(2, '0');
+  const s = String(secElapsed % 60).padStart(2, '0');
+  const el = document.getElementById('timerPill');
+  if (el) el.textContent = '⏱️ ' + m + ':' + s;
+}, 1000);
+
+function esc(s) {
+  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function switchMode(mode) {
+  document.getElementById('panelQuiz').classList.toggle('active', mode === 'quiz');
+  document.getElementById('panelNotes').classList.toggle('active', mode === 'notes');
+  document.getElementById('tabQuizBtn').classList.toggle('active', mode === 'quiz');
+  document.getElementById('tabNotesBtn').classList.toggle('active', mode === 'notes');
+}
+
+function updateAttempted() {
+  let n = 0;
+  for (let i = 0; i < QUESTIONS.length; i++) {
+    if (document.querySelector('input[name="q' + i + '"]:checked')) n++;
+  }
+  document.getElementById('attCount').textContent = 'பதிலளித்தவை: ' + n + ' / ' + QUESTIONS.length;
+}
+
+function renderQuiz() {
+  const box = document.getElementById('quizQuestions');
+  box.innerHTML = QUESTIONS.map((q, i) => `
+    <div class="q-card" id="qcard_${i}" data-status="unanswered">
+      <div class="q-head">Q${i + 1}. ${esc(q.q)}</div>
+      ${q.o.map((opt, j) => `
+        <label class="opt-lbl" id="lbl_${i}_${j}">
+          <input type="radio" name="q${i}" value="${j}" onchange="updateAttempted()"/>
+          <span><strong>(${LETTERS[j]})</strong> ${esc(opt)}</span>
+        </label>
+      `).join('')}
+      <div class="q-fb" id="fb_${i}"></div>
+    </div>
+  `).join('');
+}
+
+function submitQuiz() {
+  submitted = true;
+  let correct = 0, wrong = 0, skipped = 0;
+  QUESTIONS.forEach((q, i) => {
+    const card = document.getElementById('qcard_' + i);
+    const fb = document.getElementById('fb_' + i);
+    const sel = document.querySelector('input[name="q' + i + '"]:checked');
+    card.classList.remove('is-correct', 'is-wrong');
+    for (let j = 0; j < 4; j++) {
+      const lb = document.getElementById('lbl_' + i + '_' + j);
+      if (lb) lb.classList.remove('opt-right', 'opt-wrong');
+    }
+    const rightLbl = document.getElementById('lbl_' + i + '_' + q.a);
+    if (rightLbl) rightLbl.classList.add('opt-right');
+
+    if (!sel) {
+      skipped++;
+      card.dataset.status = 'skipped';
+      fb.className = 'q-fb err';
+      fb.innerHTML = '⏭️ பதிலளிக்கவில்லை — சரியான விடை: <strong>(' + LETTERS[q.a] + ') ' + esc(q.o[q.a]) + '</strong><br>💡 விளக்கம்: ' + esc(q.e);
+    } else {
+      const chosen = parseInt(sel.value, 10);
+      if (chosen === q.a) {
+        correct++;
+        card.dataset.status = 'correct';
+        card.classList.add('is-correct');
+        fb.className = 'q-fb ok';
+        fb.innerHTML = '✅ சரியான விடை! 💡 விளக்கம்: ' + esc(q.e);
+      } else {
+        wrong++;
+        card.dataset.status = 'wrong';
+        card.classList.add('is-wrong');
+        const wLbl = document.getElementById('lbl_' + i + '_' + chosen);
+        if (wLbl) wLbl.classList.add('opt-wrong');
+        fb.className = 'q-fb err';
+        fb.innerHTML = '❌ தவறு — சரியான விடை: <strong>(' + LETTERS[q.a] + ') ' + esc(q.o[q.a]) + '</strong><br>💡 விளக்கம்: ' + esc(q.e);
+      }
+    }
+    fb.style.display = 'block';
+  });
+
+  const total = QUESTIONS.length;
+  const pct = Math.round((correct * 100) / total);
+  const grade = pct >= 80 ? '🌟 மிகச் சிறப்பு!' : (pct >= 60 ? '👍 நன்று!' : '💪 மேலும் பயிற்சி தேவை!');
+  const sb = document.getElementById('scoreBox');
+  sb.style.display = 'block';
+  sb.innerHTML = `
+    <div style="font-size:1.15rem;font-weight:800;color:#065f46;margin-bottom:4px;">${grade} Score: ${correct} / ${total} (${pct}%)</div>
+    <div style="font-size:13.5px;color:#334155;">✅ சரி: <strong>${correct}</strong> &nbsp;|&nbsp; ❌ தவறு: <strong>${wrong}</strong> &nbsp;|&nbsp; ⏭️ விடுபட்டவை: <strong>${skipped}</strong></div>
+    <div class="filter-bar">
+      <button type="button" class="f-btn active" onclick="filterRes('all', this)">📋 அனைத்தும் (${total})</button>
+      <button type="button" class="f-btn" onclick="filterRes('wrong', this)">❌ தவறானவை (${wrong})</button>
+      <button type="button" class="f-btn" onclick="filterRes('skipped', this)">⏭️ விடுபட்டவை (${skipped})</button>
+      <button type="button" class="f-btn" onclick="filterRes('correct', this)">✅ சரியானவை (${correct})</button>
+    </div>
+  `;
+  sb.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function filterRes(mode, btn) {
+  document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  QUESTIONS.forEach((_, i) => {
+    const card = document.getElementById('qcard_' + i);
+    const st = card.dataset.status;
+    card.style.display = (mode === 'all' || st === mode) ? '' : 'none';
+  });
+}
+
+function resetQuiz() {
+  submitted = false;
+  secElapsed = 0;
+  document.getElementById('scoreBox').style.display = 'none';
+  renderQuiz();
+  updateAttempted();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+renderQuiz();
+</script>
+<script src="../ncert-tracker.js?v=5.04" defer></script>
+</body>
+</html>

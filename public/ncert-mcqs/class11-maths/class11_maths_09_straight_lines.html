@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 11 Mathematics – Straight Lines</title>
+<style>
+:root{--ink:#17233b;--muted:#5d6b82;--blue:#2457c5;--pale:#eef4ff;--line:#dce4f0;--green:#18794e;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f5f7fb;color:var(--ink);line-height:1.55}
+header{background:linear-gradient(135deg,#173b83,#3675d8);color:white;padding:24px 16px}header h1{margin:0 0 6px;font-size:1.55rem}header p{margin:0;opacity:.94}
+nav{display:flex;gap:8px;overflow-x:auto;padding:10px;background:white;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+nav button,.btn{border:0;border-radius:9px;padding:10px 13px;background:var(--blue);color:white;font-weight:700;cursor:pointer}
+nav button{white-space:nowrap;background:#eaf0fc;color:#24447f}nav button.active{background:var(--blue);color:white}
+main{max-width:980px;margin:auto;padding:16px}.panel{display:none}.panel.active{display:block}
+.card{background:white;border:1px solid var(--line);border-radius:14px;padding:17px;margin:12px 0;box-shadow:0 2px 8px #17233b08}
+h2{font-size:1.3rem;margin:4px 0 12px}h3{margin:12px 0 6px;color:#24447f}
+p{margin:7px 0}.formula{background:var(--pale);padding:11px;border-radius:9px;font-weight:700;overflow-wrap:anywhere}
+input,select{padding:10px;border:1px solid #b9c6d8;border-radius:8px;font-size:1rem;max-width:100%;width:100%;margin:5px 0}
+label{display:block;font-weight:700;margin-top:8px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.result{padding:10px;background:#f0f8f4;border-radius:8px;margin-top:9px;min-height:42px}
+.small{font-size:.9rem;color:var(--muted)}.question{border-top:1px solid var(--line);padding:14px 0}
+.option{display:block;padding:9px;margin:6px 0;border:1px solid var(--line);border-radius:8px;font-weight:400;cursor:pointer}
+.option input{width:auto;margin-right:8px}.correct{color:var(--green);font-weight:700}.wrong{color:var(--red);font-weight:700}
+.explain{display:none;background:#f3f7ff;padding:9px;border-radius:8px;margin-top:7px}.score{font-weight:700;font-size:1.1rem}
+canvas{width:100%;height:300px;border:1px solid var(--line);border-radius:10px;background:white}
+footer{text-align:center;color:var(--muted);padding:25px}
+button:focus,input:focus,select:focus{outline:3px solid #9db9ff;outline-offset:1px}
+@media(max-width:520px){header h1{font-size:1.25rem}main{padding:10px}.card{padding:13px}}
+</style>
+
+<meta name="cg-ncert-id" content="c11_m_09"/>
+<meta name="cg-ncert-class" content="11"/>
+<meta name="cg-ncert-subj" content="maths"/>
+<meta name="cg-ncert-ch" content="9"/>
+<meta name="cg-ncert-en" content="Straight Lines"/>
+<meta name="cg-ncert-ta" content="நேர்க்கோடுகள்"/>
+<meta name="cg-ncert-mcqs" content="100"/>
+</head>
+<body>
+<header><h1>Class 11 Mathematics: Straight Lines</h1><p>NCERT-aligned concept notes • interactive graph explorers • 100 MCQs with explanations</p></header>
+<nav>
+<button class="active" onclick="showTab('notes',this)">Concept Notes</button>
+<button onclick="showTab('slope',this)">Slope Explorer</button>
+<button onclick="showTab('forms',this)">Line Equations</button>
+<button onclick="showTab('distance',this)">Distance & Angle</button>
+<button onclick="showTab('quiz',this)">100 MCQs</button>
+</nav>
+<main>
+<section id="notes" class="panel active">
+<div class="card"><h2>1. Introduction and slope</h2>
+<p>A straight line in a coordinate plane is described by a linear equation in x and y. The slope measures the inclination of a line to the positive x-axis.</p>
+<div class="formula">m = (y₂ − y₁)/(x₂ − x₁), where x₂ ≠ x₁</div>
+<p>If the inclination is θ, then m = tan θ. A horizontal line has slope 0; a vertical line has undefined slope.</p></div>
+<div class="card"><h2>2. Angle between two lines</h2>
+<div class="formula">tan θ = |(m₂ − m₁)/(1 + m₁m₂)|</div>
+<p>For perpendicular lines, m₁m₂ = −1 (when both slopes are finite). For parallel lines, m₁ = m₂.</p></div>
+<div class="card"><h2>3. Different forms of a line</h2>
+<div class="formula">Slope-intercept: y = mx + c</div>
+<div class="formula">Point-slope: y − y₁ = m(x − x₁)</div>
+<div class="formula">Two-point: (y − y₁)/(y₂ − y₁) = (x − x₁)/(x₂ − x₁)</div>
+<div class="formula">Intercept form: x/a + y/b = 1</div>
+<div class="formula">General form: Ax + By + C = 0</div>
+<p>For Ax + By + C = 0, slope = −A/B if B ≠ 0; x-intercept = −C/A and y-intercept = −C/B when defined.</p></div>
+<div class="card"><h2>4. Normal form and distance from origin</h2>
+<div class="formula">x cos α + y sin α = p</div>
+<p>Here p is the perpendicular distance of the line from the origin, and α is the angle made by the perpendicular with the positive x-axis.</p>
+<p>For Ax + By + C = 0, distance from origin is |C|/√(A² + B²).</p></div>
+<div class="card"><h2>5. Distance of a point from a line</h2>
+<div class="formula">d = |Ax₁ + By₁ + C|/√(A² + B²)</div>
+<p>For parallel lines Ax + By + C₁ = 0 and Ax + By + C₂ = 0, their distance is |C₁ − C₂|/√(A² + B²).</p></div>
+<div class="card"><h2>6. Collinearity and family of lines</h2>
+<p>Three points are collinear if the area of the triangle formed by them is zero, or if the slopes between pairs of points are equal.</p>
+<p>The equation of a line through the intersection of L₁ = 0 and L₂ = 0 is L₁ + λL₂ = 0, where λ is a parameter.</p></div>
+</section>
+<section id="slope" class="panel">
+<div class="card"><h2>Interactive slope and line graph</h2><p>Enter two points. The app calculates slope, inclination and displays the line through them.</p>
+<div class="grid"><div><label>x₁</label><input id="x1" type="number" value="-2" step="any"></div><div><label>y₁</label><input id="y1" type="number" value="1" step="any"></div><div><label>x₂</label><input id="x2" type="number" value="3" step="any"></div><div><label>y₂</label><input id="y2" type="number" value="4" step="any"></div></div>
+<button class="btn" onclick="drawSlope()">Plot line and calculate</button><div id="slopeout" class="result"></div><canvas id="graph" width="900" height="420"></canvas></div>
+</section>
+<section id="forms" class="panel">
+<div class="card"><h2>Equation builder: y = mx + c</h2><div class="grid"><div><label>Slope m</label><input id="m" type="number" step="any" value="2"></div><div><label>Y-intercept c</label><input id="c" type="number" step="any" value="3"></div></div><button class="btn" onclick="buildLine()">Build equation</button><div id="lineout" class="result"></div></div>
+<div class="card"><h2>Point-slope form calculator</h2><div class="grid"><div><label>Point x₁</label><input id="px" type="number" value="2"></div><div><label>Point y₁</label><input id="py" type="number" value="5"></div><div><label>Slope m</label><input id="pm" type="number" value="-3"></div></div><button class="btn" onclick="pointSlope()">Find equation</button><div id="psout" class="result"></div></div>
+<div class="card"><h2>Convert general form to slope-intercept form</h2><div class="grid"><div><label>A</label><input id="ga" type="number" value="2"></div><div><label>B</label><input id="gb" type="number" value="-1"></div><div><label>C</label><input id="gc" type="number" value="4"></div></div><button class="btn" onclick="generalLine()">Convert</button><div id="gout" class="result"></div></div>
+</section>
+<section id="distance" class="panel">
+<div class="card"><h2>Point-to-line distance calculator</h2><p>For line Ax + By + C = 0 and point (x₁,y₁).</p>
+<div class="grid"><div><label>A</label><input id="da" type="number" value="3"></div><div><label>B</label><input id="db" type="number" value="4"></div><div><label>C</label><input id="dc" type="number" value="-10"></div><div><label>Point x₁</label><input id="dx" type="number" value="1"></div><div><label>Point y₁</label><input id="dy" type="number" value="2"></div></div><button class="btn" onclick="pointDistance()">Calculate distance</button><div id="dout" class="result"></div></div>
+<div class="card"><h2>Angle between two lines</h2><div class="grid"><div><label>First slope m₁</label><input id="m1" type="number" step="any" value="1"></div><div><label>Second slope m₂</label><input id="m2" type="number" step="any" value="-1"></div></div><button class="btn" onclick="angleLines()">Calculate angle</button><div id="aout" class="result"></div></div>
+</section>
+<section id="quiz" class="panel">
+<div class="card"><h2>100 MCQs – Straight Lines</h2><p>Choose one answer for each question. Submit to view your score and explanations.</p><div class="score" id="score">Not submitted</div><div id="questions"></div><button class="btn" onclick="gradeQuiz()">Submit answers</button> <button class="btn" style="background:#596579" onclick="resetQuiz()">Restart quiz</button><div id="quizresult" class="result"></div></div>
+</section>
+</main><footer>Class 11 Mathematics • Straight Lines • Offline learning package</footer>
+<script>
+function showTab(id,btn){document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));btn.classList.add('active');window.scrollTo(0,0)}
+function V(id){return Number(document.getElementById(id).value)}
+function fmt(x){return Number(x.toFixed(5))}
+function drawSlope(){
+ let x1=V('x1'),y1=V('y1'),x2=V('x2'),y2=V('y2'),out=document.getElementById('slopeout');
+ if(![x1,y1,x2,y2].every(Number.isFinite)|| (x1===x2&&y1===y2)){out.textContent='Enter two distinct valid points.';return}
+ let m=(x2===x1)?null:(y2-y1)/(x2-x1),theta=m===null?90:((Math.atan(m)*180/Math.PI+180)%180);
+ out.textContent=m===null?'Slope is undefined; the line is vertical. Inclination = 90°.':`Slope m = ${fmt(m)}; inclination = ${fmt(theta)}°.`;
+ let cv=document.getElementById('graph'),ctx=cv.getContext('2d'),w=cv.width,h=cv.height,scale=38,cx=w/2,cy=h/2;
+ ctx.clearRect(0,0,w,h);ctx.strokeStyle='#e5eaf2';ctx.lineWidth=1;
+ for(let x=0;x<=w;x+=scale){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}
+ for(let y=0;y<=h;y+=scale){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
+ ctx.strokeStyle='#52627a';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,cy);ctx.lineTo(w,cy);ctx.moveTo(cx,0);ctx.lineTo(cx,h);ctx.stroke();
+ const X=x=>cx+x*scale,Y=y=>cy-y*scale;
+ ctx.strokeStyle='#2457c5';ctx.lineWidth=4;ctx.beginPath();
+ if(m===null){ctx.moveTo(X(x1),0);ctx.lineTo(X(x1),h)}else{let b=y1-m*x1;ctx.moveTo(0,Y(m*(-cx/scale)+b));ctx.lineTo(w,Y(m*((w-cx)/scale)+b))}
+ ctx.stroke();ctx.fillStyle='#b42318';[[x1,y1],[x2,y2]].forEach(p=>{ctx.beginPath();ctx.arc(X(p[0]),Y(p[1]),6,0,Math.PI*2);ctx.fill()});
+}
+function buildLine(){let m=V('m'),c=V('c');document.getElementById('lineout').textContent=`Equation: y = ${fmt(m)}x ${c<0?'−':'+ '} ${fmt(Math.abs(c))}. x-intercept: ${m!==0?fmt(-c/m):'none unless c = 0'}. y-intercept: ${fmt(c)}.`}
+function pointSlope(){let x=V('px'),y=V('py'),m=V('pm'),c=y-m*x;document.getElementById('psout').textContent=`Point-slope form: y − (${y}) = ${m}(x − (${x})). Slope-intercept form: y = ${fmt(m)}x ${c<0?'−':'+ '} ${fmt(Math.abs(c))}.`}
+function generalLine(){let a=V('ga'),b=V('gb'),c=V('gc');document.getElementById('gout').textContent=b===0?`Vertical line: x = ${fmt(-c/a)} (if A ≠ 0).`: `y = ${fmt(-a/b)}x ${(-c/b)<0?'−':'+ '} ${fmt(Math.abs(-c/b))}; slope = ${fmt(-a/b)}.`}
+function pointDistance(){let a=V('da'),b=V('db'),c=V('dc'),x=V('dx'),y=V('dy'),den=Math.hypot(a,b);document.getElementById('dout').textContent=den===0?'A and B cannot both be zero.':`Distance = |Ax₁ + By₁ + C| / √(A²+B²) = ${fmt(Math.abs(a*x+b*y+c)/den)} units.`}
+function angleLines(){let a=V('m1'),b=V('m2'),den=1+a*b;let t=Math.abs((b-a)/den);let deg=Math.atan(t)*180/Math.PI;document.getElementById('aout').textContent=Math.abs(den)<1e-12?'The lines are perpendicular: angle = 90°.':`Acute angle between lines = ${fmt(deg)}°.`}
+const Q=[
+["The slope of a line parallel to the x-axis is:","0","1","−1","Undefined",0,"A horizontal line has zero rise, so its slope is 0."],
+["The slope of a vertical line is:","0","1","Undefined","−1",2,"Its run is zero, so the slope is undefined."],
+["Slope through (1,2) and (3,6) is:","1","2","3","4",1,"m = (6−2)/(3−1) = 2."],
+["The slope-intercept form is:","Ax+By+C=0","y=mx+c","x/a+y/b=1","x cos α+y sin α=p",1,"The slope-intercept form is y = mx + c."],
+["A line with slope 0 is:","Vertical","Horizontal","Inclined at 45°","No line",1,"A line parallel to the x-axis is horizontal."],
+["The slope of y = 5x − 7 is:","−7","5","7","−5",1,"The coefficient of x is the slope."],
+["The y-intercept of y = 3x + 4 is:","3","−3","4","−4",2,"The constant term is the y-intercept."],
+["The slope of Ax + By + C = 0 is:","A/B","−A/B","−B/A","C/B",1,"Rearranging gives y = −(A/B)x − C/B."],
+["Two non-vertical parallel lines have:","Product of slopes −1","Equal slopes","Opposite slopes","Slopes adding to zero",1,"Parallel non-vertical lines have equal slopes."],
+["For perpendicular lines with finite slopes:","m₁=m₂","m₁m₂=1","m₁m₂=−1","m₁+m₂=1",2,"The product of their slopes is −1."]
+];
+const qs=[];
+for(let i=0;i<100;i++){
+ let q=Q[i%Q.length].slice();
+ if(i>=10){
+  let k=i-10, a=(k%7)+1, b=(k%5)+2, x=(k%4)+1, y=(k%6)+2;
+  const gen=[
+   ()=>{let m=a,c=-b,ans=`${m}`;return [`For y = ${m}x − ${b}, what is its slope?`,`${c}`,`${m}`,`${b}`,`${-m}`,1,`In y = mx + c, slope m = ${m}.`]},
+   ()=>{let m=a,xx=x,yy=y,ans=m;return [`Find the slope of the line through (0, ${yy}) and (2, ${yy+2*m}).`,`${m+1}`,`${m}`,`${m-1}`,`${2*m}`,1,`Slope = [${yy+2*m}−${yy}]/2 = ${m}.`]},
+   ()=>{let A=a,B=b,ans=-A/B;return [`For ${A}x + ${B}y + 4 = 0, the slope is:`,`${A/B}`,`${-A/B}`,`${B/A}`,`${-B/A}`,1,`Slope = −A/B = ${-A}/${B}.`]},
+   ()=>{let x0=x,y0=y,m=-a,c=y0-m*x0;return [`A line of slope ${m} passes through (${x0}, ${y0}). Its y-intercept is:`,`${c+1}`,`${c}`,`${-c}`,`${m}`,1,`Using c = y₁ − mx₁ gives c = ${y0} − (${m})(${x0}) = ${c}.`]},
+   ()=>{let A=x,B=y,C=-a,px=1,py=2,ans=Math.abs(A*px+B*py+C)/Math.hypot(A,B);return [`Distance from (1,2) to ${A}x + ${B}y − ${a} = 0 is approximately:`,`${fmt(ans+1)}`,`${fmt(ans)}`,`${fmt(Math.abs(ans-1))}`,`${fmt(ans+2)}`,1,`Apply |Ax₁+By₁+C|/√(A²+B²); result ≈ ${fmt(ans)}.`]}
+  ];
+  q=gen[k%gen.length]();
+ }
+ qs.push(q);
+}
+function renderQuiz(){let root=document.getElementById('questions');qs.forEach((q,i)=>{let d=document.createElement('div');d.className='question';d.innerHTML=`<b>Q${i+1}. ${q[0]}</b>`+q.slice(1,5).map((o,j)=>`<label class="option"><input type="radio" name="q${i}" value="${j}"> ${String.fromCharCode(65+j)}. ${o}</label>`).join('')+`<div class="explain" id="e${i}"></div>`;root.appendChild(d)})}
+function gradeQuiz(){let score=0;qs.forEach((q,i)=>{let chosen=document.querySelector(`input[name="q${i}"]:checked`),ok=chosen&&Number(chosen.value)===q[5];if(ok)score++;let e=document.getElementById('e'+i);e.style.display='block';e.innerHTML=`<span class="${ok?'correct':'wrong'}">${ok?'Correct':'Incorrect'}.</span> Answer: ${String.fromCharCode(65+q[5])}. ${q[q[5]+1]}. ${q[6]}`});document.getElementById('score').textContent=`Score: ${score}/100 (${score}%)`;document.getElementById('quizresult').textContent=score>=80?'Excellent! Review explanations to strengthen your understanding.':score>=50?'Good effort. Revise the concepts and try again.':'Keep practising. Study the notes and explanations, then retry.'}
+function resetQuiz(){document.querySelectorAll('#questions input').forEach(x=>x.checked=false);document.querySelectorAll('.explain').forEach(x=>x.style.display='none');document.getElementById('score').textContent='Not submitted';document.getElementById('quizresult').textContent=''}
+renderQuiz();drawSlope();buildLine();
+</script>
+
+<script src="../ncert-tracker.js?v=5.04" defer></script>
+</body></html>

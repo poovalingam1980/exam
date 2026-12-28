@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0"/>
+<title>Class 11 Physics — Mechanical Properties of Solids | NCERT NEET/JEE Notes &amp; MCQs</title>
+<meta name="cg-ncert-id" content="c11_p_08"/>
+<meta name="cg-ncert-class" content="11"/>
+<meta name="cg-ncert-subj" content="physics"/>
+<meta name="cg-ncert-ch" content="8"/>
+<meta name="cg-ncert-en" content="Mechanical Properties of Solids"/>
+<meta name="cg-ncert-ta" content="திண்மங்களின் இயந்திரப் பண்புகள்"/>
+<meta name="cg-ncert-mcqs" content="55"/>
+<style>
+  :root {
+    --bg: #f1f5f9; --card: #ffffff; --ink: #0f172a; --muted: #475569;
+    --primary: #0284c7; --primary-dark: #0369a1; --indigo: #4f46e5;
+    --green: #059669; --red: #dc2626; --amber: #d97706; --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: system-ui, -apple-system, 'Noto Sans Tamil', sans-serif; line-height: 1.6; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 18px 14px 48px; }
+  .hero {
+    background: linear-gradient(135deg, #0c4a6e 0%, #0284c7 60%, #4f46e5 100%);
+    color: #fff; border-radius: 18px; padding: 22px 20px; margin-bottom: 16px;
+    box-shadow: 0 10px 24px rgba(2, 132, 199, 0.22);
+  }
+  .hero .tag { font-size: 12px; font-weight: 800; background: rgba(255,255,255,0.18); padding: 4px 10px; border-radius: 999px; display: inline-block; margin-bottom: 8px; }
+  .hero h1 { margin: 0 0 4px; font-size: clamp(1.3rem, 2.6vw, 1.8rem); }
+  .hero .ta-sub { font-size: 0.95rem; color: #e0f2fe; font-weight: 600; }
+  .mode-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+  .mode-btn {
+    flex: 1; min-width: 200px; padding: 12px 16px; border-radius: 12px; border: 2px solid #cbd5e1;
+    background: #fff; color: #1e293b; font-size: 14.5px; font-weight: 800; cursor: pointer;
+    font-family: inherit; transition: all 0.15s;
+  }
+  .mode-btn.active { background: #0f172a; color: #fff; border-color: #0f172a; box-shadow: 0 6px 14px rgba(15,23,42,0.18); }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .quiz-toolbar {
+    background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px;
+    margin-bottom: 14px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+    position: sticky; top: 52px; z-index: 50; box-shadow: 0 4px 12px rgba(15,23,42,0.06);
+  }
+  .stat-pill { background: #eff6ff; color: #1e3a8a; border: 1px solid #bfdbfe; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+  .btn { border: none; border-radius: 10px; padding: 9px 16px; font-size: 13.5px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .btn-submit { background: linear-gradient(90deg, #059669, #10b981); color: #fff; }
+  .btn-reset { background: #e2e8f0; color: #0f172a; }
+  #scoreBox {
+    display: none; background: #fff; border-radius: 16px; padding: 18px; margin-bottom: 16px;
+    border: 2px solid #10b981; box-shadow: 0 8px 20px rgba(16,185,129,0.12);
+  }
+  .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .f-btn { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; border-radius: 999px; padding: 6px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .f-btn.active { background: #1e3a8a; color: #fff; border-color: #1e3a8a; }
+  .q-card {
+    background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+    margin-bottom: 12px; box-shadow: 0 2px 6px rgba(15,23,42,0.03);
+  }
+  .q-card.is-correct { border-left: 5px solid var(--green); background: #f0fdf4; }
+  .q-card.is-wrong { border-left: 5px solid var(--red); background: #fef2f2; }
+  .q-head { font-weight: 700; font-size: 15px; margin-bottom: 10px; color: var(--ink); }
+  .opt-lbl {
+    display: flex; align-items: flex-start; gap: 9px; padding: 8px 11px; margin-bottom: 6px;
+    border-radius: 10px; border: 1px solid #e2e8f0; background: #f8fafc; cursor: pointer; font-size: 14px;
+    transition: background 0.12s;
+  }
+  .opt-lbl:hover { background: #eff6ff; border-color: #93c5fd; }
+  .opt-lbl.opt-right { background: #dcfce7 !important; border-color: #22c55e !important; font-weight: 700; }
+  .opt-lbl.opt-wrong { background: #fee2e2 !important; border-color: #ef4444 !important; }
+  .q-fb { margin-top: 8px; padding: 9px 12px; border-radius: 10px; font-size: 13px; display: none; }
+  .q-fb.ok { background: #dcfce7; color: #166534; }
+  .q-fb.err { background: #fee2e2; color: #991b1b; }
+  .notes-card {
+    background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 22px;
+    box-shadow: 0 4px 12px rgba(15,23,42,0.04);
+  }
+  .sec-h3 { color: #0c4a6e; border-bottom: 2px solid #bae6fd; padding-bottom: 5px; margin: 22px 0 10px; font-size: 1.08rem; }
+  .sec-h4 { color: #1e3a8a; margin: 16px 0 6px; font-size: 0.98rem; }
+  .note-ul { margin: 6px 0 12px 20px; padding: 0; }
+  .note-ul li { margin-bottom: 5px; font-size: 14.2px; }
+  .notes-card p { margin: 0 0 10px; font-size: 14.3px; color: #1e293b; }
+  .note-callout { padding: 10px 14px; border-radius: 10px; margin: 12px 0 6px; font-size: 13.8px; }
+  .box-formula { background: #eff6ff; border-left: 4px solid #2563eb; color: #1e3a8a; }
+  .box-alert { background: #fef3c7; border-left: 4px solid #d97706; color: #92400e; }
+  .box-example { background: #ecfdf5; border-left: 4px solid #059669; color: #065f46; }
+  .box-remember { background: #f5f3ff; border-left: 4px solid #7c3aed; color: #4c1d95; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <span class="tag">Class 11 NCERT Physics • Chapter 8 • NEET / JEE</span>
+    <h1>Mechanical Properties of Solids</h1>
+    <div class="ta-sub">திண்மங்களின் இயந்திரப் பண்புகள் — 55 Interactive MCQs + முழுப் பாடக்குறிப்புகள்</div>
+  </header>
+
+  <div class="mode-tabs">
+    <button type="button" class="mode-btn active" id="tabQuizBtn" onclick="switchMode('quiz')">📝 Online MCQ தேர்வு &amp; மீளாய்வு (55 வினாக்கள்)</button>
+    <button type="button" class="mode-btn" id="tabNotesBtn" onclick="switchMode('notes')">📘 முழுப் பாடக்குறிப்புகள் &amp; சூத்திரங்கள் (Study Notes)</button>
+  </div>
+
+  <section id="panelQuiz" class="panel active">
+    <div class="quiz-toolbar">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <span class="stat-pill" id="attCount">பதிலளித்தவை: 0 / 55</span>
+        <span class="stat-pill" id="timerPill">⏱️ 00:00</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-submit" onclick="submitQuiz()">✅ விடைகளைச் சரிபார் (Submit)</button>
+        <button type="button" class="btn btn-reset" onclick="resetQuiz()">🔄 மீண்டும் தொடங்கு</button>
+      </div>
+    </div>
+
+    <div id="scoreBox"></div>
+    <div id="quizQuestions"></div>
+  </section>
+
+  <section id="panelNotes" class="panel">
+    <div class="notes-card">
+      <p>MECHANICAL PROPERTIES OF SOLIDS</p>
+<ul class="note-ul">
+<li>Elasticity, stress, strain, Hooke&#x27;s law and the stress-strain curve</li>
+<li>Young&#x27;s modulus, bulk modulus, shear modulus, Poisson&#x27;s ratio</li>
+<li>Elastic potential energy, wires under load, thermal stress, series and parallel wires</li>
+<li>Applications of elastic behaviour in engineering</li>
+<li>25+ solved numericals, 55 MCQs with hints and a revision sheet</li>
+</ul>
+<h3 class="sec-h3">1. ELASTICITY, STRESS AND STRAIN</h3>
+<p>A solid has a definite shape and size because of strong interatomic forces. When an external force is applied the atoms are displaced from their equilibrium positions; when the force is removed, many bodies return to their original shape and size. This property is elasticity. Term Meaning Examples Elasticity Tendency of a body to regain its original shape and size after the deforming force is removed Steel, quartz, rubber (within limits), phosphor bronze Perfectly elastic Regains the original form completely Quartz, phosphor bronze (approximately) Plasticity Inability to regain the original shape; permanent deformation Putty, wet clay, lead (largely) Rigid body Ideal body with infinite elasticity (no deformation) Idealisation</p>
+<div class="note-callout box-remember"><strong>REMEMBER Steel is more elastic than rubber</strong></div>
+<p>Elasticity is judged by the restoring force per unit deformation, i.e. the modulus. For a given stress, steel shows much less strain than rubber, so steel is more elastic. A rubber band stretches more but its modulus is smaller. Glass and ivory are highly elastic but brittle.</p>
+<h4 class="sec-h4">1.1 Stress</h4>
+<div class="note-callout box-formula"><strong>KEY FORMULA Stress</strong></div>
+<p>Stress = restoring force / area = F/A (force per unit area). Unit pascal (Pa) = N m-2; dimension [M L-1 T-2]. Stress is a tensor-like quantity, not a vector. Longitudinal (tensile/compressive) stress: F perpendicular to the area; shearing (tangential) stress: F parallel to the area; hydraulic (volume) stress: uniform pressure p on all faces.</p>
+<h4 class="sec-h4">1.2 Strain</h4>
+<div class="note-callout box-formula"><strong>KEY FORMULA Strain</strong></div>
+<p>Longitudinal strain = ΔL/L (change in length / original length). Shearing strain = Δx/L = tanθ ≈ θ (angle of shear in rad). Volumetric strain = ΔV/V. Strain is a ratio: dimensionless with no unit.</p>
+<h4 class="sec-h4">1.3 Hooke&#x27;s law</h4>
+<div class="note-callout box-formula"><strong>KEY FORMULA Hooke&#x27;s law</strong></div>
+<p>Within the elastic limit, stress ∝ strain, so stress/strain = constant = modulus of elasticity. The modulus depends only on the material, not on the dimensions of the body.</p>
+<h4 class="sec-h4">1.4 Stress-strain curve</h4>
+<p>Region Description O to P Proportional limit: stress proportional to strain (Hooke&#x27;s law). The slope = Young&#x27;s modulus. P to E Elastic limit: the body still regains its shape when unloaded, but stress is no longer proportional to strain. E to Y Beyond the elastic limit: permanent (plastic) deformation; the yield point Y where strain increases rapidly. Stress at Y = yield strength. Y to U Plastic flow with strain hardening; U is the ultimate tensile strength (tensile strength) = maximum stress. U to B Necking: the wire thins locally and breaks at B (the fracture point).</p>
+<ul class="note-ul">
+<li>Ductile materials (copper, aluminium, iron) have a large plastic region between</li>
+</ul>
+<p>the elastic limit and fracture and can be drawn into wires.</p>
+<ul class="note-ul">
+<li>Brittle materials (glass, cast iron, ceramics) break soon after the elastic limit with</li>
+</ul>
+<p>little plastic deformation.</p>
+<ul class="note-ul">
+<li>Elastomers (rubber, aorta tissue) show a large strain for a small stress; no</li>
+</ul>
+<p>well-defined Hooke&#x27;s region and no plastic region; the stress-strain curve is non-linear; they show elastic hysteresis (loading and unloading curves differ; the area between them is the energy dissipated as heat). That is why rubber is used for shock absorbers and tyres.</p>
+<ul class="note-ul">
+<li>Breaking stress (ultimate strength) is the stress at which the wire breaks; it is the</li>
+</ul>
+<p>same for wires of a material regardless of dimensions. Factor of safety = breaking stress/working stress.</p>
+<ul class="note-ul">
+<li>Elastic fatigue: repeated loading and unloading reduces the strength; elastic</li>
+</ul>
+<p>after-effect is the delay in regaining the original shape.</p>
+<h3 class="sec-h3">2. ELASTIC MODULI</h3>
+<h4 class="sec-h4">2.1 Young&#x27;s modulus (Y)</h4>
+<div class="note-callout box-formula"><strong>KEY FORMULA Young&#x27;s modulus</strong></div>
+<p>Y = longitudinal stress/longitudinal strain = (F/A)/(ΔL/L) = FL/(A ΔL); unit Pa; dimension [M L-1 T-2]. Extension of a wire: ΔL = FL/(AY) = FL/(πr2Y). Equivalent spring constant k = YA/L. Y for a perfectly rigid body is infinite; for liquids and gases Y does not exist (no longitudinal elasticity in a free sense). Material Y (1010 Pa) Material Y (1010 Pa) Steel 20 Brass 9.1 Iron (wrought) 19 Aluminium 7.0 Copper 11 to 12 Glass 5 to 6.5 Concrete (compressive) ~ 2 Wood ~ 1.3 Bone (tension) ~ 1.6 Polystyrene ~ 0.3</p>
+<div class="note-callout box-remember"><strong>REMEMBER Wire facts</strong></div>
+<ul class="note-ul">
+<li>ΔL ∝ F, ΔL ∝ L, ΔL ∝ 1/r2, ΔL ∝ 1/Y. For two wires of the same material and force: ΔL ∝</li>
+</ul>
+<p>L/r2. • Y does not depend on the length or radius. • A thicker wire stretches less for the same load but its breaking force is greater (breaking stress is the same).</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Wire stretching</strong></div>
+<p>Q. A steel wire of length 2 m and diameter 1 mm carries a load of 20 kg (Y = 2 × 1011 Pa, g = 10). Extension? Sol. F = 200 N; A = π(0.5 × 10-3)2 = 7.85 × 10-7 m2; ΔL = 200 × 2/(7.85 × 10-7 × 2 × 1011) = 2.55 × 10-3 m = 2.55 mm.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Ratio of extensions</strong></div>
+<p>Q. Two wires of the same material have lengths in ratio 1 : 2 and radii 2 : 1. They carry equal loads. Ratio of extensions? Sol. ΔL ∝ L/r2 = (1/4) : (2/1) ⇒ 1 : 8.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Find Y from an experiment</strong></div>
+<p>Q. A 1.5 m wire of radius 0.5 mm stretches by 1 mm under a load of 5 kg (g = 10). Y? Sol. Y = FL/(AΔL) = (50 × 1.5)/(7.85 × 10-7 × 10-3) = 9.55 × 1010 Pa (brass-like).</p>
+<h4 class="sec-h4">2.2 Bulk modulus (B)</h4>
+<div class="note-callout box-formula"><strong>KEY FORMULA Bulk modulus</strong></div>
+<p>B = -p/(ΔV/V) = -pV/ΔV (negative sign: volume decreases when pressure increases); unit Pa. Compressibility k = 1/B. Solids have the largest B; liquids moderate (water 2.2 × 109 Pa); gases are highly compressible (B ≈ p for isothermal, 1.4p for adiabatic air). Volume strain is small: ΔV/V = p/B.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Compressing water</strong></div>
+<p>Q. By how much does the volume of 1 m3 of water change at the sea depth of 1000 m (p = 107 Pa, B = 2.2 × 109)? Sol. ΔV/V = 107/(2.2 × 109) = 0.0045; ΔV = 4.5 × 10-3 m3 (0.45 %).</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Change in density</strong></div>
+<p>Q. The fractional change in density equals -ΔV/V = p/B. For steel under 108 Pa (B = 1.6 × 1011): 6.3 × 10-4 (0.06 %).</p>
+<h4 class="sec-h4">2.3 Shear modulus or modulus of rigidity (η or G)</h4>
+<div class="note-callout box-formula"><strong>KEY FORMULA Shear modulus</strong></div>
+<p>η = shearing stress/shearing strain = (F/A)/(Δx/L) = F/(Aθ); unit Pa. Exists only for solids (liquids and gases cannot sustain a shear stress). Usually η ≈ Y/3 for metals. Twisting a cylinder: torque τ = πηr4θ/(2L).</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Shearing a block</strong></div>
+<p>Q. The top face of a cube (side 10 cm, η = 4 × 1010 Pa) is displaced 0.1 mm by a tangential force. Find the force. Sol. Strain = 10-4/0.1 = 10-3; stress = 4 × 107 Pa; F = stress × A = 4 × 107 × 0.01 = 4 × 105 N.</p>
+<h4 class="sec-h4">2.4 Poisson&#x27;s ratio</h4>
+<div class="note-callout box-formula"><strong>KEY FORMULA Poisson&#x27;s ratio</strong></div>
+<p>σ = lateral strain/longitudinal strain = (Δd/d)/(ΔL/L); dimensionless; for most materials 0 &lt; σ &lt; 0.5. Theoretical limits -1 to +0.5. Typical values: steel ~ 0.29, copper ~ 0.35, rubber ~ 0.5, cork ~ 0. Relations: Y = 3B(1 - 2σ) = 2η(1 + σ); and 9/Y = 3/η + 1/B.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Lateral contraction</strong></div>
+<p>Q. A wire of diameter 2 mm is stretched with strain 0.01; σ = 0.3. Change in diameter? Sol. Lateral strain = 0.003; Δd = 0.003 × 2 mm = 0.006 mm (a decrease).</p>
+<div class="note-callout box-alert"><strong>NEET / JEE ALERT Which modulus for which state?</strong></div>
+<ul class="note-ul">
+<li>Solids: Y, B, η all exist. • Liquids and gases: only B exists (they cannot sustain</li>
+</ul>
+<p>shear and do not have a definite shape). • Gases: B (isothermal) = P, B (adiabatic) = γP.</p>
+<ul class="note-ul">
+<li>Hooke&#x27;s law: stress proportional to strain only below the proportional limit.</li>
+</ul>
+<h3 class="sec-h3">3. ELASTIC POTENTIAL ENERGY AND SPECIAL</h3>
+<p>CASES</p>
+<h4 class="sec-h4">3.1 Elastic potential energy</h4>
+<div class="note-callout box-formula"><strong>KEY FORMULA Energy stored in a stretched wire</strong></div>
+<p>Work done in stretching: W = ∫F dx = ½ F ΔL. So U = ½ F ΔL = ½ × stress × strain × volume. Energy per unit volume u = ½ × stress × strain = ½ Y (strain)2 = (stress)2/2Y. In terms of spring constant k = YA/L: U = ½k(ΔL)2 = Y A (ΔL)2/(2L). On the stress-strain graph, the energy per unit volume is the area under the curve (triangle in the linear part).</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Energy stored</strong></div>
+<p>Q. The wire of the earlier example (F = 200 N, ΔL = 2.55 mm). Energy stored? Sol. U = ½(200)(2.55 × 10-3) = 0.255 J.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Energy per volume</strong></div>
+<p>Q. A wire of Y = 2 × 1011 Pa is stretched by strain 10-3. Energy density? Sol. u = ½ × 2 × 1011 × 10-6 = 105 J m-3.</p>
+<h4 class="sec-h4">3.2 Wire hanging under its own weight</h4>
+<div class="note-callout box-formula"><strong>KEY FORMULA Elongation due to own weight</strong></div>
+<p>For a uniform wire of length L, density ρ hanging from a rigid support: ΔL = ρ g L2/(2Y) = MgL/(2AY) (the weight acts at the centre of mass: average tension = half). Maximum length that can hang without breaking: Lmax = breaking stress/(ρ g).</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Rope</strong></div>
+<p>Q. Breaking stress of a steel wire is 8 × 108 Pa and density 8000 kg m-3. Longest hanging wire? Sol. L = 8 × 108/(8000 × 10) = 10,000 m.</p>
+<h4 class="sec-h4">3.3 Thermal stress</h4>
+<div class="note-callout box-formula"><strong>KEY FORMULA Rod clamped between rigid supports</strong></div>
+<p>If a rod of length L is heated by ΔT but prevented from expanding: strain = αΔT, so thermal stress = YαΔT and force F = Y A α ΔT (independent of the length of the rod). This is why railway tracks have gaps and bridges have expansion joints; iron tyres are heated before fitting on cart wheels so that they grip when cooled.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Thermal force</strong></div>
+<p>Q. A steel rod (A = 10-4 m2, Y = 2 × 1011 Pa, α = 1.2 × 10-5 K-1) is heated by 50 °C between rigid walls. Force? Sol. F = YAαΔT = 2 × 1011 × 10-4 × 1.2 × 10-5 × 50 = 1.2 × 104 N.</p>
+<h4 class="sec-h4">3.4 Composite and connected wires</h4>
+<p>Arrangement Rule Two wires in series (same force, different lengths/materials) Total extension ΔL = ΔL1 + ΔL2 = F(L1/A1Y1 + L2/A2Y2); the same tension in both Two wires in parallel (same extension) Load shared: F = F1 + F2 with F1/F2 = A1Y1L2/(A2Y2L1) Wire as a spring k = YA/L; wires in series: 1/k = Σ1/ki; in parallel: k = Σki A wire cut into n equal parts Each part has kpart = nk (shorter ⇒ stiffer) A mass m on a wire of constant k oscillating vertically T = 2π√(m/k) = 2π√(mL/AY)</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Steel and brass wires in series</strong></div>
+<p>Q. A steel wire (L1 = 1 m, A = 1 mm2, Y = 2 × 1011) is joined to a brass wire (L2 = 1 m, A = 1 mm2, Y = 1 × 1011) and a load of 10 N hangs. Total extension? Sol. ΔL = (FL/A)(1/Y1 + 1/Y2) = (10 × 1/10-6)(0.5 × 10-11 + 10-11) = 107 × 1.5 × 10-11 = 1.5 × 10-4 m.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Parallel wires</strong></div>
+<p>Q. Two wires of the same length, a copper one and a steel one, equal cross-section, carry a load together (Ysteel/Ycopper = 2). Ratio of the loads taken? Sol. Equal extension: F ∝ Y, so steel : copper = 2 : 1.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Spring constant of a wire</strong></div>
+<p>Q. k of a wire of A = 10-6 m2, L = 1 m, Y = 2 × 1011? Sol. k = YA/L = 2 × 105 N m-1.</p>
+<h3 class="sec-h3">4. APPLICATIONS OF ELASTIC BEHAVIOUR</h3>
+<ul class="note-ul">
+<li>Cranes use thick steel ropes made of many thin wires twisted together: a thin wire</li>
+</ul>
+<p>is more flexible and the rope has a greater breaking force. The safe load is fixed using the factor of safety.</p>
+<ul class="note-ul">
+<li>Bridges and buildings: beams must bear loads without excessive bending or</li>
+</ul>
+<p>buckling. The depression of a beam of length l, breadth b, depth d, load W: δ = W l3/(4 b d3 Y).</p>
+<ul class="note-ul">
+<li>I-shaped girders (and hollow tubes): for a given amount of material, a deeper</li>
+</ul>
+<p>beam resists bending much better (δ ∝ 1/d3); the flanges at top and bottom carry the stress, so the central part can be thin, saving material. Hollow shafts (bones, bamboo, bicycle frames) are stronger than solid rods of the same mass.</p>
+<ul class="note-ul">
+<li>Pillars and columns bear compressive loads; the top should be wide (e.g. a</li>
+</ul>
+<p>distributed top) to reduce bending (buckling) of the pillar.</p>
+<ul class="note-ul">
+<li>Mountain height limit: a mountain base cannot bear more than the elastic limit of</li>
+</ul>
+<p>rock; the maximum height is about 10 km on Earth.</p>
+<ul class="note-ul">
+<li>Elastic hysteresis: vulcanised rubber is used in shock absorbers and tyres since it</li>
+</ul>
+<p>absorbs energy.</p>
+<ul class="note-ul">
+<li>Rubber is not a good material for springs in precision work as it does not obey</li>
+</ul>
+<p>Hooke&#x27;s law and has a large hysteresis.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Beam depression</strong></div>
+<p>Q. A rectangular beam is bent at the centre by a load. If the depth is doubled, the depression becomes? Sol. δ ∝ 1/d3 ⇒ 1/8.</p>
+<div class="note-callout box-example"><strong>SOLVED EXAMPLE Rope and thin wires</strong></div>
+<p>Q. A rope is made of 100 wires, each able to bear 10 N. What safe load can it carry with a factor of safety of 5? Sol. Breaking load 1000 N; safe load = 1000/5 = 200 N. 5. PRACTICE MCQs (NEET / JEE PATTERN) Attempt all 55 questions. The answer key with hints follows the questions.</p>
+    </div>
+  </section>
+</div>
+
+<script>
+const QUESTIONS = [{"q": "Stress has the dimensional formula", "o": ["dimensionless", "[M L-1T-2]", "[M L T-2]", "[M L2T-2]"], "a": 1, "e": "Force per area."}, {"q": "Strain is", "o": ["dimensionless", "a tensor with unit Pa", "[M L-1T-2]", "a vector"], "a": 0, "e": "Ratio of lengths."}, {"q": "Hooke's law is valid", "o": ["only for gases", "at all stresses", "within the proportional limit", "beyond the yield point"], "a": 2, "e": "Stress ∝ strain."}, {"q": "A material that breaks soon after the elastic limit is", "o": ["ductile", "plastic", "elastomer", "brittle"], "a": 3, "e": "Definition."}, {"q": "The slope of the linear part of the stress-strain curve gives", "o": ["yield strength", "bulk modulus", "Poisson's ratio", "Young's modulus"], "a": 3, "e": "Y = stress/strain."}, {"q": "Which is more elastic: steel or rubber?", "o": ["cannot say", "rubber", "steel", "both equal"], "a": 2, "e": "Larger modulus."}, {"q": "The only modulus of elasticity that exists for liquids and gases is", "o": ["Poisson's", "bulk", "shear", "Young's"], "a": 1, "e": "They resist volume change only."}, {"q": "The extension of a wire is proportional to", "o": ["L", "1/L", "r", "r2"], "a": 0, "e": "ΔL = FL/AY."}, {"q": "Two wires of the same material have lengths 1 : 2 and radii 2 : 1 and equal loads. Ratio of extensions is", "o": ["1 : 8", "1 : 2", "1 : 4", "2 : 1"], "a": 0, "e": "L/r2."}, {"q": "A steel wire (L = 2 m, d = 1 mm, Y = 2 × 1011) carries 20 kg (g = 10). Extension is about", "o": ["1 mm", "2.55 mm", "25.5 mm", "0.255 mm"], "a": 1, "e": "FL/AY."}, {"q": "If the length of a wire is doubled and the radius halved, the extension for the same load becomes", "o": ["16 times", "4 times", "2 times", "8 times"], "a": 3, "e": "L/r2: 2 × 4."}, {"q": "The bulk modulus of a liquid is 2.2 × 109 Pa. The compressibility is about", "o": ["2.2 × 109 Pa-1", "zero", "4.5 × 10-10 Pa-1", "10-5 Pa-1"], "a": 2, "e": "1/B."}, {"q": "The shear modulus is zero for", "o": ["steel", "glass", "liquids", "copper"], "a": 2, "e": "No shear stress sustained."}, {"q": "The Poisson's ratio of an incompressible material (rubber) is about", "o": ["-1", "0", "1", "0.5"], "a": 3, "e": "σ ≤ 0.5."}, {"q": "The energy stored per unit volume in a stretched wire is", "o": ["½ stress × strain", "2 stress × strain", "stress × strain", "stress/strain"], "a": 0, "e": "Area of triangle."}, {"q": "Energy stored in a wire (k = YA/L) stretched by x is", "o": ["kx2", "½kx2", "½kx", "kx"], "a": 1, "e": "Spring analogy."}, {"q": "The elongation of a wire hanging under its own weight (length L, density ρ) is", "o": ["ρgL2/2Y", "ρgL2/4Y", "ρgL/Y", "ρgL2/Y"], "a": 0, "e": "Average tension is half."}, {"q": "The thermal stress in a clamped rod is", "o": ["αΔT", "Y/αΔT", "YαΔT", "YLαΔT"], "a": 2, "e": "Strain αΔT."}, {"q": "The relation between Y, η and σ is", "o": ["Y = η/(1 + σ)", "Y = 2η(1 + σ)", "Y = η(1 - σ)", "Y = 3η(1 + σ)"], "a": 1, "e": "Standard result."}, {"q": "A thick wire and a thin wire of the same material have the same breaking", "o": ["extension", "force", "length", "stress"], "a": 3, "e": "Material property."}, {"q": "Wires of the same material A and B, B twice the length; both carry the same load. Ratio of energy stored in B to A with the same radius is", "o": ["1 : 2", "1 : 1", "4 : 1", "2 : 1"], "a": 3, "e": "U ∝ L for the same F."}, {"q": "A rope with many thin wires twisted is preferred because", "o": ["it is flexible and has more breaking force", "Y is larger", "it is lighter only", "it is cheaper"], "a": 0, "e": "Practical reason."}, {"q": "The depression of a beam varies with depth d as", "o": ["1/d2", "d", "1/d3", "1/d"], "a": 2, "e": "δ ∝ 1/(bd3)."}, {"q": "The I-shaped girder is used in bridges because", "o": ["it is cheaper only", "it bends less for the amount of material", "it looks good", "it does not rust"], "a": 1, "e": "Large d."}, {"q": "The area under the stress-strain curve per unit volume represents", "o": ["modulus", "energy density", "momentum", "power"], "a": 1, "e": "∫stress d(strain)."}, {"q": "A wire of length L and area A has k =", "o": ["Y/AL", "AL/Y", "YL/A", "YA/L"], "a": 3, "e": "F = (YA/L)ΔL."}, {"q": "The effective spring constant of two identical wires (k each) in series is", "o": ["2k", "k", "k/2", "4k"], "a": 2, "e": "1/keff = 2/k."}, {"q": "Two wires in parallel carry a common load: the one with larger Y bears", "o": ["more load", "no load", "less load", "same load"], "a": 0, "e": "F ∝ Y for equal A, L. 6. QUICK REVISION SHEET: MECHANICAL PROPERTIES OF SOLIDS KEY FORMULA Formula sheet • Stress = F/A; strain = ΔL/L, Δx/L, ΔV/V. Y = FL/(AΔL); B = -pV/ΔV; η = F/(Aθ); σ = lateral/longitudinal. • Energy stored U = ½FΔL = ½(stress)(strain)(volume); energy density = ½Y(strain)2. • Own weight: ΔL = ρgL2/2Y; thermal stress = YαΔT; k = YA/L. • Y = 3B(1 - 2σ) = 2η(1 + σ); σ between -1 and 0.5. NEET / JEE ALERT Top traps 1. Modulus does not depend on dimensions; extension does. 2. Liquids and gases only have bulk modulus. 3. Steel is more elastic than rubber. 4. Breaking stress is a material property, breaking force depends on area. 5. Energy stored uses ½ (not full FΔL). 6. In series wires the tension is the same; in parallel the extension is the same. MECHANICAL PROPERTIES OF FLUIDS"}, {"q": "A wire cut into two equal halves; the spring constant of each half is", "o": ["4k", "k", "2k", "k/2"], "a": 2, "e": "k ∝ 1/L."}, {"q": "Ductile materials can be", "o": ["only compressed", "drawn into wires", "never deformed", "broken easily"], "a": 1, "e": "Large plastic region."}, {"q": "Elastic hysteresis is shown by", "o": ["glass", "steel", "quartz", "rubber"], "a": 3, "e": "Loading and unloading curves differ."}, {"q": "Breaking stress of a steel wire is 8 × 108 Pa, ρ = 8000 kg m-3. Longest hanging wire (g = 10) is", "o": ["10,000 m", "100 m", "1000 m", "100,000 m"], "a": 0, "e": "stress/(ρg)."}, {"q": "Lateral strain/longitudinal strain is called", "o": ["Young's modulus", "Poisson's ratio", "bulk modulus", "shear modulus"], "a": 1, "e": "Definition."}, {"q": "In the stress-strain curve, the point of maximum stress is the", "o": ["yield point", "elastic limit", "fracture point", "ultimate tensile strength"], "a": 3, "e": "Point U."}, {"q": "The unit of Young's modulus is", "o": ["N", "N m2", "N m-2", "dimensionless"], "a": 2, "e": "Pa."}, {"q": "Y of a perfectly rigid body is", "o": ["infinite", "unity", "zero", "1"], "a": 0, "e": "No strain."}, {"q": "A body of volume V is subjected to hydraulic pressure p. The volume change is", "o": ["p/BV", "pV/B", "BV/p", "BpV"], "a": 1, "e": "B = pV/ΔV."}, {"q": "The ratio of stress to strain in the elastic region does not depend on", "o": ["nature of the load", "material", "dimensions of the body", "temperature"], "a": 2, "e": "Modulus is a material property."}, {"q": "A rod is heated while clamped between rigid supports. The force on the supports is independent of", "o": ["A", "Y", "ΔT", "L"], "a": 3, "e": "F = YAαΔT."}, {"q": "The modulus of rigidity of a material is 4 × 1010 Pa. A cube of side 10 cm sheared by 0.1 mm needs a tangential force of", "o": ["4 × 105 N", "4 × 107 N", "40 N", "4 × 103 N"], "a": 0, "e": "ηAΔx/L."}, {"q": "A load of 10 N on a wire of 1 mm2 section: stress is", "o": ["109 Pa", "10 Pa", "105 Pa", "107 Pa"], "a": 3, "e": "F/A."}, {"q": "The strain produced in a wire stretched from 2.000 m to 2.002 m is", "o": ["10-3", "2 × 10-3", "10-4", "10-2"], "a": 0, "e": "0.002/2."}, {"q": "Wire A and B: same material, B twice radius, same length and same force. ΔLB/ΔLA =", "o": ["2", "1/2", "1/4", "4"], "a": 2, "e": "ΔL ∝ 1/r2."}, {"q": "Rubber is not suitable for use as a spring in precise work because", "o": ["it obeys Hooke's law strictly", "it does not obey Hooke's law and shows hysteresis", "it is expensive", "it is heavy"], "a": 1, "e": "Elastomer."}, {"q": "The ratio of the isothermal bulk modulus of a gas to its pressure is", "o": ["2", "1", "γ", "1/γ"], "a": 1, "e": "B = P."}, {"q": "The work done in stretching a wire by x with force F (linear) is", "o": ["Fx", "2Fx", "½Fx", "F/x"], "a": 2, "e": "Average force."}, {"q": "A wire of length 1 m and area 10-6 m2 (Y = 2 × 1011) has k =", "o": ["105 N m-1", "2 × 1017 N m-1", "2 × 10-5 N m-1", "2 × 105 N m-1"], "a": 3, "e": "YA/L."}, {"q": "A mass m hangs from a wire with spring constant k. Its vertical oscillation period is", "o": ["2π√(m/k)", "2πm/k", "2π√(k/m)", "π√(m/k)"], "a": 0, "e": "SHM."}, {"q": "Stress on a body in terms of units is the same as", "o": ["energy density", "force", "power", "work"], "a": 0, "e": "J m-3 = Pa."}, {"q": "Which of the following has the greatest Young's modulus?", "o": ["copper", "steel", "rubber", "glass"], "a": 1, "e": "~ 2 × 1011 Pa."}, {"q": "Fractional change in the density of a substance under pressure p is", "o": ["pB", "B/p", "p/B", "p2/B"], "a": 2, "e": "-ΔV/V."}, {"q": "The Poisson's ratio of cork is nearly", "o": ["-0.5", "0.5", "1", "0"], "a": 3, "e": "Cork does not bulge."}, {"q": "The elastic limit is the maximum stress up to which", "o": ["stress is proportional to strain exactly", "the wire breaks", "strain is zero", "the body regains its shape when unloaded"], "a": 3, "e": "Definition."}, {"q": "A cylindrical pillar bears a load. To reduce bending the top is made", "o": ["pointed", "wider (distributed)", "hollow only", "narrow"], "a": 1, "e": "Application."}, {"q": "Y = 3B(1 - 2σ). If σ = 0.5, then", "o": ["Y = B", "Y = 0", "B is infinite", "Y = 3B"], "a": 2, "e": "Incompressible."}];
+const LETTERS = ['A', 'B', 'C', 'D'];
+let submitted = false;
+let secElapsed = 0;
+let timerId = setInterval(() => {
+  if (submitted) return;
+  secElapsed++;
+  const m = String(Math.floor(secElapsed / 60)).padStart(2, '0');
+  const s = String(secElapsed % 60).padStart(2, '0');
+  const el = document.getElementById('timerPill');
+  if (el) el.textContent = '⏱️ ' + m + ':' + s;
+}, 1000);
+
+function esc(s) {
+  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function switchMode(mode) {
+  document.getElementById('panelQuiz').classList.toggle('active', mode === 'quiz');
+  document.getElementById('panelNotes').classList.toggle('active', mode === 'notes');
+  document.getElementById('tabQuizBtn').classList.toggle('active', mode === 'quiz');
+  document.getElementById('tabNotesBtn').classList.toggle('active', mode === 'notes');
+}
+
+function updateAttempted() {
+  let n = 0;
+  for (let i = 0; i < QUESTIONS.length; i++) {
+    if (document.querySelector('input[name="q' + i + '"]:checked')) n++;
+  }
+  document.getElementById('attCount').textContent = 'பதிலளித்தவை: ' + n + ' / ' + QUESTIONS.length;
+}
+
+function renderQuiz() {
+  const box = document.getElementById('quizQuestions');
+  box.innerHTML = QUESTIONS.map((q, i) => `
+    <div class="q-card" id="qcard_${i}" data-status="unanswered">
+      <div class="q-head">Q${i + 1}. ${esc(q.q)}</div>
+      ${q.o.map((opt, j) => `
+        <label class="opt-lbl" id="lbl_${i}_${j}">
+          <input type="radio" name="q${i}" value="${j}" onchange="updateAttempted()"/>
+          <span><strong>(${LETTERS[j]})</strong> ${esc(opt)}</span>
+        </label>
+      `).join('')}
+      <div class="q-fb" id="fb_${i}"></div>
+    </div>
+  `).join('');
+}
+
+function submitQuiz() {
+  submitted = true;
+  let correct = 0, wrong = 0, skipped = 0;
+  QUESTIONS.forEach((q, i) => {
+    const card = document.getElementById('qcard_' + i);
+    const fb = document.getElementById('fb_' + i);
+    const sel = document.querySelector('input[name="q' + i + '"]:checked');
+    card.classList.remove('is-correct', 'is-wrong');
+    for (let j = 0; j < 4; j++) {
+      const lb = document.getElementById('lbl_' + i + '_' + j);
+      if (lb) lb.classList.remove('opt-right', 'opt-wrong');
+    }
+    const rightLbl = document.getElementById('lbl_' + i + '_' + q.a);
+    if (rightLbl) rightLbl.classList.add('opt-right');
+
+    if (!sel) {
+      skipped++;
+      card.dataset.status = 'skipped';
+      fb.className = 'q-fb err';
+      fb.innerHTML = '⏭️ பதிலளிக்கவில்லை — சரியான விடை: <strong>(' + LETTERS[q.a] + ') ' + esc(q.o[q.a]) + '</strong><br>💡 விளக்கம்: ' + esc(q.e);
+    } else {
+      const chosen = parseInt(sel.value, 10);
+      if (chosen === q.a) {
+        correct++;
+        card.dataset.status = 'correct';
+        card.classList.add('is-correct');
+        fb.className = 'q-fb ok';
+        fb.innerHTML = '✅ சரியான விடை! 💡 விளக்கம்: ' + esc(q.e);
+      } else {
+        wrong++;
+        card.dataset.status = 'wrong';
+        card.classList.add('is-wrong');
+        const wLbl = document.getElementById('lbl_' + i + '_' + chosen);
+        if (wLbl) wLbl.classList.add('opt-wrong');
+        fb.className = 'q-fb err';
+        fb.innerHTML = '❌ தவறு — சரியான விடை: <strong>(' + LETTERS[q.a] + ') ' + esc(q.o[q.a]) + '</strong><br>💡 விளக்கம்: ' + esc(q.e);
+      }
+    }
+    fb.style.display = 'block';
+  });
+
+  const total = QUESTIONS.length;
+  const pct = Math.round((correct * 100) / total);
+  const grade = pct >= 80 ? '🌟 மிகச் சிறப்பு!' : (pct >= 60 ? '👍 நன்று!' : '💪 மேலும் பயிற்சி தேவை!');
+  const sb = document.getElementById('scoreBox');
+  sb.style.display = 'block';
+  sb.innerHTML = `
+    <div style="font-size:1.15rem;font-weight:800;color:#065f46;margin-bottom:4px;">${grade} Score: ${correct} / ${total} (${pct}%)</div>
+    <div style="font-size:13.5px;color:#334155;">✅ சரி: <strong>${correct}</strong> &nbsp;|&nbsp; ❌ தவறு: <strong>${wrong}</strong> &nbsp;|&nbsp; ⏭️ விடுபட்டவை: <strong>${skipped}</strong></div>
+    <div class="filter-bar">
+      <button type="button" class="f-btn active" onclick="filterRes('all', this)">📋 அனைத்தும் (${total})</button>
+      <button type="button" class="f-btn" onclick="filterRes('wrong', this)">❌ தவறானவை (${wrong})</button>
+      <button type="button" class="f-btn" onclick="filterRes('skipped', this)">⏭️ விடுபட்டவை (${skipped})</button>
+      <button type="button" class="f-btn" onclick="filterRes('correct', this)">✅ சரியானவை (${correct})</button>
+    </div>
+  `;
+  sb.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function filterRes(mode, btn) {
+  document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  QUESTIONS.forEach((_, i) => {
+    const card = document.getElementById('qcard_' + i);
+    const st = card.dataset.status;
+    card.style.display = (mode === 'all' || st === mode) ? '' : 'none';
+  });
+}
+
+function resetQuiz() {
+  submitted = false;
+  secElapsed = 0;
+  document.getElementById('scoreBox').style.display = 'none';
+  renderQuiz();
+  updateAttempted();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+renderQuiz();
+</script>
+<script src="../ncert-tracker.js?v=5.04" defer></script>
+</body>
+</html>

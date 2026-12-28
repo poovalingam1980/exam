@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0"/>
+<title>NCERT தேர்வுப் பயிற்சி மையம் (Class 11 &amp; 12 MCQs) | CG SVG — சிவகங்கை மாவட்டம்</title>
+<meta name="description" content="11 &amp; 12-ஆம் வகுப்பு NCERT கணிதம் மற்றும் இயற்பியல் பாடங்களுக்கான இலவச பல்தேர்வு வினா (MCQ) பயிற்சி, மதிப்பெண் கண்காணிப்பு மற்றும் மீளாய்வு மையம் — முதன்மைக் கல்வி அலுவலகம், சிவகங்கை மாவட்டம்."/>
+<meta name="apple-mobile-web-app-title" content="CG SVG"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #f1f5f9; --card: #ffffff; --ink: #0f172a; --muted: #475569;
+    --border: #e2e8f0; --primary: #4f46e5; --primary-dark: #3730a3;
+    --cyan: #0284c7; --emerald: #059669; --amber: #d97706; --rose: #dc2626;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: 'Noto Sans Tamil', 'Inter', system-ui, sans-serif;
+    line-height: 1.55;
+  }
+  .top-strip {
+    background: linear-gradient(90deg, #0f172a 0%, #1e3a8a 55%, #4f46e5 100%);
+    color: #fff; padding: 12px 18px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 16px rgba(15,23,42,0.2);
+  }
+  .top-strip a {
+    text-decoration: none; font-size: 13px; font-weight: 700; padding: 7px 14px;
+    border-radius: 999px; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn-light { background: #ffffff; color: #0f172a; }
+  .btn-ghost { background: rgba(255,255,255,0.16); color: #ffffff; border: 1px solid rgba(255,255,255,0.3); }
+  .wrap { max-width: 100%; width: 100%; margin: 0 auto; padding: 16px 20px 48px; }
+  @media (max-width: 768px) {
+    .top-strip { padding: 10px 12px; }
+    .wrap { padding: 10px 10px 36px; }
+    .hero { padding: 18px 16px; border-radius: 14px; }
+    .dash-card { padding: 14px; border-radius: 14px; }
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .tabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+    .tab-btn { white-space: nowrap; padding: 7px 13px; font-size: 12.5px; }
+    .grid { grid-template-columns: 1fr; gap: 12px; }
+  }
+  .hero {
+    background: linear-gradient(135deg, #1e1b4b 0%, #312e81 45%, #0369a1 100%);
+    color: #ffffff; border-radius: 20px; padding: 26px 24px; margin-bottom: 20px;
+    box-shadow: 0 12px 30px rgba(30, 27, 75, 0.22);
+  }
+  .hero h1 { margin: 0 0 6px; font-size: clamp(1.35rem, 2.8vw, 1.95rem); font-weight: 800; }
+  .hero .sub { font-size: 0.95rem; color: #c7d2fe; font-weight: 600; margin-bottom: 0; }
+  .hero p { margin: 0; font-size: 0.92rem; color: #e2e8f0; max-width: 820px; }
+  .dash-card {
+    background: var(--card); border-radius: 18px; padding: 20px; margin-bottom: 20px;
+    border: 1px solid var(--border); box-shadow: 0 4px 14px rgba(15,23,42,0.05);
+    border-top: 4px solid var(--emerald);
+  }
+  .dash-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+  .dash-head h2 { margin: 0; font-size: 1.12rem; color: #065f46; display: flex; align-items: center; gap: 8px; }
+  .dash-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .act-btn {
+    border: none; border-radius: 10px; padding: 7px 13px; font-size: 12.5px; font-weight: 700;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font-family: inherit;
+  }
+  .act-wa { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+  .act-toggle { background: #e0e7ff; color: #3730a3; border: 1px solid #c7d2fe; }
+  .act-reset { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+  .kpi {
+    background: #f8fafc; border: 1px solid var(--border); border-radius: 14px; padding: 14px;
+    text-align: center;
+  }
+  .kpi-val { font-size: 1.55rem; font-weight: 800; color: var(--primary-dark); }
+  .kpi-lbl { font-size: 0.8rem; color: var(--muted); font-weight: 600; margin-top: 2px; }
+  .review-box { margin-top: 16px; display: none; border-top: 1px dashed #cbd5e1; padding-top: 14px; }
+  .review-box.open { display: block; }
+  .review-table-wrap { overflow-x: auto; }
+  table.rev-tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.rev-tbl th, table.rev-tbl td { padding: 9px 10px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+  table.rev-tbl th { background: #f1f5f9; color: #1e293b; font-weight: 700; }
+  .controls-bar {
+    background: var(--card); border-radius: 16px; padding: 16px; margin-bottom: 18px;
+    border: 1px solid var(--border); display: flex; flex-direction: column; gap: 12px;
+  }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tab-btn {
+    background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; border-radius: 999px;
+    padding: 8px 16px; font-size: 13.5px; font-weight: 700; cursor: pointer; font-family: inherit;
+    transition: all 0.15s;
+  }
+  .tab-btn.active { background: var(--primary); color: #ffffff; border-color: var(--primary); box-shadow: 0 4px 12px rgba(79,70,229,0.28); }
+  .filter-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+  .search-inp {
+    flex: 1; min-width: 220px; padding: 9px 14px; border-radius: 10px;
+    border: 1.5px solid #cbd5e1; font-size: 14px; font-family: inherit;
+  }
+  .search-inp:focus { outline: none; border-color: var(--primary); }
+  .status-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+  .st-pill {
+    background: #ffffff; color: #475569; border: 1px solid #cbd5e1; border-radius: 8px;
+    padding: 6px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+  .st-pill.active { background: #0f172a; color: #ffffff; border-color: #0f172a; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .ch-card {
+    background: var(--card); border-radius: 16px; padding: 18px;
+    border: 1px solid var(--border); border-top: 4px solid var(--primary);
+    display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    box-shadow: 0 3px 10px rgba(15,23,42,0.04); transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .ch-card:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(15,23,42,0.09); }
+  .ch-card.subj-physics { border-top-color: var(--cyan); }
+  .ch-card.cls-12 { border-top-color: #7c3aed; }
+  .ch-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .ch-badge { font-size: 11.5px; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: #eef2ff; color: #3730a3; }
+  .subj-physics .ch-badge { background: #e0f2fe; color: #0369a1; }
+  .subj-chemistry .ch-badge { background: #ccfbf1; color: #0f766e; }
+  .cls-12 .ch-badge { background: #f3e8ff; color: #6b21a8; }
+  .score-pill { font-size: 11.5px; font-weight: 800; padding: 3px 10px; border-radius: 999px; }
+  .sp-new { background: #f1f5f9; color: #64748b; }
+  .sp-high { background: #dcfce7; color: #166534; }
+  .sp-mid { background: #fef3c7; color: #92400e; }
+  .sp-low { background: #fee2e2; color: #991b1b; }
+  .exam-tag-row { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .exam-tag { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; letter-spacing: 0.01em; }
+  .et-neet { background: #ecfdf5; color: #065f46; border: 1px solid #6ee7b7; }
+  .et-tn { background: #fffbeb; color: #92400e; border: 1px solid #fcd34d; }
+  .ch-en { font-size: 1.02rem; font-weight: 800; color: var(--ink); margin: 6px 0 2px; }
+  .ch-ta { font-size: 0.88rem; color: var(--muted); font-weight: 600; }
+  .ch-meta { font-size: 0.78rem; color: #64748b; margin-top: 8px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .prog-bar { height: 6px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+  .prog-fill { height: 100%; border-radius: 999px; transition: width 0.3s; }
+  .open-btn {
+    display: block; text-align: center; text-decoration: none;
+    background: linear-gradient(90deg, #4f46e5, #2563eb); color: #ffffff;
+    padding: 10px 14px; border-radius: 10px; font-size: 13.5px; font-weight: 700;
+  }
+  .open-btn:hover { opacity: 0.94; }
+  .foot { text-align: center; margin-top: 28px; color: #64748b; font-size: 0.84rem; }
+</style>
+</head>
+<body>
+<div class="top-strip">
+  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+    <a class="btn-light" href="../07_resources_external_portals.html">← Resources • கல்வி வளங்கள்</a>
+    <a class="btn-ghost" href="../index.html">🏠 Home • முகப்பு</a>
+  </div>
+  <div style="font-size:13px;font-weight:700;color:#e0f2fe;">Chief Educational Office, Sivagangai • முதன்மைக் கல்வி அலுவலகம், சிவகங்கை • cg.ceosvg.in</div>
+</div>
+
+<div class="wrap">
+  <header class="hero">
+    <h1>📝 NCERT Exam Practice Hub • தேர்வுப் பயிற்சி மையம் (Class 11 &amp; 12 MCQs)</h1>
+    <div class="sub">🌐 Bilingual (தமிழ் + English) • Interactive Concept Notes • Chapter-wise MCQs • Score Tracking &amp; Review</div>
+  </header>
+
+  <section class="dash-card" id="my-scores">
+    <div class="dash-head">
+      <h2>📊 My Score &amp; Review Dashboard • எனது மதிப்பெண் &amp; மீளாய்வுப் பலகை</h2>
+      <div class="dash-actions">
+        <button type="button" class="act-btn act-toggle" id="hubGlossBtn" style="background:#e0f2fe;color:#0c4a6e;border-color:#7dd3fc;">📖 EN–TA Glossary • கலைச்சொல் அகராதி</button>
+        <button type="button" class="act-btn act-toggle" id="toggleReviewBtn">📋 Score History / Review • மதிப்பெண் வரலாறு</button>
+        <button type="button" class="act-btn act-wa" id="shareWaBtn">📤 Share on WhatsApp • பகிர்</button>
+        <button type="button" class="act-btn act-reset" id="resetScoresBtn">🗑️ Clear History • வரலாறு அழி</button>
+      </div>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-val" id="kpiDone">0 / 61</div><div class="kpi-lbl">Chapters Practiced<br/><span style="font-size:11px;font-weight:600;">பயிற்சி செய்த பாடங்கள்</span></div></div>
+      <div class="kpi"><div class="kpi-val" id="kpiAvg">0%</div><div class="kpi-lbl">Average Score<br/><span style="font-size:11px;font-weight:600;">சராசரி மதிப்பெண்</span></div></div>
+      <div class="kpi"><div class="kpi-val" id="kpiBest">0%</div><div class="kpi-lbl">Best Score<br/><span style="font-size:11px;font-weight:600;">அதிகபட்ச மதிப்பெண்</span></div></div>
+      <div class="kpi"><div class="kpi-val" id="kpiAttempts">0</div><div class="kpi-lbl">Total Attempts<br/><span style="font-size:11px;font-weight:600;">மொத்த தேர்வு முயற்சிகள்</span></div></div>
+    </div>
+    <div class="review-box" id="reviewBox">
+      <div class="review-table-wrap" id="reviewTableWrap"></div>
+    </div>
+  </section>
+
+  <section class="controls-bar">
+    <div class="tabs" id="subjectTabs">
+      <button type="button" class="tab-btn active" data-tab="all">📚 All Subjects • அனைத்தும் (61)</button>
+      <button type="button" class="tab-btn" data-tab="11-maths">📐 Class 11 Maths • கணிதம் (14)</button>
+      <button type="button" class="tab-btn" data-tab="11-physics">⚛️ Class 11 Physics • இயற்பியல் (11)</button>
+      <button type="button" class="tab-btn" data-tab="12-maths">📐 Class 12 Maths • கணிதம் (6)</button>
+      <button type="button" class="tab-btn" data-tab="12-physics">⚡ Class 12 Physics • இயற்பியல் (14)</button>
+      <button type="button" class="tab-btn" data-tab="12-chemistry">🧪 Class 12 Chemistry • வேதியியல் (16)</button>
+    </div>
+    <div class="filter-row">
+      <input type="search" id="searchInput" class="search-inp" placeholder="🔍 Search chapter (e.g. Sets, Optics, Electrochemistry, மின்னோட்டம்)..."/>
+      <div class="status-pills" id="statusPills">
+        <button type="button" class="st-pill active" data-st="all">All • அனைத்தும்</button>
+        <button type="button" class="st-pill" data-st="done">✅ Attempted • முயற்சித்தவை</button>
+        <button type="button" class="st-pill" data-st="todo">🆕 Not Started • தொடங்காதவை</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="grid" id="chaptersGrid"></div>
+
+  <footer class="foot">
+    முதன்மைக் கல்வி அலுவலகம், சிவகங்கை மாவட்டம் • உயர்கல்வி வழிகாட்டி • cg.ceosvg.in
+  </footer>
+</div>
+
+<script>
+const STORAGE_KEY = 'cg_ncert_progress_v1';
+const CHAPTERS = [{"id": "c11_m_01", "cls": "11", "subj": "maths", "folder": "class11-maths", "file": "class11_maths_01_sets.html", "ch": 1, "en": "Sets", "ta": "கணங்கள்", "mcqs": 100}, {"id": "c11_m_02", "cls": "11", "subj": "maths", "folder": "class11-maths", "file": "class11_maths_02_relations_functions.html", "ch": 2, "en": "Relations and Functions", "ta": "உறவுகளும் சார்புகளும்", "mcqs": 100}, {"id": "c11_m_03", "cls": "11", "subj": "maths", "folder": "class11-maths", "file": "class11_maths_03_trigonometric_functions.html", "ch": 3, "en": "Trigonometric Functions", "ta": "முக்கோணவியல் சார்புகள்", "mcqs": 100}, {"id": "c11_m_04", "cls": "11", "subj": "maths", "folder": "class11-maths", "file": "class11_maths_04_complex_numbers.html", "ch": 4, "en": "Complex Numbers & Quadratic Equations", "ta": "கலப்பெண்கள் மற்றும் இருபடிச் சமன்பாடுகள்", "mcqs": 75}, {"id": "c11_m_05", "cls": "11", "subj": "maths", "folder": "class11-maths", "file": "class11_maths_05_linear_inequalities.html", "ch": 5, "en": "Linear Inequalities", "ta": "நேரியல் அசமன்பாடுகள்", "mcqs": 100}, {"id": "c11_m_06", "cls": "11", "subj": "maths", "folder": "class11-maths", "file": "class11_maths_06_permutations_combinations.html", "ch": 6, "en": "Permutations and Combinations", "ta": "வரிசைமாற்றங்கள் மற்றும் சேர்வுகள்", "mcqs": 100}, {"id": "c11_m_07", "cls": "11", "subj": "maths", "folder": "class11-maths", "file": "class11_maths_07_binomial_theorem.html", "ch": 7, "en": "Binomial Theorem", "ta": "ஈருறுப்புத் தேற்றம்", "mcqs": 100}, {"id": "c11_m_08", "cls": "11", "subj": "maths", "folder": "class11-maths", "file": "class11_maths_08_sequences_series.html", "ch": 8, "en": "Sequences and Series", "ta": "தொடர்முறைகள் மற்றும் தொடர்கள்", "mcqs": 100}, {"id": "c11_m_09", "cls": "11", "subj": "maths", "folder": "class11-maths", "file": "class11_maths_09_straight_lines.html", "ch": 9, "en": "Straight Lines", "ta": "நேர்க்கோடுகள்", "mcqs": 100}, {"id": "c11_m_10", "cls": "11", "subj": "maths", "folder": "class11-maths", "file": "class11_maths_10_conic_sections.html", "ch": 10, "en": "Conic Sections", "ta": "கூம்பு வெட்டுகள்", "mcqs": 100}, {"id": "c11_m_11", "cls": "11", "subj": "maths", "folder": "class11-maths", "file": "class11_maths_11_3d_geometry.html", "ch": 11, "en": "Introduction to Three Dimensional Geometry", "ta": "முப்பரிமாண வடிவியல் அறிமுகம்", "mcqs": 100}, {"id": "c11_m_12", "cls": "11", "subj": "maths", "folder": "class11-maths", "file": "class11_maths_12_limits_derivatives.html", "ch": 12, "en": "Limits and Derivatives", "ta": "எல்லைகள் மற்றும் வகைக்கெழுக்கள்", "mcqs": 100}, {"id": "c11_m_13", "cls": "11", "subj": "maths", "folder": "class11-maths", "file": "class11_maths_13_statistics.html", "ch": 13, "en": "Statistics", "ta": "புள்ளியியல்", "mcqs": 100}, {"id": "c11_m_14", "cls": "11", "subj": "maths", "folder": "class11-maths", "file": "class11_maths_14_probability.html", "ch": 14, "en": "Probability", "ta": "நிகழ்தகவு", "mcqs": 100}, {"id": "c11_p_01", "cls": "11", "subj": "physics", "folder": "class11-physics", "file": "class11_physics_01_units_and_measurements.html", "ch": 1, "en": "Units and Measurements", "ta": "அலகுகளும் அளவீடுகளும்", "mcqs": 115}, {"id": "c11_p_02", "cls": "11", "subj": "physics", "folder": "class11-physics", "file": "class11_physics_02_motion_straight_line.html", "ch": 2, "en": "Motion in a Straight Line", "ta": "நேர்க்கோட்டு இயக்கம்", "mcqs": 51}, {"id": "c11_p_03", "cls": "11", "subj": "physics", "folder": "class11-physics", "file": "class11_physics_03_motion_plane.html", "ch": 3, "en": "Motion in a Plane", "ta": "தளத்தில் இயக்கம்", "mcqs": 57}, {"id": "c11_p_04", "cls": "11", "subj": "physics", "folder": "class11-physics", "file": "class11_physics_04_laws_of_motion.html", "ch": 4, "en": "Laws of Motion", "ta": "இயக்க விதிகள்", "mcqs": 58}, {"id": "c11_p_05", "cls": "11", "subj": "physics", "folder": "class11-physics", "file": "class11_physics_05_work_energy_power.html", "ch": 5, "en": "Work, Energy and Power", "ta": "வேலை, ஆற்றல் மற்றும் திறன்", "mcqs": 61}, {"id": "c11_p_06", "cls": "11", "subj": "physics", "folder": "class11-physics", "file": "class11_physics_06_rotational_motion.html", "ch": 6, "en": "System of Particles and Rotational Motion", "ta": "துகள்களின் அமைப்பு மற்றும் சுழற்சி இயக்கம்", "mcqs": 59}, {"id": "c11_p_07", "cls": "11", "subj": "physics", "folder": "class11-physics", "file": "class11_physics_07_gravitation.html", "ch": 7, "en": "Gravitation", "ta": "ஈர்ப்பியல்", "mcqs": 60}, {"id": "c11_p_08", "cls": "11", "subj": "physics", "folder": "class11-physics", "file": "class11_physics_08_mechanical_solids.html", "ch": 8, "en": "Mechanical Properties of Solids", "ta": "திண்மங்களின் இயந்திரப் பண்புகள்", "mcqs": 55}, {"id": "c11_p_09", "cls": "11", "subj": "physics", "folder": "class11-physics", "file": "class11_physics_09_mechanical_fluids.html", "ch": 9, "en": "Mechanical Properties of Fluids", "ta": "பாய்மங்களின் இயந்திரப் பண்புகள்", "mcqs": 58}, {"id": "c11_p_10", "cls": "11", "subj": "physics", "folder": "class11-physics", "file": "class11_physics_10_thermal_properties.html", "ch": 10, "en": "Thermal Properties of Matter", "ta": "பருப்பொருளின் வெப்பப் பண்புகள்", "mcqs": 55}, {"id": "c11_p_add1", "cls": "11", "subj": "physics", "folder": "class11-physics", "file": "class11_physics_additional_1_formulas_mock_test.html", "ch": "Additional_1", "en": "Master Formula Sheet, Constants & Full Mock Test (Ch 1–10)", "ta": "முழு சூத்திரத் தொகுப்பு, மாறிலிகள் & மாதிரித் தேர்வு (Ch 1–10)", "mcqs": 46, "tagType": "neet", "tagLabel": "🎯 NEET/JEE Bonus • TN +2"}, {"id": "c12_m_01", "cls": "12", "subj": "maths", "folder": "class12-maths", "file": "class12_maths_01_relations_functions.html", "ch": 1, "en": "Relations and Functions", "ta": "உறவுகளும் சார்புகளும்", "mcqs": 100}, {"id": "c12_m_02", "cls": "12", "subj": "maths", "folder": "class12-maths", "file": "class12_maths_02_inverse_trigonometric_functions.html", "ch": 2, "en": "Inverse Trigonometric Functions", "ta": "நேர்மாறு முக்கோணவியல் சார்புகள்", "mcqs": 100}, {"id": "c12_m_03", "cls": "12", "subj": "maths", "folder": "class12-maths", "file": "class12_maths_03_matrices.html", "ch": 3, "en": "Matrices", "ta": "அணிகள்", "mcqs": 100}, {"id": "c12_m_04", "cls": "12", "subj": "maths", "folder": "class12-maths", "file": "class12_maths_04_determinants.html", "ch": 4, "en": "Determinants", "ta": "அணிக்கோவைகள்", "mcqs": 100}, {"id": "c12_m_05", "cls": "12", "subj": "maths", "folder": "class12-maths", "file": "class12_maths_05_continuity_differentiability.html", "ch": 5, "en": "Continuity and Differentiability", "ta": "தொடர்ச்சி மற்றும் வகையிடத்தக்கமை", "mcqs": 100}, {"id": "c12_m_06", "cls": "12", "subj": "maths", "folder": "class12-maths", "file": "class12_maths_06_application_derivatives.html", "ch": 6, "en": "Application of Derivatives", "ta": "வகைக்கெழுக்களின் பயன்பாடுகள்", "mcqs": 100}, {"id": "c12_p_01", "cls": "12", "subj": "physics", "folder": "class12-physics", "file": "class12_physics_01_electric_charges_fields.html", "ch": 1, "en": "Electric Charges and Fields", "ta": "மின்னூட்டங்களும் மின்புலங்களும்", "mcqs": 115}, {"id": "c12_p_02", "cls": "12", "subj": "physics", "folder": "class12-physics", "file": "class12_physics_02_electrostatic_potential.html", "ch": 2, "en": "Electrostatic Potential and Capacitance", "ta": "நிலைமின்னழுத்தம் மற்றும் மின்தேக்குத்திறன்", "mcqs": 115}, {"id": "c12_p_03", "cls": "12", "subj": "physics", "folder": "class12-physics", "file": "class12_physics_03_current_electricity.html", "ch": 3, "en": "Current Electricity", "ta": "மின்னோட்டவியல்", "mcqs": 115}, {"id": "c12_p_04", "cls": "12", "subj": "physics", "folder": "class12-physics", "file": "class12_physics_04_moving_charges_magnetism.html", "ch": 4, "en": "Moving Charges and Magnetism", "ta": "இயங்கும் மின்னூட்டங்களும் காந்தவியலும்", "mcqs": 115}, {"id": "c12_p_05", "cls": "12", "subj": "physics", "folder": "class12-physics", "file": "class12_physics_05_magnetism_matter.html", "ch": 5, "en": "Magnetism and Matter", "ta": "காந்தவியலும் பருப்பொருளும்", "mcqs": 115}, {"id": "c12_p_06", "cls": "12", "subj": "physics", "folder": "class12-physics", "file": "class12_physics_06_electromagnetic_induction.html", "ch": 6, "en": "Electromagnetic Induction", "ta": "மின்காந்தத் தூண்டல்", "mcqs": 115}, {"id": "c12_p_07", "cls": "12", "subj": "physics", "folder": "class12-physics", "file": "class12_physics_07_alternating_current.html", "ch": 7, "en": "Alternating Current", "ta": "மாறுதிசை மின்னோட்டம்", "mcqs": 115}, {"id": "c12_p_08", "cls": "12", "subj": "physics", "folder": "class12-physics", "file": "class12_physics_08_electromagnetic_waves.html", "ch": 8, "en": "Electromagnetic Waves", "ta": "மின்காந்த அலைகள்", "mcqs": 115}, {"id": "c12_p_09", "cls": "12", "subj": "physics", "folder": "class12-physics", "file": "class12_physics_09_ray_optics.html", "ch": 9, "en": "Ray Optics and Optical Instruments", "ta": "கதிர் ஒளியியல் மற்றும் ஒளியியல் கருவிகள்", "mcqs": 115}, {"id": "c12_p_10", "cls": "12", "subj": "physics", "folder": "class12-physics", "file": "class12_physics_10_wave_optics.html", "ch": 10, "en": "Wave Optics", "ta": "அலை ஒளியியல்", "mcqs": 115}, {"id": "c12_p_11", "cls": "12", "subj": "physics", "folder": "class12-physics", "file": "class12_physics_11_dual_nature.html", "ch": 11, "en": "Dual Nature of Matter and Radiation", "ta": "கதிர்வீச்சு மற்றும் பருப்பொருளின் இருமைப் பண்பு", "mcqs": 115}, {"id": "c12_p_12", "cls": "12", "subj": "physics", "folder": "class12-physics", "file": "class12_physics_12_atoms.html", "ch": 12, "en": "Atoms", "ta": "அணுக்கள்", "mcqs": 115}, {"id": "c12_p_13", "cls": "12", "subj": "physics", "folder": "class12-physics", "file": "class12_physics_13_nuclei.html", "ch": 13, "en": "Nuclei", "ta": "அணுக்கருக்கள்", "mcqs": 115}, {"id": "c12_p_14", "cls": "12", "subj": "physics", "folder": "class12-physics", "file": "class12_physics_14_semiconductor_electronics.html", "ch": 14, "en": "Semiconductor Electronics: Materials, Devices and Simple Circuits", "ta": "குறைக்கடத்தி மின்னணுவியல்: பொருட்கள், சாதனங்கள் & எளிய மின்சுற்றுகள்", "mcqs": 50}, {"id": "c12_c_01", "cls": "12", "subj": "chemistry", "folder": "class12-chemistry", "file": "class12_chemistry_01_solutions.html", "ch": 1, "en": "Solutions", "ta": "கரைசல்கள்", "mcqs": 50}, {"id": "c12_c_02", "cls": "12", "subj": "chemistry", "folder": "class12-chemistry", "file": "class12_chemistry_02_electrochemistry.html", "ch": 2, "en": "Electrochemistry", "ta": "மின்வேதியியல்", "mcqs": 65}, {"id": "c12_c_03", "cls": "12", "subj": "chemistry", "folder": "class12-chemistry", "file": "class12_chemistry_03_chemical_kinetics.html", "ch": 3, "en": "Chemical Kinetics", "ta": "வேதிவினை வேகவியல்", "mcqs": 65}, {"id": "c12_c_04", "cls": "12", "subj": "chemistry", "folder": "class12-chemistry", "file": "class12_chemistry_04_d_and_f_block_elements.html", "ch": 4, "en": "The d- and f-Block Elements (Transition & Inner Transition)", "ta": "d- மற்றும் f-தொகுதி தனிமங்கள் (இடைநிலைத் தனிமங்கள்)", "mcqs": 65}, {"id": "c12_c_05", "cls": "12", "subj": "chemistry", "folder": "class12-chemistry", "file": "class12_chemistry_05_coordination_compounds.html", "ch": 5, "en": "Coordination Compounds", "ta": "அணைவு வேதியியல்", "mcqs": 65}, {"id": "c12_c_06", "cls": "12", "subj": "chemistry", "folder": "class12-chemistry", "file": "class12_chemistry_06_haloalkanes_haloarenes.html", "ch": 6, "en": "Haloalkanes and Haloarenes", "ta": "ஹாலோஆல்கேன்கள் மற்றும் ஹாலோஅரீன்கள்", "mcqs": 50}, {"id": "c12_c_07", "cls": "12", "subj": "chemistry", "folder": "class12-chemistry", "file": "class12_chemistry_07_alcohols_phenols_ethers.html", "ch": 7, "en": "Alcohols, Phenols and Ethers (Hydroxyl Compounds)", "ta": "ஆல்கஹால்கள், பீனால்கள் & ஈதர்கள்", "mcqs": 66}, {"id": "c12_c_08", "cls": "12", "subj": "chemistry", "folder": "class12-chemistry", "file": "class12_chemistry_08_aldehydes_ketones_carboxylic_acids.html", "ch": 8, "en": "Aldehydes, Ketones and Carboxylic Acids (Carbonyl Compounds)", "ta": "ஆல்டிஹைடுகள், கீட்டோன்கள் & கார்பாக்சிலிக் அமிலங்கள்", "mcqs": 50}, {"id": "c12_c_09", "cls": "12", "subj": "chemistry", "folder": "class12-chemistry", "file": "class12_chemistry_09_amines.html", "ch": 9, "en": "Amines (Organic Nitrogen Compounds)", "ta": "அமீன்கள் (கரிம நைட்ரஜன் சேர்மங்கள்)", "mcqs": 50}, {"id": "c12_c_10", "cls": "12", "subj": "chemistry", "folder": "class12-chemistry", "file": "class12_chemistry_10_biomolecules.html", "ch": 10, "en": "Biomolecules", "ta": "உயிரியல் மூலக்கூறுகள்", "mcqs": 65}, {"id": "c12_c_add1", "cls": "12", "subj": "chemistry", "folder": "class12-chemistry", "file": "class12_chemistry_additional_1_solid_state.html", "ch": "Additional_1", "en": "Solid State", "ta": "திட நிலை", "mcqs": 65, "tagType": "tn", "tagLabel": "📘 TN Board +2 (Unit 6)"}, {"id": "c12_c_add2", "cls": "12", "subj": "chemistry", "folder": "class12-chemistry", "file": "class12_chemistry_additional_2_surface_chemistry.html", "ch": "Additional_2", "en": "Surface Chemistry", "ta": "புறப்பரப்பு வேதியியல்", "mcqs": 65, "tagType": "tn", "tagLabel": "📘 TN Board +2 (Unit 10)"}, {"id": "c12_c_add3", "cls": "12", "subj": "chemistry", "folder": "class12-chemistry", "file": "class12_chemistry_additional_3_metallurgy.html", "ch": "Additional_3", "en": "Metallurgy (Isolation of Elements)", "ta": "உலோகவியல்", "mcqs": 65, "tagType": "tn", "tagLabel": "📘 TN Board +2 (Unit 1)"}, {"id": "c12_c_add4", "cls": "12", "subj": "chemistry", "folder": "class12-chemistry", "file": "class12_chemistry_additional_4_p_block_elements.html", "ch": "Additional_4", "en": "p-Block Elements", "ta": "p-தொகுதி தனிமங்கள்", "mcqs": 65, "tagType": "neet", "tagLabel": "🎯 NEET/JEE Bonus • TN +2 (NMC/NTA)"}, {"id": "c12_c_add5", "cls": "12", "subj": "chemistry", "folder": "class12-chemistry", "file": "class12_chemistry_additional_5_ionic_equilibrium.html", "ch": "Additional_5", "en": "Ionic Equilibrium", "ta": "அயனிச் சமநிலை", "mcqs": 65, "tagType": "neet", "tagLabel": "🎯 NEET/JEE Bonus • TN +2 (Class 11 Ch 6)"}, {"id": "c12_c_add6", "cls": "12", "subj": "chemistry", "folder": "class12-chemistry", "file": "class12_chemistry_additional_6_chemistry_in_everyday_life.html", "ch": "Additional_6", "en": "Chemistry in Everyday Life", "ta": "அன்றாட வாழ்வில் வேதியியல்", "mcqs": 65, "tagType": "tn", "tagLabel": "📘 TN Board +2 (Unit 15)"}];
+
+let activeTab = 'all';
+let activeStatus = 'all';
+let searchTerm = '';
+
+function loadProgress() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {}; }
+  catch (e) { return {}; }
+}
+
+// Allow deep-linking via URL hash like #11-maths, #11-physics, #12-physics
+const hash = (location.hash || '').replace('#', '');
+if (['11-maths', '11-physics', '12-maths', '12-physics', '12-chemistry'].includes(hash)) {
+  activeTab = hash;
+}
+
+function renderDashboard() {
+  const prog = loadProgress();
+  const keys = CHAPTERS.map(c => c.id).filter(id => prog[id] && prog[id].attempts > 0);
+  const doneCount = keys.length;
+  let sumBest = 0, maxBest = 0, totalAtt = 0;
+  keys.forEach(id => {
+    const r = prog[id];
+    sumBest += (r.bestPct || 0);
+    if ((r.bestPct || 0) > maxBest) maxBest = r.bestPct;
+    totalAtt += (r.attempts || 0);
+  });
+  const avg = doneCount ? Math.round(sumBest / doneCount) : 0;
+
+  document.getElementById('kpiDone').textContent = doneCount + ' / ' + CHAPTERS.length;
+  document.getElementById('kpiAvg').textContent = avg + '%';
+  document.getElementById('kpiBest').textContent = maxBest + '%';
+  document.getElementById('kpiAttempts').textContent = totalAtt;
+
+  const wrap = document.getElementById('reviewTableWrap');
+  if (!doneCount) {
+    wrap.innerHTML = '<p style="color:#64748b;font-size:13.5px;margin:0;">No tests completed yet. Open any chapter below to start your MCQ practice and see your score history here! • இன்னும் எந்தப் பாடத்திலும் தேர்வு முடிக்கப்படவில்லை.</p>';
+    return;
+  }
+  let rows = '';
+  CHAPTERS.forEach(c => {
+    const r = prog[c.id];
+    if (!r || !r.attempts) return;
+    const subjTa = c.subj === 'maths' ? 'கணிதம்' : (c.subj === 'chemistry' ? 'வேதியியல்' : 'இயற்பியல்');
+    const col = r.bestPct >= 80 ? '#059669' : (r.bestPct >= 60 ? '#d97706' : '#dc2626');
+    rows += `<tr>
+      <td><strong>${c.cls}-ஆம் வகுப்பு ${subjTa}</strong><br><span style="color:#475569;">${typeof c.ch === 'string' ? c.ch : ('Ch ' + c.ch)}: ${c.en}</span></td>
+      <td>${r.lastScore} / ${r.lastTotal} (${r.lastPct}%)</td>
+      <td style="font-weight:800;color:${col};">${r.bestScore} / ${r.bestTotal} (${r.bestPct}%)</td>
+      <td>${r.attempts}</td>
+      <td style="font-size:12px;color:#64748b;">${r.lastDate || '-'}</td>
+      <td><a href="${c.folder}/${c.file}" style="background:#4f46e5;color:#fff;padding:5px 10px;border-radius:8px;text-decoration:none;font-size:12px;font-weight:700;">🔍 Review • மீளாய்வு</a></td>
+    </tr>`;
+  });
+  wrap.innerHTML = `<table class="rev-tbl">
+    <thead><tr><th>Class &amp; Chapter • பாடம்</th><th>Last Score • கடைசி</th><th>Best • சிறந்தது</th><th>Attempts • முயற்சி</th><th>Date • தேதி</th><th>Action • செயல்</th></tr></thead>
+    <tbody>${rows}</tbody>
+  </table>`;
+}
+
+function renderChapters() {
+  const prog = loadProgress();
+  const grid = document.getElementById('chaptersGrid');
+  const q = searchTerm.trim().toLowerCase();
+
+  const list = CHAPTERS.filter(c => {
+    const key = c.cls + '-' + c.subj;
+    if (activeTab !== 'all' && key !== activeTab) return false;
+    const r = prog[c.id];
+    const isDone = !!(r && r.attempts > 0);
+    if (activeStatus === 'done' && !isDone) return false;
+    if (activeStatus === 'todo' && isDone) return false;
+    if (q) {
+      const hay = (c.en + ' ' + c.ta + ' class ' + c.cls + ' ' + c.subj + ' ch ' + c.ch + ' ' + (c.tagLabel || '')).toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  if (!list.length) {
+    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:30px;background:#fff;border-radius:14px;color:#64748b;">No matching chapters found • தேடலுக்குப் பொருந்தும் பாடங்கள் இல்லை.</div>';
+    return;
+  }
+
+  grid.innerHTML = list.map(c => {
+    const r = prog[c.id];
+    const isDone = !!(r && r.attempts > 0);
+    const subjTa = c.subj === 'maths' ? 'கணிதம்' : (c.subj === 'chemistry' ? 'வேதியியல்' : 'இயற்பியல்');
+    let pill = '<span class="score-pill sp-new">🆕 New • புதியது</span>';
+    let barHtml = '';
+    if (isDone) {
+      const clsSp = r.bestPct >= 80 ? 'sp-high' : (r.bestPct >= 60 ? 'sp-mid' : 'sp-low');
+      const barCol = r.bestPct >= 80 ? '#10b981' : (r.bestPct >= 60 ? '#f59e0b' : '#ef4444');
+      pill = `<span class="score-pill ${clsSp}">🏆 ${r.bestPct}% (${r.attempts}x)</span>`;
+      barHtml = `<div class="prog-bar"><div class="prog-fill" style="width:${r.bestPct}%;background:${barCol};"></div></div>`;
+    }
+    const feat = c.subj === 'maths'
+      ? `<span>📘 Concept Notes</span><span>🧪 Interactive Lab</span><span>📝 ${c.mcqs} MCQs</span>`
+      : `<span>📘 Notes &amp; Calc</span><span>⏱️ 45m Test</span><span>📝 ${c.mcqs} MCQs</span>`;
+    return `<article class="ch-card subj-${c.subj} cls-${c.cls}">
+      <div>
+        <div class="ch-top">
+          <span class="ch-badge">Class ${c.cls} ${c.subj === 'maths' ? 'Maths' : (c.subj === 'chemistry' ? 'Chemistry' : 'Physics')} (${subjTa}) • ${typeof c.ch === 'string' ? c.ch : ('Ch ' + c.ch)}</span>
+          ${pill}
+        </div>
+        ${c.tagLabel ? `<div class="exam-tag-row"><span class="exam-tag ${c.tagType === 'neet' ? 'et-neet' : 'et-tn'}">${c.tagLabel}</span></div>` : ''}
+        <div class="ch-en">${c.en}</div>
+        <div class="ch-ta">${c.ta}</div>
+        <div class="ch-meta">${feat}</div>
+        ${barHtml}
+      </div>
+      <a class="open-btn" href="${c.folder}/${c.file}">${isDone ? '🔍 Review / Retry • மீளாய்வு →' : '📝 Start Practice • பயிற்சி தொடங்கு →'}</a>
+    </article>`;
+  }).join('');
+}
+
+// Tab switching
+document.querySelectorAll('#subjectTabs .tab-btn').forEach(btn => {
+  if (btn.dataset.tab === activeTab) {
+    document.querySelectorAll('#subjectTabs .tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  btn.addEventListener('click', () => {
+    activeTab = btn.dataset.tab;
+    document.querySelectorAll('#subjectTabs .tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderChapters();
+  });
+});
+
+document.querySelectorAll('#statusPills .st-pill').forEach(btn => {
+  btn.addEventListener('click', () => {
+    activeStatus = btn.dataset.st;
+    document.querySelectorAll('#statusPills .st-pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderChapters();
+  });
+});
+
+document.getElementById('searchInput').addEventListener('input', (e) => {
+  searchTerm = e.target.value;
+  renderChapters();
+});
+
+document.getElementById('toggleReviewBtn').addEventListener('click', () => {
+  document.getElementById('reviewBox').classList.toggle('open');
+});
+
+document.getElementById('shareWaBtn').addEventListener('click', () => {
+  const prog = loadProgress();
+  const done = CHAPTERS.filter(c => prog[c.id] && prog[c.id].attempts > 0);
+  if (!done.length) { alert('Complete at least one chapter test before sharing. / பகிர்வதற்கு முன் குறைந்தது ஒரு பாடத்திலாவது தேர்வு எழுதுங்கள்.'); return; }
+  const lines = ['📊 *CG SVG — எனது NCERT MCQ மதிப்பெண் அறிக்கை*', ''];
+  done.forEach(c => {
+    const r = prog[c.id];
+    lines.push(`• Class ${c.cls} ${c.subj === 'maths' ? 'Maths' : 'Physics'} Ch ${c.ch} (${c.en}): *${r.bestScore}/${r.bestTotal} (${r.bestPct}%)*`);
+  });
+  lines.push('', '🔗 https://cg.ceosvg.in/ncert-mcqs/');
+  window.open('https://wa.me/?text=' + encodeURIComponent(lines.join('\n')), '_blank');
+});
+
+document.getElementById('resetScoresBtn').addEventListener('click', () => {
+  if (confirm('Clear all your saved NCERT MCQ score history? / உங்கள் அனைத்து மதிப்பெண் வரலாற்றையும் அழிக்கவா?')) {
+    localStorage.removeItem(STORAGE_KEY);
+    renderDashboard();
+    renderChapters();
+  }
+});
+
+renderDashboard();
+renderChapters();
+
+// Hub Bilingual Glossary Modal
+(function() {
+  const btn = document.getElementById('hubGlossBtn');
+  if (!btn) return;
+  let cache = null;
+  const bg = document.createElement('div');
+  bg.style.cssText = 'position:fixed;inset:0;background:rgba(15,23,42,0.65);z-index:9999;display:none;align-items:center;justify-content:center;padding:16px;';
+  bg.innerHTML = `<div style="background:#fff;color:#0f172a;border-radius:16px;max-width:640px;width:100%;max-height:85vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 45px rgba(0,0,0,0.3);">
+    <div style="padding:14px 18px;background:#1e3a8a;color:#fff;display:flex;justify-content:space-between;align-items:center;">
+      <div><strong>📖 NCERT English–Tamil Glossary • கலைச்சொல் அகராதி (190+ Terms)</strong><div style="font-size:12px;color:#bfdbfe;">Class 11 &amp; 12 Maths &amp; Physics • 100% Offline</div></div>
+      <button type="button" id="hgClose" style="background:rgba(255,255,255,0.2);color:#fff;border:none;border-radius:8px;padding:6px 10px;cursor:pointer;font-weight:800;">✕</button>
+    </div>
+    <div style="padding:12px 16px;border-bottom:1px solid #e2e8f0;display:flex;gap:8px;flex-wrap:wrap;">
+      <input type="search" id="hgSearch" placeholder="🔍 Search English or Tamil term / சொல் தேடுங்கள்..." style="flex:1;min-width:200px;padding:8px 12px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:13.5px;font-family:inherit;"/>
+      <select id="hgSubj" style="padding:8px 10px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:13px;font-weight:700;font-family:inherit;">
+        <option value="all">All • அனைத்தும்</option><option value="Maths">Maths • கணிதம்</option><option value="Physics">Physics • இயற்பியல்</option>
+      </select>
+    </div>
+    <div id="hgList" style="padding:12px 16px;overflow-y:auto;flex:1;"></div>
+  </div>`;
+  bg.addEventListener('click', (e) => { if (e.target === bg) bg.style.display = 'none'; });
+  document.body.appendChild(bg);
+  document.getElementById('hgClose').onclick = () => { bg.style.display = 'none'; };
+  function render() {
+    const el = document.getElementById('hgList');
+    if (!cache) return;
+    const q = (document.getElementById('hgSearch').value || '').trim().toLowerCase();
+    const s = document.getElementById('hgSubj').value;
+    const rows = cache.filter(r => (s === 'all' || r[2] === s) && (!q || r[0].toLowerCase().includes(q) || r[1].toLowerCase().includes(q)));
+    el.innerHTML = rows.length ? rows.map(r => `<div style="display:flex;justify-content:space-between;padding:8px 10px;border-bottom:1px solid #f1f5f9;gap:10px;"><div><strong>${r[0]}</strong> <span style="font-size:11px;background:#eef2ff;color:#3730a3;padding:2px 6px;border-radius:6px;font-weight:700;">${r[2]}</span></div><div style="color:#0369a1;font-weight:700;text-align:right;">${r[1]}</div></div>`).join('') : '<p style="text-align:center;color:#64748b;">பொருந்தும் சொற்கள் இல்லை.</p>';
+  }
+  document.getElementById('hgSearch').addEventListener('input', render);
+  document.getElementById('hgSubj').addEventListener('change', render);
+  btn.addEventListener('click', () => {
+    bg.style.display = 'flex';
+    if (cache) { render(); return; }
+    fetch('glossary_ta_en.json').then(r => r.json()).then(d => { cache = d; render(); });
+  });
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hydroxyl Compounds and Ether | Class XII Chemistry</title>
+<style>
+:root{--navy:#10233f;--blue:#2563eb;--cyan:#06b6d4;--ink:#172033;--muted:#64748b;--paper:#f4f7fb;--green:#15803d;--red:#b91c1c}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55}
+header{background:linear-gradient(120deg,#10233f,#174b83 65%,#087e8b);color:white;padding:32px 18px}.wrap{max-width:1100px;margin:auto}
+.eyebrow{letter-spacing:.16em;text-transform:uppercase;font-size:.75rem;color:#bae6fd;font-weight:800}h1{font-size:clamp(1.8rem,4vw,3rem);line-height:1.12;margin:8px 0}
+header p{max-width:850px;color:#e0f2fe;margin:10px 0 0}nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}nav a{color:white;text-decoration:none;border:1px solid #ffffff55;padding:7px 12px;border-radius:30px;font-size:.9rem}
+main{padding:22px 16px 50px}.section{background:white;border-radius:18px;padding:22px;margin:18px auto;box-shadow:0 8px 24px #10233f0c;border:1px solid #e5eaf2}
+h2{color:#12365d;margin:0 0 12px;font-size:1.45rem}h3{margin:12px 0 6px;color:#174b83}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.tile{background:#f2f7ff;border:1px solid #dce9fb;border-radius:13px;padding:14px}.formula{font-family:Georgia,serif;background:#10233f;color:#fff;border-radius:12px;padding:13px 16px;font-size:1.12rem;display:inline-block;margin:6px 4px 6px 0}
+.small{font-size:.88rem;color:var(--muted)}label{font-weight:700;display:block;margin:12px 0 5px}input[type=range],select{width:100%;accent-color:var(--blue)}select,input[type=text]{padding:9px;border:1px solid #cbd5e1;border-radius:8px;background:white;width:100%}
+button{border:0;border-radius:9px;background:var(--blue);color:white;padding:10px 15px;font-weight:700;cursor:pointer}button:hover{filter:brightness(.92)}button:disabled{opacity:.55;cursor:not-allowed}button.secondary{background:#e8effa;color:#17365e}
+.readout{background:#eff6ff;border-radius:12px;padding:12px;border:1px solid #dbeafe}.metric{font-size:1.2rem;font-weight:800;color:#0f4c81}
+.stage{background:radial-gradient(circle at 50% 0%,#203e63,#0c1830);border-radius:14px;padding:16px;color:white;min-height:230px;overflow:hidden}
+canvas{width:100%;height:190px;display:block}.question{padding:15px;border:1px solid #e2e8f0;border-radius:12px;margin:12px 0;background:#fff}.question p{font-weight:700;margin:0 0 10px}
+.options{display:grid;gap:7px}.options label{font-weight:500;margin:0;display:flex;gap:8px;align-items:flex-start;padding:8px;border-radius:8px;background:#f8fafc;cursor:pointer}.options input{margin-top:4px;width:auto}
+.feedback{margin-top:9px;font-weight:700}.correct{color:var(--green)}.wrong{color:var(--red)}
+.scorebar{position:sticky;top:0;background:#fff;padding:10px 14px;border:1px solid #dbeafe;border-radius:10px;z-index:2;display:flex;justify-content:space-between;gap:10px;align-items:center}
+table{width:100%;border-collapse:collapse}th,td{padding:9px;text-align:left;border-bottom:1px solid #e2e8f0}th{background:#eaf1fb}
+footer{text-align:center;color:var(--muted);padding:18px;font-size:.85rem}
+@media(max-width:600px){.section{padding:16px}.scorebar{position:static}}
+</style>
+<meta name="cg-ncert-id" content="c12_c_07">
+<meta name="cg-ncert-class" content="12">
+<meta name="cg-ncert-subj" content="chemistry">
+<meta name="cg-ncert-ch" content="7">
+<meta name="cg-ncert-en" content="Alcohols, Phenols and Ethers (Hydroxyl Compounds)">
+<meta name="cg-ncert-ta" content="ஆல்கஹால்கள், பீனால்கள் & ஈதர்கள்">
+<meta name="cg-ncert-mcqs" content="66">
+</head>
+<body>
+<header><div class="wrap">
+<div class="eyebrow">Tamil Nadu State Board • Higher Secondary Second Year</div>
+<h1>Hydroxyl Compounds and Ether</h1>
+<p>Interactive Class XII Chemistry learning lab: explore alcohols, phenols and ethers, their properties, acidity, reactions, conversions and important named reactions.</p>
+<nav><a href="#concepts">Key ideas</a><a href="#classify">Structure lab</a><a href="#acidity">Acidity lab</a><a href="#reaction">Reaction explorer</a><a href="#quiz">MCQ challenge</a><a href="#exam">50-question test</a></nav>
+</div></header>
+<main class="wrap">
+<section class="section" id="concepts"><h2>1. Quick concept map</h2>
+<div class="grid">
+<div class="tile"><h3>Alcohol</h3><div class="formula">R–OH</div><p class="small">Hydroxyl group attached to an aliphatic carbon atom.</p></div>
+<div class="tile"><h3>Phenol</h3><div class="formula">Ar–OH</div><p class="small">Hydroxyl group directly attached to an aromatic ring.</p></div>
+<div class="tile"><h3>Ether</h3><div class="formula">R–O–R′</div><p class="small">An oxygen atom connects two alkyl or aryl groups.</p></div>
+<div class="tile"><h3>Alcohol oxidation</h3><div class="formula">1° → aldehyde → acid</div><p class="small">Primary alcohols can be oxidised to aldehydes and further to carboxylic acids.</p></div>
+<div class="tile"><h3>Phenol acidity</h3><div class="formula">C₆H₅OH ⇌ C₆H₅O⁻ + H⁺</div><p class="small">Phenoxide ion is resonance stabilised.</p></div>
+<div class="tile"><h3>Williamson synthesis</h3><div class="formula">RONa + R′X → ROR′</div><p class="small">Ether formation by nucleophilic substitution; primary alkyl halides work best.</p></div>
+</div>
+<p><b>Important distinction:</b> Alcohols and phenols both contain –OH, but in phenols the –OH is bonded directly to an aromatic ring. Ethers contain an oxygen atom between two carbon groups and do not have an O–H bond.</p>
+</section>
+
+<section class="section" id="classify"><h2>2. Interactive structure and nomenclature lab</h2>
+<p>Choose a functional-group family and a structure example. Identify the functional group, family and IUPAC/common name.</p>
+<div class="grid">
+<div>
+<label for="compound">Select compound</label>
+<select id="compound">
+<option value="ethanol">Ethanol — CH₃CH₂OH</option><option value="propan2ol">Propan-2-ol — CH₃CHOHCH₃</option><option value="phenol">Phenol — C₆H₅OH</option><option value="methoxyethane">Methoxyethane — CH₃OCH₂CH₃</option><option value="dimethylether">Methoxymethane — CH₃OCH₃</option><option value="benzylalcohol">Benzyl alcohol — C₆H₅CH₂OH</option>
+</select>
+<div class="readout" style="margin-top:14px"><div>Structure</div><div class="metric" id="structure">—</div><div>Functional group</div><strong id="functional">—</strong><div>Family</div><strong id="family">—</strong><div>Key point</div><p id="keypoint" class="small"></p></div>
+</div>
+<div class="tile"><h3>How to identify</h3><ul><li>R–OH: alcohol when –OH is attached to an aliphatic carbon.</li><li>Ar–OH: phenol when –OH is directly attached to an aromatic ring.</li><li>R–O–R′: ether when oxygen lies between two carbon groups.</li></ul><p class="small">Benzyl alcohol is an alcohol, not a phenol, because its –OH is on the side-chain carbon.</p></div>
+</div></section>
+
+<section class="section" id="acidity"><h2>3. Interactive acidity comparison lab</h2>
+<p>Compare the qualitative acid strength of selected hydroxyl compounds. The pKa values are approximate reference values and vary with solvent and conditions. Lower pKa means a stronger acid.</p>
+<div class="grid">
+<div>
+<label for="acidA">Compound A</label><select id="acidA"><option value="15.9">Ethanol (pKa ≈ 15.9)</option><option value="10.0" selected>Phenol (pKa ≈ 10.0)</option><option value="16.0">Water (pKa ≈ 16.0)</option><option value="18.0">tert-Butanol (pKa ≈ 18.0)</option></select>
+<label for="acidB">Compound B</label><select id="acidB"><option value="15.9" selected>Ethanol (pKa ≈ 15.9)</option><option value="10.0">Phenol (pKa ≈ 10.0)</option><option value="16.0">Water (pKa ≈ 16.0)</option><option value="18.0">tert-Butanol (pKa ≈ 18.0)</option></select>
+<div class="readout"><div>Comparison</div><div class="metric" id="acidResult">—</div><p id="acidExplain" class="small"></p></div>
+</div>
+<div class="tile"><h3>Why is phenol more acidic than ethanol?</h3><p>After losing H⁺, phenol forms a phenoxide ion. Its negative charge is delocalised over the aromatic ring by resonance. The ethoxide ion has no comparable resonance stabilisation.</p><div class="formula">Phenoxide: resonance stabilised</div><div class="formula">Ethoxide: localised charge</div></div>
+</div></section>
+
+<section class="section" id="reaction"><h2>4. Reaction explorer</h2>
+<p>Choose a reaction to review its reactants, reagents and major product. These are learning summaries; actual conditions and selectivity depend on the substrate.</p>
+<div class="grid">
+<div><label for="reactionSelect">Select reaction</label><select id="reactionSelect">
+<option value="dehydration">Dehydration of ethanol</option><option value="oxidation">Oxidation of primary alcohol</option><option value="sodium">Alcohol with sodium</option><option value="phenolbromine">Phenol with bromine water</option><option value="kolbe">Kolbe–Schmitt reaction</option><option value="reimer">Reimer–Tiemann reaction</option><option value="williamson">Williamson ether synthesis</option><option value="ethercleavage">Cleavage of ether by HI</option>
+</select>
+<div class="readout"><h3 id="reactionTitle">—</h3><div><b>Reactants:</b> <span id="reactants">—</span></div><div><b>Reagent / condition:</b> <span id="reagent">—</span></div><div><b>Major product:</b> <span id="product">—</span></div><p id="reactionNote" class="small"></p></div></div>
+<div class="tile"><h3>Study strategy</h3><ul><li>Recognise the functional group first.</li><li>Identify the reagent and reaction type.</li><li>Track the carbon skeleton and the position of –OH or –O–.</li><li>Check whether the reaction is oxidation, dehydration, substitution or electrophilic substitution.</li></ul></div>
+</div></section>
+
+<section class="section" id="quiz"><h2>5. Creative MCQ challenge</h2><p>Choose the best answer and check your score. These are original practice questions aligned with the topic.</p>
+<div class="scorebar"><span id="progress">0 of 15 answered</span><strong id="score">Score: — / 15</strong></div><div id="questions"></div>
+<button id="checkBtn">Check my answers</button> <button class="secondary" id="resetBtn">Try again</button><div id="finalFeedback" aria-live="polite" style="margin-top:12px;font-weight:800"></div></section>
+
+<section class="section" id="exam"><h2>6. Offline student assessment – 50 MCQs</h2><p>Student details and results are stored only in this browser on this device. No internet or account is required.</p>
+<div class="grid">
+<div class="tile"><h3>Student details</h3><label for="studentName">Student name</label><input id="studentName" type="text" placeholder="Enter student name"><label for="studentClass">Class / Section</label><input id="studentClass" type="text" placeholder="e.g. XII - A"><label for="studentSchool">School name</label><input id="studentSchool" type="text" placeholder="Enter school name"><button id="saveStudent">Save student details</button><div id="studentStatus" class="feedback"></div></div>
+<div class="tile"><h3>Test settings</h3><label for="duration">Time limit</label><select id="duration"><option value="30">30 minutes</option><option value="45" selected>45 minutes</option><option value="60">60 minutes</option></select><p class="small">50 questions • 1 mark each • Automatic evaluation and bilingual explanations after submission.</p><button id="startExam">Start assessment</button> <button class="secondary" id="submitExam" disabled>Submit</button><div class="metric" id="timer">45:00</div><div id="examStatus" class="small">Assessment not started.</div></div></div>
+<div id="examQuestions"></div><div id="examResult" class="readout" style="display:none;margin-top:15px"></div></section>
+
+<div hidden aria-hidden="true" style="display:none"><span id="attempts"></span><span id="average"></span><span id="clear"></span><span id="export"></span><span id="highest"></span><span id="resultRows"></span></div>
+
+<section class="section"><h2>8. One-minute recap</h2><ul>
+<li>Alcohols contain R–OH; phenols contain Ar–OH; ethers contain R–O–R′.</li>
+<li>Primary alcohols oxidise to aldehydes and may further oxidise to carboxylic acids.</li>
+<li>Phenol is more acidic than ordinary aliphatic alcohols because phenoxide ion is resonance stabilised.</li>
+<li>Phenol gives a white precipitate of 2,4,6-tribromophenol with bromine water.</li>
+<li>Kolbe–Schmitt reaction gives salicylic acid after acidification; Reimer–Tiemann reaction gives salicylaldehyde as the major ortho product.</li>
+<li>Williamson synthesis forms ethers through nucleophilic substitution, most effectively with primary alkyl halides.</li>
+</ul></section>
+</main><footer>Class XII Chemistry • Hydroxyl Compounds and Ether • Offline interactive resource</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const compounds={
+ethanol:{s:'CH₃–CH₂–OH',f:'Hydroxyl (–OH)',fam:'Primary alcohol',k:'The –OH group is attached to a primary aliphatic carbon.'},
+propan2ol:{s:'CH₃–CH(OH)–CH₃',f:'Hydroxyl (–OH)',fam:'Secondary alcohol',k:'The –OH-bearing carbon is attached to two other carbon atoms.'},
+phenol:{s:'C₆H₅–OH',f:'Phenolic –OH',fam:'Phenol',k:'The hydroxyl group is directly bonded to an aromatic ring.'},
+methoxyethane:{s:'CH₃–O–CH₂CH₃',f:'Ether linkage (–O–)',fam:'Mixed ether',k:'Oxygen connects two different alkyl groups.'},
+dimethylether:{s:'CH₃–O–CH₃',f:'Ether linkage (–O–)',fam:'Simple ether',k:'Oxygen connects two identical methyl groups.'},
+benzylalcohol:{s:'C₆H₅–CH₂–OH',f:'Hydroxyl (–OH)',fam:'Primary benzylic alcohol',k:'The –OH is on the side-chain carbon, so this is not a phenol.'}
+};
+function compoundUpdate(){let x=compounds[$('compound').value];$('structure').textContent=x.s;$('functional').textContent=x.f;$('family').textContent=x.fam;$('keypoint').textContent=x.k;}
+$('compound').onchange=compoundUpdate;compoundUpdate();
+function acidity(){let a=+$('acidA').value,b=+$('acidB').value;let result=a===b?'Approximately equal acidity':a<b?'Compound A is the stronger acid':'Compound B is the stronger acid';$('acidResult').textContent=result;$('acidExplain').textContent='Lower pKa indicates stronger acid. Approximate pKa values are solvent-dependent; phenol is more acidic than ordinary alcohols because its conjugate base is resonance stabilised.';}
+$('acidA').onchange=acidity;$('acidB').onchange=acidity;acidity();
+const reactions={
+dehydration:['Dehydration of ethanol','Ethanol','Concentrated H₂SO₄, about 443 K','Ethene + water','Intramolecular elimination removes water from ethanol to form an alkene.'],
+oxidation:['Oxidation of a primary alcohol','Primary alcohol (RCH₂OH)','Acidified K₂Cr₂O₇ or KMnO₄','Aldehyde; further oxidation gives carboxylic acid','Controlled oxidation can stop at the aldehyde stage; stronger conditions may give the acid.'],
+sodium:['Alcohol with sodium','2ROH + 2Na','Sodium metal (demonstration only; hazardous reagent)','2RONa + H₂','Alcohols show weak acidic character and release hydrogen gas. This is a reaction summary, not a practical procedure.'],
+phenolbromine:['Phenol with bromine water','Phenol','Bromine water','2,4,6-Tribromophenol (white precipitate)','The –OH group activates the ring and directs substitution to ortho and para positions.'],
+kolbe:['Kolbe–Schmitt reaction','Sodium phenoxide + CO₂','Pressure/heat, followed by acidification','Salicylic acid (o-hydroxybenzoic acid) as major product','Carboxylation of sodium phenoxide gives salicylate, which yields salicylic acid on acidification.'],
+reimer:['Reimer–Tiemann reaction','Phenol','CHCl₃ and aqueous NaOH, followed by acidification','Salicylaldehyde (o-hydroxybenzaldehyde) as major product','Formylation occurs mainly at the ortho position.'],
+williamson:['Williamson ether synthesis','Sodium alkoxide + primary alkyl halide','Nucleophilic substitution (SN2)','Ether (R–O–R′)','Primary alkyl halides generally favour SN2; tertiary halides tend to undergo elimination.'],
+ethercleavage:['Cleavage of ether by HI','Ether (R–O–R′)','Excess HI, heat','Alcohol and/or alkyl iodide, depending on structure and conditions','Ether cleavage proceeds by C–O bond breaking; aryl–O bonds behave differently from alkyl–O bonds.']
+};
+function reactionUpdate(){let r=reactions[$('reactionSelect').value];$('reactionTitle').textContent=r[0];$('reactants').textContent=r[1];$('reagent').textContent=r[2];$('product').textContent=r[3];$('reactionNote').textContent=r[4];}
+$('reactionSelect').onchange=reactionUpdate;reactionUpdate();
+
+const quiz=[
+{q:'Which functional group is present in alcohols?',o:['–CHO','–OH','–COOH','–CO–'],a:1,x:'Alcohols contain a hydroxyl group, R–OH.'},
+{q:'In phenol, the –OH group is directly attached to:',o:['An alkyl carbon','An aromatic ring','An oxygen atom','A carbonyl carbon'],a:1,x:'Phenol has –OH directly bonded to an aromatic ring.'},
+{q:'Which formula represents an ether?',o:['R–OH','R–CHO','R–O–R′','R–COOH'],a:2,x:'Ethers contain an oxygen atom linking two carbon groups.'},
+{q:'Which is a secondary alcohol?',o:['Ethanol','Propan-1-ol','Propan-2-ol','2-methylpropan-2-ol'],a:2,x:'In propan-2-ol, the carbon bearing –OH is attached to two other carbon atoms.'},
+{q:'Phenol is more acidic than ethanol mainly because:',o:['Phenol has more hydrogen atoms','Phenoxide ion is resonance stabilised','Ethanol is aromatic','Phenol has no O–H bond'],a:1,x:'Resonance stabilisation of phenoxide makes loss of H⁺ more favourable.'},
+{q:'The major product of controlled oxidation of a primary alcohol is initially:',o:['Ketone','Aldehyde','Ether','Alkane'],a:1,x:'Primary alcohols are oxidised first to aldehydes; further oxidation gives acids.'},
+{q:'Oxidation of a secondary alcohol generally gives:',o:['A ketone','An aldehyde','An ether','An ester'],a:0,x:'Secondary alcohols oxidise to ketones.'},
+{q:'Phenol reacts with bromine water to give:',o:['Benzene','2,4,6-tribromophenol','Cyclohexane','Benzoic acid'],a:1,x:'The activated aromatic ring forms 2,4,6-tribromophenol, seen as a white precipitate.'},
+{q:'Kolbe–Schmitt reaction of sodium phenoxide followed by acidification gives:',o:['Salicylic acid','Benzyl alcohol','Anisole','Ethene'],a:0,x:'Carboxylation gives salicylic acid after acidification.'},
+{q:'Reimer–Tiemann reaction of phenol gives mainly:',o:['Salicylaldehyde','Acetone','Ethanoic acid','Anisole'],a:0,x:'The major ortho-formylation product is salicylaldehyde.'},
+{q:'Williamson synthesis is used to prepare:',o:['Alcohols only','Ethers','Aldehydes only','Carboxylic acids only'],a:1,x:'An alkoxide reacts with an alkyl halide to form an ether.'},
+{q:'Williamson synthesis generally works best with:',o:['Primary alkyl halides','Tertiary alkyl halides','Aryl halides in all cases','Vinyl halides'],a:0,x:'Primary alkyl halides favour the SN2 pathway.'},
+{q:'Which compound is not a phenol?',o:['C₆H₅OH','o-cresol','Benzyl alcohol','p-cresol'],a:2,x:'In benzyl alcohol, –OH is attached to CH₂, not directly to the aromatic ring.'},
+{q:'Dehydration of ethanol under suitable conditions gives:',o:['Ethene','Ethane','Ethanoic acid','Methanol'],a:0,x:'Removal of water from ethanol forms ethene.'},
+{q:'The functional group in ethers is:',o:['–O–','–OH','–COOH','–NH₂'],a:0,x:'An ether has an oxygen atom between two carbon groups.'}
+];
+const qhost=$('questions');
+quiz.forEach((q,i)=>{let d=document.createElement('div');d.className='question';d.innerHTML=`<p>${i+1}. ${q.q}</p><div class="options">${q.o.map((v,j)=>`<label><input type="radio" name="q${i}" value="${j}"><span>${String.fromCharCode(65+j)}. ${v}</span></label>`).join('')}</div><div class="feedback" id="fb${i}"></div>`;qhost.appendChild(d);});
+function progress(){let n=quiz.filter((q,i)=>document.querySelector(`input[name=q${i}]:checked`)).length;$('progress').textContent=n+' of 15 answered';}
+qhost.addEventListener('change',progress);
+$('checkBtn').onclick=()=>{let s=0;quiz.forEach((q,i)=>{let a=document.querySelector(`input[name=q${i}]:checked`),f=$('fb'+i);if(a&&+a.value===q.a){s++;f.className='feedback correct';f.textContent='Correct! '+q.x;}else{f.className='feedback wrong';f.textContent='Correct answer: '+String.fromCharCode(65+q.a)+'. '+q.o[q.a]+'. '+q.x;}});$('score').textContent='Score: '+s+' / 15';$('finalFeedback').textContent=s>=13?'Excellent!':s>=9?'Good effort. Review the explanations.':'Revise the reaction explorer and concept map, then try again.';};
+$('resetBtn').onclick=()=>{document.querySelectorAll('#questions input').forEach(x=>x.checked=false);quiz.forEach((q,i)=>{$('fb'+i).textContent='';});$('score').textContent='Score: — / 15';$('finalFeedback').textContent='';progress();};
+
+const examData=[
+['The functional group of alcohols is:','ஆல்கஹால்களின் வினைசெயல் தொகுதி:',['–CHO','–OH','–COOH','–O–'],1,'Alcohols contain R–OH. / ஆல்கஹால்களில் R–OH உள்ளது.'],
+['The functional group of ethers is:','ஈதர்களின் வினைசெயல் தொகுதி:',['–OH','–O–','–CO–','–CHO'],1,'An ether has R–O–R′. / ஈதரில் R–O–R′ அமைப்பு உள்ளது.'],
+['Phenol contains –OH directly attached to:','பீனாலில் –OH நேரடியாக இணைந்திருப்பது:',['Alkyl group','Aromatic ring','Carbonyl carbon','Ether oxygen'],1,'The hydroxyl group is directly bonded to an aromatic ring. / –OH நறுமண வளையத்துடன் நேரடியாக இணைகிறது.'],
+['Which is a primary alcohol?','முதன்மை ஆல்கஹால் எது?',['Propan-2-ol','Ethanol','2-methylpropan-2-ol','Butan-2-ol'],1,'The –OH-bearing carbon in ethanol is attached to one carbon. / எத்தனாலில் –OH கொண்ட கார்பன் ஒரு கார்பனுடன் இணைகிறது.'],
+['Which is a secondary alcohol?','இரண்டாம் நிலை ஆல்கஹால் எது?',['Propan-1-ol','Propan-2-ol','Methanol','Ethanol'],1,'The –OH-bearing carbon is attached to two other carbons. / –OH கொண்ட கார்பன் இரண்டு கார்பன்களுடன் இணைகிறது.'],
+['Which is a tertiary alcohol?','மூன்றாம் நிலை ஆல்கஹால் எது?',['Methanol','Ethanol','Propan-2-ol','2-methylpropan-2-ol'],3,'The carbon bearing –OH is attached to three carbon groups. / –OH கொண்ட கார்பன் மூன்று கார்பன் தொகுதிகளுடன் இணைகிறது.'],
+['Benzyl alcohol is classified as:','பென்சைல் ஆல்கஹால் வகை:',['Phenol','Primary alcohol','Ether','Ketone'],1,'Its –OH is on the side-chain carbon, not directly on the ring. / –OH பக்கச் சங்கிலி கார்பனில் உள்ளது.'],
+['The IUPAC name of CH₃OCH₃ is:','CH₃OCH₃-ன் IUPAC பெயர்:',['Methoxy methane','Methoxymethane','Ethanol','Methanal'],1,'The common name is dimethyl ether; IUPAC name is methoxymethane. / பொதுப்பெயர் டைமெத்தில் ஈதர்.'],
+['The common name of CH₃CH₂OH is:','CH₃CH₂OH-ன் பொதுப்பெயர்:',['Methyl alcohol','Ethyl alcohol','Propyl alcohol','Phenyl alcohol'],1,'Ethanol is commonly called ethyl alcohol. / எத்தனால் எத்தில் ஆல்கஹால் எனப்படும்.'],
+['Phenol is more acidic than ethanol because:','எத்தனாலை விட பீனால் அதிக அமிலத்தன்மை கொண்டதற்குக் காரணம்:',['Phenoxide ion is resonance stabilised','Phenol has no oxygen','Ethanol is ionic','Phenol has no hydrogen'],0,'Resonance stabilises the phenoxide conjugate base. / பீனாக்சைடு அயனி ஒத்திசைவால் நிலைப்படுத்தப்படுகிறது.'],
+['The conjugate base of phenol is:','பீனாலின் இணை காரம்:',['Ethoxide','Phenoxide','Methoxide','Hydroxide only'],1,'Loss of H⁺ gives phenoxide ion. / H⁺ நீங்கும்போது பீனாக்சைடு உருவாகிறது.'],
+['The first oxidation product of a primary alcohol is generally:','முதன்மை ஆல்கஹாலின் முதல் ஆக்சிஜனேற்றப் பொருள்:',['Ketone','Aldehyde','Ether','Alkene'],1,'Primary alcohols oxidise first to aldehydes. / முதலில் ஆல்டிஹைடு உருவாகிறது.'],
+['Oxidation of a secondary alcohol gives:','இரண்டாம் நிலை ஆல்கஹாலின் ஆக்சிஜனேற்றம் தருவது:',['Aldehyde','Ketone','Carboxylic acid directly in ordinary oxidation','Ether'],1,'Secondary alcohols yield ketones. / கீட்டோன் உருவாகிறது.'],
+['A tertiary alcohol is generally resistant to mild oxidation because:','மூன்றாம் நிலை ஆல்கஹால் மிதமான ஆக்சிஜனேற்றத்திற்கு எதிர்ப்புக் காட்டுவதன் காரணம்:',['It has no alpha hydrogen on the carbon bearing OH','It contains no oxygen','It is ionic','It is an ether'],0,'Oxidation without carbon-carbon bond cleavage is difficult because the OH-bearing carbon lacks a hydrogen. / –OH கொண்ட கார்பனில் ஹைட்ரஜன் இல்லை.'],
+['Dehydration of ethanol produces:','எத்தனாலின் நீர்நீக்கம் உருவாக்குவது:',['Ethane','Ethene','Ethanoic acid','Methanal'],1,'Elimination of water forms ethene. / நீர் நீக்கத்தால் எத்தீன் உருவாகிறது.'],
+['Intermolecular dehydration of ethanol under suitable conditions can produce:','சரியான சூழலில் எத்தனாலின் மூலக்கூறிடை நீர்நீக்கம் உருவாக்குவது:',['Ethoxyethane','Ethene only','Ethanal','Ethanoic acid'],0,'Two ethanol molecules can form ethoxyethane and water. / இரண்டு எத்தனால் மூலக்கூறுகள் ஈதரை உருவாக்கலாம்.'],
+['Alcohols react with sodium to release:','ஆல்கஹால்கள் சோடியத்துடன் வினைபுரிந்து வெளியிடுவது:',['Oxygen','Hydrogen','Nitrogen','Chlorine'],1,'Sodium alkoxide and hydrogen are formed. / சோடியம் ஆல்காக்சைடு மற்றும் ஹைட்ரஜன் உருவாகும்.'],
+['Phenol with bromine water gives:','புரோமின் நீருடன் பீனால் தருவது:',['Bromobenzene only','2,4,6-tribromophenol','Benzoic acid','Cyclohexanol'],1,'A white precipitate of 2,4,6-tribromophenol forms. / வெள்ளை வீழ்படிவம் உருவாகும்.'],
+['The white precipitate in phenol-bromine water test is:','பீனால்-புரோமின் நீர் சோதனையில் வெள்ளை வீழ்படிவு:',['Phenoxide','2,4,6-tribromophenol','Benzene','Bromomethane'],1,'It is 2,4,6-tribromophenol. / 2,4,6-ட்ரைபுரோமோபீனால்.'],
+['Phenol reacts with dilute nitric acid to form mainly a mixture of:','நீர்த்த நைட்ரிக் அமிலத்துடன் பீனால் வினைபுரிந்து முக்கியமாக உருவாக்குவது:',['o- and p-nitrophenol','Only m-nitrophenol','Benzoic acid','Aniline'],0,'The –OH group directs electrophilic substitution to ortho and para positions. / –OH ஆர்த்தோ, பாரா இடங்களை வழிநடத்துகிறது.'],
+['Kolbe–Schmitt reaction uses:','கோல்ப்–ஷ்மிட் வினையில் பயன்படுத்தப்படுவது:',['Sodium phenoxide and CO₂','Ethanol and HCl','Phenol and H₂','Ether and oxygen'],0,'Sodium phenoxide is carboxylated with carbon dioxide. / சோடியம் பீனாக்சைடு CO₂ உடன் கார்பாக்சிலேற்றம் அடைகிறது.'],
+['The major acid product of Kolbe–Schmitt reaction after acidification is:','கோல்ப்–ஷ்மிட் வினைக்குப் பின் அமிலமயமாக்கலில் கிடைக்கும் முக்கிய அமிலம்:',['Salicylic acid','Acetic acid','Citric acid','Oxalic acid'],0,'The product is salicylic acid (o-hydroxybenzoic acid). / சாலிசிலிக் அமிலம்.'],
+['Reimer–Tiemann reaction introduces which group into phenol ring?','ரைமர்–டீமன் வினை பீனால் வளையத்தில் அறிமுகப்படுத்தும் தொகுதி:',['–CHO','–COOH','–NH₂','–CH₃'],0,'It introduces a formyl group, mainly at the ortho position. / ஃபார்மைல் தொகுதி ஆர்த்தோ இடத்தில் சேர்கிறது.'],
+['The major product of Reimer–Tiemann reaction is:','ரைமர்–டீமன் வினையின் முக்கிய விளைபொருள்:',['Salicylaldehyde','Salicylic acid','Anisole','Benzyl alcohol'],0,'Salicylaldehyde is the major ortho product. / சாலிசிலால்டிஹைடு முக்கிய விளைபொருள்.'],
+['Williamson synthesis prepares:','வில்லியம்சன் தொகுப்பு தயாரிப்பது:',['Ethers','Phenols only','Aldehydes only','Alkanes only'],0,'Alkoxide reacts with an alkyl halide to give ether. / ஆல்காக்சைடு ஆல்கைல் ஹாலைடுடன் வினைபுரிந்து ஈதர் தரும்.'],
+['Williamson synthesis generally follows:','வில்லியம்சன் தொகுப்பு பொதுவாகப் பின்பற்றும் வினை:',['SN1','SN2','Free radical substitution','Electrophilic addition'],1,'Ether formation commonly proceeds by SN2. / பொதுவாக SN2 வழிமுறை.'],
+['The best alkyl halide substrate for Williamson synthesis is usually:','வில்லியம்சன் தொகுப்பிற்கு பொதுவாக ஏற்ற ஆல்கைல் ஹாலைடு:',['Primary alkyl halide','Tertiary alkyl halide','Aryl halide','Vinyl halide'],0,'Primary halides favour SN2 and limit elimination. / முதன்மை ஹாலைடுகள் SN2-ஐ ஆதரிக்கும்.'],
+['Anisole is also known as:','அனிசோல் எனப்படும் மற்றொரு பெயர்:',['Methoxybenzene','Hydroxybenzene','Ethoxyethane','Benzyl alcohol'],0,'Anisole is methoxybenzene, C₆H₅OCH₃. / மெத்தாக்சிபென்சீன்.'],
+['Cleavage of an unsymmetrical ether by HI generally depends on:','சமமற்ற ஈதரை HI மூலம் பிளப்பது எதைச் சார்ந்தது?',['Structure of alkyl groups and reaction conditions','Only colour','Only density','Only melting point'],0,'The cleavage pathway depends on substrate structure and conditions. / ஆல்கைல் தொகுதிகளின் அமைப்பு மற்றும் சூழ்நிலைகள்.'],
+['Ethers generally have lower boiling points than isomeric alcohols because ethers:','ஒத்த ஐசோமர் ஆல்கஹால்களை விட ஈதர்களின் கொதிநிலை குறைவாக இருப்பதன் காரணம்:',['Cannot form intermolecular hydrogen bonds with themselves','Are ionic','Have stronger O–H bonds','Have no oxygen'],0,'Ethers lack an O–H bond and cannot hydrogen-bond to each other as alcohols do. / தங்களுக்குள் O–H ஹைட்ரஜன் பிணைப்பு அமைக்க இயலாது.'],
+['Alcohols have relatively high boiling points due to:','ஆல்கஹால்களின் கொதிநிலை ஒப்பீட்டளவில் அதிகமாக இருப்பதற்குக் காரணம்:',['Intermolecular hydrogen bonding','Ionic bonding only','No intermolecular forces','Metallic bonding'],0,'Hydrogen bonding between alcohol molecules raises boiling points. / மூலக்கூறிடை ஹைட்ரஜன் பிணைப்பு.'],
+['Lower alcohols are soluble in water mainly because they:','குறைந்த கார்பன் எண்ணிக்கையுள்ள ஆல்கஹால்கள் நீரில் கரைவதற்குக் காரணம்:',['Form hydrogen bonds with water','Are nonpolar only','Are ionic salts','React completely with water'],0,'The –OH group forms hydrogen bonds with water. / –OH குழு நீருடன் ஹைட்ரஜன் பிணைப்பு அமைக்கிறது.'],
+['As the alkyl chain length of an alcohol increases, water solubility generally:','ஆல்கஹாலின் ஆல்கைல் சங்கிலி நீளம் அதிகரிக்கும்போது நீரில் கரைதிறன் பொதுவாக:',['Increases','Decreases','Remains identical','Becomes infinite'],1,'The hydrophobic alkyl portion becomes more significant. / நீரை வெறுக்கும் ஆல்கைல் பகுதி அதிகரிக்கிறது.'],
+['Phenol is more acidic than aliphatic alcohol because:','அலிபாட்டிக் ஆல்கஹாலை விட பீனால் அமிலத்தன்மை அதிகம்; ஏனெனில்:',['Phenoxide is resonance stabilised','Phenol has no lone pairs','Alcohols have no oxygen','Phenol is a salt'],0,'Resonance stabilises the phenoxide ion. / பீனாக்சைடு அயனி ஒத்திசைவால் நிலைபெறுகிறது.'],
+['Which compound is not a phenol?','பீனால் அல்லாத சேர்மம் எது?',['Phenol','o-cresol','Benzyl alcohol','p-cresol'],2,'Benzyl alcohol has –OH on the side-chain carbon. / பென்சைல் ஆல்கஹாலில் –OH பக்கச் சங்கிலியில் உள்ளது.'],
+['The common name of methoxybenzene is:','மெத்தாக்சிபென்சீனின் பொதுப்பெயர்:',['Anisole','Phenol','Toluene','Benzaldehyde'],0,'Methoxybenzene is anisole. / அனிசோல்.'],
+['Which reagent oxidises primary alcohols to carboxylic acids under suitable conditions?','சரியான சூழலில் முதன்மை ஆல்கஹாலை கார்பாக்சிலிக் அமிலமாக ஆக்சிஜனேற்றுவது:',['Acidified potassium dichromate','NaCl solution','Dilute sugar solution','Nitrogen gas'],0,'Strong oxidation with acidified dichromate can take aldehydes further to acids. / அமிலமய பொட்டாசியம் டைகுரோமேட் வலுவான ஆக்சிஜனேற்றியாகும்.'],
+['The product of oxidation of propan-2-ol is:','புரோப்பான்-2-ஆலின் ஆக்சிஜனேற்றப் பொருள்:',['Propanal','Propanone','Propanoic acid directly','Propene'],1,'A secondary alcohol forms a ketone, propanone. / புரோப்பனோன் உருவாகிறது.'],
+['An ether contains how many oxygen atoms in its functional group?','ஈதரின் வினைசெயல் தொகுதியில் எத்தனை ஆக்சிஜன் அணுக்கள் உள்ளன?',['One','Two','Three','None'],0,'The ether linkage is one oxygen atom between two carbon groups. / இரண்டு கார்பன் தொகுதிகளுக்கிடையில் ஒரு ஆக்சிஜன்.'],
+['The bond angle around oxygen in simple ethers is approximately:','எளிய ஈதர்களில் ஆக்சிஜனைச் சுற்றிய பிணைப்புக் கோணம் தோராயமாக:',['90°','110°','180°','360°'],1,'The C–O–C angle is close to 110° in simple ethers. / சுமார் 110°.'],
+['Phenol gives a coloured complex with neutral:','நடுநிலை நிலையில் பீனால் நிறமுள்ள அணைவுச் சேர்மம் தருவது:',['Ferric chloride solution','Sodium chloride','Barium chloride','Ammonia gas'],0,'Phenol gives a characteristic violet/purple complex with neutral FeCl₃. / நடுநிலை FeCl₃ உடன் ஊதா நிறம் தரும்.'],
+['The reaction of alcohol with carboxylic acid to form ester is called:','ஆல்கஹால் மற்றும் கார்பாக்சிலிக் அமிலம் சேர்ந்து எஸ்டர் உருவாக்கும் வினை:',['Esterification','Hydrogenation','Polymerisation','Halogenation'],0,'Esterification forms an ester and water, commonly acid-catalysed. / எஸ்டராக்கம்.'],
+['The functional group in an ester is:','எஸ்டரின் வினைசெயல் தொகுதி:',['–COO–','–O– only','–OH','–CHO'],0,'Esters contain the –COO– linkage. / –COO– அமைப்பு.'],
+['Which compound can show intermolecular hydrogen bonding with itself?','தன்னுடன் மூலக்கூறிடை ஹைட்ரஜன் பிணைப்பு காட்டக்கூடியது:',['Ethanol','Dimethyl ether','Methoxyethane','Ethoxyethane'],0,'Ethanol has an O–H bond and can form hydrogen bonds. / எத்தனாலில் O–H பிணைப்பு உள்ளது.'],
+['The –OH group in phenol activates the benzene ring towards:','பீனாலில் உள்ள –OH தொகுதி பென்சீன் வளையத்தை எதற்குச் செயலூக்குகிறது?',['Electrophilic substitution','Nucleophilic addition only','Free radical polymerisation','Combustion only'],0,'The lone pair donation activates the ring and directs ortho/para substitution. / ஆர்த்தோ, பாரா இடங்களை வழிநடத்தும்.'],
+['In phenol, the –OH group is:','பீனாலில் –OH தொகுதி:',['Ortho/para directing and activating','Meta directing and deactivating','Only meta directing','Non-directing'],0,'The –OH group is strongly activating and ortho/para directing. / செயலூக்கி; ஆர்த்தோ/பாரா வழிநடத்தி.'],
+['The major product when anisole undergoes bromination is generally:','அனிசோலின் புரோமினேற்றத்தில் பொதுவாக முக்கியமாக உருவாகுவது:',['o- and p-bromoanisole (para often major)','Only m-bromoanisole','Bromophenol only','Bromomethane only'],0,'The methoxy group activates and directs ortho/para; para is often favoured sterically. / மெத்தாக்சி ஆர்த்தோ/பாரா வழிநடத்தும்.'],
+['The best description of an ether is:','ஈதரின் சரியான விளக்கம்:',['An oxygen atom bonded to two carbon groups','An –OH group on benzene','A carbonyl group','A nitrogen atom between carbons'],0,'General structure R–O–R′. / பொதுவான அமைப்பு R–O–R′.'],
+['A primary alcohol on complete oxidation generally forms:','முதன்மை ஆல்கஹாலின் முழுமையான ஆக்சிஜனேற்றத்தில் பொதுவாக உருவாவது:',['Carboxylic acid','Ketone','Ether','Alkane'],0,'Primary alcohol → aldehyde → carboxylic acid. / ஆல்டிஹைடு வழியாக கார்பாக்சிலிக் அமிலம்.'],
+['The product formed when sodium phenoxide reacts with CO₂ and is acidified is:','சோடியம் பீனாக்சைடு CO₂ உடன் வினைபுரிந்து அமிலமயமாக்கும்போது உருவாவது:',['Salicylic acid','Phenyl methanol','Anisole','Benzene'],0,'Kolbe–Schmitt reaction yields salicylic acid. / சாலிசிலிக் அமிலம்.'],
+['The product of phenol in Reimer–Tiemann reaction is mainly:','ரைமர்–டீமன் வினையில் பீனால் தரும் முக்கிய விளைபொருள்:',['o-Hydroxybenzaldehyde','o-Hydroxybenzoic acid','Ethoxybenzene','Cyclohexanone'],0,'o-Hydroxybenzaldehyde is salicylaldehyde. / சாலிசிலால்டிஹைடு.']
+];
+
+let student={},active=false,remaining=2700,interval=null,answers={};
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function saveStudent(){student={name:$('studentName').value.trim(),klass:$('studentClass').value.trim(),school:$('studentSchool').value.trim()};if(!student.name){$('studentStatus').textContent='Please enter student name.';return false;}localStorage.setItem('hydroxylStudent',JSON.stringify(student));$('studentStatus').textContent='Student details saved on this device.';return true;}
+try{let s=JSON.parse(localStorage.getItem('hydroxylStudent')||'{}');$('studentName').value=s.name||'';$('studentClass').value=s.klass||'';$('studentSchool').value=s.school||'';}catch(e){}
+$('saveStudent').onclick=saveStudent;
+const host=$('examQuestions');
+examData.forEach((q,i)=>{let d=document.createElement('div');d.className='question';d.innerHTML=`<p>${i+1}. ${q[0]}</p><p class="small">${q[1]}</p><div class="options">${q[2].map((v,j)=>`<label><input type="radio" name="e${i}" value="${j}"><span>${String.fromCharCode(65+j)}. ${v}</span></label>`).join('')}</div><div class="feedback" id="ef${i}"></div>`;host.appendChild(d);});
+host.addEventListener('change',e=>{if(e.target.matches('input[type=radio]'))answers[e.target.name]=+e.target.value;});
+function tick(){let m=Math.floor(remaining/60),s=remaining%60;$('timer').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');}
+function start(){if(!saveStudent()||active)return;active=true;answers={};remaining=+$('duration').value*60;host.querySelectorAll('input').forEach(x=>x.checked=false);host.querySelectorAll('.feedback').forEach(x=>x.textContent='');$('examResult').style.display='none';$('startExam').disabled=true;$('submitExam').disabled=false;$('examStatus').textContent='Test in progress.';tick();interval=setInterval(()=>{remaining--;tick();if(remaining<=0)submit(true);},1000);host.scrollIntoView({behavior:'smooth'});}
+function submit(auto){if(!active)return;active=false;clearInterval(interval);let score=0,n=0;examData.forEach((q,i)=>{let a=answers['e'+i],f=$('ef'+i);if(a!==undefined)n++;if(a===q[3]){score++;f.className='feedback correct';f.textContent='Correct. '+q[4];}else{f.className='feedback wrong';f.textContent='Correct answer: '+String.fromCharCode(65+q[3])+'. '+q[2][q[3]]+'. '+q[4];}});let rec={...student,score,total:50,percent:score*2,answered:n,date:new Date().toLocaleString()};let list=[];try{list=JSON.parse(localStorage.getItem('hydroxylResults')||'[]');}catch(e){}list.push(rec);localStorage.setItem('hydroxylResults',JSON.stringify(list));$('examResult').style.display='block';$('examResult').innerHTML=`<h3>Assessment result</h3><div class="metric">${score}/50 (${score*2}%)</div><p><b>Student:</b> ${esc(student.name)} | <b>Answered:</b> ${n}/50</p><p>${auto?'Time is up. ':'Submitted. '}Review the bilingual explanations below.</p>`;$('examStatus').textContent='Completed. Result saved locally.';$('startExam').disabled=false;$('submitExam').disabled=true;dashboard();$('examResult').scrollIntoView({behavior:'smooth'});}
+$('startExam').onclick=start;$('submitExam').onclick=()=>submit(false);
+function dashboard(){let a=[];try{a=JSON.parse(localStorage.getItem('hydroxylResults')||'[]');}catch(e){}$('attempts').textContent=a.length;$('average').textContent=a.length?(a.reduce((s,x)=>s+x.score,0)/a.length).toFixed(1)+'/50':'—';$('highest').textContent=a.length?Math.max(...a.map(x=>x.score))+'/50':'—';$('resultRows').innerHTML=a.length?a.slice().reverse().map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.klass)}</td><td>${x.score}/50 (${x.percent}%)</td><td>${esc(x.date)}</td></tr>`).join(''):'<tr><td colspan="4">No results yet.</td></tr>';}
+$('export').onclick=()=>{let a=[];try{a=JSON.parse(localStorage.getItem('hydroxylResults')||'[]');}catch(e){}if(!a.length){alert('No results to export.');return;}let csv=[['Student','Class','School','Score','Total','Percent','Answered','Date'],...a.map(x=>[x.name,x.klass,x.school,x.score,x.total,x.percent,x.answered,x.date])].map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');let link=document.createElement('a'),url=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));link.href=url;link.download='hydroxyl_compounds_ether_results.csv';link.click();URL.revokeObjectURL(url);};
+$('clear').onclick=()=>{if(confirm('Clear all saved assessment results on this browser?')){localStorage.removeItem('hydroxylResults');dashboard();}};
+dashboard();
+</script>
+<script src="../ncert-tracker.js?v=5.04" defer></script>
+</body></html>

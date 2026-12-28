@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0"/>
+<title>Class 11 Physics — Master Formula Sheet, Constants &amp; Full Mock Test (Ch 1–10) | NCERT NEET/JEE Notes &amp; MCQs</title>
+<meta name="cg-ncert-id" content="c11_p_add1"/>
+<meta name="cg-ncert-class" content="11"/>
+<meta name="cg-ncert-subj" content="physics"/>
+<meta name="cg-ncert-ch" content="Additional_1"/>
+<meta name="cg-ncert-en" content="Master Formula Sheet, Constants &amp; Full Mock Test (Ch 1–10)"/>
+<meta name="cg-ncert-ta" content="முழு சூத்திரத் தொகுப்பு, மாறிலிகள் &amp; மாதிரித் தேர்வு (Ch 1–10)"/>
+<meta name="cg-ncert-mcqs" content="46"/>
+<style>
+  :root {
+    --bg: #f1f5f9; --card: #ffffff; --ink: #0f172a; --muted: #475569;
+    --primary: #0284c7; --primary-dark: #0369a1; --indigo: #4f46e5;
+    --green: #059669; --red: #dc2626; --amber: #d97706; --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: system-ui, -apple-system, 'Noto Sans Tamil', sans-serif; line-height: 1.6; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 18px 14px 48px; }
+  .hero {
+    background: linear-gradient(135deg, #0c4a6e 0%, #0284c7 60%, #4f46e5 100%);
+    color: #fff; border-radius: 18px; padding: 22px 20px; margin-bottom: 16px;
+    box-shadow: 0 10px 24px rgba(2, 132, 199, 0.22);
+  }
+  .hero .tag { font-size: 12px; font-weight: 800; background: rgba(255,255,255,0.18); padding: 4px 10px; border-radius: 999px; display: inline-block; margin-bottom: 8px; }
+  .hero h1 { margin: 0 0 4px; font-size: clamp(1.3rem, 2.6vw, 1.8rem); }
+  .hero .ta-sub { font-size: 0.95rem; color: #e0f2fe; font-weight: 600; }
+  .mode-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+  .mode-btn {
+    flex: 1; min-width: 200px; padding: 12px 16px; border-radius: 12px; border: 2px solid #cbd5e1;
+    background: #fff; color: #1e293b; font-size: 14.5px; font-weight: 800; cursor: pointer;
+    font-family: inherit; transition: all 0.15s;
+  }
+  .mode-btn.active { background: #0f172a; color: #fff; border-color: #0f172a; box-shadow: 0 6px 14px rgba(15,23,42,0.18); }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .quiz-toolbar {
+    background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px;
+    margin-bottom: 14px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+    position: sticky; top: 52px; z-index: 50; box-shadow: 0 4px 12px rgba(15,23,42,0.06);
+  }
+  .stat-pill { background: #eff6ff; color: #1e3a8a; border: 1px solid #bfdbfe; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+  .btn { border: none; border-radius: 10px; padding: 9px 16px; font-size: 13.5px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .btn-submit { background: linear-gradient(90deg, #059669, #10b981); color: #fff; }
+  .btn-reset { background: #e2e8f0; color: #0f172a; }
+  #scoreBox {
+    display: none; background: #fff; border-radius: 16px; padding: 18px; margin-bottom: 16px;
+    border: 2px solid #10b981; box-shadow: 0 8px 20px rgba(16,185,129,0.12);
+  }
+  .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .f-btn { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; border-radius: 999px; padding: 6px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .f-btn.active { background: #1e3a8a; color: #fff; border-color: #1e3a8a; }
+  .q-card {
+    background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+    margin-bottom: 12px; box-shadow: 0 2px 6px rgba(15,23,42,0.03);
+  }
+  .q-card.is-correct { border-left: 5px solid var(--green); background: #f0fdf4; }
+  .q-card.is-wrong { border-left: 5px solid var(--red); background: #fef2f2; }
+  .q-head { font-weight: 700; font-size: 15px; margin-bottom: 10px; color: var(--ink); }
+  .opt-lbl {
+    display: flex; align-items: flex-start; gap: 9px; padding: 8px 11px; margin-bottom: 6px;
+    border-radius: 10px; border: 1px solid #e2e8f0; background: #f8fafc; cursor: pointer; font-size: 14px;
+    transition: background 0.12s;
+  }
+  .opt-lbl:hover { background: #eff6ff; border-color: #93c5fd; }
+  .opt-lbl.opt-right { background: #dcfce7 !important; border-color: #22c55e !important; font-weight: 700; }
+  .opt-lbl.opt-wrong { background: #fee2e2 !important; border-color: #ef4444 !important; }
+  .q-fb { margin-top: 8px; padding: 9px 12px; border-radius: 10px; font-size: 13px; display: none; }
+  .q-fb.ok { background: #dcfce7; color: #166534; }
+  .q-fb.err { background: #fee2e2; color: #991b1b; }
+  .notes-card {
+    background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 22px;
+    box-shadow: 0 4px 12px rgba(15,23,42,0.04);
+  }
+  .sec-h3 { color: #0c4a6e; border-bottom: 2px solid #bae6fd; padding-bottom: 5px; margin: 22px 0 10px; font-size: 1.08rem; }
+  .sec-h4 { color: #1e3a8a; margin: 16px 0 6px; font-size: 0.98rem; }
+  .note-ul { margin: 6px 0 12px 20px; padding: 0; }
+  .note-ul li { margin-bottom: 5px; font-size: 14.2px; }
+  .notes-card p { margin: 0 0 10px; font-size: 14.3px; color: #1e293b; }
+  .note-callout { padding: 10px 14px; border-radius: 10px; margin: 12px 0 6px; font-size: 13.8px; }
+  .box-formula { background: #eff6ff; border-left: 4px solid #2563eb; color: #1e3a8a; }
+  .box-alert { background: #fef3c7; border-left: 4px solid #d97706; color: #92400e; }
+  .box-example { background: #ecfdf5; border-left: 4px solid #059669; color: #065f46; }
+  .box-remember { background: #f5f3ff; border-left: 4px solid #7c3aed; color: #4c1d95; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <span class="tag">Class 11 NCERT Physics • Appendix A–C (Ch 1–10) • NEET / JEE</span>
+    <h1>Master Formula Sheet, Constants &amp; Full Mock Test (Ch 1–10)</h1>
+    <div class="ta-sub">முழு சூத்திரத் தொகுப்பு, மாறிலிகள் &amp; மாதிரித் தேர்வு (Ch 1–10) — 46 Interactive MCQs + முழுப் பாடக்குறிப்புகள்</div>
+  </header>
+
+  <div class="mode-tabs">
+    <button type="button" class="mode-btn active" id="tabQuizBtn" onclick="switchMode('quiz')">📝 Online MCQ தேர்வு &amp; மீளாய்வு (46 வினாக்கள்)</button>
+    <button type="button" class="mode-btn" id="tabNotesBtn" onclick="switchMode('notes')">📘 முழுப் பாடக்குறிப்புகள் &amp; சூத்திரங்கள் (Study Notes)</button>
+  </div>
+
+  <section id="panelQuiz" class="panel active">
+    <div class="quiz-toolbar">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <span class="stat-pill" id="attCount">பதிலளித்தவை: 0 / 46</span>
+        <span class="stat-pill" id="timerPill">⏱️ 00:00</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-submit" onclick="submitQuiz()">✅ விடைகளைச் சரிபார் (Submit)</button>
+        <button type="button" class="btn btn-reset" onclick="resetQuiz()">🔄 மீண்டும் தொடங்கு</button>
+      </div>
+    </div>
+
+    <div id="scoreBox"></div>
+    <div id="quizQuestions"></div>
+  </section>
+
+  <section id="panelNotes" class="panel">
+    <div class="notes-card">
+      <h3 class="sec-h3">APPENDIX A: MASTER FORMULA SHEET (CLASS</h3>
+<p>11 PHYSICS) Topic Key formulas Units and errors ΔZ/Z = pΔA/A + qΔB/B; LC (vernier) = 1 MSD - 1 VSD; LC (screw gauge) = pitch/N Kinematics v = u + at; s = ut + ½at2; v2 = u2 + 2as; sn = u + a(2n - 1)/2 Projectile T = 2u sinθ/g; H = u2sin2θ/2g; R = u2sin2θ/g Circular ac = v2/r = ω2r; v = ωr Laws of motion F = ma; fk = μN; banking tanθ = v2/rg; J = Δp Work and energy W = Fd cosθ; K = ½mv2; U = mgh, ½kx2; P = Fv; e = separation/approach Rotation τ = Iα; L = Iω; K = ½Iω2; I = Icm + Md2; rolling a = g sinθ/(1 + k2/R2) Gravitation F = Gm1m2/r2; g = GM/R2; ve = √(2gR); v0 = √(GM/r); T2 ∝ r3 Elasticity Y = FL/AΔL; U = ½FΔL; B = -pV/ΔV Fluids p = p0 + ρgh; A1v1 = A2v2; p + ½ρv2 + ρgh = const; vt = 2r2(ρ - σ)g/9η; h = 2S cosθ/rρg Heat Q = msΔT; Q = mL; H = KAΔT/L; E = σT4; λmT = b</p>
+<h3 class="sec-h3">APPENDIX B: IMPORTANT CONSTANTS</h3>
+<p>Constant Value Speed of light c 3 × 108 m s-1 Gravitational constant G 6.67 × 10-11 N m2 kg-2 g (Earth&#x27;s surface) 9.8 m s-2 Radius / mass of Earth 6.4 × 106 m / 6 × 1024 kg Atmospheric pressure 1.013 × 105 Pa Universal gas constant R 8.314 J mol-1 K-1 Boltzmann constant kB 1.38 × 10-23 J K-1 Stefan-Boltzmann constant σ 5.67 × 10-8 W m-2 K-4 Wien&#x27;s constant b 2.9 × 10-3 m K Specific heat of water 4186 J kg-1 K-1 Latent heat of ice / steam 3.33 × 105 / 2.26 × 106 J kg-1</p>
+<h3 class="sec-h3">APPENDIX C: MOCK TEST (45 QUESTIONS, ALL</h3>
+<p>CHAPTERS) Attempt all 46 questions. The answer key with hints follows the questions.</p>
+    </div>
+  </section>
+</div>
+
+<script>
+const QUESTIONS = [{"q": "The dimensional formula of Young's modulus is", "o": ["[M L T-2]", "[M0L0T0]", "[M L-1T-2]", "[M L2T-2]"], "a": 2, "e": "Same as pressure."}, {"q": "Percentage error in the volume of a cube whose edge has 2 % error is", "o": ["6 %", "8 %", "4 %", "2 %"], "a": 0, "e": "3 × 2."}, {"q": "A car goes 30 km at 60 km h-1 and the next 30 km at 20 km h-1. Average speed is", "o": ["40 km h-1", "30 km h-1", "25 km h-1", "35 km h-1"], "a": 1, "e": "2v1v2/(v1 + v2) = 2400/80."}, {"q": "A ball is dropped from 45 m (g = 10). Distance covered in the last second is", "o": ["15 m", "35 m", "45 m", "25 m"], "a": 3, "e": "t = 3 s; (g/2)(2 × 3 - 1)."}, {"q": "The maximum range of a projectile with speed 20 m s-1 (g = 10) is", "o": ["40 m", "10 m", "20 m", "80 m"], "a": 0, "e": "u2/g."}, {"q": "A stone tied to a 1 m string is whirled at 2 revolutions per second. Its centripetal acceleration is about", "o": ["39.5 m s-2", "630 m s-2", "4 m s-2", "158 m s-2"], "a": 3, "e": "ω2r = (4π)2."}, {"q": "The resultant of two forces 6 N and 8 N at right angles is", "o": ["14 N", "10 N", "7 N", "2 N"], "a": 1, "e": "√(36 + 64)."}, {"q": "A block of mass 5 kg is pulled on a rough floor (μ = 0.2, g = 10) by 20 N. Acceleration is", "o": ["4 m s-2", "0", "2 m s-2", "6 m s-2"], "a": 2, "e": "(20 - 10)/5."}, {"q": "The angle of repose of a surface with μ = 1 is", "o": ["45°", "60°", "90°", "30°"], "a": 0, "e": "tanθ = 1."}, {"q": "A lift going up with a = 5 m s-2 (g = 10). The apparent weight of a 60 kg man is", "o": ["600 N", "300 N", "900 N", "1200 N"], "a": 2, "e": "m(g + a)."}, {"q": "A 2 kg body at 10 m s-1 has kinetic energy", "o": ["50 J", "100 J", "200 J", "20 J"], "a": 1, "e": "½mv2."}, {"q": "A spring (k = 100 N m-1) is stretched 0.2 m. Stored energy is", "o": ["4 J", "0.2 J", "10 J", "2 J"], "a": 3, "e": "½kx2."}, {"q": "An elastic head-on collision between equal masses leads to", "o": ["sticking", "reversal of both", "both stopping", "exchange of velocities"], "a": 3, "e": "Standard result."}, {"q": "Power of a pump lifting 600 kg of water per minute through 20 m (g = 10) is", "o": ["2000 W", "20 kW", "1200 W", "200 W"], "a": 0, "e": "mgh/t."}, {"q": "The centre of mass of a uniform semicircular disc lies at", "o": ["2R/π", "4R/3π", "3R/8", "R/2"], "a": 1, "e": "Standard."}, {"q": "I of a solid sphere (M, R) about a tangent is", "o": ["3/2 MR2", "MR2", "7/5 MR2", "2/5 MR2"], "a": 2, "e": "Parallel axis theorem."}, {"q": "A skater's I halves; angular speed becomes", "o": ["four times", "same", "half", "double"], "a": 3, "e": "L conserved."}, {"q": "A ring and a disc of equal mass and radius roll down an incline; the one reaching first is the", "o": ["both together", "disc", "ring", "depends on radius"], "a": 1, "e": "Smaller k2/R2."}, {"q": "g at a depth of R/4 is", "o": ["g/4", "g/2", "3g/4", "g"], "a": 2, "e": "g(1 - d/R)."}, {"q": "Escape speed from a planet of mass 4M and radius 4R compared to Earth is", "o": ["same", "2 times", "half", "4 times"], "a": 0, "e": "√(M/R) unchanged."}, {"q": "A satellite in a circular orbit has total energy", "o": ["zero", "positive", "infinite", "negative"], "a": 3, "e": "-GMm/2r."}, {"q": "A wire of Y = 2 × 1011 Pa is stretched by strain 10-3. Stress is", "o": ["2 × 1014 Pa", "2 × 108 Pa", "2 × 10-8 Pa", "108 Pa"], "a": 1, "e": "Y × strain."}, {"q": "A rope is made of wires to increase", "o": ["density", "cost", "breaking force and flexibility", "Y"], "a": 2, "e": "Application."}, {"q": "Pressure at 30 m depth in a lake (p0 = 105, g = 10) is", "o": ["4 × 105 Pa", "105 Pa", "2 × 105 Pa", "3 × 105 Pa"], "a": 0, "e": "p0 + ρgh."}, {"q": "A block of density 800 floats in water. Fraction submerged is", "o": ["1", "0.8", "0.2", "0.5"], "a": 1, "e": "ρ/σ."}, {"q": "Water flows through a pipe narrowing to half its diameter. The speed increases by a factor of", "o": ["8", "1/2", "2", "4"], "a": 3, "e": "Area ratio 4."}, {"q": "The excess pressure in a soap bubble of radius 2 cm (S = 0.03) is", "o": ["6 Pa", "1.5 Pa", "3 Pa", "12 Pa"], "a": 0, "e": "4S/R."}, {"q": "Capillary rise of water in a tube of radius 1 mm (S = 0.07, g = 10) is about", "o": ["0.14 cm", "14 cm", "1.4 cm", "7 cm"], "a": 2, "e": "2S/rρg."}, {"q": "Terminal velocity of a sphere is proportional to", "o": ["r3", "r", "r2", "1/r"], "a": 2, "e": "Stokes' law."}, {"q": "98.6 °F equals", "o": ["40 °C", "37 °C", "36 °C", "35 °C"], "a": 1, "e": "Conversion."}, {"q": "The coefficient of volume expansion of a solid is", "o": ["α", "α/3", "2α", "3α"], "a": 3, "e": "γ = 3α."}, {"q": "1 kg of ice at 0 °C melts completely. Heat absorbed is", "o": ["3.33 × 105 J", "418.6 J", "4186 J", "2.26 × 106 J"], "a": 0, "e": "mLf."}, {"q": "Temperature at which water has maximum density is", "o": ["-4 °C", "4 °C", "100 °C", "0 °C"], "a": 1, "e": "Anomalous expansion."}, {"q": "If the absolute temperature of a black body is tripled, the radiated power becomes", "o": ["9 times", "27 times", "3 times", "81 times"], "a": 3, "e": "T4."}, {"q": "Two rods (K = 200 and 100) of equal size joined in series between 100 °C and 0 °C. Junction temperature is", "o": ["50 °C", "75 °C", "66.7 °C", "33.3 °C"], "a": 2, "e": "200(100 - T) = 100T."}, {"q": "The unit of thermal conductivity is", "o": ["W m-1K-1", "W m-2K-1", "J K-1", "J m-1"], "a": 0, "e": "From H = KAΔT/L."}, {"q": "Two vectors A = 3i + 4j and B = 4i - 3j are", "o": ["antiparallel", "parallel", "perpendicular", "equal"], "a": 2, "e": "A · B = 0."}, {"q": "A particle moves with x = 2t3 (SI). Its acceleration at t = 1 s is", "o": ["2 m s-2", "12 m s-2", "4 m s-2", "6 m s-2"], "a": 1, "e": "a = 12t."}, {"q": "A 0.5 kg ball hits a wall at 10 m s-1 and rebounds at 10 m s-1. The impulse is", "o": ["5 N s", "20 N s", "0", "10 N s"], "a": 3, "e": "m(v + v)."}, {"q": "In the vertical circle (string) the minimum speed at the top is", "o": ["√(gr)", "√(2gr)", "√(5gr)", "zero"], "a": 0, "e": "T = 0."}, {"q": "A solid cylinder rolls down an incline at 30°. Its acceleration (g = 10) is", "o": ["2.5 m s-2", "3.33 m s-2", "7.5 m s-2", "5 m s-2"], "a": 1, "e": "(2/3)g sin30°."}, {"q": "The bulk modulus of a gas under isothermal conditions equals", "o": ["zero", "its volume", "its pressure", "γ × pressure"], "a": 2, "e": "B = p."}, {"q": "A hole is made 5 m below the surface of a tank. Speed of efflux (g = 10) is", "o": ["10 m s-1", "20 m s-1", "7 m s-1", "5 m s-1"], "a": 0, "e": "√(2gh)."}, {"q": "The weight of a body is zero at", "o": ["a depth of R/2", "the equator", "the poles", "the centre of the Earth"], "a": 3, "e": "g = 0."}, {"q": "A ball dropped from 1 m rebounds to 0.25 m. The coefficient of restitution is", "o": ["0.5", "0.25", "1", "0.75"], "a": 0, "e": "√(h2/h1)."}, {"q": "The ratio of the speeds of the top and bottom points of a rolling wheel (centre speed v) is", "o": ["2v : v", "v : 0", "v : v", "2v : 0"], "a": 3, "e": "v + ωR and v - ωR."}];
+const LETTERS = ['A', 'B', 'C', 'D'];
+let submitted = false;
+let secElapsed = 0;
+let timerId = setInterval(() => {
+  if (submitted) return;
+  secElapsed++;
+  const m = String(Math.floor(secElapsed / 60)).padStart(2, '0');
+  const s = String(secElapsed % 60).padStart(2, '0');
+  const el = document.getElementById('timerPill');
+  if (el) el.textContent = '⏱️ ' + m + ':' + s;
+}, 1000);
+
+function esc(s) {
+  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function switchMode(mode) {
+  document.getElementById('panelQuiz').classList.toggle('active', mode === 'quiz');
+  document.getElementById('panelNotes').classList.toggle('active', mode === 'notes');
+  document.getElementById('tabQuizBtn').classList.toggle('active', mode === 'quiz');
+  document.getElementById('tabNotesBtn').classList.toggle('active', mode === 'notes');
+}
+
+function updateAttempted() {
+  let n = 0;
+  for (let i = 0; i < QUESTIONS.length; i++) {
+    if (document.querySelector('input[name="q' + i + '"]:checked')) n++;
+  }
+  document.getElementById('attCount').textContent = 'பதிலளித்தவை: ' + n + ' / ' + QUESTIONS.length;
+}
+
+function renderQuiz() {
+  const box = document.getElementById('quizQuestions');
+  box.innerHTML = QUESTIONS.map((q, i) => `
+    <div class="q-card" id="qcard_${i}" data-status="unanswered">
+      <div class="q-head">Q${i + 1}. ${esc(q.q)}</div>
+      ${q.o.map((opt, j) => `
+        <label class="opt-lbl" id="lbl_${i}_${j}">
+          <input type="radio" name="q${i}" value="${j}" onchange="updateAttempted()"/>
+          <span><strong>(${LETTERS[j]})</strong> ${esc(opt)}</span>
+        </label>
+      `).join('')}
+      <div class="q-fb" id="fb_${i}"></div>
+    </div>
+  `).join('');
+}
+
+function submitQuiz() {
+  submitted = true;
+  let correct = 0, wrong = 0, skipped = 0;
+  QUESTIONS.forEach((q, i) => {
+    const card = document.getElementById('qcard_' + i);
+    const fb = document.getElementById('fb_' + i);
+    const sel = document.querySelector('input[name="q' + i + '"]:checked');
+    card.classList.remove('is-correct', 'is-wrong');
+    for (let j = 0; j < 4; j++) {
+      const lb = document.getElementById('lbl_' + i + '_' + j);
+      if (lb) lb.classList.remove('opt-right', 'opt-wrong');
+    }
+    const rightLbl = document.getElementById('lbl_' + i + '_' + q.a);
+    if (rightLbl) rightLbl.classList.add('opt-right');
+
+    if (!sel) {
+      skipped++;
+      card.dataset.status = 'skipped';
+      fb.className = 'q-fb err';
+      fb.innerHTML = '⏭️ பதிலளிக்கவில்லை — சரியான விடை: <strong>(' + LETTERS[q.a] + ') ' + esc(q.o[q.a]) + '</strong><br>💡 விளக்கம்: ' + esc(q.e);
+    } else {
+      const chosen = parseInt(sel.value, 10);
+      if (chosen === q.a) {
+        correct++;
+        card.dataset.status = 'correct';
+        card.classList.add('is-correct');
+        fb.className = 'q-fb ok';
+        fb.innerHTML = '✅ சரியான விடை! 💡 விளக்கம்: ' + esc(q.e);
+      } else {
+        wrong++;
+        card.dataset.status = 'wrong';
+        card.classList.add('is-wrong');
+        const wLbl = document.getElementById('lbl_' + i + '_' + chosen);
+        if (wLbl) wLbl.classList.add('opt-wrong');
+        fb.className = 'q-fb err';
+        fb.innerHTML = '❌ தவறு — சரியான விடை: <strong>(' + LETTERS[q.a] + ') ' + esc(q.o[q.a]) + '</strong><br>💡 விளக்கம்: ' + esc(q.e);
+      }
+    }
+    fb.style.display = 'block';
+  });
+
+  const total = QUESTIONS.length;
+  const pct = Math.round((correct * 100) / total);
+  const grade = pct >= 80 ? '🌟 மிகச் சிறப்பு!' : (pct >= 60 ? '👍 நன்று!' : '💪 மேலும் பயிற்சி தேவை!');
+  const sb = document.getElementById('scoreBox');
+  sb.style.display = 'block';
+  sb.innerHTML = `
+    <div style="font-size:1.15rem;font-weight:800;color:#065f46;margin-bottom:4px;">${grade} Score: ${correct} / ${total} (${pct}%)</div>
+    <div style="font-size:13.5px;color:#334155;">✅ சரி: <strong>${correct}</strong> &nbsp;|&nbsp; ❌ தவறு: <strong>${wrong}</strong> &nbsp;|&nbsp; ⏭️ விடுபட்டவை: <strong>${skipped}</strong></div>
+    <div class="filter-bar">
+      <button type="button" class="f-btn active" onclick="filterRes('all', this)">📋 அனைத்தும் (${total})</button>
+      <button type="button" class="f-btn" onclick="filterRes('wrong', this)">❌ தவறானவை (${wrong})</button>
+      <button type="button" class="f-btn" onclick="filterRes('skipped', this)">⏭️ விடுபட்டவை (${skipped})</button>
+      <button type="button" class="f-btn" onclick="filterRes('correct', this)">✅ சரியானவை (${correct})</button>
+    </div>
+  `;
+  sb.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function filterRes(mode, btn) {
+  document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  QUESTIONS.forEach((_, i) => {
+    const card = document.getElementById('qcard_' + i);
+    const st = card.dataset.status;
+    card.style.display = (mode === 'all' || st === mode) ? '' : 'none';
+  });
+}
+
+function resetQuiz() {
+  submitted = false;
+  secElapsed = 0;
+  document.getElementById('scoreBox').style.display = 'none';
+  renderQuiz();
+  updateAttempted();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+renderQuiz();
+</script>
+<script src="../ncert-tracker.js?v=5.04" defer></script>
+</body>
+</html>

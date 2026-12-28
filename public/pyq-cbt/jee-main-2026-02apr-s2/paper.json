@@ -1,0 +1,622 @@
+{
+  "id": "jee_main_2026_02apr_s2",
+  "exam": "JEE Main",
+  "title": "JEE Main 2026 — 02 April (Evening Shift)",
+  "title_ta": "JEE Main 2026 — ஏப்ரல் 02 (மாலை அமர்வு)",
+  "duration_min": 180,
+  "total_marks": 300,
+  "marking": {
+    "mcq_correct": 4,
+    "mcq_wrong": -1,
+    "num_correct": 4,
+    "num_wrong": -1
+  },
+  "subjects": [
+    "Mathematics",
+    "Physics",
+    "Chemistry"
+  ],
+  "questions": [
+    {
+      "q": 1,
+      "subject": "Mathematics",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./jee-main-2026-02apr-s2/q01.webp",
+      "text_en": "α\nLet α,β be the roots of the equation x2 −3x+r = 0, and ,2β be the roots of the equation x2 +3x+r = 0. If\n2\nr\nthe roots of the equation x2 +6x = m are 2α+β+2r and α−2β− , then m is equal to:\n2\n(1) −135 (2) −567 (3) 135 (4) 567"
+    },
+    {
+      "q": 2,
+      "subject": "Mathematics",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./jee-main-2026-02apr-s2/q02.webp",
+      "text_en": "Let the circles C 1 : |z| = r and C 2 : |z−3−4i| = 5, z ∈ C, be such that C 2 lies within C 1. If z 1 moves on C 1, z 2\nmoves on C 2 and min|z 1 −z 2 | = 2, then max|z 1 −z 2 | is equal to:\n(1) 12 (2) 17 (3) 22 (4) 24"
+    },
+    {
+      "q": 3,
+      "subject": "Mathematics",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./jee-main-2026-02apr-s2/q03.webp",
+      "text_en": "If the system of equations\nx+5y+6z = 4,\n2x+3y+4z = 7,\nx+6y+az = b\nhas infinitely many solutions, then the point (a,b) lies on the line\n(1) y−x = 3 (2) x−y = 3\n(3) x+y = 11 (4) x+y = 12"
+    },
+    {
+      "q": 4,
+      "subject": "Mathematics",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./jee-main-2026-02apr-s2/q04.webp",
+      "text_en": "Let a 1 ,a 2 ,a 3 ,… be an A.P. and g 1 = a 1 ,g 2 ,g 3 ,… be an increasing G.P. If a 1 = a 2 +g 2 = 1 and a 3 +g 3 = 4,\nthen a 10 +g 5 is equal to:\n(1) 81 (2) 76 (3) 62 (4) 55"
+    },
+    {
+      "q": 5,
+      "subject": "Mathematics",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./jee-main-2026-02apr-s2/q05.webp",
+      "text_en": "13 13 +23 13 +23 +33\nThe sum + + +⋯ up to 8 terms, is:\n1 1+3 1+3+5\n(1) 70 (2) 71 (3) 72 (4) 73"
+    },
+    {
+      "q": 6,
+      "subject": "Mathematics",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./jee-main-2026-02apr-s2/q06.webp",
+      "text_en": "If for 3 ≤ r ≤ 30, ( 30 )+3( 30 )+3( 30 )+( 30 ) = (m), then m equals:\n30−r 31−r 32−r 33−r r\n(1) 31 (2) 32 (3) 33 (4) 34"
+    },
+    {
+      "q": 7,
+      "subject": "Mathematics",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./jee-main-2026-02apr-s2/q07.webp",
+      "text_en": "Let p n denote the total number of triangles formed by joining the vertices of an n-side regular polygon. If\np n+1 −p n = 66, then the sum of all distinct prime divisors of n is:\n(1) 7 (2) 8 (3) 5 (4) 6"
+    },
+    {
+      "q": 8,
+      "subject": "Mathematics",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./jee-main-2026-02apr-s2/q08.webp",
+      "text_en": "A man throws a fair coin repeatedly. He gets 10 points for each head he throws and 5 points for each tail he throws.\nm\nIf the probability that he gets exactly 30 points is , gcd(m,n) = 1, then m+n is equal to:\nn\n(1) 53 (2) 55 (3) 107 (4) 105"
+    },
+    {
+      "q": 9,
+      "subject": "Mathematics",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./jee-main-2026-02apr-s2/q09.webp",
+      "text_en": "The mean and variance of n observations are 8 and 16, respectively. If the sum of the first (n−1) observations is\n48 and the sum of squares of the first (n−1) observations is 496, then the value of n is:\n(1) 21 (2) 16 (3) 13 (4) 7"
+    },
+    {
+      "q": 10,
+      "subject": "Mathematics",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./jee-main-2026-02apr-s2/q10.webp",
+      "text_en": "Let a circle pass through the origin and its centre be the point of intersection of two mutually perpendicular lines\nx+(k−1)y+3 = 0 and 2x+k2y−4 = 0. If the line x−y+2 = 0 intersects the circle at the points A and B,\nthen\n(AB)2\nis equal to:\n(1) 10 (2) 27 (3) 18 (4) 34"
+    },
+    {
+      "q": 11,
+      "subject": "Mathematics",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./jee-main-2026-02apr-s2/q11.webp",
+      "text_en": "Let O be the origin, and P and Q be two points on the rectangular hyperbola xy = 12 such that the mid point of the\n1 1\nline segment PQ is ( ,− ). Then the area of the triangle OPQ equals:\n2 2\n3 5 7 9\n(1) (2) (3) (4)\n2 2 2 2"
+    },
+    {
+      "q": 12,
+      "subject": "Mathematics",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./jee-main-2026-02apr-s2/q12.webp",
+      "text_en": "Let the parabola y = x2 +px+q passing through the point (1,−1) be such that the distance between its vertex and\nthe x-axis is minimum. Then the value of p2 +q2 is:\n(1) 2 (2) 4 (3) 5 (4) 8"
+    },
+    {
+      "q": 13,
+      "subject": "Mathematics",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./jee-main-2026-02apr-s2/q13.webp",
+      "text_en": "Let P = {θ ∈ [0,4π] : tan2θ ≠ 1} and S = {a ∈ Z : 2(cos8θ−sin8θ)sec2θ = a2,θ ∈ P}. Then n(S) is:\n(1) 0 (2) 1 (3) 2 (4) 3"
+    },
+    {
+      "q": 14,
+      "subject": "Mathematics",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./jee-main-2026-02apr-s2/q14.webp",
+      "text_en": "Let the vectors a→ = −^i+^j+3k^ and →b =^i+3^j+k^ . For some λ,μ ∈ R, let c→= λa→+μ→b. If\nc→⋅(3^i−6^j+2k^) = 10 and c→⋅(^i+^j+k^) = −2, then |c→|2 is equal to:\n(1) 8 (2) 12 (3) 14 (4) 15"
+    },
+    {
+      "q": 15,
+      "subject": "Mathematics",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./jee-main-2026-02apr-s2/q15.webp",
+      "text_en": "x−1 y−2 z−α\nLet the point A be the foot of perpendicular drawn from the point P(a,b,0) on the line = = .\n2 1 3\n3 −1\nIf the midpoint of the line segment PA is (0, , ), then the value of a2 +b2 +α2 is equal to:\n4 4\n(1) 1 (2) 2 (3) 6 (4) 9"
+    },
+    {
+      "q": 16,
+      "subject": "Mathematics",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./jee-main-2026-02apr-s2/q16.webp",
+      "text_en": "Two adjacent sides of a parallelogram PQRS are given by P → Q =^j+k^ and P → S =^i−^j. If the side PS is rotated\nabout the point P by an acute angle α in the plane of the parallelogram so that it becomes perpendicular to the side\n5α α\nPQ, then sin2( )−sin2( ) is equal to:\n2 2\n(1)\n1\n(2)\n√3\n(3)\n√3\n(4)\n2√3\n2\n2 4 5"
+    },
+    {
+      "q": 17,
+      "subject": "Mathematics",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./jee-main-2026-02apr-s2/q17.webp",
+      "text_en": "The value of\n∫20π(sin4x+cos4x)dx\nis equal to:\n0\n15π 25π\n(1) (2) 25π (3) 15π (4)\n2 2"
+    },
+    {
+      "q": 18,
+      "subject": "Mathematics",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./jee-main-2026-02apr-s2/q18.webp",
+      "text_en": "f(x)\nLet f(x) be a polynomial of degree 5, and have extrema at x = 1 and x = −1. If lim( ) = −5, then\nx→0 x3\nf(2)−f(−2) is equal to:\n(1) 0 (2) 50 (3) 92 (4) 112"
+    },
+    {
+      "q": 19,
+      "subject": "Mathematics",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./jee-main-2026-02apr-s2/q19.webp",
+      "text_en": "16x+24\nLet f(x) = ∫ ( )dx. If f(4) = 14log (3) and f(7) = log (2α ⋅3β), α,β ∈ N, then α+β is equal to:\nx2 +2x−15 e e\n(1) 31 (2) 37 (3) 39 (4) 41"
+    },
+    {
+      "q": 20,
+      "subject": "Mathematics",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./jee-main-2026-02apr-s2/q20.webp",
+      "text_en": "dx\nLet x = x(y) be the solution of the differential equation 2y2 −2xy+x2 = 0, y > 1, x(e) = e. Then x(e2) is\ndy\nequal to:\n3 2\n(1) e2 (2) e2 (3)\ne2\n(4)\n2e2\n2 3"
+    },
+    {
+      "q": 21,
+      "subject": "Mathematics",
+      "type": "num",
+      "answer": "120",
+      "img": "./jee-main-2026-02apr-s2/q21.webp",
+      "text_en": "Let A = {2,3,4,5,6}. Let R be a relation on the set A×A given by (x,y)R(z,w) if and only if x divides z and\ny ≤ w. Then the number of elements in R is _______."
+    },
+    {
+      "q": 22,
+      "subject": "Mathematics",
+      "type": "num",
+      "answer": "34",
+      "img": "./jee-main-2026-02apr-s2/q22.webp",
+      "text_en": "2 −2 3 9\nConsider the matrices A = [ ] and B = [ ]. If matrices P and Q are such that PA = B and AQ = B,\n4 −2 1 3\nthen the absolute value of the sum of the diagonal elements of 2(P +Q) is _______."
+    },
+    {
+      "q": 23,
+      "subject": "Mathematics",
+      "type": "num",
+      "answer": "18",
+      "img": "./jee-main-2026-02apr-s2/q23.webp",
+      "text_en": "Let A be the point (3,0) and circles with variable diameter AB touch the circle x2 +y2 = 36 internally. Let the\ncurve C be the locus of the point B. If the eccentricity of C is e, then 72e2 is equal to _______."
+    },
+    {
+      "q": 24,
+      "subject": "Mathematics",
+      "type": "num",
+      "answer": "24",
+      "img": "./jee-main-2026-02apr-s2/q24.webp",
+      "text_en": "If the area of the region bounded by 16x2 −9y2 = 144 and 8x−3y = 24 is A, then 3(A+6log (3)) is equal to\ne\n_______."
+    },
+    {
+      "q": 25,
+      "subject": "Mathematics",
+      "type": "num",
+      "answer": "10",
+      "img": "./jee-main-2026-02apr-s2/q25.webp",
+      "text_en": "1\nThe number of points in the interval [2,4], at which the function f(x) = [x2 −x− ], where [⋅] denotes the\n2\ngreatest integer function, is discontinuous, is _______."
+    },
+    {
+      "q": 26,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./jee-main-2026-02apr-s2/q26.webp",
+      "text_en": "Dimensions of universal gravitational constant (G) in terms of Planck's constant (h), distance (L), mass (M) and\ntime (T) are _______.\n(1)\n[hTLM−2]\n(2)\n[hT−1LM−2]\n(3)\n[hTL2M−2]\n(4)\n[h−1T−1LM−2]"
+    },
+    {
+      "q": 27,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./jee-main-2026-02apr-s2/q27.webp",
+      "text_en": "A 0.5 kg mass is in contact against the inner wall of a cylindrical drum of radius 4 m rotating about its vertical axis.\nThe minimum rotational speed of the drum to enable the mass to remain stuck to the wall (without falling) is 5 rad/s.\nThe coefficient of friction between the drum's inner wall surface and mass is _______. (Take g = 10 m/s 2 )\n(1) 0.1 (2) 0.5 (3) 0.7 (4) 0.3"
+    },
+    {
+      "q": 28,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./jee-main-2026-02apr-s2/q28.webp",
+      "text_en": "Two blocks of masses 2 kg and 1 kg respectively, are tied to the ends of a string which passes over a light\nfrictionless pulley as shown in the figure below. The masses are held at rest at the same horizontal level and then\nreleased. The distance traversed by the centre of mass in 2 s is _______ m. (Take g = 10 m/s 2 )\n(1) 3.33 (2) 3.12 (3) 2.22 (4) 1.42"
+    },
+    {
+      "q": 29,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./jee-main-2026-02apr-s2/q29.webp",
+      "text_en": "A particle having charge 10−9 C moving in x-y plane in fields of 0.4^j N/C and 4×10−3k^ T experiences a force of\n(4^i+2^j)×10−10\nN. The velocity of the particle at that instant is _______ m/s.\n(1)\n50^i+100^j\n(2)\n100^i+50^j\n(3)\n−50^i+100^j\n(4)\n50^i−100^j"
+    },
+    {
+      "q": 30,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./jee-main-2026-02apr-s2/q30.webp",
+      "text_en": "If X and Y are the inputs, the given circuit works as _______.\n(1) OR gate (2) AND gate (3) NAND gate (4) NOR gate"
+    },
+    {
+      "q": 31,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./jee-main-2026-02apr-s2/q31.webp",
+      "text_en": "If a body of mass 1 kg falls on the earth from infinity, it attains velocity (v) and kinetic energy (k) on reaching the\nsurface of earth. The values of v and k respectively are _______. (Take radius of earth to be 6400 km and g = 9.8\n2\nm/s )\n(1) 11.2 km/s; 6.27×107 J (2) 11.2 km/s; 12.54×107 J\n(3) 8.8 km/s; 6.27×107 J (4) 8.8 km/s; 12.54×107 J"
+    },
+    {
+      "q": 32,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./jee-main-2026-02apr-s2/q32.webp",
+      "text_en": "In a screw gauge the zero of main scale reference line coincides with the fifth division of the circular scale when\ntwo studs are in contact. There are 100 divisions in circular scale and pitch of screw gauge is 0.1 mm. When\ndiameter of a sphere is measured, the reading of main scale is 5 mm and 50th division of circular scale coincides\nwith the reference line of main scale. The diameter of sphere is _______ mm.\n(1) 5.045 (2) 5.055 (3) 5.450 (4) 5.550"
+    },
+    {
+      "q": 33,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./jee-main-2026-02apr-s2/q33.webp",
+      "text_en": "The surface tension of a soap bubble is 0.03 N/m. The work done in increasing the diameter of bubble from 2 cm to\n6 cm is απ×10−4 J. The value of α is _______. (Take π = 3.14)\n(1) 0.86 (2) 0.64 (3) 1.92 (4) 7.68"
+    },
+    {
+      "q": 34,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./jee-main-2026-02apr-s2/q34.webp",
+      "text_en": "A mixture of carbon dioxide and oxygen has volume 8310 cm 3 , temperature 300 K, pressure 100 kPa and mass 13.2\ng. The number of moles of carbon dioxide and oxygen gases in the mixture respectively are _______.\n(Assume both carbon dioxide and oxygen gases behave like ideal gases) [R = 8.31 J/mol.K]\n(1) 0.15 and 0.18 (2) 0.25 and 0.08\n(3) 0.21 and 0.12 (4) 0.13 and 0.20"
+    },
+    {
+      "q": 35,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./jee-main-2026-02apr-s2/q35.webp",
+      "text_en": "If an air bubble of diameter 2 mm rises steadily through a liquid of density 2000 kg/m 3 at a rate of 0.5 cm/s, then\nthe coefficient of viscosity of liquid is _______ Poise. (Take g = 10 m/s 2 )\n(1) 0.88 (2) 8.8 (3) 88.8 (4) 0.088"
+    },
+    {
+      "q": 36,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./jee-main-2026-02apr-s2/q36.webp",
+      "text_en": "A spherical ball of mass 2 kg falls from a height of 10 m and is brought to rest after penetrating 10 cm into sand.\nThe average force exerted by sand on the ball is _______ N. (Take g = 10 m/s 2 )\n(1) 1980 (2) 2020 (3) 2000 (4) 1000"
+    },
+    {
+      "q": 37,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./jee-main-2026-02apr-s2/q37.webp",
+      "text_en": "An electromagnetic wave travels in free space along the x-direction. At a particular point in space and time,\nB→ = 2×10−7^j T is associated with this wave. The value of corresponding electric field E→ at this point is _______\nV/m.\n(1)\n60k^\n(2)\n−60k^\n(3)\n30k^\n(4)\n−600k^"
+    },
+    {
+      "q": 38,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./jee-main-2026-02apr-s2/q38.webp",
+      "text_en": "Two resistors of 200Ω and 400Ω are connected in series with a battery of 100 V. A bulb rated at 200 V, 100 W is\nconnected across the 400Ω resistance. The potential drop across the bulb is _______ V.\n(1) 25 (2) 50 (3) 66.6 (4) 100"
+    },
+    {
+      "q": 39,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./jee-main-2026-02apr-s2/q39.webp",
+      "text_en": "12\nTwo metal plates (A,B) are kept horizontally with separation of ( ) cm, with plate A on the top. An atomizer jet\nπ\nsprays oil (density 1.5 g/cm 3 ) droplets of radius 1 mm horizontally. All oil droplets carry a charge 5 nC. The\npotentials V A and V B are required on plates A and B respectively in order to ensure the droplets do not descend. The\nvalues of V A and V B are _______.\n(Neglect the air resistance to the droplets and take g = 10 m/s 2 )\n(1) 100V and 580V (2) 580V and 100V\n(3) 60V and 400V (4) 0V and −200V"
+    },
+    {
+      "q": 40,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./jee-main-2026-02apr-s2/q40.webp",
+      "text_en": "Two point charges 8μC and −2μC are located at x = 2 cm and x = 4 cm, respectively on the x-axis. The ratio of\nelectric flux due to these charges through two spheres of radii 3 cm and 5 cm with their centers at the origin is\n_______.\n(1) 4 : 1 (2) 3 : 4 (3) 4 : 3 (4) 4 : 5"
+    },
+    {
+      "q": 41,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./jee-main-2026-02apr-s2/q41.webp",
+      "text_en": "One side of an equilateral prism is painted by a transparent material of refractive index n 2. The refractive index of\nprism is 1.6. The minimum value of n 2 required for total internal reflection from painted face is _______.\n(1)\n3√3/1.6\n(2)\n√3\n(3)\n3.2/√3\n(4)\n4√3/5"
+    },
+    {
+      "q": 42,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./jee-main-2026-02apr-s2/q42.webp",
+      "text_en": "The figure given below shows an LCR series circuit with two switches S 1 and S 2. When switch S 1 is closed\nkeeping S 2 open, the phase difference (ϕ) between the current and source voltage is 30° and phase difference is 60°\nwhen S 2 is closed keeping S 1 open. The value of (3L 1 −L 2 ) is _______ H.\n9 2 1\n(1) (2) (3) (4) 3\n2 9 3"
+    },
+    {
+      "q": 43,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./jee-main-2026-02apr-s2/q43.webp",
+      "text_en": "A circular current loop of radius R is placed inside square loop of side length L (L >> R) such that they are co-\nplanar and their centers coincide. The permeability of free space is μ 0. The mutual inductance between circular loop\nand square loop is _______.\nμ L2 μ L2 μ R2 μ R2\n(1) 2√2 0 (2) √2 0 (3) √2 0 (4) 2√2 0\nR R L L"
+    },
+    {
+      "q": 44,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./jee-main-2026-02apr-s2/q44.webp",
+      "text_en": "The binding energy per nucleon of\n209Bi\nis _______ MeV.\n83\n[Take m(209Bi) = 208.980388u, m = 1.007825u, m = 1.008665u, 1u = 931MeV/c2]\n83 p n\n(1) 7.48 (2) 7.84 (3) 8.79 (4) 6.94"
+    },
+    {
+      "q": 45,
+      "subject": "Physics",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./jee-main-2026-02apr-s2/q45.webp",
+      "text_en": "π\nThe equation of motion of a particle is given by x = asin(50t+ 3 ) cm. The particle will come to rest at time t 1\nand it will have zero acceleration at time t 2. The t 1 and t 2 respectively are _______.\nπ π π π\n(1) s, s (2) s, s\n300 75 75 300\nπ π π π\n(3) s, s (4) s, s\n300 25 50 100"
+    },
+    {
+      "q": 46,
+      "subject": "Physics",
+      "type": "num",
+      "answer": "6",
+      "img": "./jee-main-2026-02apr-s2/q46.webp",
+      "text_en": "3\nIn a Young's double slit experiment, the intensity at some point on the screen is found to be times of the\n4\nλ\nmaximum of the interference pattern. The path difference between the interfering waves at this point is where λ\nx\nis wavelength of the incident light. The value of x is _______."
+    },
+    {
+      "q": 47,
+      "subject": "Physics",
+      "type": "num",
+      "answer": "32",
+      "img": "./jee-main-2026-02apr-s2/q47.webp",
+      "text_en": "Using Bohr's model, calculate the ratio of the magnetic fields generated due to the motion of the electrons in the\n2nd\nand\n4th\norbits of hydrogen atom _______."
+    },
+    {
+      "q": 48,
+      "subject": "Physics",
+      "type": "num",
+      "answer": "300",
+      "img": "./jee-main-2026-02apr-s2/q48.webp",
+      "text_en": "5 moles of unknown gas is heated at constant volume from 10°C to 20°C. The molar specific heat of this gas at\nconstant pressure c p = 8 cal/mol.°C and R = 8.36 J/mol.°C. The change in the internal energy of the gas is\n_______ calorie."
+    },
+    {
+      "q": 49,
+      "subject": "Physics",
+      "type": "num",
+      "answer": "20",
+      "img": "./jee-main-2026-02apr-s2/q49.webp",
+      "text_en": "If sunlight is focused on a paper using convex lens, it starts burning the paper in shortest time when the lens is kept\nat 30 cm above the paper. If the radius of curvature of the lens is 60 cm then the refractive index of the lens material\nα\nis . The value of α is _______.\n10"
+    },
+    {
+      "q": 50,
+      "subject": "Physics",
+      "type": "num",
+      "answer": "15",
+      "img": "./jee-main-2026-02apr-s2/q50.webp",
+      "text_en": "Moment of inertia about an axis AB for a rod of mass 40 kg and length 3 m is same as that of a solid sphere of mass\nof 10 kg and radius R about an axis parallel to AB axis with separation of 3 m as shown in figure below. The value\nα\nof R is given as √ . The value of α is _______.\n2"
+    },
+    {
+      "q": 51,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./jee-main-2026-02apr-s2/q51.webp",
+      "text_en": "The ratio of mass percentage (w/w) of C : H in a hydrocarbon is 12 : 1. It has two carbon atoms. The weight (in g)\nof CO 2 (g) formed when 3.38 g of this hydrocarbon is completely burnt in oxygen is : (Given : Molar mass in g mol\n−1\nC : 12, H : 1, O : 16)\n(1) 5.68 (2) 11.44 (3) 22.74 (4) 17.05"
+    },
+    {
+      "q": 52,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./jee-main-2026-02apr-s2/q52.webp",
+      "text_en": "The first and second ionization constants of a weak dibasic acid H 2 A are 8.1×10−8 and 1.0×10−13 respectively.\n0.1 mol of H 2 A was dissolved in 1 L of 0.1 M HCl solution. The concentration of HA− in the resultant solution is:\n(1) 0.1 M (2) 9.53×10−6 M\n(3)\n8.1×10−8\nM (4)\n1.0×10−13\nM"
+    },
+    {
+      "q": 53,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./jee-main-2026-02apr-s2/q53.webp",
+      "text_en": "SF 4 is isostructural with:\nA.\nBrF⊖\n4\nB. CH 4\nC.\nIF⊕\n4\nD. XeF 4\nE. XeO 2 F 2\nChoose the correct answer from the options given below:\n(1) C Only (2) C and E Only\n(3) A and D Only (4) B and E Only"
+    },
+    {
+      "q": 54,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./jee-main-2026-02apr-s2/q54.webp",
+      "text_en": "Gas 'A' undergoes change from state 'X' to state 'Y'. In this process, the heat absorbed and work done by the gas is\n10 J and 18 J respectively. Now gas is brought back to state 'X' by another process during which 6 J of heat is\nevolved. In the reverse process of 'Y' to 'X',\n(1) 18 J of the work is done by the gas 'A'.\n(2) 2 J of the work is done by the gas 'A'.\n(3) 12 J of the work is done on the gas 'A' by the surrounding.\n(4) 14 J of the work is done on the gas 'A' by the surrounding."
+    },
+    {
+      "q": 55,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./jee-main-2026-02apr-s2/q55.webp",
+      "text_en": "Solution A is prepared by dissolving 1 g of a protein (molar mass = 50000 g mol −1 ) in 0.5 L of water at 300 K. Its\nosmotic pressure is x bar. Solution B is made by dissolving 2 g of same protein in 1 L of water at 300 K. Osmotic\npressure of solution B is y bar. Entire solution of A is mixed with entire solution of B at same temperature. The\nosmotic pressure of resultant solution is z bar. x,y and z respectively are:\n(R = 0.083 L bar mol −1 K −1)\n(1)\n9.96×10−4;9.96×10−4;9.96×10−4\n(2)\n9.96×10−4;9.96×10−4;19.92×10−4\n(3)\n4.98×10−4;4.98×10−4;9.96×10−4\n(4)\n4.98×10−4;4.98×10−4;4.98×10−4"
+    },
+    {
+      "q": 56,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./jee-main-2026-02apr-s2/q56.webp",
+      "text_en": "At 25°C, 20.0 mL of 0.2 M weak monoprotic acid HX is titrated against 0.2 M NaOH. The pH of the solution (a) at\nthe start of the titration (when NaOH has not been added) and (b) when 10 mL of NaOH is added respectively, are:\nGiven: K a = 5×10−4 , pK a = 3.3, α << 1\n(a) (b)\n(1) 0.7 2.0 (2) 2.0 3.3 (3) 1.1 2.2 (4) 3.0 2.2"
+    },
+    {
+      "q": 57,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./jee-main-2026-02apr-s2/q57.webp",
+      "text_en": "Consider the reaction aX → bY, for which the rate constant at 30°C is 1×10−3 mol −1 L s −1 . Which of the\nfollowing statements are true?\nA. When concentration of 'X' is increased to four times, the rate of reaction becomes 16 times.\nB. The reaction is a second order reaction.\nC. The half-life period is independent of the concentration of X.\nD. Decomposition of N 2 O 5 is an example of the above reaction.\n[R ]\no\nE. ln vs time is valid for the above reaction.\n[R]\nChoose the correct answer from the options given below:\n(1) A and B Only (2) A, B and C Only\n(3) A, B, D and E Only (4) C and D Only"
+    },
+    {
+      "q": 58,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./jee-main-2026-02apr-s2/q58.webp",
+      "text_en": "The correct set that contains all kinds (basic, acidic, amphoteric and neutral) of oxides is:\n(1) Na 2 O,K 2 O,Al 2 O 3 and As 2 O 3 (2) Al 2 O 3 ,As 2 O 3 ,CO and NO\n(3) K 2 O,Cl 2 O 7 ,As 2 O 3 and NO (4) Na 2 O,N 2 O,Al 2 O 3 and CO"
+    },
+    {
+      "q": 59,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./jee-main-2026-02apr-s2/q59.webp",
+      "text_en": "Given below are two statements:\nStatement I: The second ionization enthalpy of B, Al and Ga is in the order of B > Al > Ga.\nStatement II: The correct order in terms of first ionization enthalpy is Si < Ge < Pb < Sn.\nIn the light of the above statements, choose the correct answer from the options given below:\n(1) Both Statement I and Statement II are true\n(2) Both Statement I and Statement II are false\n(3) Statement I is true but Statement II is false\n(4) Statement I is false but Statement II is true"
+    },
+    {
+      "q": 60,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./jee-main-2026-02apr-s2/q60.webp",
+      "text_en": "Given below are two statements:\nStatement I: Among Zn,Mn,Sc and Cu, the energy required to remove the third valence electron is highest for Zn\nand lowest for Sc.\nStatement II: The correct order of the following complexes in terms of CFSE is\n[Co(H 2 O) 6 ]2+ < [Co(H 2 O) 6 ]3+ < [Co(en) 3 ]3+ .\nIn the light of the above statements, choose the correct answer from the options given below:\n(1) Both Statement I and Statement II are true\n(2) Both Statement I and Statement II are false\n(3) Statement I is true but Statement II is false\n(4) Statement I is false but Statement II is true"
+    },
+    {
+      "q": 61,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./jee-main-2026-02apr-s2/q61.webp",
+      "text_en": "Which of the following complexes will show coordination isomerism?\nA. [Ag(NH 3 ) 2 ][Ag(CN) 2 ]\nB. [Co(NH 3 ) 6 ][Cr(CN) 6 ]\nC. [Co(NH 3 ) 6 ][Co(CN) 6 ]\nD. [Fe(NH 3 ) 6 ][Co(CN) 6 ]\nE. [Co(NH 3 ) 6 ][Fe(CN) 6 ]\nChoose the correct answer from the options given below:\n(1) B, C and D Only (2) B, D and E Only\n(3) A, C and D Only (4) C, D and E Only"
+    },
+    {
+      "q": 62,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./jee-main-2026-02apr-s2/q62.webp",
+      "text_en": "Complete combustion of X g of an organic compound gave 0.25 g of CO 2 and 0.12 g of H 2 O. If the % of carbon is\n25% and of hydrogen is 4.89%, then X = _____ ×10−3 g. (Nearest integer) (Molar mass of C, H and O are 12,1\nand 16 g mol −1 respectively.)\n(1) 273 (2) 27 (3) 2730 (4) 227"
+    },
+    {
+      "q": 63,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "1",
+      "img": "./jee-main-2026-02apr-s2/q63.webp",
+      "text_en": "Given below are two statements:\nStatement I: In O 2 N-C 6 H 4-CH⊕ -C 6 H 4-OCH 3, the carbocation is stabilised by +R effect of −OCH 3 group.\nStatement II: In O 2 N-C 6 H 4-CH⊖ -C 6 H 4-OCH 3, the carbanion is stabilised by −R effect of −NO 2 group.\nIn the light of the above statements, choose the correct answer from the options given below:\n(1) Both Statement I and Statement II are true\n(2) Both Statement I and Statement II are false\n(3) Statement I is true but Statement II is false\n(4) Statement I is false but Statement II is true"
+    },
+    {
+      "q": 64,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./jee-main-2026-02apr-s2/q64.webp",
+      "text_en": "The compound (X) on\n(i) on heating in the presence of anhydrous AlCl 3 and HCl gas gives 2,4-dimethyl pentane\n(ii) aromatization gives toluene and\n(iii) cyclisation gives methyl cyclohexane\nThe correct name of compound (X) is:\n(1) Hept-2-ene (2) Hept-1,3,5-triene\n(3) Heptane (4) Hept-2,4,6-triene"
+    },
+    {
+      "q": 65,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./jee-main-2026-02apr-s2/q65.webp",
+      "text_en": "Correct statements regarding alkyl halides (R−X) among the following are:\nA. Alcohol being less polar solvent as compared to water, alcoholic KOH favours elimination reaction with R−X.\nB. Order of reactivity towards S N 1 mechanism is C 6 H 5 −CH 2 −Cl > C 6 H 5 −CHCl−C 6 H 5.\nC. Non substituted aryl halides exhibit properties similar to alkyl halides.\nD. Vinyl chloride is an example of haloalkene and allyl chloride is an example of haloalkyne.\nE. R−Cl can be prepared by reacting R−OH with SOCl 2 but Ar−Cl cannot be prepared by reacting Ar−OH\nwith SOCl 2.\nChoose the correct answer from the options given below:\n(1) A, B and C Only (2) B and D Only\n(3) A and E Only (4) D and E Only"
+    },
+    {
+      "q": 66,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./jee-main-2026-02apr-s2/q66.webp",
+      "text_en": "An organic compound \"x\" where molar ratio of C, O and H are equal, on treatment with 50% KOH under reflux\nfollowed by acidification produced \"y\". The most likely structure of \"y\" is:\n[Molar mass of 'x' is 58 g mol −1 ]\nO\n(1) CH = CH −C−OH\n2\n∥\n(2) CH 3 −CH = CH −CH = O\n(3) O = C−OH, CH 2 −OH (with C-C bond)\nO\n(4) CH −C−OH\n3\n∥"
+    },
+    {
+      "q": 67,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./jee-main-2026-02apr-s2/q67.webp",
+      "text_en": "A molecule (X) with following structure under mild acidic condition is hydrolysed to produce (Y) and (Z). Identify\nthe correct statements about (Y) and (Z).\nA. Both (Y) and (Z) have same molar mass.\nB. (Y) and (Z) can be distinguished from each other by NaHCO 3.\nC. (Y) and (Z) react with HCN with same rates.\nD. (Y) and (Z) undergo addition reaction with 2,4-DNP.\nChoose the correct answer from the options given below:\n(1) A, B and C Only (2) B and C Only\n(3) C and D Only (4) A and D Only"
+    },
+    {
+      "q": 68,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "2",
+      "img": "./jee-main-2026-02apr-s2/q68.webp",
+      "text_en": "Identify compounds A and E in the following reaction sequence.\n(1) (2)\n(3) (4)"
+    },
+    {
+      "q": 69,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "3",
+      "img": "./jee-main-2026-02apr-s2/q69.webp",
+      "text_en": "Identify the correct pair having amino acid (A) and the hormone (B) that is iodinated derivative of the amino acid\n(A).\n(T and Y represent one letter code for amino acids)\nAmino acid (A) Hormone (B)\n(1) T Insulin (2) T Thyroxine\n(3) Y Thyroxine (4) Y Insulin"
+    },
+    {
+      "q": 70,
+      "subject": "Chemistry",
+      "type": "mcq",
+      "answer": "4",
+      "img": "./jee-main-2026-02apr-s2/q70.webp",
+      "text_en": "Among\nFe2+,Fe3+,Cr2+\nand\nZn2+\n, the ion that shows positive borax bead test and with highest ionisation\nenthalpy is:\n(1)\nFe2+\n(2)\nZn2+\n(3)\nCr2+\n(4)\nFe3+"
+    },
+    {
+      "q": 71,
+      "subject": "Chemistry",
+      "type": "num",
+      "answer": "5",
+      "img": "./jee-main-2026-02apr-s2/q71.webp",
+      "text_en": "The surface of sodium metal is irradiated with radiation of wavelength x nm. The kinetic energy of ejected electrons\nis 2.8×10−20 J. The work function of sodium is 2.3 eV. The value of x is _____ ×102 nm. (Nearest integer)\n(Given: h = 6.6×10−34 J s; 1 eV = 1.6×10−19 J; c = 3.0×108 m s −1 )"
+    },
+    {
+      "q": 72,
+      "subject": "Chemistry",
+      "type": "num",
+      "answer": "20",
+      "img": "./jee-main-2026-02apr-s2/q72.webp",
+      "text_en": "Consider the following gas phase reaction being carried out in a closed vessel at 25°C.\n2A(g) → 4B(g)+C(g)\ntime (min) total pressure of the system (mm Hg)\n30 300\n∞ 600\nThe pressure of C(g) at 30 minutes time interval would be _______ mm Hg. (nearest integer)"
+    },
+    {
+      "q": 73,
+      "subject": "Chemistry",
+      "type": "num",
+      "answer": "-560",
+      "img": "./jee-main-2026-02apr-s2/q73.webp",
+      "text_en": "Consider the following two half-cell reactions along with the standard reduction potential given:\nCO 2 +6H+ +6e− → CH 3 OH +H 2 O E° red = 0.02 V\n1\n2 O 2 +2H+ +2e− → H 2 O E° red = 1.23 V\nA fuel cell was set up using the above two reactions such that the cell operates under the standard condition of 1 bar\npressure and 298 K temperature. The fuel cell works with 80% efficiency. If the work derived from the cell using 1\nmol of CH 3 OH is used to compress an ideal gas isothermally against a constant pressure of 1 kPa, then the change\nin the volume of the gas, ΔV = _____ m 3 . (nearest integer)\nGiven: F = 96500 C mol −1"
+    },
+    {
+      "q": 74,
+      "subject": "Chemistry",
+      "type": "num",
+      "answer": "3",
+      "img": "./jee-main-2026-02apr-s2/q74.webp",
+      "text_en": "Number of paramagnetic ions among the following d- and f-block metal ions is _______.\nMn2+,Cu2+,Zn2+,Yb2+,Sc3+,La3+,Gd3+,Lu3+,Ti4+,Ce4+\n(Atomic number of\nMn = 25,Cu = 29,Zn = 30,Yb = 70,Sc = 21,La = 57,Gd = 64,Lu = 71,Ti = 22,Ce = 58)"
+    },
+    {
+      "q": 75,
+      "subject": "Chemistry",
+      "type": "num",
+      "answer": "1",
+      "img": "./jee-main-2026-02apr-s2/q75.webp",
+      "text_en": "Consider the following reactions sequence\nWhen the product (P) is subjected to Carius analysis using AgNO 3, 1.0 g of the product (P) will produce _______ g\nof the precipitate of AgBr. (Nearest Integer)\n−1\n(Given: molar mass in g mol C : 12, H : 1, O : 16, N : 14, Br : 80, Ag : 108)"
+    }
+  ],
+  "bilingual": true
+}

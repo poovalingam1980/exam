@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>உயர்கல்வி வழிகாட்டி — தளவரைபடம்</title>
+  <meta name="description" content="cg.ceosvg.in உயர்கல்வி வழிகாட்டி இணையதளத்தின் முழுமையான பாய்வு வரைபடம் (Site Map) — நுழைவுத்தேர்வுகள், நேரடிச் சேர்க்கை, கல்லூரிகள் மற்றும் மாணவர் உதவி மைய இணைப்புகள்."/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@600;700&family=Noto+Sans+Tamil:wght@500;600;700;800;900&display=swap" rel="stylesheet"/>
+<!-- PWA & Play Store (TWA) Support for cg.ceosvg.in -->
+  <link rel="manifest" href="./manifest.json" id="portalManifestLink"/>
+  <meta name="theme-color" content="#0b1120"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="apple-mobile-web-app-title" content="CG SVG"/>
+  <link rel="apple-touch-icon" href="./icon-192.png"/>
+
+<style>:root{--bg-mesh: radial-gradient(at 0% 0%,rgba(79,70,229,0.12) 0px,transparent 50%),radial-gradient(at 100% 0%,rgba(6,182,212,0.14) 0px,transparent 50%),linear-gradient(180deg,#f1f5f9 0%,#eef2ff 50%,#f8fafc 100%);--line-color: #6366f1}
+body.theme-dark{--bg-mesh: radial-gradient(at 0% 0%,rgba(79,70,229,0.25) 0px,transparent 50%),radial-gradient(at 100% 0%,rgba(6,182,212,0.22) 0px,transparent 50%),#070b14;--line-color: #38bdf8;color: #f8fafc}
+*{box-sizing: border-box;margin: 0;padding: 0}
+html,body{width: 100%;overflow-x: hidden;font-family: 'Noto Sans Tamil','Inter',sans-serif;background: var(--bg-mesh);color: #0f172a;line-height: 1.5}
+.page-wrapper{max-width: 100%;margin: 0;padding: 10px 10px 36px}
+.top-toolbar{background: linear-gradient(90deg,#0b1120 0%,#1e1b4b 50%,#0b1120 100%);border: 1.5px solid rgba(56,189,248,0.5);border-radius: 14px;padding: 8px 14px;margin-bottom: 12px;display: flex;align-items: center;justify-content: space-between;flex-wrap: wrap;gap: 8px;box-shadow: 0 8px 22px rgba(15,23,42,0.25)}
+.toolbar-group{display: flex;align-items: center;flex-wrap: wrap;gap: 6px}
+.tool-btn{appearance: none;background: rgba(30,41,59,0.9);color: #f8fafc;border: 1px solid rgba(148,163,184,0.4);border-radius: 8px;padding: 6px 12px;font-family: inherit;font-size: 0.76rem;font-weight: 800;cursor: pointer;display: inline-flex;align-items: center;gap: 5px;transition: all 0.18s ease}
+.tool-btn:hover{background: #facc15;color: #090d16;border-color: #fff;transform: translateY(-1px)}
+.tool-btn.active{background: linear-gradient(135deg,#4f46e5 0%,#0284c7 100%);color: #fef08a;border-color: #38bdf8}
+.tool-btn.btn-pdf{background: linear-gradient(135deg,#059669 0%,#047857 100%);border-color: #6ee7b7;color: #fef08a}
+.tool-btn.btn-png{background: linear-gradient(135deg,#d97706 0%,#b45309 100%);border-color: #fde68a;color: #fff}
+.header-banner{background: linear-gradient(135deg,#0b1120 0%,#1e1b4b 50%,#0f2942 100%);border: 2px solid #38bdf8;border-radius: 16px;padding: 14px 20px;text-align: center;margin-bottom: 18px;box-shadow: 0 10px 28px rgba(15,23,42,0.3)}
+.header-banner h1{font-size: clamp(1.22rem,2vw,1.65rem);font-weight: 900;background: linear-gradient(180deg,#ffffff 0%,#fef08a 50%,#fbbf24 100%);-webkit-background-clip: text;-webkit-text-fill-color: transparent}
+.header-banner p{font-size: 0.82rem;font-weight: 700;color: #7dd3fc;margin-top: 2px}
+.flowchart-stage{display: flex;flex-direction: column;align-items: center;width: 100%}
+.v-line{width: 3.5px;height: 22px;background: var(--line-color);position: relative}
+.v-arrow{width: 0;height: 0;border-left: 7px solid transparent;border-right: 7px solid transparent;border-top: 9px solid var(--line-color);margin-bottom: 2px}
+.level-pill{background: #1e1b4b;color: #fef08a;border: 1.5px solid #38bdf8;font-size: 0.70rem;font-weight: 900;padding: 2px 12px;border-radius: 999px;letter-spacing: 0.5px;margin-bottom: 6px}
+.root-node-box{background: linear-gradient(135deg,#0b1120 0%,#1e3a8a 50%,#0284c7 100%);color: #ffffff;border: 2.5px solid #facc15;border-radius: 16px;padding: 14px 26px;text-align: center;max-width: 680px;width: 100%;box-shadow: 0 12px 30px rgba(2,132,199,0.35);cursor: pointer;transition: transform 0.2s ease}
+.root-node-box:hover{transform: scale(1.015)}
+.root-node-title{font-size: 1.15rem;font-weight: 900;color: #fef08a}
+.root-node-sub{font-size: 0.80rem;color: #e0f2fe;font-weight: 700;margin-top: 2px}
+.code-badge{display: inline-block;font-family: 'JetBrains Mono',monospace;font-size: 0.70rem;font-weight: 700;background: rgba(15,23,42,0.85);color: #38bdf8;border: 1px solid #7dd3fc;padding: 1px 8px;border-radius: 6px;margin-top: 4px}
+.home-tools-hbar{width: 78%;height: 3.5px;background: var(--line-color);border-radius: 2px}
+.home-tools-grid{display: grid;grid-template-columns: repeat(4,minmax(0,1fr));gap: 10px;width: 100%;max-width: 1180px}
+.tool-flow-col{display: flex;flex-direction: column;align-items: center}
+.tool-flow-card{width: 100%;background: #ffffff;border: 2px solid #38bdf8;border-top: 4px solid #0284c7;border-radius: 12px;padding: 10px 12px;text-align: center;box-shadow: 0 6px 16px rgba(15,23,42,0.08);cursor: pointer;transition: all 0.2s ease}
+body.theme-dark .tool-flow-card{background: #0f172a;color: #f8fafc}
+.tool-flow-card:hover{transform: translateY(-2px);border-color: #4f46e5}
+.tool-flow-title{font-size: 0.84rem;font-weight: 900;color: #0f172a}
+body.theme-dark .tool-flow-title{color: #fef08a}
+.tool-flow-desc{font-size: 0.72rem;color: #475569;font-weight: 600;margin-top: 3px}
+body.theme-dark .tool-flow-desc{color: #cbd5e1}
+.gateways-hbar{width: 92%;height: 4px;background: linear-gradient(90deg,#4f46e5,#059669,#d97706,#7c3aed,#0891b2,#e11d48,#2563eb);border-radius: 4px}
+.gateways-7-grid{display: grid;grid-template-columns: repeat(7,minmax(0,1fr));gap: 10px;width: 100%;align-items: start}
+.gw-column{display: flex;flex-direction: column;align-items: center;width: 100%}
+.gw-node-header{width: 100%;border-radius: 13px;padding: 10px 8px;text-align: center;color: #ffffff;cursor: pointer;box-shadow: 0 8px 20px rgba(15,23,42,0.18);border: 2px solid rgba(255,255,255,0.65);transition: transform 0.2s ease}
+.gw-node-header:hover{transform: translateY(-2px)}
+.gw-num-tag{font-size: 0.66rem;font-weight: 900;background: rgba(0,0,0,0.35);padding: 1px 7px;border-radius: 999px;display: inline-block;margin-bottom: 3px}
+.gw-node-title{font-size: 0.84rem;font-weight: 900;line-height: 1.25}
+.gw-node-file{font-family: 'JetBrains Mono',monospace;font-size: 0.63rem;color: #fef08a;margin-top: 3px;display: block;word-break: break-all}
+.gw-leaves-stack{width: 100%;display: flex;flex-direction: column;gap: 6px;padding-top: 8px;padding-left: 10px;border-left: 3px solid #94a3b8;margin-left: 8px}
+.leaf-node-box{background: #ffffff;border: 1.5px solid #cbd5e1;border-left: 4px solid #4f46e5;border-radius: 9px;padding: 6px 8px;position: relative;box-shadow: 0 3px 8px rgba(15,23,42,0.05);cursor: pointer;transition: all 0.16s ease}
+body.theme-dark .leaf-node-box{background: #1e293b;border-color: #334155;color: #f8fafc}
+.leaf-node-box::before{content: "";position: absolute;left: -13px;top: 50%;width: 10px;height: 2.5px;background: #94a3b8}
+.leaf-node-box:hover{transform: translateX(3px);border-color: #0284c7;box-shadow: 0 6px 14px rgba(2,132,199,0.15)}
+.leaf-title{font-size: 0.74rem;font-weight: 800;color: #0f172a;line-height: 1.25}
+body.theme-dark .leaf-title{color: #f1f5f9}
+.leaf-code{font-family: 'JetBrains Mono',monospace;font-size: 0.62rem;font-weight: 700;color: #0284c7;display: block;margin-top: 1px}
+body.theme-dark .leaf-code{color: #38bdf8}
+.horiz-flowchart-box{background: #ffffff;border: 2px solid #cbd5e1;border-radius: 18px;padding: 20px;box-shadow: 0 10px 28px rgba(15,23,42,0.08)}
+body.theme-dark .horiz-flowchart-box{background: #0f172a;border-color: #334155}
+.horiz-row{display: grid;grid-template-columns: 230px 36px 1fr;align-items: center;padding: 12px 0;border-bottom: 1.5px dashed #e2e8f0}
+body.theme-dark .horiz-row{border-bottom-color: #1e293b}
+.horiz-row:last-child{border-bottom: none}
+.horiz-arrow-cell{text-align: center;font-size: 1.2rem;font-weight: 900;color: var(--line-color)}
+.horiz-pills-wrap{display: flex;flex-wrap: wrap;gap: 7px;align-items: center}
+.horiz-leaf-pill{background: #f8fafc;border: 1.5px solid #cbd5e1;border-radius: 8px;padding: 5px 10px;font-size: 0.76rem;font-weight: 800;color: #0f172a;cursor: pointer;display: inline-flex;align-items: center;gap: 6px;transition: all 0.16s ease}
+body.theme-dark .horiz-leaf-pill{background: #1e293b;border-color: #475569;color: #f8fafc}
+.horiz-leaf-pill:hover{border-color: #4f46e5;background: #eef2ff;transform: translateY(-1px)}
+.kural-box{width: 100%;margin: 22px 0 14px;padding: 10px 24px;border-radius: 10px 20px 10px 20px;background: linear-gradient(90deg,#d4a359 0%,#fbf0cf 20%,#fffdf5 50%,#fbf0cf 80%,#d4a359 100%);border-top: 2px solid #b45309;border-bottom: 2px solid #78350f;border-left: 8px solid #78350f;border-right: 8px solid #78350f;display: flex;align-items: center;justify-content: space-between;flex-wrap: wrap;gap: 12px;color: #1f0a02}
+.footer-bar{background: linear-gradient(135deg,#0b1120 0%,#1e1b4b 50%,#0f2942 100%);border: 1.5px solid #38bdf8;border-radius: 14px;padding: 12px 18px;text-align: center;color: #f8fafc;font-size: 0.80rem;font-weight: 700}
+.modal-backdrop{display: none;position: fixed;inset: 0;background: rgba(7,11,20,0.8);z-index: 9999;align-items: center;justify-content: center;padding: 16px}
+.modal-card{background: #ffffff;color: #0f172a;max-width: 560px;width: 100%;border-radius: 16px;border: 2.5px solid #38bdf8;padding: 20px;box-shadow: 0 20px 45px rgba(0,0,0,0.5)}
+.toast-msg{position: fixed;bottom: 20px;right: 20px;z-index: 10000;background: #059669;color: #fff;padding: 9px 16px;border-radius: 10px;font-size: 0.82rem;font-weight: 800;display: none;box-shadow: 0 8px 20px rgba(0,0,0,0.3)}
+@media (max-width: 1200px){.gateways-7-grid{grid-template-columns: repeat(4,minmax(0,1fr));gap: 14px}.gateways-hbar{display: none}}
+@media (max-width: 820px){.home-tools-grid{grid-template-columns: repeat(2,1fr)}.gateways-7-grid{grid-template-columns: repeat(2,1fr)}.horiz-row{grid-template-columns: 1fr;gap: 8px}.horiz-arrow-cell{display: none}}
+@media (max-width: 540px){.home-tools-grid,.gateways-7-grid{grid-template-columns: 1fr}}
+.gw-node-file,.leaf-code,#modalCode,.code-badge{display: none !important}</style>
+  <link rel="stylesheet" href="./portal-common.css?v=5.04"/>
+<style id="pageOverrideStyles">.desktop-left-sidebar{position: fixed;top: 0;left: 0;width: 295px;height: 100vh;background: linear-gradient(180deg,#071328 0%,#0f172a 55%,#09152b 100%);border-right: 2px solid rgba(250,204,21,0.45);box-shadow: 4px 0 24px rgba(0,0,0,0.35);z-index: 9990;display: flex;flex-direction: column;overflow: hidden;transition: transform 0.3s cubic-bezier(0.4,0,0.2,1)}
+.sidebar-header{padding: 14px 14px 12px 14px;border-bottom: 1.5px solid rgba(250,204,21,0.3);display: flex;align-items: center;justify-content: space-between;gap: 8px;background: rgba(15,23,42,0.92)}
+.sidebar-brand{display: flex;align-items: center;gap: 10px;text-decoration: none;color: #ffffff;min-width: 0}
+.sidebar-emblem{font-size: 1.5rem;flex-shrink: 0}
+.sidebar-title-wrap{display: flex;flex-direction: column;line-height: 1.2}
+.sidebar-main-title{font-size: 0.88rem;font-weight: 900;color: #fef08a}
+.sidebar-sub-title{font-size: 0.68rem;font-weight: 700;color: #93c5fd}
+.sidebar-close-btn{display: none;background: #dc2626;color: #ffffff;border: none;width: 30px;height: 30px;border-radius: 50%;font-size: 0.9rem;font-weight: 900;cursor: pointer;flex-shrink: 0}
+.sidebar-nav-body{flex: 1;overflow-y: auto;padding: 10px 10px 24px 10px;display: flex;flex-direction: column;gap: 6px}
+.sidebar-main-btn{display: flex;align-items: center;gap: 10px;padding: 10px 12px;border-radius: 10px;text-decoration: none;color: #e2e8f0;background: rgba(30,41,59,0.55);border: 1px solid rgba(148,163,184,0.22);transition: all 0.2s ease}
+.sidebar-main-btn:hover{background: rgba(30,58,138,0.8);border-color: #38bdf8;color: #ffffff;transform: translateX(3px)}
+.sidebar-main-btn.active-page{background: linear-gradient(135deg,#1d4ed8 0%,#0284c7 100%);border: 1.5px solid #facc15;color: #ffffff;box-shadow: 0 4px 14px rgba(2,132,199,0.45)}
+.sidebar-main-btn .icon{font-size: 1.2rem;flex-shrink: 0}
+.btn-text-group{display: flex;flex-direction: column;line-height: 1.25;min-width: 0}
+.menu-ta{font-size: 0.80rem;font-weight: 800;color: inherit}
+.menu-en{font-size: 0.62rem;font-weight: 700;color: #bae6fd;letter-spacing: 0.3px}
+.sidebar-main-btn.active-page .menu-en{color: #fef08a}
+.sidebar-backdrop{display: none;position: fixed;inset: 0;background: rgba(2,6,23,0.72);backdrop-filter: blur(3px);z-index: 9985}
+.sidebar-backdrop.open{display: block}
+.mobile-menu-floating-btn{display: none;position: fixed;bottom: 18px;left: 16px;z-index: 9980;background: linear-gradient(135deg,#0f172a 0%,#1e3a8a 100%);color: #fef08a;border: 2px solid #facc15;border-radius: 999px;padding: 10px 16px;font-family: inherit;font-size: 0.84rem;font-weight: 900;box-shadow: 0 8px 22px rgba(0,0,0,0.45);cursor: pointer;align-items: center;gap: 7px}
+@media (min-width: 993px){body{padding-left:0 !important}}
+@media (max-width: 992px){.desktop-left-sidebar{transform: translateX(-105%)}.desktop-left-sidebar.open{transform: translateX(0)}.sidebar-close-btn{display: inline-flex;align-items: center;justify-content: center}.mobile-menu-floating-btn{display: inline-flex}}
+@media print{.desktop-left-sidebar,.mobile-menu-floating-btn,.sidebar-backdrop{display: none !important}body{padding-left: 0 !important}}
+@media screen and (min-width: 1025px){.page-wrapper{margin-left:295px !important;width:calc(100% - 295px) !important;max-width:calc(100% - 295px) !important;padding:8px 10px 32px 10px !important;box-sizing:border-box !important}}
+@media screen and (max-width: 1024px){.page-wrapper{margin-left:0 !important;width:100% !important;max-width:100% !important;padding:10px 10px 72px 10px !important;box-sizing:border-box !important}}</style>
+  <link rel="canonical" href="https://cg.ceosvg.in/sitemap.html"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:locale" content="ta_IN"/>
+  <meta property="og:site_name" content="முதன்மைக் கல்வி அலுவலகம், சிவகங்கை மாவட்டம் — cg.ceosvg.in"/>
+  <meta property="og:title" content="உயர்கல்வி வழிகாட்டி — தளவரைபடம்"/>
+  <meta property="og:description" content="cg.ceosvg.in உயர்கல்வி வழிகாட்டி இணையதளத்தின் முழுமையான பாய்வு வரைபடம் (Site Map) — நுழைவுத்தேர்வுகள், நேரடிச் சேர்க்கை, கல்லூரிகள் மற்றும் மாணவர் உதவி மைய இணைப்புகள்."/>
+  <meta property="og:url" content="https://cg.ceosvg.in/sitemap.html"/>
+  <meta property="og:image" content="https://cg.ceosvg.in/icon-512.png"/>
+  <meta name="twitter:card" content="summary"/>
+  <meta name="twitter:title" content="உயர்கல்வி வழிகாட்டி — தளவரைபடம்"/>
+  <meta name="twitter:description" content="cg.ceosvg.in உயர்கல்வி வழிகாட்டி இணையதளத்தின் முழுமையான பாய்வு வரைபடம் (Site Map) — நுழைவுத்தேர்வுகள், நேரடிச் சேர்க்கை, கல்லூரிகள் மற்றும் மாணவர் உதவி மைய இணைப்புகள்."/>
+  <meta name="twitter:image" content="https://cg.ceosvg.in/icon-512.png"/>
+
+<script type="application/ld+json" id="portalJsonLd">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://cg.ceosvg.in/sitemap.html#webpage","url":"https://cg.ceosvg.in/sitemap.html","name":"உயர்கல்வி வழிகாட்டி — தளவரைபடம்","description":"cg.ceosvg.in உயர்கல்வி வழிகாட்டி இணையதளத்தின் முழுமையான பாய்வு வரைபடம் (Site Map) — நுழைவுத்தேர்வுகள், நேரடிச் சேர்க்கை, கல்லூரிகள் மற்றும் மாணவர் உதவி மைய இணைப்புகள்.","inLanguage":["ta","en"],"dateModified":"2026-12-13","isPartOf":{"@id":"https://cg.ceosvg.in/#website"}},{"@type":"BreadcrumbList","@id":"https://cg.ceosvg.in/sitemap.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"முதன்மை முகப்பு","item":"https://cg.ceosvg.in/"},{"@type":"ListItem","position":2,"name":"உயர்கல்வி வழிகாட்டி — தளவரைபடம்","item":"https://cg.ceosvg.in/sitemap.html"}]}]}</script>
+</head>
+<body>
+
+<!-- Mobile Backdrop & Sidebar Toggle -->
+<div class="sidebar-backdrop no-print" id="sidebarBackdrop" onclick="toggleSidebarMenu()"></div>
+<button class="mobile-menu-floating-btn no-print" id="mobileMenuFloatingBtn" onclick="toggleSidebarMenu()" type="button">
+  <span>🧭</span><span>வழிகாட்டல் மெனு</span>
+</button>
+<!-- Left Sidebar Navigation -->
+<aside class="desktop-left-sidebar no-print" id="desktopLeftSidebar">
+  <div class="sidebar-header">
+    <a class="sidebar-brand" href="index.html" title="முதன்மை முகப்பு">
+      <span class="sidebar-emblem">🏛️</span>
+      <div class="sidebar-title-wrap">
+        <span class="sidebar-main-title">சிவகங்கை மாவட்டம்</span>
+        <span class="sidebar-sub-title">உயர்கல்வி வழிகாட்டுதல் தளம்</span>
+      </div>
+    </a>
+    <button class="sidebar-close-btn" onclick="toggleSidebarMenu()" title="மெனுவை மூடுக" type="button">✕</button>
+  </div>
+  <nav class="sidebar-nav-body">
+    <a class="sidebar-main-btn" href="index.html"><span class="icon">🏠</span><span class="btn-text-group"><span class="menu-ta">முதன்மை முகப்பு</span><span class="menu-en">PORTAL HOME</span></span></a>
+    <a class="sidebar-main-btn" href="01_00_entrance_main.html"><span class="icon">🎯</span><span class="btn-text-group"><span class="menu-ta">நுழைவுத் தேர்வுகள்</span><span class="menu-en">ENTRANCE EXAMS</span></span></a>
+    <a class="sidebar-main-btn" href="02_00_direct_admissions.html"><span class="icon">📈</span><span class="btn-text-group"><span class="menu-ta">நேரடிச் சேர்க்கை</span><span class="menu-en">DIRECT ADMISSIONS</span></span></a>
+    <a class="sidebar-main-btn" href="03_institutes.html"><span class="icon">🏛️</span><span class="btn-text-group"><span class="menu-ta">கல்லூரிகள் அடைவு</span><span class="menu-en">INSTITUTES DIRECTORY</span></span></a>
+    <a class="sidebar-main-btn" href="04_govt_exams.html"><span class="icon">🏆</span><span class="btn-text-group"><span class="menu-ta">அரசுத் தேர்வுகள்</span><span class="menu-en">GOVT COMPETITIVE EXAMS</span></span></a>
+    <a class="sidebar-main-btn" href="05_direct_careers.html"><span class="icon">💼</span><span class="btn-text-group"><span class="menu-ta">திறன் &amp; வேலைவாய்ப்பு</span><span class="menu-en">SKILLS &amp; CAREERS</span></span></a>
+    <a class="sidebar-main-btn" href="06_student_support.html"><span class="icon">🧮</span><span class="btn-text-group"><span class="menu-ta">கட்-ஆஃப் கருவிகள் &amp; உதவி மையம்</span><span class="menu-en">CUTOFF TOOLS &amp; STUDENT SUPPORT</span></span></a>
+    <a class="sidebar-main-btn" href="07_resources_external_portals.html"><span class="icon">📚</span><span class="btn-text-group"><span class="menu-ta">கல்வி வளங்கள் &amp; போர்ட்டல்</span><span class="menu-en">RESOURCES &amp; PORTALS</span></span></a>
+    <a class="sidebar-main-btn active-page" href="sitemap.html"><span class="icon">🗺️</span><span class="btn-text-group"><span class="menu-ta">தள வரைபடம்</span><span class="menu-en">SITE MAP</span></span></a>
+  </nav>
+</aside>
+
+
+<div class="page-wrapper">
+<!-- 0. சர்வதேச அணுகல்தன்மைப் பட்டை, இருமொழி மாற்றி, குரல் தேடல் (International Accessibility & Bilingual Toolbar) -->
+<div class="intl-a11y-toolbar no-print" id="intlAccessibilityToolbar" role="toolbar" aria-label="ஒருங்கிணைந்த அணுகல்தன்மை மற்றும் இருமொழி மாற்றி பட்டை">
+  <button type="button" class="a11y-btn" onclick="adjustPortalFontSize(-1)" title="எழுத்து அளவைக் குறைக்க (Decrease Font Size)" aria-label="Decrease Font Size">அ-</button>
+  <button type="button" class="a11y-btn active" id="btnFontNormal" onclick="adjustPortalFontSize(0)" title="இயல்பான எழுத்து அளவு (Default Font Size)" aria-label="Default Font Size">அ</button>
+  <button type="button" class="a11y-btn" onclick="adjustPortalFontSize(1)" title="எழுத்து அளவைப் பெரிதாக்க (Increase Font Size)" aria-label="Increase Font Size">அ+</button>
+  <button type="button" class="a11y-btn" id="btnHighContrast" onclick="toggleHighContrastMode()" title="உயர் நிறமாறுபாடு (WCAG High Contrast Mode)" aria-label="High Contrast Mode">🌓</button>
+  <button type="button" class="a11y-btn" id="btnReadableSpacing" onclick="toggleReadableSpacing()" title="எளிய வாசிப்பு இடைவெளி (Readable Line Spacing)" aria-label="Readable Spacing">📖</button>
+  <button type="button" class="a11y-btn" id="btnAudioGuide" onclick="togglePortalAudioGuide()" title="பக்கத்தின் சுருக்கத்தைக் குரல் வழியாகக் கேட்க (Audio Screen Reader)" aria-label="Audio Guide">🔊</button>
+  <button type="button" class="a11y-btn theme-palette-btn" id="btnThemePalette" onclick="cyclePortalColorTheme()" title="வண்ணத்திட்ட மாற்றி (Color Theme: Neo-Aurora)" aria-label="Switch Color Theme">🎨</button>
+  <button type="button" class="a11y-btn voice-quick-btn" id="btnVoiceQuickSearch" onclick="openVoiceSearchDirectly()" title="குரல் வழித் தேடல் (Tamil & English Voice Search)" aria-label="Voice Search">🎤</button>
+  <button type="button" class="a11y-btn lang-switch-btn" id="btnBilingualToggle" onclick="toggleBilingualMode()" title="இருமொழி மாற்றி: தமிழ் ⇄ English (Switch Language)" aria-label="Switch Language">🌐</button>
+</div>
+
+    
+
+<!-- TOP CONTROL BAR -->
+  <div class="top-toolbar">
+    <div class="toolbar-group">
+      <button type="button" class="tool-btn active" id="btnViewVertical" onclick="switchFlowView('vertical')">⬇️ மேலிருந்து கீழ் பாய்வு வரைபடம் (Top-Down Flow Chart)</button>
+      <button type="button" class="tool-btn" id="btnViewHoriz" onclick="switchFlowView('horizontal')">➡️ இடமிருந்து வலம் கிளை வரைபடம் (Mind-Map Flow)</button>
+    </div>
+    <div class="toolbar-group">
+      <button type="button" class="tool-btn" onclick="document.body.classList.toggle('theme-dark')">🌓 Dark / Light வண்ணம்</button>
+      <button type="button" class="tool-btn btn-png" onclick="downloadFlowchartImage()">🖼️ Flow Chart PNG படம்</button>
+      <button type="button" class="tool-btn btn-pdf" onclick="downloadFlowchartPdf()">📥 A4 Flow Chart PDF</button>
+    </div>
+  </div>
+
+  <!-- HEADER BANNER -->
+  <header class="header-banner">
+    <h1>🗺️ உயர்கல்வி வழிகாட்டி — தளவரைபடம்</h1>
+    <p>முதன்மைக் கல்வி அலுவலகம், சிவகங்கை மாவட்டம் • முகப்பு + 7 வழிகாட்டி வாயில்கள் + 35 பக்கங்களின் ஒருபார்வை கட்டமைப்பு</p>
+  </header>
+
+  <!-- ============================================================================
+       VIEW 1: TOP-DOWN VISUAL FLOW CHART
+       ============================================================================ -->
+  <section id="verticalFlowSection" class="flowchart-stage">
+    <span class="level-pill">நிலை 1 (LEVEL 1): முதன்மை நுழைவாயில் (ROOT GATEWAY)</span>
+
+    <!-- ROOT NODE -->
+    <div class="root-node-box" onclick="showNodeDetail('🏠 முதன்மை முகப்பு (Main Home Portal)', 'index.html', '7 முதன்மை வழிகாட்டி வாயில்கள், சர்வதேச Neo-Aurora Bento வண்ணத்திட்டம், அணுகல்தன்மைப் பட்டை, முதன்மைக் கல்வி அலுவலர் செய்தி மற்றும் திருக்குறள் 666.')">
+      <div class="root-node-title">🏛️ உயர்கல்வி வழிகாட்டுதல் தளம் — முதன்மை முகப்பு</div>
+      <div class="root-node-sub">Higher Education &amp; Career Guidance Portal • Sivagangai District</div>
+      </div>
+
+    <div class="v-line"></div>
+    <div class="v-arrow"></div>
+    <span class="level-pill">நிலை 2 (LEVEL 2): முகப்புப் பக்க ஒருங்கிணைந்த ஸ்மார்ட் கருவிகள் (HOME SMART TOOLS)</span>
+    <div class="home-tools-hbar"></div>
+
+    <!-- LEVEL 2: 4 HOME SMART TOOLS -->
+    <div class="home-tools-grid">
+      <div class="tool-flow-col">
+        <div class="v-line" style="height:12px;"></div>
+        <div class="v-arrow"></div>
+        <div class="tool-flow-card" onclick="showNodeDetail('♿ சர்வதேச அணுகல்தன்மை & வண்ண மாற்றி', 'index.html#intlAccessibilityToolbar', 'எழுத்து அளவு (A-, A, A+), உயர் நிறமாறுபாடு, குரல் வழிகாட்டி, 4 வண்ணத் தீம்கள் மற்றும் தமிழ் ⇄ English இருமொழி மாற்றி.')">
+          <div class="tool-flow-title">♿ அணுகல்தன்மை &amp; இருமொழி</div>
+          <div class="tool-flow-desc">4 வண்ண தீம் • தமிழ் ⇄ English • குரல் வாசிப்பு</div>
+          <span class="code-badge">#intlAccessibilityToolbar</span>
+        </div>
+      </div>
+      <div class="tool-flow-col">
+        <div class="v-line" style="height:12px;"></div>
+        <div class="v-arrow"></div>
+        <div class="tool-flow-card" style="border-top-color:#4f46e5;" onclick="showNodeDetail('🚀 மும்முனை வழிகாட்டி மையம் (Tri-Tool Hub)', 'index.html#heroSmartTriButtonBar', '1) உடனடித் தேடுபொறி + 🎤 குரல் தேடல், 2) +2 குரூப் வழிகாட்டி, 3) தகுதி வழிகாட்டி & 1-Click PDF.')">
+          <div class="tool-flow-title">🚀 மும்முனை வழிகாட்டி மையம்</div>
+          <div class="tool-flow-desc">🔍 தேடல் + 🧭 +2 குரூப் + 🎯 தகுதி PDF</div>
+          <span class="code-badge">#heroSmartTriButtonBar</span>
+        </div>
+      </div>
+      <div class="tool-flow-col">
+        <div class="v-line" style="height:12px;"></div>
+        <div class="v-arrow"></div>
+        <div class="tool-flow-card" style="border-top-color:#e11d48;" onclick="showNodeDetail('⏱️ 2027 நேரலை நுழைவுத்தேர்வு அறிவிக்கைகள்', 'index.html#heroGeminiLiveAlerts', 'VITEEE 2027, CLAT 2027, IIT UCEED 2027, AILET 2027, NID DAT 2027, SLAT 2027 ஆகிய 6 தேர்வுகளின் Flash News & நாட்கள் கவுண்ட்டவுன்.')">
+          <div class="tool-flow-title">⏱️ 2027 நேரலை கவுண்ட்டவுன்</div>
+          <div class="tool-flow-desc">Flash News பட்டை + 6 தேர்வுகள் கவுண்ட்டவுன்</div>
+          <span class="code-badge">#heroGeminiLiveAlerts</span>
+        </div>
+      </div>
+      <div class="tool-flow-col">
+        <div class="v-line" style="height:12px;"></div>
+        <div class="v-arrow"></div>
+        <div class="tool-flow-card" style="border-top-color:#059669;" onclick="showNodeDetail('📅 4-கட்ட விண்ணப்ப கால அட்டவணை & சந்தேகப் படிவம்', 'index.html#admissionTimelineSec', 'நவ–பிப், பிப்–மே, மே–ஜூன், ஜூலை–அக் ஆகிய 4-கட்ட கால அட்டவணை மற்றும் மாணவர் சந்தேகப் படிவம் (#modalStudentQuery).')">
+          <div class="tool-flow-title">📅 4-கட்ட கால அட்டவணை &amp; உதவி</div>
+          <div class="tool-flow-desc">ஆண்டு வழிகாட்டி + மாணவர் சந்தேகப் படிவம்</div>
+          <span class="code-badge">#admissionTimelineSec</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="v-line" style="height:26px;"></div>
+    <div class="v-arrow"></div>
+    <span class="level-pill">நிலை 3 &amp; 4 (LEVEL 3 &amp; 4): 7 முதன்மை வழிகாட்டி வாயில்கள் ➔ உள்பக்கங்கள் (7 MACRO GATEWAYS ➔ SUB-PAGES)</span>
+    <div class="gateways-hbar"></div>
+
+    <!-- LEVEL 3 & 4: 7 COLUMNS FLOW CHART -->
+    <div class="gateways-7-grid" id="verticalColumnsMount"></div>
+  </section>
+
+  <!-- ============================================================================
+       VIEW 2: HORIZONTAL LEFT-TO-RIGHT MIND-MAP FLOW CHART
+       ============================================================================ -->
+  <section id="horizontalFlowSection" style="display:none;">
+    <div class="horiz-flowchart-box" id="horizRowsMount"></div>
+  </section>
+
+  <!-- PALM-LEAF THIRUKKURAL & FOOTER -->
+  <div class="kural-box">
+    <div style="font-size:0.86rem; font-weight:900;">
+      📜 திருக்குறள் (666 — வினைத்திட்பம்): <span style="color:#7c2d12;">“எண்ணிய எண்ணியாங்கு எய்துப எண்ணியார் திண்ணியர் ஆகப் பெறின்.”</span>
+    </div>
+    <div style="font-size:0.78rem; font-weight:700; color:#451a03;">
+      🎯 மனவலிமையுடன் திட்டமிட்டுச் செயல்பட்டால் எண்ணிய உயர்கல்வி இலக்கை எண்ணியவாறே அடையலாம்.
+    </div>
+  </div>
+
+  <div class="creator-card">
+  <div class="creator-typewriter-wrapper">
+    <span class="creator-typewriter-target" id="creatorTypewriterTarget">
+      <span class="creator-label">இணையதள வடிவமைப்பு: </span>
+      <span class="creator-name-ta">கூ. பூவலிங்கம்</span>
+      <span class="creator-role">, பள்ளித் துணை ஆய்வாளர்  |  </span>
+      <span class="creator-name-en">K. Poovalingam</span>
+      <span class="creator-role">, Deputy Inspector of Schools</span>
+    </span>
+  </div>
+  <a class="footer-phone-pill" href="tel:9626471035" id="footerPhonePill" title="அழைக்க">
+    <span>📱</span><span>9626471035</span>
+  </a>
+</div>
+  <footer class="footer-bar">
+    <div>முதன்மைக் கல்வி அலுவலகம், சிவகங்கை மாவட்டம் • ☎️ 04575-240408 | உதவி எண்: 14417</div>
+</footer>
+</div>
+
+<!-- NODE INSPECTOR MODAL -->
+<div class="modal-backdrop" id="nodeModal" onclick="if(event.target===this) closeNodeModal()">
+  <div class="modal-card">
+    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1.5px solid #e2e8f0; padding-bottom:10px; margin-bottom:12px;">
+      <h3 id="modalTitle" style="font-size:1.05rem; font-weight:900; color:#1e3a8a;"></h3>
+      <button type="button" onclick="closeNodeModal()" style="background:#dc2626; color:#fff; border:none; border-radius:999px; padding:4px 12px; font-weight:800; cursor:pointer;">✕</button>
+    </div>
+    <p id="modalDesc" style="font-size:0.86rem; color:#1e293b; line-height:1.55; background:#f8fafc; padding:12px; border-radius:10px; border-left:4px solid #4f46e5;"></p>
+      <div style="margin-top:14px;"><a id="modalOpenPageBtn" href="index.html" style="display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#1d4ed8,#0284c7);color:#ffffff;text-decoration:none;font-weight:800;font-size:0.86rem;padding:9px 18px;border-radius:999px;box-shadow:0 4px 12px rgba(29,78,216,0.3);">🔗 இப்பக்கத்தைத் திறக்க ➔</a></div>
+  </div>
+</div>
+
+<div class="toast-msg" id="toastMsg"></div>
+
+<script>
+const FLOWCHART_GATEWAYS = [
+  {
+    num: "வாயில் 01",
+    icon: "🎯",
+    title: "தேசிய நுழைவுத்தேர்வுகள்",
+    file: "01_00_entrance_main.html",
+    color: "#4f46e5",
+    leaves: [
+      { t: "📅 முழுத் தேர்வு காலண்டர்", c: "01_01_master_schedule.html", d: "ஆண்டு முழுவதுமான நுழைவுத்தேர்வு கால அட்டவணை" },
+      { t: "🩺 NEET UG மருத்துவம்", c: "01_02_medical_neet_ug.html", d: "MBBS, BDS, AYUSH & 7.5% அரசுப் பள்ளி இடஒதுக்கீடு" },
+      { t: "🏥 தமிழக மருத்துவக் கல்லூரிகள் (90)", c: "01_02_A_tn_med_colleges.html", d: "37 அரசு மருத்துவக் கல்லூரிகள் & சுயநிதி கல்லூரிகள்" },
+      { t: "🏛️ AIIMS / JIPMER அடைவு (685)", c: "01_02_B_in_med_colleges.html", d: "அகில இந்திய மருத்துவக் கல்லூரிகள் பட்டியல்" },
+      { t: "🧮 நீட் சாய்ஸ் ஃபில்லிங் கருவி", c: "01_02_C_Choice_Filling_App.html", d: "மருத்துவக் கலந்தாய்வு இடத் தேர்வு சிமுலேட்டர்" },
+      { t: "📋 நீட் சாய்ஸ் ஃபில்லிங் குறிப்புப் பட்டியல்", c: "neet_choice_filling_reference.html", d: "மருத்துவக் கல்லூரி முன்னுரிமைத் தேர்வுக்கான முழுமையான குறிப்புப் பட்டியல்" },
+      { t: "⚙️ பொறியியல் சாய்ஸ் ஃபில்லிங் கருவி", c: "01_03_C_Choice_Filling_App.html", d: "பொறியியல் கலந்தாய்வு இடத் தேர்வு திட்டமிடல் செயலி" },
+      { t: "🤖 AI சாய்ஸ் ஃபில்லிங் வழிகாட்டி", c: "choice_filling_ai_widget.html", d: "கட்-ஆஃப் & தரவரிசை அடிப்படையில் AI கல்லூரித் தேர்வு உதவியாளர்" },
+      { t: "⚙️ JEE Main/Adv & VITEEE", c: "01_03_engineering_jee.html", d: "IIT, NIT, IIIT & நிகர்நிலைப் பல்கலை பொறியியல்" },
+      { t: "🏛️ 119 AIQ பொறியியல் நிறுவனங்கள்", c: "01_03_aiq_eng_colleges.html", d: "23 IIT, 32 NIT, 26 IIIT & 38 GFTI அடைவு" },
+      { t: "🔬 IISER / NISER / IISc ஆராய்ச்சி", c: "01_04_science_research_iiser.html", d: "BS-MS அறிவியல் ஆராய்ச்சி & INSPIRE ஊக்கத்தொகை" },
+      { t: "🏛️ CUET / ICAR / NFAT / ITEP", c: "01_05_central_universities_cuet.html", d: "மத்திய பல்கலை, தேசிய வேளாண்மை, தடய அறிவியல் & 4-ஆண்டு B.Ed" },
+      { t: "⚖️ CLAT / AILET / SLAT சட்டம்", c: "01_06_law_clat_nlu.html", d: "TNNLU திருச்சி உட்பட 24 தேசிய சட்டப் பல்கலைக்கழகங்கள்" },
+      { t: "📐 NATA / UCEED / NID / NIFT", c: "01_07_design_architecture_nata_nift.html", d: "B.Arch கட்டிடக்கலை & B.Des வடிவமைப்பு" },
+      { t: "📊 IIM IPMAT 5-ஆண்டு MBA", c: "01_08_management_iim_ipm.html", d: "+2-க்குப் பின் IIM ஒருங்கிணைந்த மேலாண்மை" },
+      { t: "🏨 NCHMCT உணவக மேலாண்மை", c: "01_09_hotel_management_nchmct.html", d: "IHM சென்னை கேட்டரிங் & ஹோட்டல் மேனேஜ்மென்ட்" },
+      { t: "⚓ IMU-CET கடல்சார் கல்வி", c: "01_10_maritime_merchant_navy.html", d: "Merchant Navy, B.Sc Nautical & Marine Engg" },
+      { t: "🎖️ UPSC NDA & முப்படை அதிகாரி", c: "01_11_defence_armed_forces.html", d: "ராணுவம், கடற்படை, விமானப்படை அதிகாரி & AFMC" },
+      { t: "✈️ விமானி (CPL) & Cabin Crew", c: "01_12_pilot_careers_cpl_and_iaf_fighter.html", d: "வணிக விமானி (CPL), IAF & விமான பணிப்பெண்" }
+    ]
+  },
+  {
+    num: "வாயில் 02",
+    icon: "📈",
+    title: "நேரடிச் சேர்க்கை (+2 மதிப்பெண்)",
+    file: "02_00_direct_admissions.html",
+    color: "#059669",
+    leaves: [
+      { t: "⚙️ TNEA பொறியியல் & 4% தொழிற்கல்வி", c: "02_01_tnea_engineering.html", d: "அண்ணா பல்கலை ஒற்றைச் சாளர கலந்தாய்வு (B.E/B.Tech)" },
+      { t: "🐄 TANUVAS கால்நடை மருத்துவம்", c: "02_02_veterinary_allied_health.html", d: "B.V.Sc & AH மற்றும் B.Tech உணவு/பால்வளத் தொழில்நுட்பம்" },
+      { t: "🩺 B.Sc நர்சிங் & B.Pharm மருந்தியல்", c: "02_02_veterinary_allied_health.html#sec-pharmacy-detail", d: "19 துணை மருத்துவப் படிப்புகள், B.Pharm & Pharm.D" },
+      { t: "🌾 TNAU வேளாண்மை & மீன்வளம்", c: "02_03_agriculture_fisheries.html", d: "B.Sc வேளாண்மை, தோட்டக்கலை & TNJFU மீன்வள அறிவியல்" },
+      { t: "⚖️ TNDALU 5-ஆண்டு அரசு சட்டம்", c: "02_04_law_admissions.html", d: "காரைக்குடி, மதுரை, சென்னை (SOEL) அரசு சட்டக் கல்லூரிகள்" },
+      { t: "🔬 TNGASA B.Sc & தடய அறிவியல்", c: "02_05_pure_applied_sciences.html", d: "அரசு கலை & அறிவியல் கல்லூரிகள் (₹50 ஒற்றைப் பதிவு)" },
+      { t: "💻 BCA, B.Sc CS, AI & Data Science", c: "02_06_computer_applications_it.html", d: "கணினி அறிவியல், செயற்கை நுண்ணறிவு & சைபர் செக்யூரிட்டி" },
+      { t: "📚 B.A தமிழ், ஆங்கிலம், வரலாறு, பொருளியல்", c: "02_07_arts_humanities.html", d: "கலை, மானுடவியல், இதழியல் & சமூகப் பணி" },
+      { t: "📊 B.Com, BBA & CA / CMA (ICWA) / CS (ACS)", c: "02_08_commerce_management.html", d: "வணிகவியல், பட்டயக் கணக்காளர் (CA), அடக்கவிலைக் கணக்காளர் CMA (ICWA) & நிறுவனச் செயலாளர் CS (ACS)" },
+      { t: "🛠️ பாலிடெக்னிக், அரசு ITI & D.El.Ed", c: "02_09_polytechnic_iti.html", d: "டிப்ளமோ, ITI (₹1,000/மாதம்), சிறப்பாசிரியர் TTC & RCI" },
+      { t: "🗂️ நேரடிச் சேர்க்கை விரைவு அட்டைகள்", c: "02_direct_admissions_cards.html", d: "நுழைவுத்தேர்வு இல்லாத நேரடிச் சேர்க்கைப் படிப்புகளின் விரைவு அட்டைத் தொகுப்பு" }
+    ]
+  },
+  {
+    num: "வாயில் 03",
+    icon: "🏛️",
+    title: "கல்லூரிகள் விவர அடைவு",
+    file: "03_institutes.html",
+    color: "#d97706",
+    leaves: [
+      { t: "🩺 தமிழக மருத்துவ & பல் மருத்துவக் கல்லூரிகள் (85% SQ)", c: "01_02_A_tn_med_colleges.html", d: "TN DME கலந்தாய்வு மூலம் சேரும் தமிழக அரசு & சுயநிதி மருத்துவக் கல்லூரிகள் அடைவு" },
+      { t: "🏥 அகில இந்திய மருத்துவக் கல்லூரிகள் (15% MCC AIQ)", c: "01_02_B_in_med_colleges.html", d: "AIIMS, JIPMER மற்றும் இந்திய அரசு மருத்துவக் கல்லூரிகள் முழு அடைவு" },
+      { t: "⚙️ IIT, NIT & IIIT பொறியியல் நிறுவனங்கள் (JoSAA)", c: "01_03_aiq_eng_colleges.html", d: "JEE Main & Advanced மூலம் சேரும் 119 அகில இந்திய பொறியியல் நிறுவனங்கள்" },
+      { t: "🔬 IISc, IISER & NISER ஆராய்ச்சி நிறுவனங்கள்", c: "03_institutes.html#directoriesTable", d: "IAT / NEST நுழைவுத்தேர்வு வழி அறிவியல் & ஆராய்ச்சி கல்வி நிறுவனங்கள் அடைவு" },
+      { t: "🏛️ மத்தியப் பல்கலைக்கழகங்கள் அடைவு (CUET UG)", c: "03_institutes.html#directoriesTable", d: "NTA CUET UG கலந்தாய்வு வழி மத்தியப் பல்கலைக்கழகங்கள் மற்றும் தேசிய நிறுவனங்கள்" },
+      { t: "⚖️ தேசிய சட்டப் பல்கலைக்கழகங்கள் (NLUs — CLAT)", c: "03_institutes.html#directoriesTable", d: "CLAT UG மூலம் சேரும் தேசிய சட்டப் பல்கலைக்கழகங்கள் (NLUs) முழு அடைவு" },
+      { t: "🎨 NIFT, NID, NATA & UCEED வடிவமைப்பு நிறுவனங்கள்", c: "03_institutes.html#directoriesTable", d: "தேசிய வடிவமைப்பு, ஃபேஷன் & கட்டிடக்கலை உயர்கல்வி நிறுவனங்கள் அடைவு" },
+      { t: "💼 IIM (IPM) மேலாண்மை & கடல்சார் (IMU) நிறுவனங்கள்", c: "03_institutes.html#directoriesTable", d: "IIM 5-ஆண்டு மேலாண்மை (IPMAT/JIPMAT) & இந்திய கடல்சார் பல்கலைக்கழகம் (IMU)" },
+      { t: "🎖️ தேசிய பாதுகாப்பு அகாடமி (NDA) & முப்படை நிறுவனங்கள்", c: "03_institutes.html#directoriesTable", d: "UPSC NDA & NA / 10+2 B.Tech முப்படை ராணுவக் கல்வி நிறுவனங்கள் அடைவு" },
+      { t: "🏨 மத்திய அரசு உணவக மேலாண்மை நிறுவனங்கள் (Central IHMs)", c: "03_institutes.html#directoriesTable", d: "NTA NCHMCT JEE மூலம் சேரும் மத்திய அரசு உணவக மேலாண்மை நிறுவனங்கள்" },
+      { t: "🛠️ TNEA தமிழ்நாடு பொறியியல் கல்லூரிகள் அடைவு", c: "03_institutes.html#directoriesTable", d: "அண்ணா பல்கலைக்கழக ஒற்றைச் சாளர நேரடிச் சேர்க்கை பொறியியல் கல்லூரிகள்" },
+      { t: "💉 தமிழ்நாடு துணை மருத்துவம் & செவிலியர் கல்லூரிகள்", c: "03_institutes.html#directoriesTable", d: "TN Medical Selection நேரடிச் சேர்க்கை செவிலியர் & துணை மருத்துவக் கல்லூரிகள்" },
+      { t: "🌾 TNAU வேளாண்மை & TNJFU மீன்வளக் கல்லூரிகள்", c: "03_institutes.html#directoriesTable", d: "தமிழ்நாடு வேளாண்மை மற்றும் மீன்வள அறிவியல் கல்லூரிகள் முழு அடைவு" },
+      { t: "⚖️ தமிழ்நாடு சட்டக் கல்லூரிகள் அடைவு (TNDALU)", c: "03_institutes.html#directoriesTable", d: "TNDALU மெரிட் கலந்தாய்வு தமிழ்நாடு அரசு & இணைவு சட்டக் கல்லூரிகள்" },
+      { t: "📚 TNGASA கலை, அறிவியல் & கல்வியியல் (B.Ed) கல்லூரிகள்", c: "03_institutes.html#directoriesTable", d: "தமிழ்நாடு அரசு கலை, அறிவியல், தமிழ் இலக்கியம் & கல்வியியல் கல்லூரிகள் அடைவு" },
+      { t: "🔧 பாலிடெக்னிக், அரசு ITI & ஆசிரியர் பட்டயக் கல்லூரிகள்", c: "03_institutes.html#directoriesTable", d: "DOTE பாலிடெக்னிக், அரசு ITI தொழிற்பயிற்சி & DIET ஆசிரியர் பட்டயக் கல்லூரிகள்" }
+    ]
+  },
+  {
+    num: "வாயில் 04",
+    icon: "🏆",
+    title: "அரசுப் பணி & போட்டித் தேர்வுகள்",
+    file: "04_govt_exams.html",
+    color: "#7c3aed",
+    leaves: [
+      { t: "📗 10th / 📘 +2 / 🎓 பட்டப்படிப்பு தகுதி", c: "04_govt_exams.html#hub-qual-10th", d: "கல்வித் தகுதி வாரியான மத்திய & மாநில அரசுப் பணிகள்" },
+      { t: "🏛️ TNPSC Group 1, 2, 2A, 4 & VAO", c: "04_govt_exams.html#hub-sec-tnpsc", d: "தமிழ்நாடு அரசுப் பணியாளர் தேர்வாணையத் தேர்வுகள்" },
+      { t: "🚆 ரயில்வே RRB (NTPC, ALP, Group D)", c: "04_govt_exams.html#hub-sec-railway", d: "ரயில்வே தொழில்நுட்ப மற்றும் நிர்வாகப் பணிகள்" },
+      { t: "🏦 வங்கித் தேர்வுகள் (IBPS / SBI / RBI)", c: "04_govt_exams.html#hub-sec-bank", d: "வங்கி எழுத்தர் (Clerk) மற்றும் நன்னடத்தை அதிகாரி (PO)" },
+      { t: "🇮🇳 UPSC குடிமைப் பணி (₹7,500 ஊக்கத்தொகை)", c: "04_govt_exams.html#hub-sec-upsc", d: "IAS/IPS & திறன் தமிழ்நாடு மாதம் ₹7,500 ஊக்கத்தொகை" },
+      { t: "🏢 மத்திய அரசு SSC (CHSL, MTS, CGL)", c: "04_govt_exams.html#hub-sec-ssc", d: "மத்திய அரசு அமைச்சக மற்றும் துறைப் பணிகள்" },
+      { t: "👮 காவலர் (TNUSRB), TRB ஆசிரியர் & ATC", c: "04_govt_exams.html#hub-sec-others", d: "சீருடைப் பணியாளர், அக்னிவீர், ஆசிரியர் & வான் போக்குவரத்து" }
+    ]
+  },
+  {
+    num: "வாயில் 05",
+    icon: "💼",
+    title: "திறன் & நேரடி வேலைவாய்ப்பு",
+    file: "05_direct_careers.html",
+    color: "#0891b2",
+    leaves: [
+      { t: "💻 Zoho Schools & HCL TechBee", c: "05_direct_careers.html#work-learn", d: "+2 முடித்தவுடன் கட்டணமின்றி உதவித்தொகையுடன் IT பணி" },
+      { t: "🚀 திறன் தமிழ்நாடு & TNSDC", c: "05_direct_careers.html#thiran-tn", d: "TNSDC இலவசத் திறன் மேம்பாட்டுப் பயிற்சிகள்" },
+      { t: "🤝 மாவட்டத் தனியார் வேலைவாய்ப்பு முகாம்", c: "05_direct_careers.html#job-fairs", d: "TN Private Jobs போர்ட்டல் & வேலைவாய்ப்பு முகாம்கள்" },
+      { t: "💰 சுயதொழில் கடன் (UYEGP / PMEGP / முத்ரா)", c: "05_direct_careers.html#self-employment", d: "அரசு மானியத்துடன் கூடிய தொழில் முனைவோர் கடன்கள்" },
+      { t: "✈️ NAPS பழகுநர் & OMMC வெளிநாட்டு வேலை", c: "05_direct_careers.html#sec-naps-ommc", d: "மத்திய அரசு ஸ்டைபண்ட் பயிற்சி & வெளிநாட்டு நர்சிங் பணி" }
+    ]
+  },
+  {
+    num: "வாயில் 06",
+    icon: "🧮",
+    title: "கட்-ஆஃப் & மாணவர் உதவி மையம்",
+    file: "06_student_support.html",
+    color: "#e11d48",
+    leaves: [
+      { t: "🎯 7.5% அரசுப் பள்ளி இடஒதுக்கீடு", c: "06_student_support.html#quota-7point5-sec", d: "மருத்துவம், பொறியியல், வேளாண்மை, சட்டத்தில் 100% கட்டண விலக்கு" },
+      { t: "🎓 புதுமைப் பெண் & தமிழ்ப் புதல்வன் (₹1,000)", c: "06_student_support.html#reservation-sec", d: "மாதம் ₹1,000 உதவித்தொகை & முதல் தலைமுறைப் பட்டதாரி சலுகை" },
+      { t: "🧮 உயர்கல்வி கட்-ஆஃப் கால்குலேட்டர்", c: "06_student_support.html#cutoff-tools-sec", d: "பொறியியல், வேளாண்மை, கால்நடை, கலை கட்-ஆஃப் கணிப்பான்" },
+      { t: "✅ AICTE Pragati (₹50,000) & NSP போர்ட்டல்", c: "06_student_support.html#sec-nsp-esevai-checklist", d: "தேசிய உதவித்தொகைகள் & வித்யாலட்சுமி கல்விக்கடன்" },
+      { t: "📋 இ-சேவை சான்றிதழ்கள் சரிபார்ப்புப் பட்டியல்", c: "06_student_support.html#sec-nsp-esevai-checklist", d: "கலந்தாய்விற்குத் தேவையான சான்றிதழ்கள் பட்டியல்" },
+      { t: "📞 மாணவர் உதவி எண் 14417 & PDF கையேடு", c: "06_student_support.html#services-14417-sec", d: "24x7 கட்டணமில்லா வழிகாட்டல் மையம்" },
+      { t: "✍️ மாணவர் சந்தேகப் படிவம் (Student Query)", c: "student_queries.html", d: "உயர்கல்வி சேர்க்கை, கட்-ஆஃப் & உதவித்தொகை சந்தேகங்களை நேரடியாகக் கேட்க" },
+      { t: "💡 இணையதள ஆலோசனைக் களம் (Portal Feedback)", c: "portal_feedback.html", d: "இணையதள மேம்பாட்டுக்கான கருத்துகள் மற்றும் பரிந்துரைகளைப் பதிவிட" }
+    ]
+  },
+  {
+    num: "வாயில் 07",
+    icon: "📚",
+    title: "கல்வி வளங்கள் & மாதிரித் தேர்வு",
+    file: "07_resources_external_portals.html",
+    color: "#2563eb",
+    leaves: [
+      { t: "🏫 பள்ளி உள்நுழைவு (School Dashboard — UDISE)", c: "school-dashboard.html", d: "பள்ளி மாணவர்கள், MCQ மதிப்பெண் அறிக்கை & மறந்த மாணவர் PIN Reset" },
+      { t: "🏛️ CEO Executive Dashboard (Read-Only)", c: "ceo-dashboard.html", d: "12 ஒன்றியங்கள் & 309 பள்ளிகளின் மாவட்ட மேற்பார்வை அறிக்கை" },
+      { t: "📝 NCERT தேர்வுப் பயிற்சி மையம் (Class 11 & 12 MCQs)", c: "ncert-mcqs/index.html", d: "11 & 12-ஆம் வகுப்பு கணிதம், இயற்பியல் மற்றும் வேதியியல் 58 தொகுப்புகளுக்கான MCQ பயிற்சி, மதிப்பெண் & மீளாய்வு" },
+      { t: "🎓 சிவகங்கை PG ஆசிரியர்கள் தளம் (SVG Horizon)", c: "07_resources_external_portals.html#sec-textbooks", d: "சிவகங்கை மாவட்ட PG ஆசிரியர்கள் உருவாக்கிய வினா வங்கி மற்றும் கற்றல் வளங்கள்" },
+      { t: "⭐ STARS சிவகங்கை கல்வித் தளம்", c: "07_resources_external_portals.html#sec-textbooks", d: "சிவகங்கை மாவட்ட கல்வி வளர்ச்சி மற்றும் மாணவர் பயிற்சித் தளம் (starssivagangai.in)" },
+      { t: "🌊 மணற்கேணி (Manarkeni — 1–12 வகுப்புகள்)", c: "07_resources_external_portals.html#sec-textbooks", d: "தமிழ்நாடு பள்ளிக் கல்வித்துறையின் 1–12 வகுப்பு தமிழ் & ஆங்கில வீடியோ பாடங்கள்" },
+      { t: "📗 NCERT பாடநூல்கள் & தீக்ஷா (DIKSHA)", c: "07_resources_external_portals.html#sec-textbooks", d: "NEET / JEE / CUET தயாரிப்புக்கான NCERT PDF புத்தகங்கள் & DIKSHA டிஜிட்டல் நூலகம்" },
+      { t: "🧭 தமிழ்நாடு தொழில் வழிகாட்டி (TN Career Services)", c: "07_resources_external_portals.html#sec-textbooks", d: "தமிழ்நாடு அரசின் அதிகாரப்பூர்வ வேலைவாய்ப்பு & தொழில் வழிகாட்டி போர்ட்டல்" },
+      { t: "💻 NTA Abhyas & அதிகாரப்பூர்வ CBT மாதிரித் தேர்வு", c: "07_resources_external_portals.html#sec-cbt-mock", d: "NEET, JEE, CUET விளம்பரமில்லா இலவச கணினி வழி மாதிரித் தேர்வுகள்" },
+      { t: "🎯 IIT JEE Mock, SATHEE & BITSAT தேர்வுகள்", c: "07_resources_external_portals.html#sec-cbt-mock", d: "IIT கான்பூர் SATHEE பயிற்சி, JEE Advanced மற்றும் BITSAT அதிகாரப்பூர்வ Mock Tests" },
+      { t: "📺 சுயம் பிரபா (SWAYAM PRABHA)", c: "07_resources_external_portals.html#sec-cbt-mock", d: "மத்திய அரசின் 24×7 இலவச DTH கல்வித் தொலைக்காட்சி & வீடியோ விரிவுரைகள்" },
+      { t: "📄 NTA, CLAT & IISER (IAT) மாதிரி வினாத்தாள்கள்", c: "07_resources_external_portals.html#sec-national-pyq", d: "தேசிய நுழைவுத்தேர்வுகளின் முந்தைய ஆண்டு அசல் வினாத்தாள்கள் & பாடத்திட்டங்கள்" },
+      { t: "🌐 SWAYAM / NPTEL, NDLI & தமிழ் இணையக் கழகம்", c: "07_resources_external_portals.html#sec-swayam-ndli-tva", d: "மத்திய அரசு இலவச சான்றிதழ் படிப்புகள், IIT தேசிய மின்னூலகம் & TVA தமிழ் வளங்கள்" }
+    ]
+  }
+];
+
+function renderFlowcharts() {
+  // 1. Vertical 7-Column Top-Down Flow Chart
+  const vMount = document.getElementById("verticalColumnsMount");
+  if (vMount) {
+    vMount.innerHTML = FLOWCHART_GATEWAYS.map(function(gw) {
+      const leavesHtml = gw.leaves.map(function(lf) {
+        const safeT = lf.t.replace(/'/g, "\\'");
+        const safeC = lf.c.replace(/'/g, "\\'");
+        const safeD = lf.d.replace(/'/g, "\\'");
+        return '<div class="leaf-node-box" style="border-left-color:' + gw.color + ';" onclick="showNodeDetail(\'' + safeT + '\', \'' + safeC + '\', \'' + safeD + '\')">' +
+          '<div class="leaf-title">' + lf.t + '</div>' +
+          
+        '</div>';
+      }).join("");
+
+      return '<div class="gw-column">' +
+        '<div class="v-line" style="height:14px; background:' + gw.color + ';"></div>' +
+        '<div class="v-arrow" style="border-top-color:' + gw.color + ';"></div>' +
+        '<div class="gw-node-header" style="background:' + gw.color + ';" onclick="showNodeDetail(\'' + gw.num + ': ' + gw.title + '\', \'' + gw.file + '\', \'இவ்வாயிலில் மொத்தம் ' + gw.leaves.length + ' வழிகாட்டிப் பிரிவுகள் உள்ளன.\')">' +
+          '<span class="gw-num-tag">' + gw.icon + ' ' + gw.num + '</span>' +
+          '<div class="gw-node-title">' + gw.title + '</div>' +
+                  '</div>' +
+        '<div class="gw-leaves-stack" style="border-left-color:' + gw.color + ';">' +
+          leavesHtml +
+        '</div>' +
+      '</div>';
+    }).join("");
+  }
+
+  // 2. Horizontal Left-to-Right Mind-Map Flow Chart
+  const hMount = document.getElementById("horizRowsMount");
+  if (hMount) {
+    hMount.innerHTML =
+      '<div style="text-align:center; padding-bottom:14px; margin-bottom:10px; border-bottom:2px solid #cbd5e1;">' +
+        '<span style="background:#0b1120; color:#fef08a; padding:6px 18px; border-radius:999px; font-size:0.90rem; font-weight:900; border:1.5px solid #38bdf8;">🏛️ ROOT: முதன்மை முகப்பு (index.html) ➔ 7 முதன்மை வழிகாட்டி வாயில்கள் ➔ 35 வழிகாட்டிப் பக்கங்கள்</span>' +
+      '</div>' +
+      FLOWCHART_GATEWAYS.map(function(gw) {
+        const pillsHtml = gw.leaves.map(function(lf) {
+          const safeT = lf.t.replace(/'/g, "\\'");
+          const safeC = lf.c.replace(/'/g, "\\'");
+          const safeD = lf.d.replace(/'/g, "\\'");
+          return '<span class="horiz-leaf-pill" style="border-left:4px solid ' + gw.color + ';" onclick="showNodeDetail(\'' + safeT + '\', \'' + safeC + '\', \'' + safeD + '\')">' +
+            '<span>' + lf.t + '</span>' +
+          '</span>';
+        }).join("");
+
+        return '<div class="horiz-row">' +
+          '<div class="gw-node-header" style="background:' + gw.color + ';">' +
+            '<span class="gw-num-tag">' + gw.icon + ' ' + gw.num + '</span>' +
+            '<div class="gw-node-title">' + gw.title + '</div>' +
+                      '</div>' +
+          '<div class="horiz-arrow-cell">➔</div>' +
+          '<div class="horiz-pills-wrap">' + pillsHtml + '</div>' +
+        '</div>';
+      }).join("");
+  }
+}
+
+function switchFlowView(mode) {
+  document.getElementById("verticalFlowSection").style.display = (mode === "vertical") ? "flex" : "none";
+  document.getElementById("horizontalFlowSection").style.display = (mode === "horizontal") ? "block" : "none";
+  document.getElementById("btnViewVertical").classList.toggle("active", mode === "vertical");
+  document.getElementById("btnViewHoriz").classList.toggle("active", mode === "horizontal");
+}
+
+function showNodeDetail(title, code, desc) {
+  document.getElementById("modalTitle").textContent = title;
+  var mc = document.getElementById("modalCode"); if (mc) { mc.textContent = ""; mc.style.display = "none"; }
+  var ml = document.getElementById("modalOpenPageBtn"); if (ml && code) { ml.href = code; ml.style.display = "inline-flex"; }
+  document.getElementById("modalDesc").textContent = desc;
+  document.getElementById("nodeModal").style.display = "flex";
+}
+
+function closeNodeModal() {
+  document.getElementById("nodeModal").style.display = "none";
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toastMsg");
+  if (!el) return;
+  el.textContent = msg;
+  el.style.display = "block";
+  clearTimeout(window.__tTimer);
+  window.__tTimer = setTimeout(function() { el.style.display = "none"; }, 3200);
+}
+
+// ============================================================================
+// GENERATE CRISP VISUAL FLOW CHART CANVAS (FOR BOTH PNG & A4 LANDSCAPE PDF)
+// ============================================================================
+function buildFlowchartCanvas() {
+  const canvas = document.createElement("canvas");
+  canvas.width = 1754;
+  canvas.height = 1240;
+  const ctx = canvas.getContext("2d");
+
+  // Background
+  ctx.fillStyle = "#f8fafc";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  ctx.strokeStyle = "#1e1b4b";
+  ctx.lineWidth = 4;
+  ctx.strokeRect(20, 20, 1714, 1200);
+
+  // Header Banner
+  const hdrGrad = ctx.createLinearGradient(30, 30, 1724, 130);
+  hdrGrad.addColorStop(0, "#0b1120");
+  hdrGrad.addColorStop(0.5, "#1e1b4b");
+  hdrGrad.addColorStop(1, "#0f2942");
+  ctx.fillStyle = hdrGrad;
+  ctx.fillRect(30, 30, 1694, 96);
+
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#fef08a";
+  ctx.font = "900 26px 'Noto Sans Tamil', sans-serif";
+  ctx.fillText("உயர்கல்வி வழிகாட்டுதல் தளம் — தளவரைபடம்", 877, 72, 1640);
+
+  ctx.fillStyle = "#7dd3fc";
+  ctx.font = "bold 16px 'Noto Sans Tamil', sans-serif";
+  ctx.fillText("தமிழ்நாடு பள்ளிக் கல்வித்துறை | முதன்மைக் கல்வி அலுவலகம், சிவகங்கை மாவட்டம் (cg.ceosvg.in)", 877, 106, 1640);
+
+  // ROOT BOX
+  ctx.fillStyle = "#0284c7";
+  ctx.fillRect(537, 144, 680, 56);
+  ctx.strokeStyle = "#facc15";
+  ctx.lineWidth = 2.5;
+  ctx.strokeRect(537, 144, 680, 56);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "900 19px 'Noto Sans Tamil', sans-serif";
+  ctx.fillText("🏠 நிலை 1: முதன்மை முகப்பு (index.html) + மும்முனை வழிகாட்டி & 2027 கவுண்ட்டவுன்", 877, 179, 660);
+
+  // Connector from Root to Horizontal Spine
+  ctx.strokeStyle = "#4f46e5";
+  ctx.lineWidth = 3.5;
+  ctx.beginPath();
+  ctx.moveTo(877, 200);
+  ctx.lineTo(877, 224);
+  ctx.moveTo(150, 224);
+  ctx.lineTo(1604, 224);
+  ctx.stroke();
+
+  // 7 Gateway Columns
+  const colW = 228;
+  const gap = 13;
+  const startX = 40;
+
+  FLOWCHART_GATEWAYS.forEach(function(gw, idx) {
+    const cx = startX + idx * (colW + gap);
+    const midX = cx + colW / 2;
+
+    // Vertical drop from spine
+    ctx.strokeStyle = gw.color;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(midX, 224);
+    ctx.lineTo(midX, 246);
+    ctx.stroke();
+
+    // Gateway Header Box
+    ctx.fillStyle = gw.color;
+    ctx.fillRect(cx, 246, colW, 64);
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#fef08a";
+    ctx.font = "bold 13px 'Noto Sans Tamil', sans-serif";
+    ctx.fillText(gw.num, midX, 267, colW - 10);
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 14.5px 'Noto Sans Tamil', sans-serif";
+    ctx.fillText(gw.title, midX, 294, colW - 10);
+
+    // Leaf boxes
+    let ly = 322;
+    const leafH = (gw.leaves.length > 10) ? 44 : 56;
+    ctx.textAlign = "left";
+
+    gw.leaves.forEach(function(lf) {
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(cx + 6, ly, colW - 12, leafH - 6);
+      ctx.strokeStyle = "#cbd5e1";
+      ctx.lineWidth = 1.2;
+      ctx.strokeRect(cx + 6, ly, colW - 12, leafH - 6);
+
+      ctx.fillStyle = gw.color;
+      ctx.fillRect(cx + 6, ly, 5, leafH - 6);
+
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "bold 12.5px 'Noto Sans Tamil', sans-serif";
+      ctx.fillText(lf.t, cx + 16, ly + 19, colW - 26);
+
+      ctx.fillStyle = "#0284c7";
+      ctx.font = "bold 10.5px 'JetBrains Mono', monospace";
+      ly += leafH;
+    });
+  });
+
+  // Footer
+  ctx.fillStyle = "#0b1120";
+  ctx.fillRect(30, 1164, 1694, 44);
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#fef08a";
+  ctx.font = "bold 15px 'Noto Sans Tamil', sans-serif";
+  ctx.fillText("இணையதள வடிவமைப்பு: கூ. பூவலிங்கம், பள்ளித் துணை ஆய்வாளர் (9626471035) | முதன்மைக் கல்வி அலுவலகம், சிவகங்கை (04575-240408) | உதவி எண்: 14417", 877, 1192, 1650);
+
+  return canvas;
+}
+
+function downloadFlowchartImage() {
+  const cvs = buildFlowchartCanvas();
+  const url = cvs.toDataURL("image/png");
+  const a = document.createElement("a");
+  a.style.display = "none";
+  a.href = url;
+  a.download = "Higher_Education_Portal_Flowchart_Sitemap.png";
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function() { if (a.parentNode) document.body.removeChild(a); }, 3000);
+  showToast("🖼️ Flow Chart PNG படம் பதிவிறக்கப்பட்டது!");
+}
+
+function downloadFlowchartPdf() {
+  const cvs = buildFlowchartCanvas();
+  const dataUrl = cvs.toDataURL("image/jpeg", 0.95);
+  const b64 = dataUrl.split(",")[1];
+  const bin = atob(b64);
+  const imgBytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) imgBytes[i] = bin.charCodeAt(i);
+
+  const wPt = 841.89, hPt = 595.28; // A4 Landscape
+  const pdfHeader = "%PDF-1.4\n";
+  const obj1 = "1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n";
+  const obj2 = "2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n";
+  const obj3 = "3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + wPt + " " + hPt + "] /Resources << /XObject << /Im1 5 0 R >> >> /Contents 4 0 R >>\nendobj\n";
+  const streamContent = "q\n" + wPt + " 0 0 " + hPt + " 0 0 cm\n/Im1 Do\nQ\n";
+  const obj4 = "4 0 obj\n<< /Length " + streamContent.length + " >>\nstream\n" + streamContent + "endstream\nendobj\n";
+  const obj5Header = "5 0 obj\n<< /Type /XObject /Subtype /Image /Width 1754 /Height 1240 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + imgBytes.length + " >>\nstream\n";
+  const obj5Footer = "\nendstream\nendobj\n";
+
+  const enc = new TextEncoder();
+  const bHdr = enc.encode(pdfHeader), bO1 = enc.encode(obj1), bO2 = enc.encode(obj2), bO3 = enc.encode(obj3), bO4 = enc.encode(obj4), bO5H = enc.encode(obj5Header), bO5F = enc.encode(obj5Footer);
+  let offset = bHdr.length;
+  const off1 = offset; offset += bO1.length;
+  const off2 = offset; offset += bO2.length;
+  const off3 = offset; offset += bO3.length;
+  const off4 = offset; offset += bO4.length;
+  const off5 = offset; offset += bO5H.length + imgBytes.length + bO5F.length;
+  const pad10 = function(n) { return String(n).padStart(10, "0"); };
+  const xref = "xref\n0 6\n0000000000 65535 f \n" + pad10(off1) + " 00000 n \n" + pad10(off2) + " 00000 n \n" + pad10(off3) + " 00000 n \n" + pad10(off4) + " 00000 n \n" + pad10(off5) + " 00000 n \n";
+  const trailer = "trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n" + offset + "\n%%EOF";
+  const bXref = enc.encode(xref), bTrl = enc.encode(trailer);
+
+  const pdfBuffer = new Uint8Array(offset + bXref.length + bTrl.length);
+  let pos = 0;
+  [bHdr, bO1, bO2, bO3, bO4, bO5H, imgBytes, bO5F, bXref, bTrl].forEach(function(arr) {
+    pdfBuffer.set(arr, pos); pos += arr.length;
+  });
+
+  const blob = new Blob([pdfBuffer], { type: "application/pdf" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.style.display = "none";
+  a.href = url;
+  a.download = "Higher_Education_Portal_Flowchart_Sitemap_A4.pdf";
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function() { if (a.parentNode) document.body.removeChild(a); URL.revokeObjectURL(url); }, 4000);
+  showToast("📥 A4 Flow Chart PDF பதிவிறக்கப்பட்டது!");
+}
+
+document.addEventListener("DOMContentLoaded", renderFlowcharts);
+</script>
+
+  
+
+
+
+  
+
+<!-- PWA Service Worker Registration (cg.ceosvg.in) -->
+
+<script id="sitemapSidebarToggleScript">
+function toggleSidebarMenu() {
+  var sb = document.getElementById('desktopLeftSidebar');
+  var bd = document.getElementById('sidebarBackdrop');
+  if (sb) sb.classList.toggle('open');
+  if (bd) bd.classList.toggle('open');
+}
+</script>
+<script src="./portal-common.js?v=5.04" defer></script>
+</body>
+</html>

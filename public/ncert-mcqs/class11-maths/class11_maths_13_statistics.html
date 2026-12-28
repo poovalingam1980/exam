@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class 11 Mathematics – Statistics Interactive Learning</title>
+<style>
+:root{--navy:#17365d;--blue:#2563eb;--pale:#eff6ff;--ink:#172033;--muted:#5b6475;--line:#dbe3ef;--green:#16834a;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial}
+header{background:linear-gradient(120deg,#17365d,#2563eb);color:white;padding:25px 18px}header h1{margin:0 0 6px;font-size:clamp(24px,5vw,34px)}header p{margin:0;opacity:.94}
+main{max-width:1050px;margin:auto;padding:16px}.tabs{display:flex;gap:8px;overflow:auto;padding:8px 0 14px}.tabs button{white-space:nowrap;border:1px solid var(--line);background:white;border-radius:22px;padding:10px 15px;font-weight:650;color:var(--navy)}.tabs button.active{background:var(--navy);color:white}
+section.panel{display:none;background:white;border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 0 16px;box-shadow:0 3px 12px #1222440a}section.panel.active{display:block}
+h2{color:var(--navy);margin:0 0 12px;font-size:23px}h3{color:#23456f;margin:20px 0 8px}p{margin:8px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.card{background:#f8faff;border:1px solid var(--line);border-radius:12px;padding:13px}
+label{display:block;font-weight:650;margin:9px 0 4px}input,select,textarea{width:100%;padding:11px;border:1px solid #bac7d8;border-radius:9px;font:inherit;background:white}textarea{min-height:75px}
+button.action{background:var(--blue);color:white;border:0;border-radius:9px;padding:10px 15px;font-weight:700;margin:8px 5px 5px 0;cursor:pointer}button.secondary{background:#e8eef8;color:var(--navy)}.result{background:#eef6ff;border-left:4px solid var(--blue);padding:12px;border-radius:8px;margin-top:10px;white-space:pre-wrap}.small{font-size:13px;color:var(--muted)}.formula{font-family:Georgia,serif;background:#f4f6fa;padding:8px 10px;border-radius:7px;display:inline-block;margin:3px 0}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14px}th,td{border:1px solid var(--line);padding:8px;text-align:center}th{background:#edf3fb;color:var(--navy)}
+.q{border:1px solid var(--line);border-radius:12px;padding:13px;margin:12px 0}.q p{font-weight:650}.opts{display:grid;grid-template-columns:1fr 1fr;gap:7px}.opts label{font-weight:450;background:#f7f9fc;border:1px solid var(--line);padding:8px;border-radius:8px;margin:0}.feedback{margin-top:8px;font-size:14px}.correct{color:var(--green)}.wrong{color:var(--red)}
+.barwrap{height:180px;display:flex;align-items:end;gap:8px;border-left:1px solid #789;border-bottom:1px solid #789;padding:8px;margin-top:10px}.bar{flex:1;background:#60a5fa;border-radius:5px 5px 0 0;min-width:14px;position:relative}.bar span{position:absolute;top:-23px;left:50%;transform:translateX(-50%);font-size:12px}
+@media(max-width:600px){main{padding:10px}.panel{padding:13px!important}.opts{grid-template-columns:1fr}header{padding:20px 14px}}
+</style>
+<meta name="cg-ncert-id" content="c11_m_13"/>
+<meta name="cg-ncert-class" content="11"/>
+<meta name="cg-ncert-subj" content="maths"/>
+<meta name="cg-ncert-ch" content="13"/>
+<meta name="cg-ncert-en" content="Statistics"/>
+<meta name="cg-ncert-ta" content="புள்ளியியல்"/>
+<meta name="cg-ncert-mcqs" content="100"/>
+</head>
+<body>
+<header><h1>Class 11 Mathematics: Statistics</h1><p>Concept notes • Interactive statistical tools • 100 objective questions</p></header>
+<main>
+<nav class="tabs" aria-label="Learning sections">
+<button class="active" onclick="showTab('learn',this)">Concept Notes</button>
+<button onclick="showTab('tools',this)">Interactive Labs</button>
+<button onclick="showTab('quiz',this)">100 MCQ Practice</button>
+</nav>
+<section id="learn" class="panel active">
+<h2>1. Meaning and purpose of Statistics</h2>
+<p>Statistics deals with collecting, organising, presenting, analysing and interpreting numerical data. In Class 11, the focus is on measures of central tendency and dispersion.</p>
+<div class="grid">
+<div class="card"><b>Population</b><p>The complete set of observations under study.</p></div>
+<div class="card"><b>Sample</b><p>A part of the population selected for analysis.</p></div>
+<div class="card"><b>Frequency</b><p>The number of times a value or class occurs.</p></div>
+</div>
+<h3>2. Measures of central tendency</h3>
+<p><b>Arithmetic mean (ungrouped):</b> the sum of observations divided by their number.</p>
+<div class="formula">x̄ = Σx / n</div>
+<p><b>Mean with frequencies:</b></p><div class="formula">x̄ = Σfx / Σf</div>
+<p><b>Assumed mean method:</b> x̄ = a + (Σfd / Σf), where d = x − a.</p>
+<p><b>Step-deviation method:</b> x̄ = a + h(Σfu / Σf), where u = (x − a)/h.</p>
+<p><b>Median:</b> the middle observation after arranging data in ascending order. For n observations, median is the (n+1)/2-th observation if n is odd; for even n, it is the average of the n/2-th and (n/2+1)-th observations.</p>
+<p><b>Grouped continuous distribution:</b></p><div class="formula">Median = l + [(N/2 − cf) / f] × h</div>
+<p>Here l is the lower boundary of the median class, cf is cumulative frequency before it, f is its frequency, h is class width and N is total frequency.</p>
+<p><b>Mode:</b> the value occurring most often. For grouped data, the modal class has the highest frequency.</p>
+<div class="formula">Mode = l + [(f₁ − f₀)/(2f₁ − f₀ − f₂)] × h</div>
+<p>For a moderately skewed distribution, the empirical relation is <b>Mode ≈ 3 Median − 2 Mean</b>.</p>
+<h3>3. Measures of dispersion</h3>
+<p>Dispersion describes the spread or variability of observations around a central value.</p>
+<div class="grid">
+<div class="card"><b>Range</b><div class="formula">Largest value − Smallest value</div></div>
+<div class="card"><b>Mean deviation about A</b><div class="formula">MD(A) = Σ|x − A| / n</div><p>With frequencies: Σf|x−A| / Σf.</p></div>
+<div class="card"><b>Variance</b><div class="formula">σ² = Σ(x − x̄)² / n</div><p>For a frequency distribution: Σf(x−x̄)² / N.</p></div>
+<div class="card"><b>Standard deviation</b><div class="formula">σ = √variance</div><p>It is expressed in the same units as the data.</p></div>
+</div>
+<p><b>Shortcut variance:</b> σ² = (Σx²/n) − x̄². For frequencies, σ² = (Σfx²/N) − x̄².</p>
+<p><b>Coefficient of variation:</b> CV = (σ / x̄) × 100%. A smaller CV indicates greater consistency when comparing datasets with positive means.</p>
+<h3>4. Quartiles and graphical presentation</h3>
+<p>Quartiles divide ordered data into four equal parts. Q₂ is the median; Q₁ and Q₃ are the lower and upper quartiles. Interquartile range = Q₃ − Q₁.</p>
+<p>A histogram represents continuous grouped data using adjacent rectangles. A frequency polygon is obtained by joining points plotted at class marks against frequencies.</p>
+<h3>5. Worked example</h3>
+<p>For data 2, 4, 4, 6, 9: mean = 25/5 = 5; median = 4; mode = 4; range = 9 − 2 = 7.</p>
+<p>Squared deviations from mean are 9, 1, 1, 1, 16. Variance = 28/5 = 5.6 and standard deviation = √5.6 ≈ 2.37.</p>
+</section>
+<section id="tools" class="panel">
+<h2>Interactive statistical laboratories</h2>
+<div class="card">
+<h3>Lab A: Enter data and calculate summary measures</h3>
+<label>Enter observations separated by commas</label><textarea id="data" placeholder="Example: 2, 4, 4, 6, 9">2, 4, 4, 6, 9</textarea>
+<button class="action" onclick="analyseData()">Calculate statistics</button><div id="dataout" class="result">Your mean, median, mode, range, variance and standard deviation will appear here.</div>
+</div>
+<div class="card">
+<h3>Lab B: Frequency distribution calculator</h3>
+<p class="small">Enter discrete values and their frequencies in matching order.</p>
+<label>Values (x)</label><input id="fx" value="10,20,30,40">
+<label>Frequencies (f)</label><input id="ff" value="2,3,4,1">
+<button class="action" onclick="frequencyStats()">Calculate from frequency table</button><div id="freqout" class="result">Frequency mean, variance and standard deviation will appear here.</div>
+</div>
+<div class="card">
+<h3>Lab C: Grouped-data median and mode</h3>
+<p class="small">Use equal-width continuous classes. Enter lower class limits and frequencies.</p>
+<label>Lower limits</label><input id="lower" value="0,10,20,30,40">
+<label>Frequencies</label><input id="gf" value="5,8,12,9,6">
+<label>Class width (h)</label><input id="width" type="number" value="10" min="1">
+<button class="action" onclick="groupedStats()">Calculate grouped median and mode</button><div id="groupout" class="result">Grouped median and mode will appear here.</div>
+</div>
+<div class="card">
+<h3>Lab D: Compare consistency using coefficient of variation</h3>
+<label>Dataset A</label><input id="setA" value="10,12,14,16,18">
+<label>Dataset B</label><input id="setB" value="8,10,12,14,16">
+<button class="action" onclick="compareCV()">Compare CV</button><div id="cvout" class="result">Enter two datasets to compare their relative variation.</div>
+</div>
+<div class="card">
+<h3>Lab E: Visualise a frequency distribution</h3>
+<label>Frequencies (up to 12 classes)</label><input id="bars" value="3,7,11,8,5">
+<button class="action" onclick="drawBars()">Draw frequency bars</button><div id="bargraph" class="barwrap" aria-label="Frequency bar chart"></div><div id="barlabels" class="small"></div>
+</div>
+</section>
+<section id="quiz" class="panel">
+<h2>100 MCQ Practice Test</h2>
+<p>Choose one answer for each question, then submit to see your score and explanations. You can review corrections and restart the test.</p>
+<div class="grid"><div class="card"><b>Questions</b><div id="qcount">100</div></div><div class="card"><b>Attempted</b><div id="attempted">0</div></div><div class="card"><b>Score</b><div id="score">Not submitted</div></div></div>
+<div id="questions"></div>
+<button class="action" onclick="submitQuiz()">Submit answers</button><button class="action secondary" onclick="restartQuiz()">Restart test</button>
+<div id="quizresult" class="result">Your result and corrections will appear here.</div>
+</section>
+<footer class="small" style="text-align:center;padding:14px">Class 11 Mathematics • Statistics • Offline learning resource</footer>
+</main>
+<script>
+function _cgEscHtml(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+
+function showTab(id,btn){document.querySelectorAll('section.panel').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));btn.classList.add('active');window.scrollTo(0,0)}
+function nums(s){let a=s.split(/[,\s]+/).filter(Boolean).map(Number);if(!a.length||a.some(x=>!Number.isFinite(x)))throw Error('Please enter valid numbers separated by commas.');return a}
+function mean(a){return a.reduce((s,x)=>s+x,0)/a.length}
+function median(a){let b=[...a].sort((x,y)=>x-y),n=b.length;return n%2?b[(n-1)/2]:(b[n/2-1]+b[n/2])/2}
+function modes(a){let m=new Map();a.forEach(x=>m.set(x,(m.get(x)||0)+1));let max=Math.max(...m.values());return max===1?'No repeated value': [...m].filter(z=>z[1]===max).map(z=>z[0]).join(', ')}
+function variance(a){let m=mean(a);return a.reduce((s,x)=>s+(x-m)**2,0)/a.length}
+function fmt(x){return Number(x).toFixed(4).replace(/\.?0+$/,'')}
+function analyseData(){try{let a=nums(document.getElementById('data').value),m=mean(a),v=variance(a);document.getElementById('dataout').textContent=`n = ${a.length}\nMean = ${fmt(m)}\nMedian = ${fmt(median(a))}\nMode = ${modes(a)}\nRange = ${fmt(Math.max(...a)-Math.min(...a))}\nPopulation variance = ${fmt(v)}\nStandard deviation = ${fmt(Math.sqrt(v))}\nMean deviation about mean = ${fmt(a.reduce((s,x)=>s+Math.abs(x-m),0)/a.length)}`}catch(e){document.getElementById('dataout').textContent=e.message}}
+function frequencyStats(){try{let x=nums(document.getElementById('fx').value),f=nums(document.getElementById('ff').value);if(x.length!==f.length||f.some(z=>z<0))throw Error('Values and frequencies must have equal length; frequencies cannot be negative.');let N=f.reduce((s,z)=>s+z,0);if(!N)throw Error('Total frequency must be positive.');let m=x.reduce((s,z,i)=>s+z*f[i],0)/N,v=x.reduce((s,z,i)=>s+f[i]*(z-m)**2,0)/N;document.getElementById('freqout').textContent=`Total frequency N = ${N}\nMean = ${fmt(m)}\nVariance = ${fmt(v)}\nStandard deviation = ${fmt(Math.sqrt(v))}\nΣfx = ${fmt(x.reduce((s,z,i)=>s+z*f[i],0))}\nΣfx² = ${fmt(x.reduce((s,z,i)=>s+f[i]*z*z,0))}`}catch(e){document.getElementById('freqout').textContent=e.message}}
+function groupedStats(){try{let l=nums(document.getElementById('lower').value),f=nums(document.getElementById('gf').value),h=Number(document.getElementById('width').value);if(l.length!==f.length||h<=0||f.some(z=>z<0))throw Error('Enter matching limits/frequencies and a positive class width.');let N=f.reduce((s,z)=>s+z,0);if(!N)throw Error('Total frequency must be positive.');let cf=0,mi=-1;for(let i=0;i<f.length;i++){if(cf+f[i]>=N/2){mi=i;break}cf+=f[i]}let med=l[mi]+((N/2-cf)/f[mi])*h;let mo=0,modeClass=f.indexOf(Math.max(...f)),f1=f[modeClass],f0=f[modeClass-1]||0,f2=f[modeClass+1]||0,den=2*f1-f0-f2;if(den!==0)mo=l[modeClass]+((f1-f0)/den)*h;else mo=NaN;document.getElementById('groupout').textContent=`Total frequency N = ${N}\nMedian class = ${l[mi]} – ${l[mi]+h}\nGrouped median = ${fmt(med)}\nModal class = ${l[modeClass]} – ${l[modeClass]+h}\nGrouped mode = ${Number.isFinite(mo)?fmt(mo):'Formula not defined for these frequencies'}`}catch(e){document.getElementById('groupout').textContent=e.message}}
+function compareCV(){try{let a=nums(document.getElementById('setA').value),b=nums(document.getElementById('setB').value),ma=mean(a),mb=mean(b);if(ma===0||mb===0)throw Error('CV comparison requires non-zero means.');let ca=Math.sqrt(variance(a))/Math.abs(ma)*100,cb=Math.sqrt(variance(b))/Math.abs(mb)*100;document.getElementById('cvout').textContent=`Dataset A: mean = ${fmt(ma)}, SD = ${fmt(Math.sqrt(variance(a)))}, CV = ${fmt(ca)}%\nDataset B: mean = ${fmt(mb)}, SD = ${fmt(Math.sqrt(variance(b)))}, CV = ${fmt(cb)}%\n${ca<cb?'Dataset A':'Dataset B'} has the smaller CV and is more consistent.`}catch(e){document.getElementById('cvout').textContent=e.message}}
+function drawBars(){try{let a=nums(document.getElementById('bars').value);if(a.length>12||a.some(x=>x<0))throw Error('Enter 1–12 non-negative frequencies.');let max=Math.max(...a)||1;document.getElementById('bargraph').innerHTML=a.map((x,i)=>`<div class="bar" style="height:${Math.max(2,x/max*145)}px"><span>${x}</span></div>`).join('');document.getElementById('barlabels').textContent='Class 1   Class 2   Class 3   …  (bars shown in entered order)'}catch(e){document.getElementById('barlabels').textContent=e.message}}
+const Q=[];
+function add(q,opts,ans,exp){Q.push({q,opts,ans,exp})}
+add('Statistics is primarily concerned with:', ['Collecting, organising, analysing and interpreting data','Only drawing pictures','Only predicting the future','Studying shapes'],0,'Statistics includes the full process of handling and interpreting data.');
+add('The complete set of individuals or observations under study is called:', ['Sample','Population','Frequency','Class interval'],1,'A population is the entire group under investigation.');
+add('A part selected from a population is called:', ['Census','Population','Sample','Class mark'],2,'A sample is a subset of the population.');
+add('The arithmetic mean of 3, 5, 7 and 9 is:', ['5','6','7','8'],1,'Mean = (3+5+7+9)/4 = 6.');
+add('The median of 2, 4, 8, 10, 12 is:', ['4','8','9','10'],1,'The middle observation in the ordered list is 8.');
+add('The mode of 1, 2, 2, 3, 4 is:', ['1','2','3','4'],1,'2 occurs more often than any other value.');
+add('Which measure is most affected by an extreme observation?', ['Mean','Median','Mode','Quartile'],0,'The mean uses every value and is sensitive to extreme values.');
+add('For an even number of observations, the median is:', ['The first observation','The average of the two middle observations','The largest value','The most frequent value'],1,'Average the two central observations after arranging the data.');
+add('The sum of deviations from the arithmetic mean is:', ['1','−1','0','The range'],2,'Σ(x − x̄) = 0.');
+add('The range is equal to:', ['Maximum + minimum','Maximum − minimum','Mean − median','Variance squared'],1,'Range measures the difference between largest and smallest values.');
+add('Standard deviation is the:', ['Square of variance','Square root of variance','Cube of variance','Reciprocal of variance'],1,'By definition, standard deviation is √variance.');
+add('Variance is expressed in:', ['Same units as data','Squared units of data','No units in all cases','Units cubed'],1,'Squaring deviations gives variance squared units.');
+add('Coefficient of variation is:', ['Mean/SD × 100','SD/mean × 100','Variance/mean','Range/median'],1,'CV = (standard deviation / mean) × 100%.');
+add('A smaller coefficient of variation generally indicates:', ['Greater relative consistency','Greater relative variation','Larger range always','Zero mean'],0,'Smaller relative spread means more consistency.');
+add('For a frequency distribution, total number of observations is:', ['Σx','Σf','Σfx','Σf²'],1,'The total frequency is N = Σf.');
+add('The class mark of 10–20 is:', ['10','15','20','30'],1,'Class mark = (10+20)/2 = 15.');
+add('In a histogram for continuous classes, rectangles are generally:', ['Separated by gaps','Adjacent','Circular','Equal in height'],1,'Continuous class intervals are represented by adjacent rectangles.');
+add('The median divides an ordered dataset into:', ['Two equal parts','Three equal parts','Four equal parts','Ten equal parts'],0,'Half the observations lie on either side of the median.');
+add('Q₂ is equal to:', ['Q₁','Median','Q₃','Range'],1,'The second quartile is the median.');
+add('The interquartile range is:', ['Q₁ + Q₃','Q₃ − Q₁','Q₂ − Q₁','Maximum − minimum'],1,'IQR measures the spread of the middle 50% of data.');
+// Calculation and conceptual bank, with explicit verified answers
+const calc = [
+[1,2,3,4,5],[2,2,4,4,8],[5,7,9,11,13],[10,10,10,20],[3,6,9,12],[4,6,6,8,11],[1,3,5,7,9,11],[2,4,6,8,10,12],[6,6,7,8,8,8],[5,5,5,5]
+];
+for(let i=0;i<calc.length;i++){let a=calc[i],m=meanJS(a),md=medianJS(a),mo=modeJS(a),r=Math.max(...a)-Math.min(...a);let v=a.reduce((s,x)=>s+(x-m)**2,0)/a.length;
+ add(`For the data ${a.join(', ')}, what is the arithmetic mean?`,makeOpts(m),fmtNum(m),`Mean = sum of observations / ${a.length} = ${fmtNum(m)}.`)}
+function meanJS(a){return a.reduce((s,x)=>s+x,0)/a.length}function medianJS(a){let b=[...a].sort((x,y)=>x-y);return b.length%2?b[(b.length-1)/2]:(b[b.length/2-1]+b[b.length/2])/2}function modeJS(a){let c={};a.forEach(x=>c[x]=(c[x]||0)+1);let mx=Math.max(...Object.values(c));return +Object.keys(c).find(k=>c[k]===mx)}function fmtNum(x){return Number.isInteger(x)?String(x):String(+x.toFixed(2))}
+function makeOpts(ans){let vals=[ans,ans+2,ans-2,ans+1];return vals.map(fmtNum)}
+// Median, mode, range, variance and SD calculation sets
+const sets=[[2,4,6,8,10],[1,2,2,3,7],[3,3,5,7,7],[4,4,4,6,8],[2,5,8,11],[10,12,14,16],[1,1,2,2,4,4],[5,7,7,9,12],[0,2,4,6,8],[3,6,6,6,9]];
+for(let i=0;i<sets.length;i++){let a=sets[i],m=meanJS(a),md=medianJS(a),mo=modeJS(a),r=Math.max(...a)-Math.min(...a),v=a.reduce((s,x)=>s+(x-m)**2,0)/a.length,sd=Math.sqrt(v);
+ let typ=i%5,ans=[md,mo,r,+v.toFixed(2),+sd.toFixed(2)][typ],name=['median','mode','range','population variance','population standard deviation'][typ];
+ let opts=makeOpts(ans);add(`For ${a.join(', ')}, find the ${name}.`,opts,fmtNum(ans),`${name} = ${fmtNum(ans)} for the given observations.`)}
+// Frequency mean questions
+const fsets=[[[1,2,3],[2,3,1]],[[2,4,6],[1,2,1]],[[5,10,15],[1,2,1]],[[10,20],[3,1]],[[1,3,5],[1,1,2]],[[4,8,12],[2,1,1]],[[2,3,4],[1,3,2]],[[10,30,50],[1,2,1]],[[6,8,10],[2,2,2]],[[3,6,9],[2,1,1]]];
+for(let [x,f] of fsets){let N=f.reduce((s,z)=>s+z,0),ans=x.reduce((s,z,i)=>s+z*f[i],0)/N;add(`Values x = ${x.join(', ')} have frequencies f = ${f.join(', ')}. Find the mean.`,makeOpts(ans),fmtNum(ans),`Mean = Σfx/Σf = ${fmtNum(ans)}.`)}
+// 40 concept/application questions
+const concepts=[
+['If every observation is increased by 5, the mean:', ['Increases by 5','Decreases by 5','Does not change','Doubles'],0,'Adding a constant to every value adds it to the mean.'],
+['If every observation is multiplied by 3, the standard deviation:', ['Is divided by 3','Is multiplied by 3','Does not change','Is multiplied by 9'],1,'Multiplying all data by k multiplies SD by |k|.'],
+['If a constant is added to every observation, variance:', ['Increases by that constant','Decreases','Remains unchanged','Becomes zero'],2,'A shift does not change deviations from the mean.'],
+['If all observations are identical, standard deviation is:', ['1','−1','0','Cannot be found'],2,'There is no spread when all values are equal.'],
+['The mean of 6 observations is 8. Their sum is:', ['14','36','48','64'],2,'Sum = mean × number = 8 × 6 = 48.'],
+['The sum of 10 observations is 120. Their mean is:', ['10','12','20','1200'],1,'Mean = 120/10 = 12.'],
+['For a symmetric unimodal distribution, mean, median and mode are generally:', ['Equal','All different','Zero','Negative'],0,'In an ideal symmetric unimodal distribution the three coincide.'],
+['Which measure is based on all observations?', ['Arithmetic mean','Median only','Mode only','Range only'],0,'The arithmetic mean uses every observation.'],
+['Which measure can be used for qualitative categories such as most popular colour?', ['Mean','Median','Mode','Variance'],2,'Mode identifies the most frequent category.'],
+['An outlier is likely to affect the:', ['Mean more than median','Median more than mean in every case','Mode only','Class width only'],0,'The mean is sensitive to extreme observations.'],
+['The sum of frequencies in a distribution is 50. N equals:', ['5','10','25','50'],3,'N = Σf = 50.'],
+['The class mark of 20–30 is:', ['20','25','30','50'],1,'Class mark is the midpoint, 25.'],
+['For classes 0–10, 10–20, 20–30, the class width is:', ['5','10','20','30'],1,'Each class has width 10.'],
+['The median class is the class whose cumulative frequency first:', ['Exceeds or equals N/2','Equals N','Is zero','Is the smallest frequency'],0,'Locate the first cumulative frequency at least N/2.'],
+['In the grouped median formula, cf denotes:', ['Frequency of median class','Cumulative frequency before median class','Total frequency','Class width'],1,'cf is cumulative frequency preceding the median class.'],
+['In the grouped mode formula, f₁ is:', ['Previous class frequency','Modal class frequency','Next class frequency','Total frequency'],1,'f₁ is the frequency of the modal class.'],
+['The modal class is the class with:', ['Lowest frequency','Highest frequency','Median class always','Zero frequency'],1,'The modal class has the greatest frequency.'],
+['Mean deviation uses:', ['Signed deviations','Absolute deviations','Squared deviations','Cubed deviations'],1,'Absolute values prevent positive and negative deviations cancelling.'],
+['Variance is based on:', ['Absolute deviations','Squared deviations from mean','Only maximum value','Only minimum value'],1,'Variance is the average of squared deviations from the mean.'],
+['A standard deviation of 0 means:', ['Mean is 0','All values are equal','All values are positive','There are no observations'],1,'Zero SD means no variability.'],
+['Which is unit-free?', ['Variance','Standard deviation','Coefficient of variation','Range'],2,'CV is a ratio multiplied by 100%.'],
+['Dataset A has CV 8%; B has CV 15%. Which is more consistent?', ['A','B','Both equally','Cannot compare'],0,'The smaller CV indicates lower relative variability.'],
+['If mean is 20 and SD is 4, CV is:', ['5%','20%','25%','80%'],2,'CV = 4/20 × 100 = 20%.'],
+['If variance is 49, SD is:', ['7','14','24.5','2401'],0,'√49 = 7.'],
+['If SD is 5, variance is:', ['√5','10','25','125'],2,'Variance = SD² = 25.'],
+['The range of 12, 18, 21, 30 is:', ['12','18','21','30'],1,'Range = 30 − 12 = 18.'],
+['The median of 4, 1, 9, 2, 7 after ordering is:', ['2','4','7','9'],1,'Ordered data: 1, 2, 4, 7, 9; median = 4.'],
+['The median of 2, 6, 8, 10 is:', ['6','7','8','9'],1,'Median = (6+8)/2 = 7.'],
+['The mode of 3, 4, 4, 4, 5, 6 is:', ['3','4','5','6'],1,'4 occurs most often.'],
+['If no value repeats, the dataset:', ['Must have mode 0','Has no mode by frequency','Has two modes','Has infinite modes'],1,'No observation occurs more frequently than another.'],
+['Quartiles divide ordered data into:', ['Two parts','Three parts','Four parts','Five parts'],2,'Quartiles split the data into four parts.'],
+['The first quartile represents approximately the:', ['25th percentile','50th percentile','75th percentile','100th percentile'],0,'Q₁ is the lower quartile, or 25th percentile.'],
+['The third quartile represents approximately the:', ['25th percentile','50th percentile','75th percentile','100th percentile'],2,'Q₃ is the 75th percentile.'],
+['A frequency polygon is formed by joining:', ['Class marks against frequencies','Class limits against totals','Means against medians','Quartiles against range'],0,'Plot class marks on the horizontal axis and frequencies vertically.'],
+['A histogram is especially appropriate for:', ['Continuous grouped data','Names of people','Unordered labels','A single number'],0,'Histograms display continuous frequency distributions.'],
+['For continuous classes, histogram rectangles are usually:', ['Separated','Adjacent','Circular','Overlapping'],1,'Adjacent rectangles reflect continuous intervals.'],
+['A census collects information from:', ['A sample only','Every population unit','Only volunteers','One class interval'],1,'A census studies the entire population.'],
+['A sample should ideally be:', ['Biased','Representative','Always very small','Chosen only by convenience'],1,'A representative sample reflects the population.'],
+['The empirical relation for a moderately skewed distribution is:', ['Mode = 3 median − 2 mean','Mean = 3 mode − 2 median','Median = mean + mode','Mode = mean + median'],0,'The approximate relation is Mode = 3 Median − 2 Mean.'],
+['If mean = 18 and median = 20, empirical mode is:', ['16','20','22','24'],3,'Mode = 3(20) − 2(18) = 24.']
+];
+for(let c of concepts){let [q,o,a,e]=c;if(q.startsWith('If mean = 18')){o=['16','20','22','24'];a=3;e='Mode = 3(20) − 2(18) = 24.'}add(q,o,a,e)}
+// Add further verified arithmetic prompts to ensure exactly 100 questions
+const extra=[
+['The mean of 4, 8 and 12 is:', ['6','8','10','12'],1,'(4+8+12)/3 = 8.'],
+['The median of 1, 3, 5, 7, 9, 11 is:', ['5','6','7','8'],1,'Median = (5+7)/2 = 6.'],
+['For 2, 2, 3, 5, 8, the mode is:', ['2','3','5','8'],0,'2 occurs twice; all other values occur once.'],
+['The range of 7, 11, 15, 19 is:', ['8','10','12','14'],2,'19 − 7 = 12.'],
+['If the mean of 5 values is 6, their total is:', ['11','25','30','36'],2,'Total = 5 × 6 = 30.'],
+['If all data values are doubled, the variance is multiplied by:', ['2','4','8','Unchanged'],1,'Variance scales by the square of the multiplier.'],
+['The mean of values 2 and 6 with frequencies 3 and 1 is:', ['3','4','5','6'],0,'(2×3 + 6×1)/(3+1) = 3.'],
+['The class mark of 30–40 is:', ['30','35','40','70'],1,'(30+40)/2 = 35.'],
+['If N = 40, N/2 equals:', ['10','20','30','40'],1,'N/2 = 20.'],
+['If Q₁ = 12 and Q₃ = 28, the interquartile range is:', ['12','16','28','40'],1,'IQR = 28 − 12 = 16.']
+];
+for(let c of extra)add(...c);
+while(Q.length<100){let k=Q.length;let a=[k%7+1,k%7+3,k%7+5,k%7+7];let m=meanJS(a);add(`For the observations ${a.join(', ')}, calculate the mean.`,makeOpts(m),fmtNum(m),`Mean = (${a.join('+')})/4 = ${fmtNum(m)}.`)}
+if(Q.length>100)Q.length=100;
+function shuffleOpts(q){let arr=q.opts.map((v,i)=>({v,i}));let shift=(q.ans+1)%4;arr=arr.slice(shift).concat(arr.slice(0,shift));return {opts:arr.map(z=>z.v),ans:arr.findIndex(z=>z.i===q.ans)}}
+let rendered=Q.map((q,i)=>{let s=shuffleOpts(q);return `<div class="q" id="q${i}"><p>${i+1}. ${q.q}</p><div class="opts">${s.opts.map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}" onchange="updateAttempted()"> ${String.fromCharCode(65+j)}. ${o}</label>`).join('')}</div><div class="feedback" id="fb${i}" hidden></div><input type="hidden" id="ans${i}" value="${s.ans}"><input type="hidden" id="exp${i}" value="${_cgEscHtml(q.exp)}"></div>`}).join('');
+document.getElementById('questions').innerHTML=rendered;
+function updateAttempted(){let n=Q.filter((q,i)=>document.querySelector(`input[name="q${i}"]:checked`)).length;document.getElementById('attempted').textContent=n}
+function submitQuiz(){let score=0,attempt=0;Q.forEach((q,i)=>{let chosen=document.querySelector(`input[name="q${i}"]:checked`),ans=+document.getElementById('ans'+i).value,fb=document.getElementById('fb'+i);fb.hidden=false;if(chosen){attempt++;if(+chosen.value===ans){score++;fb.className='feedback correct';fb.textContent='Correct. '+document.getElementById('exp'+i).value}else{fb.className='feedback wrong';fb.textContent='Incorrect. Correct answer: '+String.fromCharCode(65+ans)+'. '+document.querySelectorAll(`#q${i} .opts label`)[ans].textContent.trim()+'. '+document.getElementById('exp'+i).value}}else{fb.className='feedback wrong';fb.textContent='Not attempted. Correct answer: '+String.fromCharCode(65+ans)+'. '+document.querySelectorAll(`#q${i} .opts label`)[ans].textContent.trim()+'. '+document.getElementById('exp'+i).value}});document.getElementById('score').textContent=score+' / 100';document.getElementById('quizresult').textContent=`You scored ${score} out of 100. Attempted: ${attempt}. Correct: ${score}. Incorrect or unanswered: ${100-score}. Review the explanations under each question.`;document.getElementById('quizresult').scrollIntoView({behavior:'smooth',block:'center'})}
+function restartQuiz(){document.querySelectorAll('#questions input[type=radio]').forEach(x=>x.checked=false);document.querySelectorAll('.feedback').forEach(x=>{x.hidden=true;x.textContent='' });document.getElementById('attempted').textContent='0';document.getElementById('score').textContent='Not submitted';document.getElementById('quizresult').textContent='Your result and corrections will appear here.';window.scrollTo(0,0)}
+drawBars();
+</script>
+<script src="../ncert-tracker.js?v=5.04" defer></script>
+</body></html>

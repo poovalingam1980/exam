@@ -1,0 +1,102 @@
+{
+  "id": "./index.html",
+  "name": "CG SVG",
+  "short_name": "CG SVG",
+  "description": "முதன்மைக் கல்வி அலுவலகம், சிவகங்கை மாவட்டம் — +2 மாணவர்களுக்கான உயர்கல்வி, நுழைவுத்தேர்வுகள், நேரடிச் சேர்க்கை & தொழில் வழிகாட்டி இணையதளம் (cg.ceosvg.in)",
+  "lang": "ta-IN",
+  "dir": "ltr",
+  "start_url": "./index.html?source=pwa",
+  "scope": "./",
+  "display": "minimal-ui",
+  "display_override": [
+    "minimal-ui",
+    "standalone"
+  ],
+  "orientation": "any",
+  "background_color": "#071328",
+  "theme_color": "#0b1120",
+  "categories": [
+    "education",
+    "government"
+  ],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "நுழைவுத்தேர்வுகள் (Entrance Exams)",
+      "short_name": "நுழைவுத்தேர்வுகள்",
+      "description": "தேசிய மற்றும் மாநில நுழைவுத்தேர்வுகள் வழிகாட்டி",
+      "url": "./01_00_entrance_main.html",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "நேரடிச் சேர்க்கை (Direct Admissions)",
+      "short_name": "நேரடிச் சேர்க்கை",
+      "description": "+2 மதிப்பெண் நேரடிச் சேர்க்கைப் படிப்புகள்",
+      "url": "./02_00_direct_admissions.html",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "கட்-ஆஃப் & மாணவர் உதவி மையம்",
+      "short_name": "உதவி மையம்",
+      "description": "கட்-ஆஃப் கால்குலேட்டர் & உதவித்தொகை தகுதி வழிகாட்டி",
+      "url": "./06_student_support.html",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "கல்வி வளங்கள் & மாதிரித் தேர்வுகள்",
+      "short_name": "கல்வி வளங்கள்",
+      "description": "பாடநூல்கள், STARS சிவகங்கை & இலவச CBT மாதிரித் தேர்வுகள்",
+      "url": "./07_resources_external_portals.html",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

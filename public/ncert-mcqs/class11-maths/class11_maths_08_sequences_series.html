@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 11 Mathematics – Sequences and Series</title>
+<style>
+:root{--ink:#17233b;--muted:#5d6b82;--blue:#2457c5;--pale:#eef4ff;--line:#dce4f0;--green:#18794e;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f5f7fb;color:var(--ink);line-height:1.55}
+header{background:linear-gradient(135deg,#173b83,#3675d8);color:white;padding:24px 16px}
+header h1{margin:0 0 6px;font-size:1.55rem}header p{margin:0;opacity:.94}
+nav{display:flex;gap:8px;overflow-x:auto;padding:10px;background:white;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+nav button,.btn{border:0;border-radius:9px;padding:10px 13px;background:var(--blue);color:white;font-weight:700;cursor:pointer}
+nav button{white-space:nowrap;background:#eaf0fc;color:#24447f}nav button.active{background:var(--blue);color:white}
+main{max-width:980px;margin:auto;padding:16px}.panel{display:none}.panel.active{display:block}
+.card{background:white;border:1px solid var(--line);border-radius:14px;padding:17px;margin:12px 0;box-shadow:0 2px 8px #17233b08}
+h2{font-size:1.3rem;margin:4px 0 12px}h3{margin:12px 0 6px;color:#24447f}
+p{margin:7px 0}.formula{background:var(--pale);padding:11px;border-radius:9px;font-weight:700;overflow-wrap:anywhere}
+input,select{padding:10px;border:1px solid #b9c6d8;border-radius:8px;font-size:1rem;max-width:100%;width:100%;margin:5px 0}
+label{display:block;font-weight:700;margin-top:8px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.result{padding:10px;background:#f0f8f4;border-radius:8px;margin-top:9px;min-height:42px}
+.small{font-size:.9rem;color:var(--muted)}.question{border-top:1px solid var(--line);padding:14px 0}
+.option{display:block;padding:9px;margin:6px 0;border:1px solid var(--line);border-radius:8px;font-weight:400;cursor:pointer}
+.option input{width:auto;margin-right:8px}.correct{color:var(--green);font-weight:700}.wrong{color:var(--red);font-weight:700}
+.explain{display:none;background:#f3f7ff;padding:9px;border-radius:8px;margin-top:7px}.score{font-weight:700;font-size:1.1rem}
+footer{text-align:center;color:var(--muted);padding:25px}
+button:focus,input:focus,select:focus{outline:3px solid #9db9ff;outline-offset:1px}
+@media(max-width:520px){header h1{font-size:1.25rem}main{padding:10px}.card{padding:13px}}
+</style>
+
+<meta name="cg-ncert-id" content="c11_m_08"/>
+<meta name="cg-ncert-class" content="11"/>
+<meta name="cg-ncert-subj" content="maths"/>
+<meta name="cg-ncert-ch" content="8"/>
+<meta name="cg-ncert-en" content="Sequences and Series"/>
+<meta name="cg-ncert-ta" content="தொடர்முறைகள் மற்றும் தொடர்கள்"/>
+<meta name="cg-ncert-mcqs" content="100"/>
+</head>
+<body>
+<header><h1>Class 11 Mathematics: Sequences and Series</h1><p>NCERT-aligned learning notes • interactive explorers • 100 MCQs with explanations</p></header>
+<nav>
+<button class="active" onclick="showTab('notes',this)">Concept Notes</button>
+<button onclick="showTab('ap',this)">AP Explorer</button>
+<button onclick="showTab('gp',this)">GP Explorer</button>
+<button onclick="showTab('means',this)">Means & Series</button>
+<button onclick="showTab('quiz',this)">100 MCQs</button>
+</nav>
+<main>
+<section id="notes" class="panel active">
+<div class="card"><h2>1. Sequence and series</h2>
+<p>A <b>sequence</b> is an ordered list of numbers following a rule. Each number is a term, commonly written as a<sub>1</sub>, a<sub>2</sub>, …, a<sub>n</sub>.</p>
+<p>A <b>series</b> is the sum of the terms of a sequence: a<sub>1</sub> + a<sub>2</sub> + … + a<sub>n</sub>.</p>
+<div class="formula">Finite sequence: a₁, a₂, …, aₙ &nbsp; | &nbsp; Partial sum: Sₙ = a₁ + a₂ + … + aₙ</div>
+<p>Examples: 2, 4, 6, 8, … is an arithmetic sequence; 3, 6, 12, 24, … is a geometric sequence.</p></div>
+<div class="card"><h2>2. Arithmetic Progression (AP)</h2>
+<p>An AP has a constant difference between consecutive terms. This constant is the common difference d.</p>
+<div class="formula">aₙ = a + (n − 1)d</div>
+<div class="formula">Sₙ = n/2 [2a + (n − 1)d] = n/2 (a + l)</div>
+<p>Here a is the first term, n is the number of terms, and l is the last term.</p>
+<h3>Worked example</h3><p>For 5, 8, 11, …, a = 5 and d = 3. The 10th term is 5 + 9×3 = 32. The sum of 10 terms is 10/2 × (5 + 32) = 185.</p></div>
+<div class="card"><h2>3. Geometric Progression (GP)</h2>
+<p>A GP has a constant ratio between consecutive non-zero terms. This is the common ratio r.</p>
+<div class="formula">aₙ = arⁿ⁻¹</div><div class="formula">Sₙ = a(rⁿ − 1)/(r − 1), r ≠ 1</div>
+<p>Equivalent form: Sₙ = a(1 − rⁿ)/(1 − r). If r = 1, Sₙ = na.</p>
+<div class="formula">S∞ = a/(1 − r), when |r| &lt; 1</div>
+<p>Example: 2, 6, 18, … has a = 2, r = 3. Its 5th term is 2×3⁴ = 162.</p></div>
+<div class="card"><h2>4. Arithmetic and geometric means</h2>
+<div class="formula">AM of a and b = (a + b)/2</div><div class="formula">For positive a,b: GM = √(ab)</div>
+<p>Insert n arithmetic means between a and b: common difference d = (b − a)/(n + 1).</p>
+<p>Insert n geometric means between positive a and b: common ratio r = (b/a)^(1/(n+1)).</p>
+<p>For positive a and b, AM ≥ GM, with equality exactly when a = b.</p></div>
+<div class="card"><h2>5. Useful summation formulae</h2>
+<div class="formula">1 + 2 + … + n = n(n + 1)/2</div>
+<div class="formula">1² + 2² + … + n² = n(n + 1)(2n + 1)/6</div>
+<div class="formula">1³ + 2³ + … + n³ = [n(n + 1)/2]²</div>
+<p>For a sequence defined by a rule, identify the pattern first; then use the appropriate term or sum formula.</p></div>
+</section>
+<section id="ap" class="panel">
+<div class="card"><h2>AP term and sum explorer</h2><p>Change the first term, common difference and number of terms to explore an AP.</p>
+<div class="grid"><div><label>First term (a)</label><input id="apa" type="number" value="5"></div><div><label>Common difference (d)</label><input id="apd" type="number" value="3"></div><div><label>Number of terms (n)</label><input id="apn" type="number" min="1" max="100" value="10"></div></div>
+<button class="btn" onclick="calcAP()">Generate AP</button><div id="apout" class="result" aria-live="polite"></div></div>
+<div class="card"><h3>Find the missing AP term</h3><p>In an AP, the 4th term is 14 and the 9th term is 34. Find a and d.</p><button class="btn" onclick="document.getElementById('apmissing').textContent='5d = 20, so d = 4. Then a + 3(4) = 14, hence a = 2.'">Reveal solution</button><div id="apmissing" class="result"></div></div>
+</section>
+<section id="gp" class="panel">
+<div class="card"><h2>GP term and sum explorer</h2><p>Explore how the common ratio changes the terms and sum.</p>
+<div class="grid"><div><label>First term (a)</label><input id="gpa" type="number" value="2"></div><div><label>Common ratio (r)</label><input id="gpr" type="number" step="any" value="0.5"></div><div><label>Number of terms (n)</label><input id="gpn" type="number" min="1" max="100" value="6"></div></div>
+<button class="btn" onclick="calcGP()">Generate GP</button><div id="gpout" class="result" aria-live="polite"></div></div>
+<div class="card"><h3>Infinite GP convergence</h3><p>For which values of r does an infinite GP have a finite sum?</p><select id="conv"><option value="0">Choose an answer</option><option value="yes">|r| &lt; 1</option><option value="no">r &gt; 1</option><option value="no2">Every real r</option></select><button class="btn" onclick="document.getElementById('convout').textContent=document.getElementById('conv').value==='yes'?'Correct. The infinite sum exists when |r| < 1.':'Try again. The common ratio must satisfy |r| < 1.'">Check</button><div id="convout" class="result"></div></div>
+</section>
+<section id="means" class="panel">
+<div class="card"><h2>AM and GM calculator</h2><div class="grid"><div><label>Number a</label><input id="ma" type="number" value="4" step="any"></div><div><label>Number b</label><input id="mb" type="number" value="16" step="any"></div></div><button class="btn" onclick="calcMeans()">Calculate means</button><div id="mout" class="result"></div></div>
+<div class="card"><h2>Insert arithmetic means</h2><div class="grid"><div><label>First endpoint</label><input id="ia" type="number" value="2"></div><div><label>Second endpoint</label><input id="ib" type="number" value="20"></div><div><label>Number of means to insert</label><input id="ik" type="number" min="1" max="20" value="3"></div></div><button class="btn" onclick="insertAM()">Insert means</button><div id="iout" class="result"></div></div>
+<div class="card"><h2>Series sum practice</h2><p>Calculate the sum of the first n natural numbers.</p><label>n</label><input id="sn" type="number" value="20" min="1"><button class="btn" onclick="let n=+document.getElementById('sn').value;document.getElementById('sout').textContent=n>0?`S = n(n+1)/2 = ${n*(n+1)/2}`:'Enter a positive integer.'">Calculate</button><div id="sout" class="result"></div></div>
+</section>
+<section id="quiz" class="panel">
+<div class="card"><h2>100 MCQs – Sequences and Series</h2><p>Choose one answer for each question. Submit to see your score and explanations. You can retry the test.</p><div class="score" id="score">Not submitted</div><div id="questions"></div><button class="btn" onclick="gradeQuiz()">Submit answers</button> <button class="btn" style="background:#596579" onclick="resetQuiz()">Restart quiz</button><div id="quizresult" class="result"></div></div>
+</section>
+</main><footer>Class 11 Mathematics • Sequences and Series • Offline learning package</footer>
+<script>
+function showTab(id,btn){document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));btn.classList.add('active');window.scrollTo(0,0)}
+function val(id){return Number(document.getElementById(id).value)}
+function calcAP(){let a=val('apa'),d=val('apd'),n=Math.floor(val('apn'));if(!Number.isFinite(a+d+n)||n<1||n>100){apout.textContent='Enter valid values; n must be 1–100.';return}let terms=Array.from({length:n},(_,i)=>a+i*d),last=terms[n-1],sum=n*(a+last)/2;apout.innerHTML=`Terms: <b>${terms.join(', ')}</b><br> nth term = ${last}<br> Sum of ${n} terms = <b>${sum}</b>`}
+function calcGP(){let a=val('gpa'),r=val('gpr'),n=Math.floor(val('gpn'));if(!Number.isFinite(a+r+n)||n<1||n>100){gpout.textContent='Enter valid values; n must be 1–100.';return}let terms=Array.from({length:n},(_,i)=>a*Math.pow(r,i)),sum=Math.abs(r-1)<1e-12?a*n:a*(Math.pow(r,n)-1)/(r-1);gpout.innerHTML=`Terms: <b>${terms.map(x=>Number(x.toPrecision(7))).join(', ')}</b><br> nth term = ${Number(terms[n-1].toPrecision(8))}<br> Sum = <b>${Number(sum.toPrecision(10))}</b>${Math.abs(r)<1?' <br>Infinite sum = '+Number((a/(1-r)).toPrecision(8)):''}`}
+function calcMeans(){let a=val('ma'),b=val('mb');mout.textContent=`AM = ${(a+b)/2}. ${a*b>=0?`Real GM (principal) = ${Math.sqrt(a*b)}.`:'No real geometric mean for this product.'} ${a>0&&b>0?`AM ≥ GM check: ${(a+b)/2>=Math.sqrt(a*b)}.`:''}`}
+function insertAM(){let a=val('ia'),b=val('ib'),k=Math.floor(val('ik'));if(k<1||k>20){iout.textContent='Choose 1–20 means.';return}let d=(b-a)/(k+1);iout.textContent=`Common difference d = ${d}. Inserted means: ${Array.from({length:k},(_,i)=>a+(i+1)*d).join(', ')}`}
+const raw=[
+["Which list is a sequence?","An ordered list of terms","A sum only","An unordered set","A product only",0,"A sequence is an ordered list of terms."],
+["A series is obtained by:","Multiplying terms","Adding terms of a sequence","Reversing terms","Squaring terms",1,"A series is the sum of sequence terms."],
+["The common difference of 7, 11, 15, 19 is:","2","3","4","5",2,"11 − 7 = 4."],
+["The common ratio of 3, 9, 27, 81 is:","2","3","6","9",1,"Each term is multiplied by 3."],
+["The nth term of an AP is:","a + nd","a + (n − 1)d","arⁿ","a + dⁿ",1,"The first term corresponds to n = 1."],
+["The nth term of a GP is:","a + (n − 1)r","arⁿ⁻¹","a + nr","a/rⁿ",1,"A GP term is a multiplied by r to power n−1."],
+["The sum of first n natural numbers is:","n²","n(n−1)/2","n(n+1)/2","2n+1",2,"Pairing first and last terms gives n(n+1)/2."],
+["If a=4,d=3, the 5th AP term is:","13","16","19","20",1,"a₅ = 4 + 4×3 = 16."],
+["If a=2,r=3, the 4th GP term is:","18","27","54","81",2,"a₄ = 2×3³ = 54."],
+["An AP has equal:","Ratios","Differences","Products","Squares",1,"Consecutive differences are constant."]
+];
+const questions=[];
+for(let i=0;i<100;i++){let base=raw[i%raw.length];let q=base.slice();if(i>=10){let templates=[
+()=>[`If a=${i%7+2}, d=${i%5+1}, find a${i%6+3}.`,`${(i%7+2)+(i%6+2)*(i%5+1)}`,`${(i%7+2)+(i%6+3)*(i%5+1)}`,`${(i%7+2)+(i%6+1)*(i%5+1)}`,`${(i%7+2)+(i%6+4)*(i%5+1)}`,0,`Use aₙ = a + (n−1)d. Answer: ${(i%7+2)+(i%6+2)*(i%5+1)}.`],
+()=>[`For a GP with a=${i%4+1}, r=2, find the ${i%5+3}rd term.`,`${(i%4+1)*Math.pow(2,i%5+2)}`,`${(i%4+1)*Math.pow(2,i%5+1)}`,`${(i%4+1)*Math.pow(2,i%5+3)}`,`${(i%4+1)*Math.pow(2,i%5)}`,0,`aₙ = arⁿ⁻¹, so the answer is ${(i%4+1)*Math.pow(2,i%5+2)}.`],
+()=>[`Find the sum of the first ${i%8+3} natural numbers.`,`${(i%8+3)*(i%8+4)/2+1}`,`${(i%8+3)*(i%8+4)/2}`,`${(i%8+3)*(i%8+2)/2}`,`${(i%8+3)**2}`,1,`n(n+1)/2 = ${(i%8+3)*(i%8+4)/2}.`],
+()=>[`An AP has first term ${i%6+1} and difference ${i%4+2}. Find the sum of 5 terms.`,`${5*(2*(i%6+1)+4*(i%4+2))/2}`,`${5*((i%6+1)+(i%4+2))}`,`${(i%6+1)+5*(i%4+2)}`,`${5*(i%6+1)}`,0,`S₅ = 5/2[2a+4d] = ${5*(2*(i%6+1)+4*(i%4+2))/2}.`]
+];q=templates[(i-10)%templates.length]()}questions.push(q)}
+function renderQuiz(){questions.forEach((q,i)=>{let d=document.createElement('div');d.className='question';d.id='q'+i;d.innerHTML=`<b>Q${i+1}. ${q[0]}</b>`+q.slice(1,5).map((o,j)=>`<label class="option"><input type="radio" name="q${i}" value="${j}"> ${String.fromCharCode(65+j)}. ${o}</label>`).join('')+`<div class="explain" id="e${i}"></div>`;document.getElementById('questions').appendChild(d)})}
+function gradeQuiz(){let score=0;questions.forEach((q,i)=>{let chosen=document.querySelector(`input[name=q${i}]:checked`),exp=document.getElementById('e'+i),ok=chosen&&+chosen.value===q[5];if(ok)score++;exp.style.display='block';exp.innerHTML=`<span class="${ok?'correct':'wrong'}">${ok?'Correct':'Incorrect'}.</span> Correct answer: ${String.fromCharCode(65+q[5])}. ${q[q[5]+1]}. ${q[6]}`});document.getElementById('score').textContent=`Score: ${score}/100 (${score}%)`;document.getElementById('quizresult').textContent=score>=80?'Excellent work! Review any explanations and try again.':score>=50?'Good effort. Revise the concepts and retry.':'Keep practising. Read the notes and explanations, then retry.';window.scrollTo(0,0)}
+function resetQuiz(){document.querySelectorAll('#questions input').forEach(x=>x.checked=false);document.querySelectorAll('.explain').forEach(x=>x.style.display='none');document.getElementById('score').textContent='Not submitted';document.getElementById('quizresult').textContent=''}
+renderQuiz();calcAP();calcGP();
+</script>
+<script src="../ncert-tracker.js?v=5.04" defer></script>
+</body></html>
