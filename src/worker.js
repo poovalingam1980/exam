@@ -810,7 +810,7 @@ async function handleEdescApi(request, env, path) {
     } catch (e) {}
     return jsonResponse({
       ok: true,
-      version: "v1.44-live",
+      version: "v1.45-live",
       r2_connected: Boolean(env.EDESC_R2),
       d1_connected: Boolean(env.DB),
       gemini_configured: Boolean(env.GEMINI_FREE_API_KEY || env.GEMINI_API_KEY || env.GEMINI_PAID_API_KEY),
@@ -1358,13 +1358,17 @@ async function handleEdescApi(request, env, path) {
       section === "ALL"
         ? "The student uploaded a single combined handwritten answer booklet (PDF / scanned pages) containing ALL descriptive questions (2-mark, 5-mark, and any 8-mark questions)."
         : (section === "D"
-          ? "FOCUS EXCLUSIVELY ON PART IV — 8-MARK PRACTICAL GEOMETRY (Q.43) AND GRAPH (Q.44). Carefully scan EVERY SINGLE PAGE of the uploaded PDF/images for hand-drawn geometric constructions (triangles, tangents, rough diagrams, compass arcs, construction steps) and graph sheets (tables of values, X/Y axes, plotted parabolas or curves, solutions). Students may write 43(a), 43(b), 43a, 44(a), 44(b), or omit the number on the graph sheet — detect them visually from the diagram/graph!"
-          : `The student uploaded handwritten answer sheet pages/PDF for Section ${section}.`),
+          ? "The attached PDF is a COMPLETE multi-section answer booklet. FOCUS EXCLUSIVELY ON PART IV — 8-MARK PRACTICAL GEOMETRY (Q.43) AND GRAPH (Q.44). Ignore all 2-mark and 5-mark answers. Carefully scan EVERY SINGLE PAGE for hand-drawn geometric constructions (triangles, tangents, rough diagrams, compass arcs, construction steps) and graph sheets (tables of values, X/Y axes, plotted parabolas or curves, solutions). Students may write 43(a), 43(b), 43a, 44(a), 44(b), or omit the number on the graph sheet — detect them visually from the diagram/graph!"
+          : (section === "B"
+            ? "The attached PDF is a COMPLETE multi-section answer booklet containing Part II (2-mark), Part III (5-mark), and Part IV (8-mark) answers. FOCUS EXCLUSIVELY ON PART II — 2-MARK QUESTIONS (Q.15 to Q.28 listed below). Completely IGNORE all 5-mark (Q.29–Q.42) and 8-mark (Q.43–Q.44) answers."
+            : (section === "C"
+              ? "The attached PDF is a COMPLETE multi-section answer booklet containing Part II (2-mark), Part III (5-mark), and Part IV (8-mark) answers. FOCUS EXCLUSIVELY ON PART III — 5-MARK QUESTIONS (Q.29 to Q.42 listed below). Completely IGNORE all 2-mark (Q.15–Q.28) and 8-mark (Q.43–Q.44) answers."
+              : `The student uploaded handwritten answer sheet pages/PDF for Section ${section}.`))),
       "CRITICAL QUESTION ID RULE: Always return the exact canonical question_id from the Question list below (e.g., \"Q15\", \"Q28\", \"Q42\", \"Q43\", \"Q44\"). NEVER append sub-option letters like \"Q43(a)\", \"Q43a\", or \"Q44(b)\". For internal-choice questions (Q43 a/b or Q44 a/b), if a student attempted both (a) and (b), evaluate both mentally and return the higher-scoring one under \"Q43\" or \"Q44\".",
       "Read ALL attached pages carefully in order. Match handwritten question numbers in Tamil or English (e.g., Q.15, Q15, 15, 15., (15), வி.15, 16, 17, 18, etc.) to the Question list below. If a student forgot to write a question number, match the written solution to the corresponding question by its mathematical/scientific/historical content.",
       BLIND_EVAL_RULE,
       bulkSubjProf.gradingRules,
-      "For EVERY question attempted (even if the written answer is wrong or unrelated to the prompt, award 0 marks with clear feedback), return step-by-step marks against the rubric and exact 1-based page_number. Return the evaluations array in the EXACT chronological order the student wrote them in the answer script (from Page 1 top to the last page bottom), NOT sorted by question number. Keep ocr_extracted_text <= 80 chars, each step note <= 50 chars, feedback_ta <= 90 chars, feedback_en <= 60 chars so JSON stays compact and valid.",
+      "STRICT SKIP RULE: ONLY include a question in the evaluations array if the student ACTUALLY WROTE an answer for it in the PDF. NEVER emit 0-mark placeholder entries for unattempted or skipped questions! For EVERY genuinely written answer (even if mathematically wrong), award accurate step-by-step marks against the rubric and the exact 1-based page_number where it appears. Return the evaluations array in the EXACT chronological order the student wrote them (from Page 1 top to the last page bottom), NOT sorted by question number. Keep ocr_extracted_text <= 80 chars, each step note <= 50 chars, feedback_ta <= 90 chars, feedback_en <= 60 chars so JSON stays compact and valid.",
       "Questions & Rubrics:",
       qListText,
       "Respond STRICTLY as valid JSON matching this schema:",
@@ -1405,8 +1409,17 @@ async function handleEdescApi(request, env, path) {
         const parsed = safeParseBulkEvaluationsJson(rawTxt);
         let evalList = Array.isArray(parsed.evaluations) ? parsed.evaluations : [];
 
-        // If student uploaded a sheet with unrelated/unmatched answers, record a 0-mark flagged review item so status advances cleanly
-        if (evalList.length === 0 && questions.length > 0) {
+        // v1.45-live: Strip any hallucinated 0-mark placeholder entries for unattempted/blank questions so they never consume Choice-Cap slots
+        const unattemptedRe = /(not\s+attempted|unattempted|no\s+answer\s+found|not\s+answered|blank|skipped|விடையளிக்கப்படவில்லை|எழுதப்படவில்லை|விடை\s+எழுதவில்லை|விடை\s+இல்லை)/i;
+        evalList = evalList.filter(ev => {
+          const mVal = Number(ev && ev.ai_suggested_marks || 0);
+          if (mVal > 0) return true;
+          const combinedTxt = `${ev?.ocr_extracted_text || ""} ${ev?.feedback_ta || ""} ${ev?.feedback_en || ""}`;
+          return !unattemptedRe.test(combinedTxt);
+        });
+
+        // Only add a 0-mark fallback row for small single-call exams (never pollute 100-mark sectioned batches)
+        if (evalList.length === 0 && questions.length > 0 && section === "ALL" && questions.length <= 6) {
           const firstQ = questions[0];
           evalList = [{
             question_id: firstQ.id,
@@ -1466,9 +1479,33 @@ async function handleEdescApi(request, env, path) {
           }
           const capped = await recomputeAttemptAiScore(env.DB, attemptId, bulkExamId);
           const aiSum = capped.total;
-          await env.DB.prepare(
-            `UPDATE edesc_attempts SET descriptive_ai_score = ?, total_score = CASE WHEN status = 'PUBLISHED' THEN total_score ELSE CAST(ROUND(mcq_score + ?) AS INTEGER) END, status = CASE WHEN status IN ('IN_PROGRESS','SUBMITTED') THEN 'AI_EVALUATED' ELSE status END WHERE attempt_id = ?`
-          ).bind(aiSum, aiSum, attemptId).run().catch(() => {});
+          const attMeta = await env.DB.prepare("SELECT status, verified_by, mcq_score FROM edesc_attempts WHERE attempt_id = ? LIMIT 1").bind(attemptId).first().catch(() => null);
+          const isAiOnlyPublished = attMeta && attMeta.status === "PUBLISHED" && (!attMeta.verified_by || String(attMeta.verified_by).startsWith("AI-Verified"));
+          if (isAiOnlyPublished) {
+            for (const ev of evalList) {
+              const qId = ev.question_id;
+              const maxM = qMaxMap[qId] || (section === "D" ? 8 : (section === "C" ? 5 : 2));
+              const sug = Math.min(maxM, Math.max(0, Number(ev.ai_suggested_marks || 0)));
+              await env.DB.prepare(
+                `INSERT INTO edesc_teacher_approvals (attempt_id, question_id, teacher_id, teacher_name, ai_marks, final_marks, override_reason, teacher_remark, approved_at)
+                 VALUES (?, ?, 'AI-Verified', 'AI-Verified (மாணவர் ஏற்பு)', ?, ?, 'AI-Verified (Re-Evaluated)', ?, datetime('now'))
+                 ON CONFLICT(attempt_id, question_id) DO UPDATE SET
+                   ai_marks = excluded.ai_marks,
+                   final_marks = CASE WHEN edesc_teacher_approvals.teacher_id = 'AI-Verified' THEN excluded.final_marks ELSE edesc_teacher_approvals.final_marks END,
+                   teacher_remark = CASE WHEN edesc_teacher_approvals.teacher_id = 'AI-Verified' THEN excluded.teacher_remark ELSE edesc_teacher_approvals.teacher_remark END,
+                   approved_at = datetime('now')`
+              ).bind(attemptId, qId, sug, sug, String(ev.feedback_ta || "")).run().catch(() => {});
+            }
+            const syncedFin = await recomputeAttemptFinalScore(env.DB, attemptId);
+            const finSum = syncedFin.total;
+            await env.DB.prepare(
+              `UPDATE edesc_attempts SET descriptive_ai_score = ?, descriptive_final_score = ?, total_score = CAST(ROUND(mcq_score + ?) AS INTEGER) WHERE attempt_id = ?`
+            ).bind(aiSum, finSum, finSum, attemptId).run().catch(() => {});
+          } else {
+            await env.DB.prepare(
+              `UPDATE edesc_attempts SET descriptive_ai_score = ?, total_score = CASE WHEN status = 'PUBLISHED' THEN total_score ELSE CAST(ROUND(mcq_score + ?) AS INTEGER) END, status = CASE WHEN status IN ('IN_PROGRESS','SUBMITTED') THEN 'AI_EVALUATED' ELSE status END WHERE attempt_id = ?`
+            ).bind(aiSum, aiSum, attemptId).run().catch(() => {});
+          }
         }
 
         return jsonResponse({ ok: true, model: mdl, key_tier_used: keyItem.tier, section, count: evalList.length, evaluations: evalList });
@@ -1889,8 +1926,14 @@ async function handleEdescApi(request, env, path) {
         ).bind(attemptId).all()).results || [];
         for (const ar of aiRows) {
           await env.DB.prepare(
-            `INSERT OR IGNORE INTO edesc_teacher_approvals (attempt_id, question_id, teacher_id, teacher_name, ai_marks, final_marks, override_reason, teacher_remark, approved_at)
-             VALUES (?, ?, ?, ?, ?, ?, '', ?, datetime('now'))`
+            `INSERT INTO edesc_teacher_approvals (attempt_id, question_id, teacher_id, teacher_name, ai_marks, final_marks, override_reason, teacher_remark, approved_at)
+             VALUES (?, ?, ?, ?, ?, ?, '', ?, datetime('now'))
+             ON CONFLICT(attempt_id, question_id) DO UPDATE SET
+               ai_marks = excluded.ai_marks,
+               final_marks = CASE WHEN edesc_teacher_approvals.teacher_id = 'AI-Verified' THEN excluded.final_marks ELSE edesc_teacher_approvals.final_marks END,
+               teacher_id = CASE WHEN edesc_teacher_approvals.teacher_id = 'AI-Verified' THEN excluded.teacher_id ELSE edesc_teacher_approvals.teacher_id END,
+               teacher_name = CASE WHEN edesc_teacher_approvals.teacher_id = 'AI-Verified' THEN excluded.teacher_name ELSE edesc_teacher_approvals.teacher_name END,
+               approved_at = datetime('now')`
           ).bind(
             attemptId, ar.question_id, teacherId, teacherName,
             Number(ar.ai_suggested_marks || 0), Number(ar.ai_suggested_marks || 0),

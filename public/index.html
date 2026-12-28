@@ -2615,48 +2615,54 @@ async function runBulkAiEvaluation(sectionsToGrade = null) {
     for (let bIdx = 0; bIdx < batches.length; bIdx++) {
       const batch = batches[bIdx];
       const pct = Math.min(95, Math.round((((sIdx + (bIdx + 0.3) / batches.length)) / secs.length) * 100));
-      setAiProgress(true, `🤖 ${batch.label} (${srcDesc}) Gemini 3.8 Flash Vision திருத்துகிறது...`, pct);
-      if (typeof updateStudentAiEvalStage === 'function') updateStudentAiEvalStage(`${batch.label} (${bIdx + 1}/${batches.length})`);
-      try {
-        const resp = await fetch('/api/edesc/evaluate-ai-bulk', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            attempt_id: state.attemptId,
-            exam_id: ACTIVE_EXAM_ID,
-            section: batch.reqSec,
-            r2_keys: pages.map(p => p.r2Key || ''),
-            pages_data_urls: pages.map(p => (!p.r2Key && p.dataUrl && p.dataUrl.startsWith('data:')) ? p.dataUrl : ''),
-            pdf_r2_key: pdfR2Key,
-            pdf_data_url: (!pdfR2Key && pdfDataUrl) ? pdfDataUrl : '',
-            questions: batch.qs
-          })
-        });
-        const data = await resp.json().catch(() => ({}));
-        if (!resp.ok || !data.ok) {
-          if (data && data.error) showToast('⚠️ AI மதிப்பீடு பிழை (' + batch.label + '): ' + data.error);
-        }
-        if (resp.ok && data && data.ok && Array.isArray(data.evaluations)) {
-          data.evaluations.forEach(ev => {
-            const qId = normalizeClientQId(ev.question_id);
-            const qObj = PILOT_QUESTIONS.find(x => x.id === qId);
-            if (!qObj) return;
-            state.aiEvals[qId] = {
-              live: true, model: data.model || 'gemini-3.8-flash',
-              pageNumber: Number(ev.page_number || 1),
-              ocr: `[Page ${Number(ev.page_number || 1)}] ${ev.ocr_extracted_text || ''}`,
-              steps: Array.isArray(ev.steps) && ev.steps.length ? ev.steps : [{ step: 1, awarded: ev.ai_suggested_marks || 0, max: qObj.marks, note: 'Bulk Vision AI' }],
-              suggested: Number(ev.ai_suggested_marks || 0), max: qObj.marks,
-              conf: Number(ev.confidence_score ?? 0.9), flag: Boolean(ev.uncertainty_flag),
-              flagReason: ev.uncertainty_reason || '', fbTa: ev.feedback_ta || '', fbEn: ev.feedback_en || ''
-            };
-            if (!state.teacher[qId]) {
-              state.teacher[qId] = { finalMarks: state.aiEvals[qId].suggested, reason: '', remark: state.aiEvals[qId].fbTa, approved: false };
-            }
-            totalGraded++;
+      let batchOk = false;
+      for (let attemptTry = 1; attemptTry <= 2 && !batchOk; attemptTry++) {
+        const trySuffix = attemptTry > 1 ? ' (மறுமுயற்சி)' : '';
+        setAiProgress(true, `🤖 ${batch.label}${trySuffix} (${srcDesc}) Gemini Vision திருத்துகிறது...`, pct);
+        if (typeof updateStudentAiEvalStage === 'function') updateStudentAiEvalStage(`${batch.label}${trySuffix} (${bIdx + 1}/${batches.length})`);
+        try {
+          const resp = await fetch('/api/edesc/evaluate-ai-bulk', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              attempt_id: state.attemptId,
+              exam_id: ACTIVE_EXAM_ID,
+              section: batch.reqSec,
+              r2_keys: pages.map(p => p.r2Key || ''),
+              pages_data_urls: pages.map(p => (!p.r2Key && p.dataUrl && p.dataUrl.startsWith('data:')) ? p.dataUrl : ''),
+              pdf_r2_key: pdfR2Key,
+              pdf_data_url: (!pdfR2Key && pdfDataUrl) ? pdfDataUrl : '',
+              questions: batch.qs
+            })
           });
-        }
-      } catch (e) {}
+          const data = await resp.json().catch(() => ({}));
+          if (!resp.ok || !data.ok) {
+            if (attemptTry === 2 && data && data.error) showToast('⚠️ AI மதிப்பீடு பிழை (' + batch.label + '): ' + data.error);
+            continue;
+          }
+          if (Array.isArray(data.evaluations) && data.evaluations.length > 0) {
+            batchOk = true;
+            data.evaluations.forEach(ev => {
+              const qId = normalizeClientQId(ev.question_id);
+              const qObj = PILOT_QUESTIONS.find(x => x.id === qId);
+              if (!qObj) return;
+              state.aiEvals[qId] = {
+                live: true, model: data.model || 'gemini-3.8-flash',
+                pageNumber: Number(ev.page_number || 1),
+                ocr: `[Page ${Number(ev.page_number || 1)}] ${ev.ocr_extracted_text || ''}`,
+                steps: Array.isArray(ev.steps) && ev.steps.length ? ev.steps : [{ step: 1, awarded: ev.ai_suggested_marks || 0, max: qObj.marks, note: 'Bulk Vision AI' }],
+                suggested: Number(ev.ai_suggested_marks || 0), max: qObj.marks,
+                conf: Number(ev.confidence_score ?? 0.9), flag: Boolean(ev.uncertainty_flag),
+                flagReason: ev.uncertainty_reason || '', fbTa: ev.feedback_ta || '', fbEn: ev.feedback_en || ''
+              };
+              state.teacher[qId] = { finalMarks: state.aiEvals[qId].suggested, reason: '', remark: state.aiEvals[qId].fbTa, approved: false };
+              totalGraded++;
+            });
+          } else if (attemptTry === 2) {
+            batchOk = true;
+          }
+        } catch (e) {}
+      }
     }
   }
   setAiProgress(false);
@@ -4821,7 +4827,48 @@ async function downloadStepWiseReportPdf(autoTriggered = false) {
         const sym = !sel ? '—' : (ok ? '✓' : '✗');
         ctx.fillText(`Q.${q.qNo}: ${sel || '—'} ${sym}`, cx + 10, cy + 28);
       });
-      y += Math.ceil(mcqQs.length / cols) * (cellH + 6) + 18;
+      y += Math.ceil(mcqQs.length / cols) * (cellH + 6) + 14;
+
+      // Detailed Wrong / Unanswered MCQ List (0-mark MCQs)
+      const wrongMcqs = mcqQs.filter(q => {
+        const sel = state.mcq && state.mcq[q.id];
+        return !sel || sel !== q.ans;
+      });
+      if (wrongMcqs.length) {
+        ensureSpace(46);
+        ctx.fillStyle = '#b91c1c';
+        ctx.font = 'bold 19px ' + FONT;
+        ctx.fillText(`❌ மதிப்பெண் கிடைக்கப்பெறாத ஒரு மதிப்பெண் வினாக்கள் (${wrongMcqs.length} தவறான / விடையளிக்காதவை)`, M, y + 20);
+        y += 32;
+        for (const wq of wrongMcqs) {
+          const sel = (state.mcq && state.mcq[wq.id]) || '';
+          const getOptTxt = (k) => {
+            if (!k) return 'விடையளிக்கப்படவில்லை';
+            const o = (wq.opts || []).find(x => String(x.k).toUpperCase() === String(k).toUpperCase());
+            return o ? `(${k}) ${o.ta || o.en || ''}` : `(${k})`;
+          };
+          ctx.font = 'bold 16px ' + FONT;
+          const qLns = _pdfWrapLines(ctx, `Q.${wq.qNo}. ${(wq.ta || wq.en || '').slice(0, 170)}`, CW - 36).slice(0, 2);
+          ctx.font = '15px ' + FONT;
+          const ansLn = _pdfWrapLines(ctx, `மாணவர் விடை: ${getOptTxt(sel)}   |   சரியான விடை: ${getOptTxt(wq.ans)}`, CW - 36).slice(0, 2);
+          const expTxt = (wq.exp_ta || wq.exp || '').trim();
+          const expLns = expTxt ? _pdfWrapLines(ctx, 'விளக்கம்: ' + expTxt.slice(0, 180), CW - 36).slice(0, 2) : [];
+          const boxH = 18 + qLns.length * 22 + ansLn.length * 21 + (expLns.length ? expLns.length * 20 + 4 : 0) + 10;
+          ensureSpace(boxH + 8);
+          _pdfRoundRect(ctx, M, y, CW, boxH, 10, '#fef2f2', '#fca5a5');
+          let wy = y + 22;
+          ctx.fillStyle = '#0f172a'; ctx.font = 'bold 16px ' + FONT;
+          qLns.forEach(ln => { ctx.fillText(ln, M + 16, wy); wy += 22; });
+          ctx.fillStyle = '#b91c1c'; ctx.font = 'bold 15px ' + FONT;
+          ansLn.forEach(ln => { ctx.fillText(ln, M + 16, wy); wy += 21; });
+          if (expLns.length) {
+            ctx.fillStyle = '#065f46'; ctx.font = '15px ' + FONT;
+            expLns.forEach(ln => { ctx.fillText(ln, M + 16, wy); wy += 20; });
+          }
+          y += boxH + 8;
+        }
+        y += 8;
+      }
     }
 
     // Descriptive Questions Section Title
@@ -4860,21 +4907,22 @@ async function downloadStepWiseReportPdf(autoTriggered = false) {
 
       ensureSpace(cardH + 14);
       const cardY = y;
-      _pdfRoundRect(ctx, M, cardY, CW, cardH, 12, isExtra ? '#fffbeb' : '#ffffff', isExtra ? '#f59e0b' : '#cbd5e1');
+      const isZeroWrong = !isExtra && (!ev || Number(ev.marks || 0) <= 0);
+      _pdfRoundRect(ctx, M, cardY, CW, cardH, 12, isExtra ? '#fffbeb' : (isZeroWrong ? '#fef2f2' : '#ffffff'), isExtra ? '#f59e0b' : (isZeroWrong ? '#ef4444' : '#cbd5e1'));
 
       // Card Header Strip
       const hdrH = 18 + qTitleLines.length * 24;
-      _pdfRoundRect(ctx, M, cardY, CW, hdrH, 12, isExtra ? '#fef3c7' : '#eff6ff', null);
+      _pdfRoundRect(ctx, M, cardY, CW, hdrH, 12, isExtra ? '#fef3c7' : (isZeroWrong ? '#fee2e2' : '#eff6ff'), null);
       ctx.fillStyle = '#0f172a';
       ctx.font = 'bold 18px ' + FONT;
       qTitleLines.forEach((ln, li) => ctx.fillText(ln, M + 18, cardY + 26 + li * 24));
 
       // Score Pill
       const markStr = ev ? `${ev.marks} / ${q.marks}` : `0 / ${q.marks}`;
-      _pdfRoundRect(ctx, W - M - 245, cardY + 8, 228, 34, 10, isExtra ? '#fde68a' : '#dbeafe', isExtra ? '#d97706' : '#3b82f6');
-      ctx.fillStyle = isExtra ? '#92400e' : '#1e3a8a';
+      _pdfRoundRect(ctx, W - M - 245, cardY + 8, 228, 34, 10, isExtra ? '#fde68a' : (isZeroWrong ? '#fecaca' : '#dbeafe'), isExtra ? '#d97706' : (isZeroWrong ? '#dc2626' : '#3b82f6'));
+      ctx.fillStyle = isExtra ? '#92400e' : (isZeroWrong ? '#991b1b' : '#1e3a8a');
       ctx.font = 'bold 17px ' + FONT;
-      ctx.fillText(isExtra ? 'கூடுதல் வினா (0)' : `மதிப்பெண்: ${markStr}`, W - M - 232, cardY + 31);
+      ctx.fillText(isExtra ? 'கூடுதல் வினா (0)' : (isZeroWrong ? `தவறு: 0 / ${q.marks}` : `மதிப்பெண்: ${markStr}`), W - M - 232, cardY + 31);
 
       let cy = cardY + hdrH + 14;
 
@@ -5095,23 +5143,43 @@ async function openStudentAiReviewInModal(attemptId, mcqScore) {
 
     if (pillEl) pillEl.textContent = `MCQ: ${_stuReviewState.mcqScore}/${meta.mcq_marks || 14} + AI: ${_stuReviewState.descScore}/${_stuReviewState.descMax} = ${tot}/${_stuReviewState.totalMarks}`;
     const hasUploadedFiles = Boolean(d && Array.isArray(d.files) && d.files.length > 0);
-    const needsRetry = hasUploadedFiles && (!evals.length || _stuReviewState.descScore === 0 || (_capRes.is100 && evals.length < 4));
-    const retryBtnHtml = needsRetry
-      ? `<div style="margin-top:8px;"><button type="button" id="btnStuRetryAi" class="btn btn-primary btn-sm" style="background:#0f766e;" onclick="retryStudentAiEvaluation()">🔄 AI திருத்தத்தை மீண்டும் இயக்கு (Re-Evaluate Answer Sheet)</button></div>`
+    const evalQNums = Object.keys(_mMap).map(k => Number(k.replace(/^Q/, ''))).filter(n => !isNaN(n));
+    const hasB = evalQNums.some(n => n >= 15 && n <= 28);
+    const hasC = evalQNums.some(n => n >= 29 && n <= 42);
+    const missingSecs = [];
+    if (_capRes.is100 && hasUploadedFiles) {
+      if (!hasB) missingSecs.push('பகுதி II (2m)');
+      if (!hasC) missingSecs.push('பகுதி III (5m)');
+    }
+    const isIncomplete = hasUploadedFiles && (!evals.length || _stuReviewState.descScore === 0 || missingSecs.length > 0);
+    const retryBtnHtml = isIncomplete
+      ? `<div style="margin-top:8px;"><button type="button" id="btnStuRetryAi" class="btn btn-primary btn-sm" style="background:#0f766e;" onclick="retryStudentAiEvaluation()">🔄 விடுபட்ட பகுதிகளை AI திருத்து (Re-Evaluate Answer Sheet)</button></div>`
       : '';
     if (sumEl) {
-      sumEl.innerHTML = evals.length
-        ? `✅ <strong>AI திருத்தம் நிறைவடைந்தது!</strong> கீழே ஒவ்வொரு 2 &amp; 5 மதிப்பெண் வினாவிற்கான AI மதிப்பீட்டைப் பார்க்கவும். ஏதேனும் வினாவில் சந்தேகம் இருந்தால் <strong>💬 AI-உடன் உரையாடு</strong> பகுதியில் கேட்கலாம் (மதிப்பெண் உயர்ந்தால் உடனடியாகச் சேமிக்கப்படும்).${retryBtnHtml}`
-        : `✅ <strong>தேர்வு சமர்ப்பிக்கப்பட்டது!</strong> ஒரு மதிப்பெண் (MCQ): <strong>${_stuReviewState.mcqScore} / ${meta.mcq_marks || 14}</strong>. ${hasUploadedFiles ? 'AI மதிப்பீட்டில் தற்காலிகத் தாமதம் ஏற்பட்டுள்ளது — கீழே உள்ள பொத்தானை அழுத்தி உடனே மீண்டும் AI திருத்தத்தை இயக்கலாம்.' : 'விரிவுரை விடைத்தாள்கள் பதிவேற்றப்படவில்லை.'}${retryBtnHtml}`;
+      if (missingSecs.length > 0) {
+        sumEl.innerHTML = `⚠️ <strong>முக்கிய அறிவிப்பு:</strong> ${missingSecs.join(' & ')} விடைகள் இன்னும் AI மதிப்பீட்டில் சேரவில்லை. முதலில் கீழே உள்ள <strong>"🔄 விடுபட்ட பகுதிகளை AI திருத்து"</strong> பொத்தானை அழுத்தி முழு மதிப்பீடும் முடிந்த பிறகே முடிவை ஏற்கவும்.${retryBtnHtml}`;
+      } else {
+        sumEl.innerHTML = evals.length
+          ? `✅ <strong>AI திருத்தம் நிறைவடைந்தது!</strong> கீழே ஒவ்வொரு வினாவிற்கான AI மதிப்பீட்டைப் பார்க்கவும். ஏதேனும் வினாவில் சந்தேகம் இருந்தால் <strong>💬 AI-உடன் உரையாடு</strong> பகுதியில் கேட்கலாம் (மதிப்பெண் உயர்ந்தால் உடனடியாகச் சேமிக்கப்படும்).${retryBtnHtml}`
+          : `✅ <strong>தேர்வு சமர்ப்பிக்கப்பட்டது!</strong> ஒரு மதிப்பெண் (MCQ): <strong>${_stuReviewState.mcqScore} / ${meta.mcq_marks || 14}</strong>. ${hasUploadedFiles ? 'AI மதிப்பீட்டில் தற்காலிகத் தாமதம் ஏற்பட்டுள்ளது — கீழே உள்ள பொத்தானை அழுத்தி உடனே மீண்டும் AI திருத்தத்தை இயக்கலாம்.' : 'விரிவுரை விடைத்தாள்கள் பதிவேற்றப்படவில்லை.'}${retryBtnHtml}`;
+      }
     }
     renderStudentAiReviewCards();
     const pdfBar = document.getElementById('stuPdfDownloadBar');
     if (pdfBar) pdfBar.style.display = 'flex';
     if (decBar) decBar.style.display = 'block';
-    if (evals.length > 0 && !_stuReviewState._autoPdfTriggered) {
-      _stuReviewState._autoPdfTriggered = true;
-      setTimeout(() => { try { downloadStepWiseReportPdf(true); } catch (e) {} }, 600);
+    const accBtn = document.getElementById('btnAcceptAiScore');
+    if (accBtn) {
+      if (missingSecs.length > 0) {
+        accBtn.disabled = true;
+        accBtn.style.opacity = '0.55';
+        accBtn.title = 'முதலில் விடுபட்ட பகுதிகளை AI திருத்தவும்';
+      } else {
+        accBtn.disabled = false;
+        accBtn.style.opacity = '1';
+      }
     }
+    // v1.45-live: Download PDF only when the student clicks the PDF Download button (no forced auto-download)
   } catch (e) {
     if (sumEl) sumEl.textContent = `✅ தேர்வு சமர்ப்பிக்கப்பட்டது! MCQ: ${mcqScore}. AI மதிப்பீட்டை ஏற்றுவதில் தற்காலிகப் பிழை — ஆசிரியர் மறுஆய்விற்கு அனுப்பலாம்.`;
     if (decBar) decBar.style.display = 'block';
