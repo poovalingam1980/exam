@@ -562,19 +562,51 @@ function buildGeminiCandidateModels(env, preferLite = false) {
   const envLite = String((env && env.GEMINI_LITE_MODEL) || "gemini-2.5-flash-lite").trim();
   const stdFlash = "gemini-2.5-flash";
   const list = preferLite
-    ? [envLite, envPrimary, stdFlash, "gemini-2.5-flash-lite"]
-    : [envPrimary, stdFlash, envLite, "gemini-2.5-flash-lite"];
+    ? [envLite, envPrimary, stdFlash, "gemini-2.5-flash-lite", "gemini-2.0-flash"]
+    : [envPrimary, stdFlash, envLite, "gemini-2.5-flash-lite", "gemini-2.0-flash"];
   return list.filter((v, i, a) => v && a.indexOf(v) === i);
 }
-function buildGeminiGenConfig(env, baseCfg, thinkingBudgetDefault = 0) {
+function extractGeminiText(gJson) {
+  const parts = (gJson && gJson.candidates && gJson.candidates[0] && gJson.candidates[0].content && gJson.candidates[0].content.parts) || [];
+  const nonThought = parts.filter(p => p && !p.thought && typeof p.text === "string").map(p => p.text).join("\n").trim();
+  if (nonThought) return nonThought;
+  return parts.map(p => (p && typeof p.text === "string" ? p.text : "")).join("\n").trim();
+}
+function buildGeminiGenConfig(env, baseCfg, thinkingBudgetDefault = 0, modelName = "") {
   const cfg = { ...baseCfg };
-  const envBudget = env && env.GEMINI_THINKING_BUDGET != null && String(env.GEMINI_THINKING_BUDGET).trim() !== ""
-    ? Number(env.GEMINI_THINKING_BUDGET)
-    : thinkingBudgetDefault;
-  if (Number.isFinite(envBudget) && envBudget >= 0) {
-    cfg.thinkingConfig = { thinkingBudget: Math.floor(envBudget) };
+  const mLow = String(modelName || "").toLowerCase();
+  const supportsBudget = mLow.includes("2.5-flash") && !mLow.includes("lite");
+  if (supportsBudget) {
+    const envBudget = env && env.GEMINI_THINKING_BUDGET != null && String(env.GEMINI_THINKING_BUDGET).trim() !== ""
+      ? Number(env.GEMINI_THINKING_BUDGET)
+      : thinkingBudgetDefault;
+    if (Number.isFinite(envBudget) && envBudget >= 0) {
+      cfg.thinkingConfig = { thinkingBudget: Math.floor(envBudget) };
+    }
   }
   return cfg;
+}
+async function fetchGeminiWithSafeConfig(gUrl, contents, baseGenCfg, thinkBudget, mdl, env, timeoutMs) {
+  const cfgWithThink = buildGeminiGenConfig(env, baseGenCfg, thinkBudget, mdl);
+  let gResp = await fetch(gUrl, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ contents, generationConfig: cfgWithThink }),
+    signal: AbortSignal.timeout(timeoutMs)
+  });
+  let gJson = await gResp.json().catch(() => null);
+  // If model rejects thinkingConfig with HTTP 400, retry immediately without thinkingConfig
+  if (!gResp.ok && gResp.status === 400 && cfgWithThink.thinkingConfig) {
+    const gResp2 = await fetch(gUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ contents, generationConfig: { ...baseGenCfg } }),
+      signal: AbortSignal.timeout(timeoutMs)
+    });
+    const gJson2 = await gResp2.json().catch(() => null);
+    return { gResp: gResp2, gJson: gJson2 };
+  }
+  return { gResp, gJson };
 }
 
 const BLIND_EVAL_RULE =
@@ -835,7 +867,7 @@ async function handleEdescApi(request, env, path) {
     } catch (e) {}
     return jsonResponse({
       ok: true,
-      version: "v1.56-live",
+      version: "v1.57-live",
       r2_connected: Boolean(env.EDESC_R2),
       d1_connected: Boolean(env.DB),
       gemini_configured: Boolean(env.GEMINI_FREE_API_KEY || env.GEMINI_API_KEY || env.GEMINI_PAID_API_KEY),
@@ -1229,7 +1261,7 @@ async function handleEdescApi(request, env, path) {
       }
       if (gResp.ok) {
         const gJson = await gResp.json();
-        const rawText = gJson?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
+        const rawText = extractGeminiText(gJson) || "{}";
         let parsed = {};
         try { parsed = JSON.parse(rawText); } catch (e) { parsed = { raw: rawText }; }
 
@@ -1400,18 +1432,14 @@ async function handleEdescApi(request, env, path) {
       '{"evaluations":[{"question_id":"Q15","page_number":1,"ocr_extracted_text":"short summary","steps":[{"step":1,"awarded":1,"max":1,"note":"short note"}],"ai_suggested_marks":1.5,"confidence_score":0.92,"uncertainty_flag":false,"uncertainty_reason":"","feedback_ta":"தமிழ் பின்னூட்டம்","feedback_en":"English feedback"}]}'
     ].join("\n");
 
-    const preferLiteForBatch = (section === "B");
-    const candidateModels = buildGeminiCandidateModels(env, preferLiteForBatch);
+    const candidateModels = buildGeminiCandidateModels(env, false);
     const bulkThinkBudget = (section === "B") ? 0 : 256;
-
-    const reqPayload = JSON.stringify({
-      contents: [{ parts: [{ text: bulkPrompt }, ...imgParts] }],
-      generationConfig: buildGeminiGenConfig(env, {
-        temperature: 0.1,
-        maxOutputTokens: questions.length > 8 ? 6144 : (section === "ALL" ? 4096 : 2560),
-        responseMimeType: "application/json"
-      }, bulkThinkBudget)
-    });
+    const bulkContents = [{ parts: [{ text: bulkPrompt }, ...imgParts] }];
+    const bulkBaseCfg = {
+      temperature: 0.1,
+      maxOutputTokens: questions.length > 8 ? 6144 : (section === "ALL" ? 4096 : 3072),
+      responseMimeType: "application/json"
+    };
 
     const errList = [];
     let lastErr = "No Gemini model succeeded.";
@@ -1421,22 +1449,18 @@ async function handleEdescApi(request, env, path) {
       for (const mdl of candidateModels) {
       const gUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(mdl)}:generateContent?key=${encodeURIComponent(apiKey)}`;
       try {
-        const gResp = await fetch(gUrl, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: reqPayload,
-          signal: AbortSignal.timeout(keyItem.tier === "FREE" && keyChain.length > 1 ? (imgParts.length >= 16 || r2Keys.length >= 8 || questions.length > 8 ? 48000 : 32000) : (imgParts.length >= 16 || r2Keys.length >= 8 || questions.length > 8 ? 60000 : 42000))
-        });
-        const gJson = await gResp.json().catch(() => null);
+        const toMs = keyItem.tier === "FREE" && keyChain.length > 1
+          ? (imgParts.length >= 16 || r2Keys.length >= 8 || questions.length > 8 ? 48000 : 32000)
+          : (imgParts.length >= 16 || r2Keys.length >= 8 || questions.length > 8 ? 60000 : 42000);
+        const { gResp, gJson } = await fetchGeminiWithSafeConfig(gUrl, bulkContents, bulkBaseCfg, bulkThinkBudget, mdl, env, toMs);
         if (!gResp.ok || !gJson) {
           const msg = (gJson && gJson.error && gJson.error.message) || `HTTP ${gResp.status}`;
           errList.push(`[${keyItem.tier}] ${mdl}: ${msg}`);
           lastErr = errList.join(" | ");
-          // Only abort FREE key early on invalid/unauthorized key; on HTTP 429 (model-specific RPM/RPD), try the next model (e.g. flash-lite) on FREE key FIRST!
           if (isFatalKeyAuthFailure(gResp.status, msg)) { jumpToPaidKey = true; break; }
           continue;
         }
-        const rawTxt = gJson.candidates?.[0]?.content?.parts?.[0]?.text || "";
+        const rawTxt = extractGeminiText(gJson);
         const parsed = safeParseBulkEvaluationsJson(rawTxt);
         let evalList = Array.isArray(parsed.evaluations) ? parsed.evaluations : [];
 
@@ -1671,14 +1695,8 @@ async function handleEdescApi(request, env, path) {
     }
 
     const candidateModels = buildGeminiCandidateModels(env, true);
-    const reqPayload = JSON.stringify({
-      contents: [{ parts }],
-      generationConfig: buildGeminiGenConfig(env, {
-        temperature: 0.1,
-        maxOutputTokens: 768,
-        responseMimeType: "application/json"
-      }, 0)
-    });
+    const chatContents = [{ parts }];
+    const chatBaseCfg = { temperature: 0.1, maxOutputTokens: 768, responseMimeType: "application/json" };
 
     let parsed = null;
     let usedModel = "";
@@ -1688,15 +1706,12 @@ async function handleEdescApi(request, env, path) {
       for (const mdl of candidateModels) {
         try {
           const gUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(mdl)}:generateContent?key=${encodeURIComponent(keyItem.key)}`;
-          const gResp = await fetch(gUrl, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: reqPayload,
-            signal: AbortSignal.timeout(keyItem.tier === "FREE" && keyChain.length > 1 ? (scriptParts.length >= 10 || scriptParts.some(p => p.inline_data && p.inline_data.mime_type === "application/pdf") ? 25000 : 15000) : (scriptParts.length >= 10 || scriptParts.some(p => p.inline_data && p.inline_data.mime_type === "application/pdf") ? 40000 : 25000))
-          });
-          if (gResp.ok) {
-            const gJson = await gResp.json();
-            const rawText = gJson?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
+          const chatTo = keyItem.tier === "FREE" && keyChain.length > 1
+            ? (needsVisualRecheck ? 28000 : 18000)
+            : (needsVisualRecheck ? 40000 : 25000);
+          const { gResp, gJson } = await fetchGeminiWithSafeConfig(gUrl, chatContents, chatBaseCfg, 0, mdl, env, chatTo);
+          if (gResp.ok && gJson) {
+            const rawText = extractGeminiText(gJson) || "{}";
             try { parsed = JSON.parse(rawText); } catch { parsed = { reply_ta: rawText, revised_marks: prevMarks, score_upgraded: false }; }
             usedModel = mdl;
             break;
