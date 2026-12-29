@@ -205,27 +205,33 @@
       {
         "k": "A",
         "ta": "(16/5) |x²z⁴ / y²|",
-        "en": "(16/5) |x²z⁴ / y²|"
+        "en": "(16/5) |x²z⁴ / y²|",
+        "html": "<span class=\"m-frac\"><span class=\"m-num\">16</span><span class=\"m-den\">5</span></span><span class=\"m-abs\"><span class=\"m-frac\"><span class=\"m-num\"><em>x</em><sup>2</sup><em>z</em><sup>4</sup></span><span class=\"m-den\"><em>y</em><sup>2</sup></span></span></span>"
       },
       {
         "k": "B",
         "ta": "16 |y² / (x²z⁴)|",
-        "en": "16 |y² / (x²z⁴)|"
+        "en": "16 |y² / (x²z⁴)|",
+        "html": "16<span class=\"m-abs\"><span class=\"m-frac\"><span class=\"m-num\"><em>y</em><sup>2</sup></span><span class=\"m-den\"><em>x</em><sup>2</sup><em>z</em><sup>4</sup></span></span></span>"
       },
       {
         "k": "C",
         "ta": "(16/5) |y / (xz²)|",
-        "en": "(16/5) |y / (xz²)|"
+        "en": "(16/5) |y / (xz²)|",
+        "html": "<span class=\"m-frac\"><span class=\"m-num\">16</span><span class=\"m-den\">5</span></span><span class=\"m-abs\"><span class=\"m-frac\"><span class=\"m-num\"><em>y</em></span><span class=\"m-den\"><em>x</em><em>z</em><sup>2</sup></span></span></span>"
       },
       {
         "k": "D",
         "ta": "(16/5) |xz² / y|",
-        "en": "(16/5) |xz² / y|"
+        "en": "(16/5) |xz² / y|",
+        "html": "<span class=\"m-frac\"><span class=\"m-num\">16</span><span class=\"m-den\">5</span></span><span class=\"m-abs\"><span class=\"m-frac\"><span class=\"m-num\"><em>x</em><em>z</em><sup>2</sup></span><span class=\"m-den\"><em>y</em></span></span></span>"
       }
     ],
     "ans": "D",
     "expTa": "√((256x²z⁴)/(25y²)) = (16/5) |xz² / y|.",
-    "expEn": "√((256x²z⁴)/(25y²)) = (16/5) |xz² / y|."
+    "expEn": "√((256x²z⁴)/(25y²)) = (16/5) |xz² / y|.",
+    "en_html": "The square root of <span class=\"m-frac\"><span class=\"m-num\">256<em>x</em><sup>8</sup><em>y</em><sup>4</sup><em>z</em><sup>10</sup></span><span class=\"m-den\">25<em>x</em><sup>6</sup><em>y</em><sup>6</sup><em>z</em><sup>6</sup></span></span> is equal to",
+    "ta_html": "<span class=\"m-frac\"><span class=\"m-num\">256<em>x</em><sup>8</sup><em>y</em><sup>4</sup><em>z</em><sup>10</sup></span><span class=\"m-den\">25<em>x</em><sup>6</sup><em>y</em><sup>6</sup><em>z</em><sup>6</sup></span></span> -இன் வர்க்கமூலம்:"
   },
   {
     "id": "Q07",
@@ -357,27 +363,33 @@
       {
         "k": "A",
         "ta": "√3",
-        "en": "√3"
+        "en": "√3",
+        "html": "<span class=\"m-sqrt\">√<span class=\"m-rad\">3</span></span>"
       },
       {
         "k": "B",
         "ta": "−√3",
-        "en": "−√3"
+        "en": "−√3",
+        "html": "−<span class=\"m-sqrt\">√<span class=\"m-rad\">3</span></span>"
       },
       {
         "k": "C",
         "ta": "1/√3",
-        "en": "1/√3"
+        "en": "1/√3",
+        "html": "<span class=\"m-frac\"><span class=\"m-num\">1</span><span class=\"m-den\"><span class=\"m-sqrt\">√<span class=\"m-rad\">3</span></span></span></span>"
       },
       {
         "k": "D",
         "ta": "0",
-        "en": "0"
+        "en": "0",
+        "html": "0"
       }
     ],
     "ans": "B",
     "expTa": "செங்குத்துக் கோட்டின் சாய்வு = −1/m = −1/(1/√3) = −√3.",
-    "expEn": "Perpendicular slope = −1/m = −√3."
+    "expEn": "Perpendicular slope = −1/m = −√3.",
+    "en_html": "If slope of the line <em>PQ</em> is <span class=\"m-frac\"><span class=\"m-num\">1</span><span class=\"m-den\"><span class=\"m-sqrt\">√<span class=\"m-rad\">3</span></span></span></span> then slope of the perpendicular bisector of <em>PQ</em> is",
+    "ta_html": "<em>PQ</em> என்ற கோட்டின் சாய்வு <span class=\"m-frac\"><span class=\"m-num\">1</span><span class=\"m-den\"><span class=\"m-sqrt\">√<span class=\"m-rad\">3</span></span></span></span> எனில், <em>PQ</em>-க்கு செங்குத்தான இருசமவெட்டியின் சாய்வு:"
   },
   {
     "id": "Q11",
@@ -395,27 +407,33 @@
       {
         "k": "A",
         "ta": "−3/2",
-        "en": "−3/2"
+        "en": "−3/2",
+        "html": "<span class=\"m-frac\"><span class=\"m-num\">−3</span><span class=\"m-den\">2</span></span>"
       },
       {
         "k": "B",
         "ta": "3/2",
-        "en": "3/2"
+        "en": "3/2",
+        "html": "<span class=\"m-frac\"><span class=\"m-num\">3</span><span class=\"m-den\">2</span></span>"
       },
       {
         "k": "C",
         "ta": "2/3",
-        "en": "2/3"
+        "en": "2/3",
+        "html": "<span class=\"m-frac\"><span class=\"m-num\">2</span><span class=\"m-den\">3</span></span>"
       },
       {
         "k": "D",
         "ta": "−2/3",
-        "en": "−2/3"
+        "en": "−2/3",
+        "html": "<span class=\"m-frac\"><span class=\"m-num\">−2</span><span class=\"m-den\">3</span></span>"
       }
     ],
     "ans": "B",
     "expTa": "sin θ = cos θ ⇒ θ = 45°, tan θ = 1, sin²θ = 1/2. எனவே 2(1) + 1/2 − 1 = 3/2.",
-    "expEn": "tan θ = 1, sin²θ = 1/2 ⇒ 2 + 1/2 − 1 = 3/2."
+    "expEn": "tan θ = 1, sin²θ = 1/2 ⇒ 2 + 1/2 − 1 = 3/2.",
+    "en_html": "If sin <em>θ</em> = cos <em>θ</em>, then 2 tan<sup>2</sup> <em>θ</em> + sin<sup>2</sup> <em>θ</em> − 1 is equal to",
+    "ta_html": "sin <em>θ</em> = cos <em>θ</em> எனில், 2 tan<sup>2</sup> <em>θ</em> + sin<sup>2</sup> <em>θ</em> − 1 -இன் மதிப்பு:"
   },
   {
     "id": "Q12",
@@ -433,27 +451,33 @@
       {
         "k": "A",
         "ta": "2 + √2",
-        "en": "2 + √2"
+        "en": "2 + √2",
+        "html": "2 + <span class=\"m-sqrt\">√<span class=\"m-rad\">2</span></span>"
       },
       {
         "k": "B",
         "ta": "2√2",
-        "en": "2√2"
+        "en": "2√2",
+        "html": "2<span class=\"m-sqrt\">√<span class=\"m-rad\">2</span></span>"
       },
       {
         "k": "C",
         "ta": "√2",
-        "en": "√2"
+        "en": "√2",
+        "html": "<span class=\"m-sqrt\">√<span class=\"m-rad\">2</span></span>"
       },
       {
         "k": "D",
         "ta": "1/√2",
-        "en": "1/√2"
+        "en": "1/√2",
+        "html": "<span class=\"m-frac\"><span class=\"m-num\">1</span><span class=\"m-den\"><span class=\"m-sqrt\">√<span class=\"m-rad\">2</span></span></span></span>"
       }
     ],
     "ans": "C",
     "expTa": "ஒவ்வொரு தரவு மதிப்புடனும் ஒரு மாறிலியைக் கூட்டும்போது திட்டவிலக்கம் மாறாது; எனவே √2.",
-    "expEn": "Adding a constant to every observation does not change the standard deviation (√2)."
+    "expEn": "Adding a constant to every observation does not change the standard deviation (√2).",
+    "en_html": "The standard deviation of a data is <span class=\"m-sqrt\">√<span class=\"m-rad\">2</span></span>. If 2 is added to each value, the standard deviation of the new data is",
+    "ta_html": "ஒரு தரவின் திட்டவிலக்கம் <span class=\"m-sqrt\">√<span class=\"m-rad\">2</span></span> ஆகும். ஒவ்வொரு மதிப்புடனும் 2-ஐக் கூட்டினால் கிடைக்கும் புதிய தரவின் திட்டவிலக்கம்:"
   },
   {
     "id": "Q13",
@@ -471,27 +495,33 @@
       {
         "k": "A",
         "ta": "q / (p + q + r)",
-        "en": "q / (p + q + r)"
+        "en": "q / (p + q + r)",
+        "html": "<span class=\"m-frac\"><span class=\"m-num\"><em>q</em></span><span class=\"m-den\"><em>p</em> + <em>q</em> + <em>r</em></span></span>"
       },
       {
         "k": "B",
         "ta": "p / (p + q + r)",
-        "en": "p / (p + q + r)"
+        "en": "p / (p + q + r)",
+        "html": "<span class=\"m-frac\"><span class=\"m-num\"><em>p</em></span><span class=\"m-den\"><em>p</em> + <em>q</em> + <em>r</em></span></span>"
       },
       {
         "k": "C",
         "ta": "(p + q) / (p + q + r)",
-        "en": "(p + q) / (p + q + r)"
+        "en": "(p + q) / (p + q + r)",
+        "html": "<span class=\"m-frac\"><span class=\"m-num\"><em>p</em> + <em>q</em></span><span class=\"m-den\"><em>p</em> + <em>q</em> + <em>r</em></span></span>"
       },
       {
         "k": "D",
         "ta": "(p + r) / (p + q + r)",
-        "en": "(p + r) / (p + q + r)"
+        "en": "(p + r) / (p + q + r)",
+        "html": "<span class=\"m-frac\"><span class=\"m-num\"><em>p</em> + <em>r</em></span><span class=\"m-den\"><em>p</em> + <em>q</em> + <em>r</em></span></span>"
       }
     ],
     "ans": "B",
     "expTa": "P(சிவப்பு) = சிவப்பு / மொத்தம் = p / (p + q + r).",
-    "expEn": "P(red) = red / total = p / (p + q + r)."
+    "expEn": "P(red) = red / total = p / (p + q + r).",
+    "en_html": "The probability a red marble selected at random from a jar containing <em>p</em> red, <em>q</em> blue and <em>r</em> green marbles is",
+    "ta_html": "<em>p</em> சிவப்பு, <em>q</em> நீல மற்றும் <em>r</em> பச்சை நிறக் கூழாங்கற்கள் உள்ள ஒரு குடுவையிலிருந்து சமவாய்ப்பு முறையில் எடுக்கப்படும் ஒரு கூழாங்கல் சிவப்பாக இருப்பதற்கான நிகழ்தகவு:"
   },
   {
     "id": "Q14",
@@ -509,27 +539,33 @@
       {
         "k": "A",
         "ta": "1/5",
-        "en": "1/5"
+        "en": "1/5",
+        "html": "<span class=\"m-frac\"><span class=\"m-num\">1</span><span class=\"m-den\">5</span></span>"
       },
       {
         "k": "B",
         "ta": "3/10",
-        "en": "3/10"
+        "en": "3/10",
+        "html": "<span class=\"m-frac\"><span class=\"m-num\">3</span><span class=\"m-den\">10</span></span>"
       },
       {
         "k": "C",
         "ta": "2/3",
-        "en": "2/3"
+        "en": "2/3",
+        "html": "<span class=\"m-frac\"><span class=\"m-num\">2</span><span class=\"m-den\">3</span></span>"
       },
       {
         "k": "D",
         "ta": "4/5",
-        "en": "4/5"
+        "en": "4/5",
+        "html": "<span class=\"m-frac\"><span class=\"m-num\">4</span><span class=\"m-den\">5</span></span>"
       }
     ],
     "ans": "D",
     "expTa": "மொத்த நோட்டுகள் = 10 + 15 + 25 = 50. P(₹500 அல்லது ₹200) = (15 + 25)/50 = 40/50 = 4/5.",
-    "expEn": "Total notes = 50; P(₹500 or ₹200) = (15 + 25)/50 = 4/5."
+    "expEn": "Total notes = 50; P(₹500 or ₹200) = (15 + 25)/50 = 4/5.",
+    "en_html": "A purse contains 10 notes of ₹2000, 15 notes of ₹500, and 25 notes of ₹200. One note is drawn at random. What is the probability that the note is either a ₹500 note or ₹200 note?",
+    "ta_html": "ஒரு பணப்பையில் ₹2000 நோட்டுகள் 10-ம், ₹500 நோட்டுகள் 15-ம், ₹200 நோட்டுகள் 25-ம் உள்ளன. சமவாய்ப்பு முறையில் ஒரு நோட்டு எடுக்கப்படுகிறது எனில், அந்நோட்டு ₹500 நோட்டாகவோ அல்லது ₹200 நோட்டாகவோ இருப்பதற்கான நிகழ்தகவு என்ன?"
   },
   {
     "id": "Q15",
@@ -719,7 +755,9 @@
         "ta": "அந்த எண் = 5 அல்லது −1/5",
         "en": "Number = 5 or −1/5"
       }
-    ]
+    ],
+    "en_html": "If the difference between a number and its reciprocal is <span class=\"m-frac\"><span class=\"m-num\">24</span><span class=\"m-den\">5</span></span>, find the number.",
+    "ta_html": "ஓர் எண் மற்றும் அதன் தலைகீழி ஆகியவற்றின் வித்தியாசம் <span class=\"m-frac\"><span class=\"m-num\">24</span><span class=\"m-den\">5</span></span> எனில், அந்த எண்ணைக் காண்க."
   },
   {
     "id": "Q22",
@@ -746,7 +784,9 @@
         "ta": "விலக்கப்பட்ட மதிப்புகள்: t = 2, 3",
         "en": "Excluded values: t = 2, 3"
       }
-    ]
+    ],
+    "en_html": "Find the excluded values, if any of the following expression. <span class=\"m-frac\"><span class=\"m-num\"><em>t</em></span><span class=\"m-den\"><em>t</em><sup>2</sup> − 5<em>t</em> + 6</span></span>",
+    "ta_html": "<span class=\"m-frac\"><span class=\"m-num\"><em>t</em></span><span class=\"m-den\"><em>t</em><sup>2</sup> − 5<em>t</em> + 6</span></span> என்ற கோவையின் விலக்கப்பட்ட மதிப்புகள் இருப்பின் அவற்றைக் காண்க."
   },
   {
     "id": "Q23",
@@ -800,7 +840,9 @@
         "ta": "4y − 8 = −5x − 5 ⇒ 5x + 4y − 3 = 0",
         "en": "4y − 8 = −5x − 5 ⇒ 5x + 4y − 3 = 0"
       }
-    ]
+    ],
+    "en_html": "Find the equation of a straight line which has slope <span class=\"m-frac\"><span class=\"m-num\">−5</span><span class=\"m-den\">4</span></span> and passing through the point (−1, 2).",
+    "ta_html": "சாய்வு <span class=\"m-frac\"><span class=\"m-num\">−5</span><span class=\"m-den\">4</span></span> உடையதும், (−1, 2) என்ற புள்ளி வழிச் செல்வதுமான நேர்க்கோட்டின் சமன்பாட்டைக் காண்க."
   },
   {
     "id": "Q25",
@@ -909,7 +951,9 @@
         "ta": "= tan²θ = RHS",
         "en": "= tan²θ = RHS"
       }
-    ]
+    ],
+    "en_html": "Prove the following identity. <span class=\"m-frac\"><span class=\"m-num\">1 − tan<sup>2</sup> <em>θ</em></span><span class=\"m-den\">cot<sup>2</sup> <em>θ</em> − 1</span></span> = tan<sup>2</sup> <em>θ</em>",
+    "ta_html": "பின்வரும் முற்றொருமையை நிரூபிக்கவும்: <span class=\"m-frac\"><span class=\"m-num\">1 − tan<sup>2</sup> <em>θ</em></span><span class=\"m-den\">cot<sup>2</sup> <em>θ</em> − 1</span></span> = tan<sup>2</sup> <em>θ</em>"
   },
   {
     "id": "Q29",
@@ -1179,7 +1223,9 @@
         "ta": "a = ±15",
         "en": "a = ±15"
       }
-    ]
+    ],
+    "en_html": "If <em>α</em>, <em>β</em> are the roots of 7<em>x</em><sup>2</sup> + <em>ax</em> + 2 = 0 and if <em>β</em> − <em>α</em> = <span class=\"m-frac\"><span class=\"m-num\">−13</span><span class=\"m-den\">7</span></span>. Find the values of <em>a</em>.",
+    "ta_html": "7<em>x</em><sup>2</sup> + <em>ax</em> + 2 = 0 -இன் மூலங்கள் <em>α</em>, <em>β</em> மற்றும் <em>β</em> − <em>α</em> = <span class=\"m-frac\"><span class=\"m-num\">−13</span><span class=\"m-den\">7</span></span> எனில், <em>a</em>-இன் மதிப்புகளைக் காண்க."
   },
   {
     "id": "Q35",
@@ -1224,7 +1270,9 @@
         "ta": "= (b − 4) / (b + 2)",
         "en": "= (b − 4) / (b + 2)"
       }
-    ]
+    ],
+    "en_html": "Simplify <span class=\"m-frac\"><span class=\"m-num\"><em>b</em><sup>2</sup> + 3<em>b</em> − 28</span><span class=\"m-den\"><em>b</em><sup>2</sup> + 4<em>b</em> + 4</span></span> ÷ <span class=\"m-frac\"><span class=\"m-num\"><em>b</em><sup>2</sup> − 49</span><span class=\"m-den\"><em>b</em><sup>2</sup> − 5<em>b</em> − 14</span></span>",
+    "ta_html": "சுருக்குக: <span class=\"m-frac\"><span class=\"m-num\"><em>b</em><sup>2</sup> + 3<em>b</em> − 28</span><span class=\"m-den\"><em>b</em><sup>2</sup> + 4<em>b</em> + 4</span></span> ÷ <span class=\"m-frac\"><span class=\"m-num\"><em>b</em><sup>2</sup> − 49</span><span class=\"m-den\"><em>b</em><sup>2</sup> − 5<em>b</em> − 14</span></span>"
   },
   {
     "id": "Q36",
