@@ -4765,9 +4765,13 @@ window.addEventListener('keydown', (e) => {
     <h3 style="margin:0 0 10px;color:#0f172a;font-size:1.06rem;">📤 தேர்வை உறுதியாகச் சமர்ப்பிக்கவா?</h3>
     <div id="submitConfirmSummary" style="font-size:0.86rem;color:#334155;line-height:1.6;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:11px 13px;margin-bottom:14px;"></div>
     <p style="margin:0 0 14px;font-size:0.84rem;color:#475569;font-weight:700;">சமர்ப்பித்த பிறகு விடைகளை மாற்ற இயலாது. உறுதியாகச் சமர்ப்பிக்க விரும்புகிறீர்களா அல்லது தேர்வைத் தொடர்கிறீர்களா?</p>
-    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+    <div id="submitConfirmBtns" style="display:flex;gap:10px;flex-wrap:wrap;">
       <button type="button" class="btn btn-outline" style="flex:1;min-width:150px;padding:10px;font-weight:800;" onclick="closeSubmitConfirmModal()">✏️ இல்லை, தேர்வைத் தொடர்</button>
-      <button type="button" class="btn btn-primary" style="flex:1;min-width:170px;padding:10px;background:#059669;font-weight:800;" onclick="confirmAndSubmitStudentExam()">✅ ஆம், உறுதியாகச் சமர்ப்பி</button>
+      <button type="button" id="btnConfirmFinalSubmit" class="btn btn-primary" style="flex:1;min-width:170px;padding:10px;background:#059669;font-weight:800;" onclick="confirmAndSubmitStudentExam()">✅ ஆம், உறுதியாகச் சமர்ப்பி</button>
+    </div>
+    <div id="submitConfirmLoading" style="display:none;align-items:center;justify-content:center;gap:10px;padding:12px;background:#ecfdf5;border:1.5px solid #6ee7b7;border-radius:10px;color:#065f46;font-weight:800;font-size:0.88rem;">
+      <span class="stu-spin"></span>
+      <span>தேர்வு சமர்ப்பிக்கப்படுகிறது... தயவுசெய்து காத்திருக்கவும்</span>
     </div>
   </div>
 </div>
@@ -4780,7 +4784,7 @@ window.addEventListener('keydown', (e) => {
       <div style="font-size:1.15rem;font-weight:900;color:#0f172a;">🎉 வாழ்த்துகள்! / Congratulations!</div>
       <div style="font-size:0.81rem;color:#334155;font-weight:700;margin-top:2px;">தேர்வு வெற்றிகரமாகச் சமர்ப்பிக்கப்பட்டது • Exam submitted successfully!</div>
     </div>
-    <style>@keyframes stuPopIn{0%{transform:scale(0.3);opacity:0}70%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}@keyframes stuMicPulse{0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,0.5)}50%{box-shadow:0 0 0 8px rgba(220,38,38,0)}}</style>
+    <style>@keyframes stuPopIn{0%{transform:scale(0.3);opacity:0}70%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}@keyframes stuMicPulse{0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,0.5)}50%{box-shadow:0 0 0 8px rgba(220,38,38,0)}}@keyframes stuSpinAnim{to{transform:rotate(360deg)}}.stu-spin{display:inline-block;width:18px;height:18px;border:3px solid #a7f3d0;border-top-color:#059669;border-radius:50%;animation:stuSpinAnim 0.75s linear infinite;flex-shrink:0;}</style>
     <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1.5px solid #e2e8f0;padding-bottom:10px;margin-bottom:12px;">
       <div>
         <h3 style="margin:0;color:#0f766e;font-size:1.12rem;">🤖 உடனடி AI விடைத்தாள் மதிப்பீடு &amp; உரையாடல்</h3>
@@ -4808,7 +4812,7 @@ window.addEventListener('keydown', (e) => {
       </div>
     </div>
 
-    <div id="stuAiDoneActions" style="display:flex;flex-wrap:wrap;gap:9px;">
+    <div id="stuAiDoneActions" style="display:none;flex-wrap:wrap;gap:9px;">
       <button type="button" class="btn btn-primary" style="flex:1;min-width:200px;padding:10px;" onclick="clearExamSessionAndReturn('https://cg.ceosvg.in/student-dashboard.html')">👨‍🎓 எனது மாணவர் முகப்பு (Student Dashboard)</button>
       <button type="button" class="btn btn-outline" style="flex:1;min-width:200px;padding:10px;border-color:#dc2626;color:#dc2626;" onclick="logoutExamPortal()">🚪 வெளியேறு &amp; cg.ceosvg.in திரும்பு</button>
     </div>
@@ -5221,9 +5225,24 @@ function closeSubmitConfirmModal() {
   if (m) m.style.display = 'none';
 }
 
+let _isSubmittingExam = false;
 async function confirmAndSubmitStudentExam() {
-  closeSubmitConfirmModal();
-  await submitStudentAttempt();
+  if (_isSubmittingExam) return;
+  _isSubmittingExam = true;
+  const btns = document.getElementById('submitConfirmBtns');
+  const loader = document.getElementById('submitConfirmLoading');
+  const bottomNav = document.getElementById('examBottomNav');
+  if (btns) btns.style.display = 'none';
+  if (loader) loader.style.display = 'flex';
+  if (bottomNav) bottomNav.innerHTML = '<span style="display:inline-flex;align-items:center;gap:8px;font-size:0.84rem;font-weight:800;color:#065f46;background:#ecfdf5;border:1px solid #6ee7b7;padding:8px 14px;border-radius:10px;"><span class="stu-spin"></span> சமர்ப்பிக்கப்படுகிறது...</span>';
+  try {
+    await submitStudentAttempt();
+    closeSubmitConfirmModal();
+  } finally {
+    _isSubmittingExam = false;
+    if (btns) btns.style.display = 'flex';
+    if (loader) loader.style.display = 'none';
+  }
 }
 
 let _aiEvalTimerInt = null;
@@ -5241,6 +5260,10 @@ function _renderAiEvalTimerTick() {
 
 function startStudentAiEvalTimer(stageLabel) {
   stopStudentAiEvalTimer();
+  ['stuAiDoneActions', 'stuAiDecisionBar', 'stuPdfDownloadBar'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.style.display = 'none';
+  });
   _aiEvalTimerStart = Date.now();
   _aiEvalStageText = stageLabel || 'AI மதிப்பீடு நடக்கிறது...';
   _renderAiEvalTimerTick();
@@ -5339,6 +5362,9 @@ async function openStudentAiReviewInModal(attemptId, mcqScore) {
   } catch (e) {
     if (sumEl) sumEl.textContent = `✅ தேர்வு சமர்ப்பிக்கப்பட்டது! MCQ: ${mcqScore}. AI மதிப்பீட்டை ஏற்றுவதில் தற்காலிகப் பிழை — ஆசிரியர் மறுஆய்விற்கு அனுப்பலாம்.`;
     if (decBar) decBar.style.display = 'block';
+  } finally {
+    const doneAct = document.getElementById('stuAiDoneActions');
+    if (doneAct) doneAct.style.display = 'flex';
   }
 }
 

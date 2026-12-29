@@ -187,7 +187,9 @@
     ],
     "ans": "C",
     "expTa": "(15×16/2)² − (15×16/2) = 120² − 120 = 14400 − 120 = 14280.",
-    "expEn": "(15×16/2)² − (15×16/2) = 14400 − 120 = 14280."
+    "expEn": "(15×16/2)² − (15×16/2) = 14400 − 120 = 14280.",
+    "en_html": "The value of (1<sup>3</sup> + 2<sup>3</sup> + 3<sup>3</sup> + &middot;&middot;&middot; + 15<sup>3</sup>) &minus; (1 + 2 + 3 + &middot;&middot;&middot; + 15) is",
+    "ta_html": "(1<sup>3</sup> + 2<sup>3</sup> + 3<sup>3</sup> + &middot;&middot;&middot; + 15<sup>3</sup>) &minus; (1 + 2 + 3 + &middot;&middot;&middot; + 15) -இன் மதிப்பு:"
   },
   {
     "id": "Q06",
