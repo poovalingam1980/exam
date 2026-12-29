@@ -2891,15 +2891,7 @@ function renderQuestions() {
           </div>
         </div>`;
     } else {
-      const pages = state.uploads[q.id] || [];
-      const singleCtrlHtml = isMobDev
-        ? `<button class="btn btn-accent btn-sm" type="button" onclick="openCameraModal('${q.id}')">
-             📸 ${currentLang === 'ta' ? 'நேரடி கேமராவில் படம் பிடி' : 'Capture via Live Camera'}
-           </button>`
-        : `<label class="btn btn-outline btn-sm" style="cursor:pointer;" onclick="notifyParentFilePickerStart('single_img')">
-             📁 ${currentLang === 'ta' ? 'கோப்பு பதிவேற்று (Auto WebP)' : 'Upload Image File (Auto WebP)'}
-             <input type="file" accept="image/*" style="display:none;" onchange="handleFileUpload('${q.id}', this)" />
-           </label>`;
+
       return `
         <div class="q-card">
           <div class="q-meta" style="align-items:center;gap:8px;margin-bottom:8px;">
@@ -2914,32 +2906,7 @@ function renderQuestions() {
               ${q.rubric.map(r => `<li><strong>Step ${r.step} (${r.marks}m):</strong> ${currentLang === 'ta' ? r.ta : r.en}</li>`).join('')}
             </ul>
           </details>
-          <details style="margin-top:6px;" ${pages.length > 0 ? 'open' : ''}>
-            <summary style="cursor:pointer; font-size:0.76rem; font-weight:700; color:#64748b;">📎 தனி வினாவாக மட்டும் பதிவேற்ற வேண்டுமெனில் (Optional Single-Question Upload)</summary>
-          <div class="upload-zone" style="margin-top:6px;">
-            <div class="upload-controls">
-              ${singleCtrlHtml}
-              ${pages.length > 0 ? `<button class="btn btn-primary btn-sm" onclick="evaluateSingleLiveQuestion('${q.id}')">🤖 ${currentLang === 'ta' ? 'இந்த விடையை Live AI-இல் திருத்து' : 'Grade This Script with Live AI'}</button>` : ''}
-              <span style="font-size:0.76rem; color:var(--muted);">
-                ${currentLang === 'ta' ? 'பெயர்/EMIS இல்லாமல் விடையை மட்டும் தெளிவாக இணைக்கவும்.' : 'Attach only the written answer without student name/EMIS.'}
-              </span>
-            </div>
-            <div class="preview-strip">
-              ${pages.map((p, idx) => `
-                <div class="page-thumb">
-                  <img src="${p.dataUrl}" style="transform:rotate(${p.rot}deg);" alt="Page ${idx+1}" />
-                  <div class="thumb-meta">
-                    <strong>Page ${idx+1}</strong> • ${p.origKb} KB → <span style="color:var(--accent); font-weight:700;">${p.compKb} KB WebP</span> ${p.r2Key ? `<span class="tag tag-green" style="font-size:0.65rem;">☁️ R2</span>` : ""}
-                  </div>
-                  <div class="thumb-actions">
-                    <button class="btn btn-outline btn-sm" onclick="rotateThumb('${q.id}',${idx})">↻ 90°</button>
-                    <button class="btn btn-outline btn-sm" onclick="removeThumb('${q.id}',${idx})">🗑️</button>
-                  </div>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-          </details>
+
         </div>`;
     }
   }).join('') + bulkFooterHtml;
