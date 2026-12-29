@@ -2046,7 +2046,20 @@ function updateExamBottomNav() {
     const nLbl = (currentLang === 'ta' ? nextSec.ta : nextSec.en) || nextSec.k;
     html += `<button type="button" class="btn btn-primary" style="font-weight:800;" onclick="goToExamSection('${nextSec.k}')">${nLbl} →</button>`;
   } else {
-    html += `<button type="button" class="btn btn-primary" style="background:#059669; font-weight:800;" onclick="openSubmitConfirmModal()">📤 தேர்வைச் சமர்ப்பி & AI திருத்து</button>`;
+    const hasUploadedScript = (
+      ((state.bulkPages && state.bulkPages.ALL) ? state.bulkPages.ALL.length : 0) +
+      ((state.bulkPages && state.bulkPages.B) ? state.bulkPages.B.length : 0) +
+      ((state.bulkPages && state.bulkPages.C) ? state.bulkPages.C.length : 0) +
+      ((state.bulkDirectPdf && state.bulkDirectPdf.ALL) ? 1 : 0) +
+      ((state.bulkDirectPdf && state.bulkDirectPdf.B) ? 1 : 0) +
+      ((state.bulkDirectPdf && state.bulkDirectPdf.C) ? 1 : 0) +
+      Object.keys(state.uploads || {}).filter(k => (state.uploads[k] || []).length > 0).length
+    ) > 0;
+    if (hasUploadedScript) {
+      html += `<button type="button" class="btn btn-primary" style="background:#059669; font-weight:800;" onclick="openSubmitConfirmModal()">📤 தேர்வைச் சமர்ப்பி &amp; AI திருத்து</button>`;
+    } else {
+      html += `<span style="font-size:0.78rem; font-weight:700; color:#b45309; background:#fef3c7; border:1px solid #fcd34d; padding:6px 10px; border-radius:8px;">⚠️ ${currentLang === 'ta' ? 'விடைத்தாள் பதிவேற்றிய பின் Submit பொத்தான் தோன்றும்' : 'Upload answer sheet to unlock Submit'}</span>`;
+    }
   }
   nav.innerHTML = html;
 }
@@ -2764,62 +2777,53 @@ function renderQuestions() {
   const wrap = document.getElementById('questionContainer');
   const list = PILOT_QUESTIONS.filter(q => q.sec === activeSection);
   const isMobDev = isMobileExamDevice();
+  const _metaForBulk = getActiveExamMeta();
+  const _secsForBulk = (_metaForBulk && Array.isArray(_metaForBulk.sections) && _metaForBulk.sections.length)
+    ? _metaForBulk.sections
+    : [{ k: 'A' }, { k: 'B' }, { k: 'C' }];
+  const _isLastSection = activeSection === _secsForBulk[_secsForBulk.length - 1].k;
   let bulkHeaderHtml = '';
-  if (activeSection === 'B' || activeSection === 'C' || activeSection === 'D') {
-    const meta = getActiveExamMeta();
+  let bulkFooterHtml = '';
+  if (_isLastSection) {
     const bulkKey = 'ALL';
     const bPages = (state.bulkPages && state.bulkPages[bulkKey]) || [];
     const totKb = bPages.reduce((s, p) => s + (p.compKb || 0), 0);
     const hasDirPdf = Boolean(state.bulkDirectPdf && state.bulkDirectPdf[bulkKey]);
-    const isExam2 = (meta.total_marks || 25) >= 100;
-    const rangeTxt = meta.desc_range || 'Q.15 – Q.18';
-    const actionDesc = isMobDev
-      ? 'அனைத்துப் பக்கங்களையும் நேரடி கேமராவில் ஒன்றன்பின் ஒன்றாகப் படம் எடுக்கவும். Gemini AI தானாகப் பிரித்துத் திருத்தும்.'
-      : 'அனைத்துப் பக்கங்களையும் ஒரே PDF கோப்பாகவோ அல்லது படக் கோப்புகளாகவோ கணினியிலிருந்து பதிவேற்றவும். Gemini AI தானாகப் பிரித்துத் திருத்தும்.';
-    const subDesc = isExam2
-      ? `<strong>பகுதி II (2m) + பகுதி III (5m) + பகுதி IV (8m) அனைத்தும் ஒன்றாக!</strong> — தாளில் வினா எண்ணை (<code>Q.15</code> ... <code>Q.44</code>) தெளிவாக எழுதி ${actionDesc}`
-      : `<strong>பிரிவு B (2m) + பிரிவு C (5m) அனைத்தும் ஒன்றாக!</strong> — தாளில் வினா எண்ணை (<code>Q.15</code>–<code>Q.18</code>) தெளிவாக எழுதி ${actionDesc}`;
-    const bulkControlsHtml = isMobDev
-      ? `<button type="button" class="btn btn-accent btn-sm" style="font-weight:800;" onclick="openBulkCameraModal('${bulkKey}')">
-            📸 நேரடி கேமராவில் பக்கங்கள் எடு (முழுத்திரை உடையாது)
-          </button>`
-      : `<label class="btn btn-outline btn-sm" style="cursor:pointer; background:#fff; border-color:#0d9488; color:#0f766e; font-weight:800;" onclick="notifyParentFilePickerStart('pdf')">
-            📄 முழு PDF பதிவேற்று (Upload PDF)
-            <input type="file" accept="application/pdf,.pdf" style="display:none;" onchange="handleDirectPdfInput('${bulkKey}', this)" />
-          </label>
-          <label class="btn btn-primary btn-sm" style="cursor:pointer;" onclick="notifyParentFilePickerStart('gallery')">
-            🖼️ படக் கோப்புகள் தேர்ந்தெடு (Multiple Images)
-            <input type="file" accept="image/*" multiple style="display:none;" onchange="handleBulkScanInput('${bulkKey}', this)" />
-          </label>`;
-    bulkHeaderHtml = `
-      <div class="q-card" style="border:2px solid #0d9488; background:linear-gradient(135deg,#f0fdfa 0%,#eff6ff 100%);">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
-          <div>
-            <div style="font-size:1rem; font-weight:900; color:#0f766e;">${isMobDev ? '📸' : '📄'} முழு விரிவான விடைத்தாள் பதிவேற்றம் (${rangeTxt})</div>
-            <div style="font-size:0.8rem; color:#334155; margin-top:2px;">${subDesc}</div>
-          </div>
-          <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.78rem; font-weight:800; color:#1e3a8a; background:#fff; padding:6px 10px; border-radius:8px; border:1px solid #bfdbfe; cursor:pointer;">
+    const isExam2 = (_metaForBulk.total_marks || 25) >= 100;
+    const hintTa = isMobDev
+      ? (isExam2 ? '2, 5 & 8 மதிப்பெண் விடைத்தாள் பக்கங்களைக் கேமராவில் ஒன்றன்பின் ஒன்றாகப் புகைப்படம் எடுத்துப் பதிவேற்றவும்.' : '2 & 5 மதிப்பெண் விடைத்தாள் பக்கங்களைக் கேமராவில் ஒன்றன்பின் ஒன்றாகப் புகைப்படம் எடுத்துப் பதிவேற்றவும்.')
+      : (isExam2 ? '2, 5 & 8 மதிப்பெண் விடைத்தாளை ஒரே PDF அல்லது படக் கோப்புகளாகப் பதிவேற்றவும்.' : '2 & 5 மதிப்பெண் விடைத்தாளை ஒரே PDF அல்லது படக் கோப்புகளாகப் பதிவேற்றவும்.');
+    const hintEn = isMobDev
+      ? 'Capture all written answer-sheet pages one by one using the camera.'
+      : 'Upload all written answer-sheet pages as a single PDF or image files.';
+    const compactControls = isMobDev
+      ? `<button type="button" class="btn btn-accent btn-sm" style="font-weight:800;" onclick="openBulkCameraModal('${bulkKey}')">📸 புகைப்படம் எடு</button>`
+      : `<label class="btn btn-outline btn-sm" style="cursor:pointer; background:#fff; border-color:#0d9488; color:#0f766e; font-weight:800;" onclick="notifyParentFilePickerStart('pdf')">📄 PDF பதிவேற்று<input type="file" accept="application/pdf,.pdf" style="display:none;" onchange="handleDirectPdfInput('${bulkKey}', this)" /></label>
+         <label class="btn btn-primary btn-sm" style="cursor:pointer;" onclick="notifyParentFilePickerStart('gallery')">🖼️ படங்கள் தேர்ந்தெடு<input type="file" accept="image/*" multiple style="display:none;" onchange="handleBulkScanInput('${bulkKey}', this)" /></label>`;
+    bulkFooterHtml = `
+      <div class="q-card" style="border:1.5px solid #0d9488; background:#f0fdfa; padding:12px 14px; margin-top:14px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div style="font-size:0.84rem; font-weight:700; color:#0f766e;">${isMobDev ? '📸' : '📄'} ${currentLang === 'ta' ? hintTa : hintEn}</div>
+          <label style="display:inline-flex; align-items:center; gap:5px; font-size:0.74rem; font-weight:700; color:#1e3a8a; background:#fff; padding:4px 8px; border-radius:6px; border:1px solid #bfdbfe; cursor:pointer;">
             <input type="checkbox" ${state.bulkEnhanceOn ? 'checked' : ''} onchange="state.bulkEnhanceOn=this.checked;" />
-            ✨ தானியங்கித் தெளிவு (Auto-Enhance)
+            ✨ Auto-Enhance
           </label>
         </div>
-        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:10px;">
-          ${bulkControlsHtml}
-          ${bPages.length > 0 ? `<button type="button" class="btn btn-outline btn-sm" style="background:#fff;" onclick="previewBulkPdf('${bulkKey}')">📄 உருவாக்கப்பட்ட PDF பார் (${bPages.length} பக்கங்கள் • ~${totKb} KB)</button>` : ''}
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:8px;">
+          ${compactControls}
+          ${bPages.length > 0 ? `<button type="button" class="btn btn-outline btn-sm" style="background:#fff;" onclick="previewBulkPdf('${bulkKey}')">📄 PDF பார் (${bPages.length} பக்கம் • ~${totKb} KB)</button>` : ''}
         </div>
         ${hasDirPdf ? `
-          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:10px 12px; margin-bottom:10px; background:#ecfdf5; border:1.5px solid #10b981; border-radius:10px;">
-            <div style="font-size:0.82rem; font-weight:800; color:#065f46;">
-              📄 முழு விரிவான விடைத்தாள் PDF தயார் (${rangeTxt}): <span>${state.bulkDirectPdf[bulkKey].name}</span> (${state.bulkDirectPdf[bulkKey].sizeKb} KB)
-            </div>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:7px 10px; margin-top:8px; background:#ecfdf5; border:1px solid #10b981; border-radius:8px;">
+            <div style="font-size:0.78rem; font-weight:800; color:#065f46;">✅ ${state.bulkDirectPdf[bulkKey].name} (${state.bulkDirectPdf[bulkKey].sizeKb} KB)</div>
             <div style="display:flex; gap:6px;">
-              <button type="button" class="btn btn-outline btn-sm" style="background:#fff;" onclick="previewDirectPdf('${bulkKey}')">👁️ PDF பார்</button>
-              <button type="button" class="btn btn-outline btn-sm" style="background:#fff; color:#dc2626;" onclick="removeDirectPdf('${bulkKey}')">🗑️ நீக்கு</button>
+              <button type="button" class="btn btn-outline btn-sm" style="background:#fff;" onclick="previewDirectPdf('${bulkKey}')">👁️ பார்</button>
+              <button type="button" class="btn btn-outline btn-sm" style="background:#fff; color:#dc2626;" onclick="removeDirectPdf('${bulkKey}')">🗑️</button>
             </div>
           </div>
         ` : ''}
         ${bPages.length > 0 ? `
-          <div class="preview-strip">
+          <div class="preview-strip" style="margin-top:8px;">
             ${bPages.map((p, i) => `
               <div class="page-thumb">
                 <img src="${p.dataUrl}" alt="Page ${i + 1}" />
@@ -2833,7 +2837,7 @@ function renderQuestions() {
               </div>
             `).join('')}
           </div>
-        ` : (!hasDirPdf ? `<div style="font-size:0.78rem; color:#475569; background:rgba(255,255,255,0.75); padding:8px 12px; border-radius:8px; border:1px dashed #94a3b8;">${isMobDev ? '💡 <strong>📸 நேரடி கேமராவில் பக்கங்கள் எடு</strong> பொத்தானை அழுத்தி முழுத்திரை உடையாமலேயே அனைத்துப் பக்கங்களையும் ஒன்றன்பின் ஒன்றாகப் படம் எடுக்கவும்.' : '💡 உங்கள் கணினியில் உள்ள விடைத்தாள் கோப்பை <strong>📄 முழு PDF பதிவேற்று</strong> அல்லது <strong>🖼️ படக் கோப்புகள் தேர்ந்தெடு</strong> மூலம் இணைக்கவும்.'}</div>` : '')}
+        ` : ''}
       </div>`;
   }
   const _mMeta = getActiveExamMeta();
@@ -2938,7 +2942,7 @@ function renderQuestions() {
           </details>
         </div>`;
     }
-  }).join('');
+  }).join('') + bulkFooterHtml;
   updateAttemptSummary();
 }
 
