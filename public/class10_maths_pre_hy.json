@@ -1,0 +1,1631 @@
+[
+  {
+    "id": "Q01",
+    "qNo": 1,
+    "sec": "A",
+    "type": "MCQ",
+    "marks": 1,
+    "ch": 1,
+    "chTa": "உறவுகளும் சார்புகளும்",
+    "chEn": "Relations and Functions",
+    "competency": "Understanding",
+    "ta": "R = {(x, x²) | x என்பது 13-ஐ விடக் குறைவான பகா எண்} என்ற உறவின் வீச்சகமானது:",
+    "en": "The range of the relation R = {(x, x²) | x is a prime number less than 13} is:",
+    "opts": [
+      {
+        "k": "A",
+        "ta": "{2, 3, 5, 7}",
+        "en": "{2, 3, 5, 7}"
+      },
+      {
+        "k": "B",
+        "ta": "{2, 3, 5, 7, 11}",
+        "en": "{2, 3, 5, 7, 11}"
+      },
+      {
+        "k": "C",
+        "ta": "{4, 9, 25, 49, 121}",
+        "en": "{4, 9, 25, 49, 121}"
+      },
+      {
+        "k": "D",
+        "ta": "{1, 4, 9, 25, 49, 121}",
+        "en": "{1, 4, 9, 25, 49, 121}"
+      }
+    ],
+    "ans": "C",
+    "expTa": "13-ஐ விடக் குறைவான பகா எண்கள்: 2, 3, 5, 7, 11. இவற்றின் வர்க்கங்கள் (x²): {4, 9, 25, 49, 121}.",
+    "expEn": "Primes less than 13: 2, 3, 5, 7, 11; their squares: {4, 9, 25, 49, 121}."
+  },
+  {
+    "id": "Q02",
+    "qNo": 2,
+    "sec": "A",
+    "type": "MCQ",
+    "marks": 1,
+    "ch": 1,
+    "chTa": "உறவுகளும் சார்புகளும்",
+    "chEn": "Relations and Functions",
+    "competency": "Knowledge",
+    "ta": "f : A → B ஆனது இருபுறச் சார்பு மற்றும் n(B) = 7 எனில், n(A) ஆனது:",
+    "en": "If f : A → B is a bijective function and if n(B) = 7, then n(A) is equal to:",
+    "opts": [
+      {
+        "k": "A",
+        "ta": "7",
+        "en": "7"
+      },
+      {
+        "k": "B",
+        "ta": "49",
+        "en": "49"
+      },
+      {
+        "k": "C",
+        "ta": "1",
+        "en": "1"
+      },
+      {
+        "k": "D",
+        "ta": "14",
+        "en": "14"
+      }
+    ],
+    "ans": "A",
+    "expTa": "இருபுறச் சார்பில் n(A) = n(B) = 7.",
+    "expEn": "For a bijective function, n(A) = n(B) = 7."
+  },
+  {
+    "id": "Q03",
+    "qNo": 3,
+    "sec": "A",
+    "type": "MCQ",
+    "marks": 1,
+    "ch": 2,
+    "chTa": "எண்களும் தொடர்வரிசைகளும்",
+    "chEn": "Numbers and Sequences",
+    "competency": "Application",
+    "ta": "1729-ஐப் பகாக் காரணிப்படுத்தும்போது, அந்தப் பகா எண்களின் அடுக்குகளின் கூடுதல்:",
+    "en": "The sum of the exponents of the prime factors in the prime factorization of 1729 is:",
+    "opts": [
+      {
+        "k": "A",
+        "ta": "1",
+        "en": "1"
+      },
+      {
+        "k": "B",
+        "ta": "2",
+        "en": "2"
+      },
+      {
+        "k": "C",
+        "ta": "3",
+        "en": "3"
+      },
+      {
+        "k": "D",
+        "ta": "4",
+        "en": "4"
+      }
+    ],
+    "ans": "C",
+    "expTa": "1729 = 7¹ × 13¹ × 19¹. அடுக்குகளின் கூடுதல் = 1 + 1 + 1 = 3.",
+    "expEn": "1729 = 7¹ × 13¹ × 19¹; sum of exponents = 1 + 1 + 1 = 3."
+  },
+  {
+    "id": "Q04",
+    "qNo": 4,
+    "sec": "A",
+    "type": "MCQ",
+    "marks": 1,
+    "ch": 2,
+    "chTa": "எண்களும் தொடர்வரிசைகளும்",
+    "chEn": "Numbers and Sequences",
+    "competency": "Understanding",
+    "ta": "யூக்ளிடின் வகுத்தல் துணைத் தேற்றத்தைப் பயன்படுத்தி, எந்த மிகை முழுவின் கனத்தையும் 9-ஆல் வகுக்கும்போது கிடைக்கும் மீதிகள்:",
+    "en": "Using Euclid's division lemma, if the cube of any positive integer is divided by 9 then the possible remainders are:",
+    "opts": [
+      {
+        "k": "A",
+        "ta": "0, 1, 8",
+        "en": "0, 1, 8"
+      },
+      {
+        "k": "B",
+        "ta": "1, 4, 8",
+        "en": "1, 4, 8"
+      },
+      {
+        "k": "C",
+        "ta": "0, 1, 3",
+        "en": "0, 1, 3"
+      },
+      {
+        "k": "D",
+        "ta": "1, 3, 5",
+        "en": "1, 3, 5"
+      }
+    ],
+    "ans": "A",
+    "expTa": "(3q)³, (3q+1)³, (3q+2)³ ஆகியவற்றை 9-ஆல் வகுக்கும்போது கிடைக்கும் மீதிகள் 0, 1, 8.",
+    "expEn": "(3q)³, (3q+1)³, (3q+2)³ leave remainders 0, 1, 8 when divided by 9."
+  },
+  {
+    "id": "Q05",
+    "qNo": 5,
+    "sec": "A",
+    "type": "MCQ",
+    "marks": 1,
+    "ch": 2,
+    "chTa": "எண்களும் தொடர்வரிசைகளும்",
+    "chEn": "Numbers and Sequences",
+    "competency": "Application",
+    "ta": "(1³ + 2³ + 3³ + ⋯ + 15³) − (1 + 2 + 3 + ⋯ + 15) இன் மதிப்பு:",
+    "en": "The value of (1³ + 2³ + 3³ + ⋯ + 15³) − (1 + 2 + 3 + ⋯ + 15) is:",
+    "opts": [
+      {
+        "k": "A",
+        "ta": "14400",
+        "en": "14400"
+      },
+      {
+        "k": "B",
+        "ta": "14200",
+        "en": "14200"
+      },
+      {
+        "k": "C",
+        "ta": "14280",
+        "en": "14280"
+      },
+      {
+        "k": "D",
+        "ta": "14520",
+        "en": "14520"
+      }
+    ],
+    "ans": "C",
+    "expTa": "(15×16/2)² − (15×16/2) = 120² − 120 = 14400 − 120 = 14280.",
+    "expEn": "(15×16/2)² − (15×16/2) = 14400 − 120 = 14280."
+  },
+  {
+    "id": "Q06",
+    "qNo": 6,
+    "sec": "A",
+    "type": "MCQ",
+    "marks": 1,
+    "ch": 3,
+    "chTa": "இயற்கணிதம்",
+    "chEn": "Algebra",
+    "competency": "Application",
+    "ta": "(256x⁸y⁴z¹⁰) / (25x⁶y⁶z⁶) இன் வர்க்கமூலம்:",
+    "en": "The square root of (256x⁸y⁴z¹⁰) / (25x⁶y⁶z⁶) is equal to:",
+    "opts": [
+      {
+        "k": "A",
+        "ta": "(16/5) |x²z⁴ / y²|",
+        "en": "(16/5) |x²z⁴ / y²|"
+      },
+      {
+        "k": "B",
+        "ta": "16 |y² / (x²z⁴)|",
+        "en": "16 |y² / (x²z⁴)|"
+      },
+      {
+        "k": "C",
+        "ta": "(16/5) |y / (xz²)|",
+        "en": "(16/5) |y / (xz²)|"
+      },
+      {
+        "k": "D",
+        "ta": "(16/5) |xz² / y|",
+        "en": "(16/5) |xz² / y|"
+      }
+    ],
+    "ans": "D",
+    "expTa": "√((256x²z⁴)/(25y²)) = (16/5) |xz² / y|.",
+    "expEn": "√((256x²z⁴)/(25y²)) = (16/5) |xz² / y|."
+  },
+  {
+    "id": "Q07",
+    "qNo": 7,
+    "sec": "A",
+    "type": "MCQ",
+    "marks": 1,
+    "ch": 3,
+    "chTa": "இயற்கணிதம்",
+    "chEn": "Algebra",
+    "competency": "Understanding",
+    "ta": "x⁴ + 64-ஐ முழு வர்க்கமாக மாற்ற அதனுடன் பின்வருவனவற்றுள் எதைக் கூட்ட வேண்டும்?",
+    "en": "Which of the following should be added to make x⁴ + 64 a perfect square?",
+    "opts": [
+      {
+        "k": "A",
+        "ta": "4x²",
+        "en": "4x²"
+      },
+      {
+        "k": "B",
+        "ta": "16x²",
+        "en": "16x²"
+      },
+      {
+        "k": "C",
+        "ta": "8x²",
+        "en": "8x²"
+      },
+      {
+        "k": "D",
+        "ta": "−8x²",
+        "en": "−8x²"
+      }
+    ],
+    "ans": "B",
+    "expTa": "(x² + 8)² = x⁴ + 16x² + 64. எனவே 16x² கூட்ட வேண்டும்.",
+    "expEn": "(x² + 8)² = x⁴ + 16x² + 64, so 16x² should be added."
+  },
+  {
+    "id": "Q08",
+    "qNo": 8,
+    "sec": "A",
+    "type": "MCQ",
+    "marks": 1,
+    "ch": 5,
+    "chTa": "ஆயத்தொலை வடிவியல்",
+    "chEn": "Coordinate Geometry",
+    "competency": "Application",
+    "ta": "(0, 0), (1, 0) மற்றும் (0, 1) ஆகிய புள்ளிகளால் அமைக்கப்படும் முக்கோணத்தின் சுற்றளவு:",
+    "en": "The perimeter of the triangle formed by the points (0, 0), (1, 0) and (0, 1) is:",
+    "opts": [
+      {
+        "k": "A",
+        "ta": "√2",
+        "en": "√2"
+      },
+      {
+        "k": "B",
+        "ta": "2",
+        "en": "2"
+      },
+      {
+        "k": "C",
+        "ta": "2 + √2",
+        "en": "2 + √2"
+      },
+      {
+        "k": "D",
+        "ta": "2 − √2",
+        "en": "2 − √2"
+      }
+    ],
+    "ans": "C",
+    "expTa": "பக்க அளவுகள் = 1, 1, √(1² + 1²) = √2. சுற்றளவு = 1 + 1 + √2 = 2 + √2.",
+    "expEn": "Side lengths are 1, 1, √(1² + 1²) = √2; perimeter = 2 + √2."
+  },
+  {
+    "id": "Q09",
+    "qNo": 9,
+    "sec": "A",
+    "type": "MCQ",
+    "marks": 1,
+    "ch": 5,
+    "chTa": "ஆயத்தொலை வடிவியல்",
+    "chEn": "Coordinate Geometry",
+    "competency": "Knowledge",
+    "ta": "x = 11 எனக் கொடுக்கப்பட்ட நேர்க்கோட்டின் சமன்பாடானது:",
+    "en": "The straight line given by the equation x = 11 is:",
+    "opts": [
+      {
+        "k": "A",
+        "ta": "X அச்சுக்கு இணை",
+        "en": "parallel to X axis"
+      },
+      {
+        "k": "B",
+        "ta": "Y அச்சுக்கு இணை",
+        "en": "parallel to Y axis"
+      },
+      {
+        "k": "C",
+        "ta": "ஆதிப்புள்ளி வழிச் செல்லும்",
+        "en": "passing through the origin"
+      },
+      {
+        "k": "D",
+        "ta": "(0, 11) என்ற புள்ளி வழிச் செல்லும்",
+        "en": "passing through the point (0, 11)"
+      }
+    ],
+    "ans": "B",
+    "expTa": "x = k என்ற நேர்க்கோடு Y அச்சுக்கு இணையாக இருக்கும்.",
+    "expEn": "x = k is a straight line parallel to the Y axis."
+  },
+  {
+    "id": "Q10",
+    "qNo": 10,
+    "sec": "A",
+    "type": "MCQ",
+    "marks": 1,
+    "ch": 5,
+    "chTa": "ஆயத்தொலை வடிவியல்",
+    "chEn": "Coordinate Geometry",
+    "competency": "Understanding",
+    "ta": "PQ என்ற கோட்டின் சாய்வு 1/√3 எனில், PQ-க்கு செங்குத்தான இருசமவெட்டியின் சாய்வு:",
+    "en": "If slope of the line PQ is 1/√3 then slope of the perpendicular bisector of PQ is:",
+    "opts": [
+      {
+        "k": "A",
+        "ta": "√3",
+        "en": "√3"
+      },
+      {
+        "k": "B",
+        "ta": "−√3",
+        "en": "−√3"
+      },
+      {
+        "k": "C",
+        "ta": "1/√3",
+        "en": "1/√3"
+      },
+      {
+        "k": "D",
+        "ta": "0",
+        "en": "0"
+      }
+    ],
+    "ans": "B",
+    "expTa": "செங்குத்துக் கோட்டின் சாய்வு = −1/m = −1/(1/√3) = −√3.",
+    "expEn": "Perpendicular slope = −1/m = −√3."
+  },
+  {
+    "id": "Q11",
+    "qNo": 11,
+    "sec": "A",
+    "type": "MCQ",
+    "marks": 1,
+    "ch": 6,
+    "chTa": "முக்கோணவியல்",
+    "chEn": "Trigonometry",
+    "competency": "Application",
+    "ta": "sin θ = cos θ எனில், 2 tan²θ + sin²θ − 1 இன் மதிப்பு:",
+    "en": "If sin θ = cos θ, then 2 tan²θ + sin²θ − 1 is equal to:",
+    "opts": [
+      {
+        "k": "A",
+        "ta": "−3/2",
+        "en": "−3/2"
+      },
+      {
+        "k": "B",
+        "ta": "3/2",
+        "en": "3/2"
+      },
+      {
+        "k": "C",
+        "ta": "2/3",
+        "en": "2/3"
+      },
+      {
+        "k": "D",
+        "ta": "−2/3",
+        "en": "−2/3"
+      }
+    ],
+    "ans": "B",
+    "expTa": "sin θ = cos θ ⇒ θ = 45°, tan θ = 1, sin²θ = 1/2. எனவே 2(1) + 1/2 − 1 = 3/2.",
+    "expEn": "tan θ = 1, sin²θ = 1/2 ⇒ 2 + 1/2 − 1 = 3/2."
+  },
+  {
+    "id": "Q12",
+    "qNo": 12,
+    "sec": "A",
+    "type": "MCQ",
+    "marks": 1,
+    "ch": 8,
+    "chTa": "புள்ளியியலும் நிகழ்தகவும்",
+    "chEn": "Statistics and Probability",
+    "competency": "Knowledge",
+    "ta": "ஒரு தரவின் திட்டவிலக்கம் √2 ஆகும். ஒவ்வொரு மதிப்புடனும் 2-ஐக் கூட்டினால் கிடைக்கும் புதிய தரவின் திட்டவிலக்கம்:",
+    "en": "The standard deviation of a data is √2. If 2 is added to each value, the standard deviation of the new data is:",
+    "opts": [
+      {
+        "k": "A",
+        "ta": "2 + √2",
+        "en": "2 + √2"
+      },
+      {
+        "k": "B",
+        "ta": "2√2",
+        "en": "2√2"
+      },
+      {
+        "k": "C",
+        "ta": "√2",
+        "en": "√2"
+      },
+      {
+        "k": "D",
+        "ta": "1/√2",
+        "en": "1/√2"
+      }
+    ],
+    "ans": "C",
+    "expTa": "ஒவ்வொரு தரவு மதிப்புடனும் ஒரு மாறிலியைக் கூட்டும்போது திட்டவிலக்கம் மாறாது; எனவே √2.",
+    "expEn": "Adding a constant to every observation does not change the standard deviation (√2)."
+  },
+  {
+    "id": "Q13",
+    "qNo": 13,
+    "sec": "A",
+    "type": "MCQ",
+    "marks": 1,
+    "ch": 8,
+    "chTa": "புள்ளியியலும் நிகழ்தகவும்",
+    "chEn": "Statistics and Probability",
+    "competency": "Understanding",
+    "ta": "p சிவப்பு, q நீல மற்றும் r பச்சை நிறக் கூழாங்கற்கள் உள்ள ஒரு குடுவையிலிருந்து சமவாய்ப்பு முறையில் எடுக்கப்படும் ஒரு கூழாங்கல் சிவப்பாக இருப்பதற்கான நிகழ்தகவு:",
+    "en": "The probability a red marble selected at random from a jar containing p red, q blue and r green marbles is:",
+    "opts": [
+      {
+        "k": "A",
+        "ta": "q / (p + q + r)",
+        "en": "q / (p + q + r)"
+      },
+      {
+        "k": "B",
+        "ta": "p / (p + q + r)",
+        "en": "p / (p + q + r)"
+      },
+      {
+        "k": "C",
+        "ta": "(p + q) / (p + q + r)",
+        "en": "(p + q) / (p + q + r)"
+      },
+      {
+        "k": "D",
+        "ta": "(p + r) / (p + q + r)",
+        "en": "(p + r) / (p + q + r)"
+      }
+    ],
+    "ans": "B",
+    "expTa": "P(சிவப்பு) = சிவப்பு / மொத்தம் = p / (p + q + r).",
+    "expEn": "P(red) = red / total = p / (p + q + r)."
+  },
+  {
+    "id": "Q14",
+    "qNo": 14,
+    "sec": "A",
+    "type": "MCQ",
+    "marks": 1,
+    "ch": 8,
+    "chTa": "புள்ளியியலும் நிகழ்தகவும்",
+    "chEn": "Statistics and Probability",
+    "competency": "Application",
+    "ta": "ஒரு பணப்பையில் ₹2000 நோட்டுகள் 10-ம், ₹500 நோட்டுகள் 15-ம், ₹200 நோட்டுகள் 25-ம் உள்ளன. சமவாய்ப்பு முறையில் ஒரு நோட்டு எடுக்கப்படுகிறது எனில், அந்நோட்டு ₹500 நோட்டாகவோ அல்லது ₹200 நோட்டாகவோ இருப்பதற்கான நிகழ்தகவு என்ன?",
+    "en": "A purse contains 10 notes of ₹2000, 15 notes of ₹500, and 25 notes of ₹200. One note is drawn at random. What is the probability that the note is either a ₹500 note or ₹200 note?",
+    "opts": [
+      {
+        "k": "A",
+        "ta": "1/5",
+        "en": "1/5"
+      },
+      {
+        "k": "B",
+        "ta": "3/10",
+        "en": "3/10"
+      },
+      {
+        "k": "C",
+        "ta": "2/3",
+        "en": "2/3"
+      },
+      {
+        "k": "D",
+        "ta": "4/5",
+        "en": "4/5"
+      }
+    ],
+    "ans": "D",
+    "expTa": "மொத்த நோட்டுகள் = 10 + 15 + 25 = 50. P(₹500 அல்லது ₹200) = (15 + 25)/50 = 40/50 = 4/5.",
+    "expEn": "Total notes = 50; P(₹500 or ₹200) = (15 + 25)/50 = 4/5."
+  },
+  {
+    "id": "Q15",
+    "qNo": 15,
+    "sec": "B",
+    "type": "SHORT",
+    "marks": 2,
+    "ch": 1,
+    "chTa": "உறவுகளும் சார்புகளும்",
+    "chEn": "Relations and Functions",
+    "competency": "Understanding",
+    "ta": "கொடுக்கப்பட்டுள்ள அம்புக்குறிப் படம் P மற்றும் Q கணங்களுக்கு இடையிலான ஒரு உறவைக் குறிக்கிறது. இந்த உறவை (i) கணக்கட்டமைப்பு முறையில் எழுதுக (ii) R-இன் மதிப்பகம் மற்றும் வீச்சகம் காண்க.",
+    "en": "The arrow diagram shows a relationship between the sets P and Q. Write the relation in (i) Set builder form (ii) What is the domain and range of R.",
+    "svg": "<div style=\"margin:10px 0;text-align:center;\"><svg viewBox=\"0 0 260 175\" width=\"230\" height=\"155\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:4px;\"><defs><marker id=\"arrP\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"3.5\" orient=\"auto\"><polygon points=\"0 0, 8 3.5, 0 7\" fill=\"#0f172a\"/></marker></defs><text x=\"58\" y=\"18\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\" font-weight=\"700\" fill=\"#0f172a\">P</text><text x=\"202\" y=\"18\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\" font-weight=\"700\" fill=\"#0f172a\">Q</text><ellipse cx=\"58\" cy=\"98\" rx=\"40\" ry=\"68\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"202\" cy=\"98\" rx=\"40\" ry=\"68\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"48\" y=\"57\" font-size=\"14\" font-weight=\"700\" fill=\"#0f172a\">5</text><circle cx=\"64\" cy=\"52\" r=\"3\" fill=\"#0f172a\"/><text x=\"48\" y=\"88\" font-size=\"14\" font-weight=\"700\" fill=\"#0f172a\">6</text><circle cx=\"64\" cy=\"83\" r=\"3\" fill=\"#0f172a\"/><text x=\"48\" y=\"119\" font-size=\"14\" font-weight=\"700\" fill=\"#0f172a\">7</text><circle cx=\"64\" cy=\"114\" r=\"3\" fill=\"#0f172a\"/><text x=\"48\" y=\"150\" font-size=\"14\" font-weight=\"700\" fill=\"#0f172a\">8</text><circle cx=\"64\" cy=\"145\" r=\"3\" fill=\"#0f172a\"/><circle cx=\"192\" cy=\"68\" r=\"3\" fill=\"#0f172a\"/><text x=\"202\" y=\"73\" font-size=\"14\" font-weight=\"700\" fill=\"#0f172a\">3</text><circle cx=\"192\" cy=\"98\" r=\"3\" fill=\"#0f172a\"/><text x=\"202\" y=\"103\" font-size=\"14\" font-weight=\"700\" fill=\"#0f172a\">4</text><circle cx=\"192\" cy=\"128\" r=\"3\" fill=\"#0f172a\"/><text x=\"202\" y=\"133\" font-size=\"14\" font-weight=\"700\" fill=\"#0f172a\">5</text><line x1=\"68\" y1=\"53\" x2=\"186\" y2=\"67\" stroke=\"#0f172a\" stroke-width=\"1.5\" marker-end=\"url(#arrP)\"/><line x1=\"68\" y1=\"84\" x2=\"186\" y2=\"97\" stroke=\"#0f172a\" stroke-width=\"1.5\" marker-end=\"url(#arrP)\"/><line x1=\"68\" y1=\"115\" x2=\"186\" y2=\"127\" stroke=\"#0f172a\" stroke-width=\"1.5\" marker-end=\"url(#arrP)\"/></svg></div>",
+    "rubric": [
+      {
+        "step": 1,
+        "marks": 1,
+        "ta": "(i) கணக்கட்டமைப்பு முறை: {(x, y) | y = x − 2, x ∈ P, y ∈ Q}",
+        "en": "(i) Set builder form: {(x, y) | y = x − 2, x ∈ P, y ∈ Q}"
+      },
+      {
+        "step": 2,
+        "marks": 1,
+        "ta": "(ii) மதிப்பகம் = {5, 6, 7}; வீச்சகம் = {3, 4, 5}",
+        "en": "(ii) Domain = {5, 6, 7}; Range = {3, 4, 5}"
+      }
+    ]
+  },
+  {
+    "id": "Q16",
+    "qNo": 16,
+    "sec": "B",
+    "type": "SHORT",
+    "marks": 2,
+    "ch": 1,
+    "chTa": "உறவுகளும் சார்புகளும்",
+    "chEn": "Relations and Functions",
+    "competency": "Application",
+    "ta": "f(x) = 2x + 1 மற்றும் g(x) = x² − 2 எனில், f ∘ g மற்றும் g ∘ f ஆகியவற்றைக் காண்க.",
+    "en": "Find f ∘ g and g ∘ f when f(x) = 2x + 1 and g(x) = x² − 2.",
+    "rubric": [
+      {
+        "step": 1,
+        "marks": 1,
+        "ta": "f ∘ g = f(x² − 2) = 2(x² − 2) + 1 = 2x² − 3",
+        "en": "f ∘ g = f(x² − 2) = 2(x² − 2) + 1 = 2x² − 3"
+      },
+      {
+        "step": 2,
+        "marks": 1,
+        "ta": "g ∘ f = g(2x + 1) = (2x + 1)² − 2 = 4x² + 4x − 1",
+        "en": "g ∘ f = g(2x + 1) = (2x + 1)² − 2 = 4x² + 4x − 1"
+      }
+    ]
+  },
+  {
+    "id": "Q17",
+    "qNo": 17,
+    "sec": "B",
+    "type": "SHORT",
+    "marks": 2,
+    "ch": 1,
+    "chTa": "உறவுகளும் சார்புகளும்",
+    "chEn": "Relations and Functions",
+    "competency": "Understanding",
+    "ta": "A = {1, 3, 5} மற்றும் B = {2, 3} எனில், (i) A × B மற்றும் B × A காண்க. (ii) A × B = B × A ஆகுமா? இல்லையெனில் ஏன்? (iii) n(A × B) = n(B × A) = n(A) × n(B) எனக் காட்டுக.",
+    "en": "If A = {1, 3, 5} and B = {2, 3} then (i) find A × B and B × A. (ii) Is A × B = B × A? If not why? (iii) Show that n(A × B) = n(B × A) = n(A) × n(B).",
+    "rubric": [
+      {
+        "step": 1,
+        "marks": 1,
+        "ta": "A × B = {(1,2),(1,3),(3,2),(3,3),(5,2),(5,3)}; B × A = {(2,1),(2,3),(2,5),(3,1),(3,3),(3,5)}",
+        "en": "A × B = {(1,2),(1,3),(3,2),(3,3),(5,2),(5,3)}; B × A = {(2,1),(2,3),(2,5),(3,1),(3,3),(3,5)}"
+      },
+      {
+        "step": 2,
+        "marks": 1,
+        "ta": "A × B ≠ B × A (வரிசைச் சோடிகள் வேறுபடும்); n(A × B) = n(B × A) = 6 = 3 × 2 = n(A) × n(B)",
+        "en": "A × B ≠ B × A (ordered pairs differ); n(A × B) = n(B × A) = 6 = 3 × 2 = n(A) × n(B)"
+      }
+    ]
+  },
+  {
+    "id": "Q18",
+    "qNo": 18,
+    "sec": "B",
+    "type": "SHORT",
+    "marks": 2,
+    "ch": 2,
+    "chTa": "எண்களும் தொடர்வரிசைகளும்",
+    "chEn": "Numbers and Sequences",
+    "competency": "Application",
+    "ta": "x + 6, x + 12 மற்றும் x + 15 என்பன ஒரு பெருக்குத் தொடர்வரிசையின் தொடர்ச்சியான மூன்று உறுப்புகள் எனில், x-இன் மதிப்பைக் காண்க.",
+    "en": "Find x so that x + 6, x + 12 and x + 15 are consecutive terms of a Geometric Progression.",
+    "rubric": [
+      {
+        "step": 1,
+        "marks": 1,
+        "ta": "(x + 12)² = (x + 6)(x + 15)",
+        "en": "(x + 12)² = (x + 6)(x + 15)"
+      },
+      {
+        "step": 2,
+        "marks": 1,
+        "ta": "x² + 24x + 144 = x² + 21x + 90 ⇒ 3x = −54 ⇒ x = −18",
+        "en": "x² + 24x + 144 = x² + 21x + 90 ⇒ 3x = −54 ⇒ x = −18"
+      }
+    ]
+  },
+  {
+    "id": "Q19",
+    "qNo": 19,
+    "sec": "B",
+    "type": "SHORT",
+    "marks": 2,
+    "ch": 2,
+    "chTa": "எண்களும் தொடர்வரிசைகளும்",
+    "chEn": "Numbers and Sequences",
+    "competency": "Application",
+    "ta": "1² + 2² + 3² + ⋯ + 10² இன் மதிப்பு காண்க. இதிலிருந்து 2² + 4² + 6² + ⋯ + 20² இன் மதிப்பைக் காண்க.",
+    "en": "Find the value of 1² + 2² + 3² + ⋯ + 10². Hence find the value of 2² + 4² + 6² + ⋯ + 20².",
+    "rubric": [
+      {
+        "step": 1,
+        "marks": 1,
+        "ta": "1² + ⋯ + 10² = (10 × 11 × 21) / 6 = 385",
+        "en": "1² + ⋯ + 10² = (10 × 11 × 21) / 6 = 385"
+      },
+      {
+        "step": 2,
+        "marks": 1,
+        "ta": "2² + 4² + ⋯ + 20² = 2²(1² + ⋯ + 10²) = 4 × 385 = 1540",
+        "en": "2² + 4² + ⋯ + 20² = 2²(1² + ⋯ + 10²) = 4 × 385 = 1540"
+      }
+    ]
+  },
+  {
+    "id": "Q20",
+    "qNo": 20,
+    "sec": "B",
+    "type": "SHORT",
+    "marks": 2,
+    "ch": 2,
+    "chTa": "எண்களும் தொடர்வரிசைகளும்",
+    "chEn": "Numbers and Sequences",
+    "competency": "Understanding",
+    "ta": "m மற்றும் n இயல் எண்கள் எனில், m-இன் எந்த மதிப்புகளுக்கு 2ⁿ × 5ᵐ என்ற எண் 5 என்ற இலக்கத்தைக் கொண்டு முடியும்?",
+    "en": "If m, n are natural numbers, for what values of m, does 2ⁿ × 5ᵐ ends in 5?",
+    "rubric": [
+      {
+        "step": 1,
+        "marks": 1,
+        "ta": "2ⁿ × 5ᵐ-இல் 2 ஒரு காரணியாக உள்ளதால் இது இரட்டை எண் ஆகும்",
+        "en": "2ⁿ × 5ᵐ has 2 as a factor, so it is even"
+      },
+      {
+        "step": 2,
+        "marks": 1,
+        "ta": "எந்த இரட்டை எண்ணும் 5-இல் முடியாது. எனவே m-இன் எந்த மதிப்பும் இல்லை",
+        "en": "An even number cannot end in 5. No value of m"
+      }
+    ]
+  },
+  {
+    "id": "Q21",
+    "qNo": 21,
+    "sec": "B",
+    "type": "SHORT",
+    "marks": 2,
+    "ch": 3,
+    "chTa": "இயற்கணிதம்",
+    "chEn": "Algebra",
+    "competency": "Application",
+    "ta": "ஓர் எண் மற்றும் அதன் தலைகீழி ஆகியவற்றின் வித்தியாசம் 24/5 எனில், அந்த எண்ணைக் காண்க.",
+    "en": "If the difference between a number and its reciprocal is 24/5, find the number.",
+    "rubric": [
+      {
+        "step": 1,
+        "marks": 1,
+        "ta": "x − 1/x = 24/5 ⇒ 5x² − 24x − 5 = 0 ⇒ (5x + 1)(x − 5) = 0",
+        "en": "x − 1/x = 24/5 ⇒ 5x² − 24x − 5 = 0 ⇒ (5x + 1)(x − 5) = 0"
+      },
+      {
+        "step": 2,
+        "marks": 1,
+        "ta": "அந்த எண் = 5 அல்லது −1/5",
+        "en": "Number = 5 or −1/5"
+      }
+    ]
+  },
+  {
+    "id": "Q22",
+    "qNo": 22,
+    "sec": "B",
+    "type": "SHORT",
+    "marks": 2,
+    "ch": 3,
+    "chTa": "இயற்கணிதம்",
+    "chEn": "Algebra",
+    "competency": "Understanding",
+    "ta": "t / (t² − 5t + 6) என்ற கோவையின் விலக்கப்பட்ட மதிப்புகள் இருப்பின் அவற்றைக் காண்க.",
+    "en": "Find the excluded values, if any of the following expression: t / (t² − 5t + 6).",
+    "rubric": [
+      {
+        "step": 1,
+        "marks": 1,
+        "ta": "t² − 5t + 6 = (t − 2)(t − 3) = 0",
+        "en": "t² − 5t + 6 = (t − 2)(t − 3) = 0"
+      },
+      {
+        "step": 2,
+        "marks": 1,
+        "ta": "விலக்கப்பட்ட மதிப்புகள்: t = 2, 3",
+        "en": "Excluded values: t = 2, 3"
+      }
+    ]
+  },
+  {
+    "id": "Q23",
+    "qNo": 23,
+    "sec": "B",
+    "type": "SHORT",
+    "marks": 2,
+    "ch": 5,
+    "chTa": "ஆயத்தொலை வடிவியல்",
+    "chEn": "Coordinate Geometry",
+    "competency": "Application",
+    "ta": "A(−3, 9), B(a, b) மற்றும் C(4, −5) ஆகிய புள்ளிகள் ஒரே கோட்டில் அமைந்தவை மற்றும் a + b = 1 எனில், a மற்றும் b-இன் மதிப்புகளைக் காண்க.",
+    "en": "If the points A(−3, 9), B(a, b) and C(4, −5) are collinear and if a + b = 1, then find a and b.",
+    "rubric": [
+      {
+        "step": 1,
+        "marks": 1,
+        "ta": "AB சாய்வு = AC சாய்வு: (b−9)/(a+3) = (−5−9)/(4+3) = −2 ⇒ 2a + b = 3",
+        "en": "Slope of AB = slope of AC: (b−9)/(a+3) = (−5−9)/(4+3) = −2 ⇒ 2a + b = 3"
+      },
+      {
+        "step": 2,
+        "marks": 1,
+        "ta": "a + b = 1 உடன் தீர்க்க: a = 2, b = −1",
+        "en": "Solving with a + b = 1: a = 2, b = −1"
+      }
+    ]
+  },
+  {
+    "id": "Q24",
+    "qNo": 24,
+    "sec": "B",
+    "type": "SHORT",
+    "marks": 2,
+    "ch": 5,
+    "chTa": "ஆயத்தொலை வடிவியல்",
+    "chEn": "Coordinate Geometry",
+    "competency": "Application",
+    "ta": "சாய்வு −5/4 உடையதும், (−1, 2) என்ற புள்ளி வழிச் செல்வதுமான நேர்க்கோட்டின் சமன்பாட்டைக் காண்க.",
+    "en": "Find the equation of a straight line which has slope −5/4 and passing through the point (−1, 2).",
+    "rubric": [
+      {
+        "step": 1,
+        "marks": 1,
+        "ta": "y − 2 = −(5/4)(x + 1)",
+        "en": "y − 2 = −(5/4)(x + 1)"
+      },
+      {
+        "step": 2,
+        "marks": 1,
+        "ta": "4y − 8 = −5x − 5 ⇒ 5x + 4y − 3 = 0",
+        "en": "4y − 8 = −5x − 5 ⇒ 5x + 4y − 3 = 0"
+      }
+    ]
+  },
+  {
+    "id": "Q25",
+    "qNo": 25,
+    "sec": "B",
+    "type": "SHORT",
+    "marks": 2,
+    "ch": 5,
+    "chTa": "ஆயத்தொலை வடிவியல்",
+    "chEn": "Coordinate Geometry",
+    "competency": "Understanding",
+    "ta": "(−3, −4), (7, 2) மற்றும் (12, 5) ஆகிய புள்ளிகள் ஒரே கோட்டில் அமைந்தவை எனக் காட்டுக.",
+    "en": "Show that the given points are collinear: (−3, −4), (7, 2) and (12, 5).",
+    "rubric": [
+      {
+        "step": 1,
+        "marks": 1,
+        "ta": "AB சாய்வு = (2+4)/(7+3) = 3/5; BC சாய்வு = (5−2)/(12−7) = 3/5",
+        "en": "Slope of AB = (2+4)/(7+3) = 3/5; slope of BC = (5−2)/(12−7) = 3/5"
+      },
+      {
+        "step": 2,
+        "marks": 1,
+        "ta": "சாய்வுகள் சமம் மற்றும் பொதுப் புள்ளி B உள்ளதால் புள்ளிகள் ஒரே கோட்டில் அமைந்தவை",
+        "en": "Equal slopes with common point B: points are collinear"
+      }
+    ]
+  },
+  {
+    "id": "Q26",
+    "qNo": 26,
+    "sec": "B",
+    "type": "SHORT",
+    "marks": 2,
+    "ch": 8,
+    "chTa": "புள்ளியியலும் நிகழ்தகவும்",
+    "chEn": "Statistics and Probability",
+    "competency": "Application",
+    "ta": "63, 89, 98, 125, 79, 108, 117, 68 என்ற தரவின் வீச்சு மற்றும் வீச்சுக்கெழு ஆகியவற்றைக் காண்க.",
+    "en": "Find the range and coefficient of range of the following data: 63, 89, 98, 125, 79, 108, 117, 68.",
+    "rubric": [
+      {
+        "step": 1,
+        "marks": 1,
+        "ta": "L = 125, S = 63; வீச்சு = L − S = 62",
+        "en": "L = 125, S = 63; range = 62"
+      },
+      {
+        "step": 2,
+        "marks": 1,
+        "ta": "வீச்சுக்கெழு = (L − S)/(L + S) = 62/188 = 0.33",
+        "en": "Coefficient of range = 62/188 = 0.33"
+      }
+    ]
+  },
+  {
+    "id": "Q27",
+    "qNo": 27,
+    "sec": "B",
+    "type": "SHORT",
+    "marks": 2,
+    "ch": 8,
+    "chTa": "புள்ளியியலும் நிகழ்தகவும்",
+    "chEn": "Statistics and Probability",
+    "competency": "Application",
+    "ta": "ஒரு நாணயம் மூன்று முறை சுண்டப்படுகிறது. இரண்டு அடுத்தடுத்த பூக்கள் கிடைப்பதற்கான நிகழ்தகவு என்ன?",
+    "en": "A coin is tossed thrice. What is the probability of getting two consecutive tails?",
+    "rubric": [
+      {
+        "step": 1,
+        "marks": 1,
+        "ta": "S = {HHH, HHT, HTH, HTT, THH, THT, TTH, TTT}",
+        "en": "S = {HHH, HHT, HTH, HTT, THH, THT, TTH, TTT}"
+      },
+      {
+        "step": 2,
+        "marks": 1,
+        "ta": "இரண்டு அடுத்தடுத்த பூக்கள்: {HTT, TTH, TTT}; P = 3/8",
+        "en": "Two consecutive tails: {HTT, TTH, TTT}; P = 3/8"
+      }
+    ]
+  },
+  {
+    "id": "Q28",
+    "qNo": 28,
+    "sec": "B",
+    "type": "SHORT",
+    "marks": 2,
+    "compulsory": true,
+    "ch": 6,
+    "chTa": "முக்கோணவியல்",
+    "chEn": "Trigonometry",
+    "competency": "Application",
+    "ta": "பின்வரும் முற்றொருமையை நிரூபிக்கவும் (கட்டாய வினா): (1 − tan²θ) / (cot²θ − 1) = tan²θ",
+    "en": "Prove the following identity (Compulsory): (1 − tan²θ) / (cot²θ − 1) = tan²θ",
+    "rubric": [
+      {
+        "step": 1,
+        "marks": 1,
+        "ta": "LHS = (1 − tan²θ) / ((1/tan²θ) − 1) = (1 − tan²θ) / ((1 − tan²θ)/tan²θ)",
+        "en": "LHS = (1 − tan²θ) / ((1/tan²θ) − 1) = (1 − tan²θ) / ((1 − tan²θ)/tan²θ)"
+      },
+      {
+        "step": 2,
+        "marks": 1,
+        "ta": "= tan²θ = RHS",
+        "en": "= tan²θ = RHS"
+      }
+    ]
+  },
+  {
+    "id": "Q29",
+    "qNo": 29,
+    "sec": "C",
+    "type": "LONG",
+    "marks": 5,
+    "ch": 1,
+    "chTa": "உறவுகளும் சார்புகளும்",
+    "chEn": "Relations and Functions",
+    "competency": "Application",
+    "ta": "A = {x ∈ W | x < 3}, B = {x ∈ N | 1 < x ≤ 5} மற்றும் C = {3, 5, 7} எனில், A × (B ∪ C) = (A × B) ∪ (A × C) என்பதைச் சரிபார்க்கவும்.",
+    "en": "Let A = {x ∈ W | x < 3}, B = {x ∈ N | 1 < x ≤ 5} and C = {3, 5, 7}. Verify that A × (B ∪ C) = (A × B) ∪ (A × C).",
+    "rubric": [
+      {
+        "step": 1,
+        "marks": 1,
+        "ta": "A = {0, 1, 2}, B = {2, 3, 4, 5}, C = {3, 5, 7}; B ∪ C = {2, 3, 4, 5, 7}",
+        "en": "A = {0, 1, 2}, B = {2, 3, 4, 5}, C = {3, 5, 7}; B ∪ C = {2, 3, 4, 5, 7}"
+      },
+      {
+        "step": 2,
+        "marks": 1,
+        "ta": "A × (B ∪ C) = {(a,2),(a,3),(a,4),(a,5),(a,7) | a ∈ {0,1,2}} (15 சோடிகள்)",
+        "en": "A × (B ∪ C) = {(a,2),(a,3),(a,4),(a,5),(a,7) | a ∈ {0,1,2}} (15 pairs)"
+      },
+      {
+        "step": 3,
+        "marks": 1,
+        "ta": "A × B = {(0,2),(0,3),(0,4),(0,5),(1,2),(1,3),(1,4),(1,5),(2,2),(2,3),(2,4),(2,5)}",
+        "en": "A × B = {(0,2),(0,3),(0,4),(0,5),(1,2),(1,3),(1,4),(1,5),(2,2),(2,3),(2,4),(2,5)}"
+      },
+      {
+        "step": 4,
+        "marks": 1,
+        "ta": "A × C = {(0,3),(0,5),(0,7),(1,3),(1,5),(1,7),(2,3),(2,5),(2,7)}; சேர்ப்பு அதே 15 சோடிகள்",
+        "en": "A × C = {(0,3),(0,5),(0,7),(1,3),(1,5),(1,7),(2,3),(2,5),(2,7)}; union is same 15 pairs"
+      },
+      {
+        "step": 5,
+        "marks": 1,
+        "ta": "LHS = RHS. எனவே சரிபார்க்கப்பட்டது",
+        "en": "LHS = RHS. Hence verified."
+      }
+    ]
+  },
+  {
+    "id": "Q30",
+    "qNo": 30,
+    "sec": "C",
+    "type": "LONG",
+    "marks": 5,
+    "ch": 1,
+    "chTa": "உறவுகளும் சார்புகளும்",
+    "chEn": "Relations and Functions",
+    "competency": "Understanding",
+    "ta": "f : N → N என்ற சார்பு f(x) = 3x + 2, x ∈ N என வரையறுக்கப்பட்டால், (i) 1, 2, 3-இன் நிழல் உருக்களைக் காண்க (ii) 29 மற்றும் 53-இன் முன் உருக்களைக் காண்க (iii) சார்பின் வகையைக் காண்க.",
+    "en": "Let f be a function f : N → N be defined by f(x) = 3x + 2, x ∈ N. (i) Find the images of 1, 2, 3 (ii) Find the pre-images of 29, 53 (iii) Identify the type of function.",
+    "rubric": [
+      {
+        "step": 1,
+        "marks": 1,
+        "ta": "(i) f(1) = 5, f(2) = 8, f(3) = 11",
+        "en": "(i) f(1) = 5, f(2) = 8, f(3) = 11"
+      },
+      {
+        "step": 2,
+        "marks": 1,
+        "ta": "(ii) 3x + 2 = 29 ⇒ x = 9",
+        "en": "(ii) 3x + 2 = 29 ⇒ x = 9"
+      },
+      {
+        "step": 3,
+        "marks": 1,
+        "ta": "3x + 2 = 53 ⇒ x = 17. முன் உருக்கள் 9 மற்றும் 17",
+        "en": "3x + 2 = 53 ⇒ x = 17. Pre-images are 9 and 17."
+      },
+      {
+        "step": 4,
+        "marks": 1,
+        "ta": "(iii) f(x₁) = f(x₂) ⇒ 3x₁+2 = 3x₂+2 ⇒ x₁ = x₂: ஒன்றுக்கு ஒன்றான சார்பு",
+        "en": "(iii) f(x₁) = f(x₂) ⇒ 3x₁+2 = 3x₂+2 ⇒ x₁ = x₂: one-one"
+      },
+      {
+        "step": 5,
+        "marks": 1,
+        "ta": "1, 2, 3, 4,… ஆகியவற்றிற்கு முன் உரு இல்லை ⇒ வீச்சகம் ≠ N: உட்சார்பு. எனவே ஒன்றுக்கு ஒன்றான உட்சார்பு",
+        "en": "1, 2, 3, 4,… have no pre-image, range ≠ N: into. f is one-one and into function."
+      }
+    ]
+  },
+  {
+    "id": "Q31",
+    "qNo": 31,
+    "sec": "C",
+    "type": "LONG",
+    "marks": 5,
+    "ch": 2,
+    "chTa": "எண்களும் தொடர்வரிசைகளும்",
+    "chEn": "Numbers and Sequences",
+    "competency": "Application",
+    "ta": "ஒரு கூட்டுத் தொடர்வரிசையின் 6-ஆவது மற்றும் 8-ஆவது உறுப்புகளின் விகிதம் 7 : 9 எனில், 9-ஆவது மற்றும் 13-ஆவது உறுப்புகளின் விகிதம் காண்க.",
+    "en": "The ratio of 6th and 8th term of an A.P. is 7 : 9. Find the ratio of 9th term to 13th term.",
+    "rubric": [
+      {
+        "step": 1,
+        "marks": 1,
+        "ta": "t₆ / t₈ = (a + 5d) / (a + 7d) = 7 / 9",
+        "en": "t₆ / t₈ = (a + 5d) / (a + 7d) = 7 / 9"
+      },
+      {
+        "step": 2,
+        "marks": 1,
+        "ta": "9a + 45d = 7a + 49d ⇒ 2a = 4d ⇒ a = 2d",
+        "en": "9a + 45d = 7a + 49d ⇒ 2a = 4d ⇒ a = 2d"
+      },
+      {
+        "step": 3,
+        "marks": 1,
+        "ta": "t₉ / t₁₃ = (a + 8d) / (a + 12d)",
+        "en": "t₉ / t₁₃ = (a + 8d) / (a + 12d)"
+      },
+      {
+        "step": 4,
+        "marks": 1,
+        "ta": "= (2d + 8d) / (2d + 12d) = 10d / 14d",
+        "en": "= (2d + 8d) / (2d + 12d) = 10d / 14d"
+      },
+      {
+        "step": 5,
+        "marks": 1,
+        "ta": "= 5/7, அதாவது 5 : 7",
+        "en": "= 5/7, i.e. 5 : 7"
+      }
+    ]
+  },
+  {
+    "id": "Q32",
+    "qNo": 32,
+    "sec": "C",
+    "type": "LONG",
+    "marks": 5,
+    "ch": 2,
+    "chTa": "எண்களும் தொடர்வரிசைகளும்",
+    "chEn": "Numbers and Sequences",
+    "competency": "Application",
+    "ta": "3 + 33 + 333 + ⋯ என்ற தொடரின் முதல் n உறுப்புகளின் கூடுதல் காண்க.",
+    "en": "Find the sum to n terms of the series 3 + 33 + 333 + ⋯ to n terms.",
+    "rubric": [
+      {
+        "step": 1,
+        "marks": 1,
+        "ta": "Sₙ = (3/9)(9 + 99 + 999 + ⋯)",
+        "en": "Sₙ = (3/9)(9 + 99 + 999 + ⋯)"
+      },
+      {
+        "step": 2,
+        "marks": 1,
+        "ta": "= (1/3)[(10 − 1) + (100 − 1) + ⋯]",
+        "en": "= (1/3)[(10 − 1) + (100 − 1) + ⋯]"
+      },
+      {
+        "step": 3,
+        "marks": 1,
+        "ta": "= (1/3)[(10 + 10² + ⋯ + 10ⁿ) − n]",
+        "en": "= (1/3)[(10 + 10² + ⋯ + 10ⁿ) − n]"
+      },
+      {
+        "step": 4,
+        "marks": 1,
+        "ta": "= (1/3)[10(10ⁿ − 1)/9 − n]",
+        "en": "= (1/3)[10(10ⁿ − 1)/9 − n]"
+      },
+      {
+        "step": 5,
+        "marks": 1,
+        "ta": "= 10(10ⁿ − 1)/27 − n/3",
+        "en": "= 10(10ⁿ − 1)/27 − n/3"
+      }
+    ]
+  },
+  {
+    "id": "Q33",
+    "qNo": 33,
+    "sec": "C",
+    "type": "LONG",
+    "marks": 5,
+    "ch": 2,
+    "chTa": "எண்களும் தொடர்வரிசைகளும்",
+    "chEn": "Numbers and Sequences",
+    "competency": "Application",
+    "ta": "6² + 7² + 8² + ⋯ + 21² என்ற தொடரின் கூடுதல் காண்க.",
+    "en": "Find the sum of the following series: 6² + 7² + 8² + ⋯ + 21².",
+    "rubric": [
+      {
+        "step": 1,
+        "marks": 1,
+        "ta": "6² + ⋯ + 21² = (1² + ⋯ + 21²) − (1² + ⋯ + 5²)",
+        "en": "6² + ⋯ + 21² = (1² + ⋯ + 21²) − (1² + ⋯ + 5²)"
+      },
+      {
+        "step": 2,
+        "marks": 1,
+        "ta": "1² + ⋯ + n² = n(n + 1)(2n + 1) / 6",
+        "en": "1² + ⋯ + n² = n(n + 1)(2n + 1) / 6"
+      },
+      {
+        "step": 3,
+        "marks": 1,
+        "ta": "1² + ⋯ + 21² = (21 × 22 × 43) / 6 = 3311",
+        "en": "1² + ⋯ + 21² = (21 × 22 × 43) / 6 = 3311"
+      },
+      {
+        "step": 4,
+        "marks": 1,
+        "ta": "1² + ⋯ + 5² = 55",
+        "en": "1² + ⋯ + 5² = 55"
+      },
+      {
+        "step": 5,
+        "marks": 1,
+        "ta": "3311 − 55 = 3256",
+        "en": "3311 − 55 = 3256"
+      }
+    ]
+  },
+  {
+    "id": "Q34",
+    "qNo": 34,
+    "sec": "C",
+    "type": "LONG",
+    "marks": 5,
+    "ch": 3,
+    "chTa": "இயற்கணிதம்",
+    "chEn": "Algebra",
+    "competency": "Application",
+    "ta": "7x² + ax + 2 = 0 இன் மூலங்கள் α, β மற்றும் β − α = −13/7 எனில், a-இன் மதிப்புகளைக் காண்க.",
+    "en": "If α, β are the roots of 7x² + ax + 2 = 0 and if β − α = −13/7. Find the values of a.",
+    "rubric": [
+      {
+        "step": 1,
+        "marks": 1,
+        "ta": "α + β = −a/7, αβ = 2/7",
+        "en": "α + β = −a/7, αβ = 2/7"
+      },
+      {
+        "step": 2,
+        "marks": 1,
+        "ta": "(β − α)² = (α + β)² − 4αβ",
+        "en": "(β − α)² = (α + β)² − 4αβ"
+      },
+      {
+        "step": 3,
+        "marks": 1,
+        "ta": "169/49 = a²/49 − 8/7",
+        "en": "169/49 = a²/49 − 8/7"
+      },
+      {
+        "step": 4,
+        "marks": 1,
+        "ta": "a² = 169 + 56 = 225",
+        "en": "a² = 169 + 56 = 225"
+      },
+      {
+        "step": 5,
+        "marks": 1,
+        "ta": "a = ±15",
+        "en": "a = ±15"
+      }
+    ]
+  },
+  {
+    "id": "Q35",
+    "qNo": 35,
+    "sec": "C",
+    "type": "LONG",
+    "marks": 5,
+    "ch": 3,
+    "chTa": "இயற்கணிதம்",
+    "chEn": "Algebra",
+    "competency": "Application",
+    "ta": "சுருக்குக: ((b² + 3b − 28) / (b² + 4b + 4)) ÷ ((b² − 49) / (b² − 5b − 14))",
+    "en": "Simplify: ((b² + 3b − 28) / (b² + 4b + 4)) ÷ ((b² − 49) / (b² − 5b − 14))",
+    "rubric": [
+      {
+        "step": 1,
+        "marks": 1,
+        "ta": "b² + 3b − 28 = (b+7)(b−4); b² + 4b + 4 = (b+2)²",
+        "en": "b² + 3b − 28 = (b+7)(b−4); b² + 4b + 4 = (b+2)²"
+      },
+      {
+        "step": 2,
+        "marks": 1,
+        "ta": "b² − 49 = (b+7)(b−7); b² − 5b − 14 = (b−7)(b+2)",
+        "en": "b² − 49 = (b+7)(b−7); b² − 5b − 14 = (b−7)(b+2)"
+      },
+      {
+        "step": 3,
+        "marks": 1,
+        "ta": "= [(b+7)(b−4) / (b+2)²] × [(b−7)(b+2) / ((b+7)(b−7))]",
+        "en": "= [(b+7)(b−4) / (b+2)²] × [(b−7)(b+2) / ((b+7)(b−7))]"
+      },
+      {
+        "step": 4,
+        "marks": 1,
+        "ta": "பொதுக் காரணிகளை நீக்குதல்",
+        "en": "Cancelling common factors"
+      },
+      {
+        "step": 5,
+        "marks": 1,
+        "ta": "= (b − 4) / (b + 2)",
+        "en": "= (b − 4) / (b + 2)"
+      }
+    ]
+  },
+  {
+    "id": "Q36",
+    "qNo": 36,
+    "sec": "C",
+    "type": "LONG",
+    "marks": 5,
+    "ch": 3,
+    "chTa": "இயற்கணிதம்",
+    "chEn": "Algebra",
+    "competency": "Application",
+    "ta": "வகுத்தல் முறையில் பின்வரும் பல்லுறுப்புக் கோவையின் வர்க்கமூலம் காண்க: 37x² − 28x³ + 4x⁴ + 42x + 9",
+    "en": "Find the square root of the following polynomial by division method: 37x² − 28x³ + 4x⁴ + 42x + 9.",
+    "rubric": [
+      {
+        "step": 1,
+        "marks": 1,
+        "ta": "வரிசைப்படுத்துதல்: 4x⁴ − 28x³ + 37x² + 42x + 9",
+        "en": "Arrange: 4x⁴ − 28x³ + 37x² + 42x + 9"
+      },
+      {
+        "step": 2,
+        "marks": 1,
+        "ta": "முதல் உறுப்பு 2x²; இரண்டாம் உறுப்பு (−28x³)/(4x²) = −7x",
+        "en": "First term 2x²; second term (−28x³)/(4x²) = −7x"
+      },
+      {
+        "step": 3,
+        "marks": 1,
+        "ta": "மீதி: −12x² + 42x + 9",
+        "en": "Remainder: −12x² + 42x + 9"
+      },
+      {
+        "step": 4,
+        "marks": 1,
+        "ta": "மூன்றாம் உறுப்பு (−12x²)/(4x²) = −3; இறுதி மீதி 0",
+        "en": "Third term (−12x²)/(4x²) = −3; remainder 0"
+      },
+      {
+        "step": 5,
+        "marks": 1,
+        "ta": "வர்க்கமூலம் = |2x² − 7x − 3|",
+        "en": "Square root = |2x² − 7x − 3|"
+      }
+    ]
+  },
+  {
+    "id": "Q37",
+    "qNo": 37,
+    "sec": "C",
+    "type": "LONG",
+    "marks": 5,
+    "ch": 5,
+    "chTa": "ஆயத்தொலை வடிவியல்",
+    "chEn": "Coordinate Geometry",
+    "competency": "Application",
+    "ta": "△ABC-இன் முனைகள் A(6, 2), B(−5, −1) மற்றும் C(1, 9) எனில், முனை A வழியே செல்லும் நடுக்கோட்டின் சமன்பாடு காண்க.",
+    "en": "If the vertices of a △ABC are A(6, 2), B(−5, −1) and C(1, 9); through the vertex A find the equation of median.",
+    "rubric": [
+      {
+        "step": 1,
+        "marks": 1,
+        "ta": "BC-இன் நடுப்புள்ளி = ((−5+1)/2, (−1+9)/2) = (−2, 4)",
+        "en": "Mid-point of BC = ((−5+1)/2, (−1+9)/2) = (−2, 4)"
+      },
+      {
+        "step": 2,
+        "marks": 1,
+        "ta": "நடுக்கோடு A(6, 2) மற்றும் (−2, 4) வழியே செல்லும்",
+        "en": "Median passes through A(6, 2) and (−2, 4)"
+      },
+      {
+        "step": 3,
+        "marks": 1,
+        "ta": "சாய்வு m = (4 − 2) / (−2 − 6) = −1/4",
+        "en": "Slope m = (4 − 2) / (−2 − 6) = −1/4"
+      },
+      {
+        "step": 4,
+        "marks": 1,
+        "ta": "y − 2 = −(1/4)(x − 6) ⇒ 4y − 8 = −x + 6",
+        "en": "y − 2 = −(1/4)(x − 6) ⇒ 4y − 8 = −x + 6"
+      },
+      {
+        "step": 5,
+        "marks": 1,
+        "ta": "x + 4y − 14 = 0",
+        "en": "x + 4y − 14 = 0"
+      }
+    ]
+  },
+  {
+    "id": "Q38",
+    "qNo": 38,
+    "sec": "C",
+    "type": "LONG",
+    "marks": 5,
+    "ch": 5,
+    "chTa": "ஆயத்தொலை வடிவியல்",
+    "chEn": "Coordinate Geometry",
+    "competency": "Application",
+    "ta": "(−9, −2), (−8, −4), (2, 2) மற்றும் (1, −3) ஆகிய புள்ளிகளை முனைகளாகக் கொண்ட நாற்கரத்தின் பரப்பு காண்க.",
+    "en": "Find the area of the quadrilateral whose vertices are at (−9, −2), (−8, −4), (2, 2) and (1, −3).",
+    "rubric": [
+      {
+        "step": 1,
+        "marks": 1,
+        "ta": "முனைகளை வரிசையாக எடுத்துக்கொள்ளுதல்: (−9,−2),(−8,−4),(1,−3),(2,2); பரப்பு சூத்திரம்",
+        "en": "Vertices in order: (−9,−2),(−8,−4),(1,−3),(2,2); area formula (1/2)|(x₁y₂+⋯)−(x₂y₁+⋯)|"
+      },
+      {
+        "step": 2,
+        "marks": 1,
+        "ta": "x₁y₂ + x₂y₃ + x₃y₄ + x₄y₁ = 36 + 24 + 2 − 4 = 58",
+        "en": "x₁y₂ + x₂y₃ + x₃y₄ + x₄y₁ = 36 + 24 + 2 − 4 = 58"
+      },
+      {
+        "step": 3,
+        "marks": 1,
+        "ta": "x₂y₁ + x₃y₂ + x₄y₃ + x₁y₄ = 16 − 4 − 6 − 18 = −12",
+        "en": "x₂y₁ + x₃y₂ + x₄y₃ + x₁y₄ = 16 − 4 − 6 − 18 = −12"
+      },
+      {
+        "step": 4,
+        "marks": 1,
+        "ta": "பரப்பு = (1/2)|58 − (−12)| = (1/2)|70|",
+        "en": "Area = (1/2)|58 − (−12)| = (1/2)|70|"
+      },
+      {
+        "step": 5,
+        "marks": 1,
+        "ta": "= 35 சதுர அலகுகள்",
+        "en": "= 35 sq. units"
+      }
+    ]
+  },
+  {
+    "id": "Q39",
+    "qNo": 39,
+    "sec": "C",
+    "type": "LONG",
+    "marks": 5,
+    "ch": 6,
+    "chTa": "முக்கோணவியல்",
+    "chEn": "Trigonometry",
+    "competency": "Application",
+    "ta": "தரையில் உள்ள ஒரு புள்ளியிலிருந்து 30 மீ உயரமுள்ள கட்டிடத்தின் மேலுள்ள கோபுரத்தின் அடி மற்றும் உச்சியின் ஏற்றக்கோணங்கள் முறையே 45° மற்றும் 60° எனில், கோபுரத்தின் உயரத்தைக் காண்க. (√3 = 1.732)",
+    "en": "From a point on the ground, the angles of elevation of the bottom and top of a tower fixed at the top of a 30 m high building are 45° and 60° respectively. Find the height of the tower. (√3 = 1.732)",
+    "rubric": [
+      {
+        "step": 1,
+        "marks": 1,
+        "ta": "படம்: கட்டிடம் BC = 30 மீ, கோபுரம் CD = h, புள்ளி A; ∠BAC = 45°, ∠BAD = 60°",
+        "en": "Figure: Building BC = 30 m, tower CD = h, point A; ∠BAC = 45°, ∠BAD = 60°"
+      },
+      {
+        "step": 2,
+        "marks": 1,
+        "ta": "செங்கோண △ABC-இல்: tan 45° = 30/AB ⇒ AB = 30",
+        "en": "In right △ABC: tan 45° = 30/AB ⇒ AB = 30"
+      },
+      {
+        "step": 3,
+        "marks": 1,
+        "ta": "செங்கோண △ABD-இல்: tan 60° = (30 + h) / 30",
+        "en": "In right △ABD: tan 60° = (30 + h) / 30"
+      },
+      {
+        "step": 4,
+        "marks": 1,
+        "ta": "30 + h = 30√3 = 51.96",
+        "en": "30 + h = 30√3 = 51.96"
+      },
+      {
+        "step": 5,
+        "marks": 1,
+        "ta": "கோபுரத்தின் உயரம் h = 21.96 மீ",
+        "en": "Height of tower h = 21.96 m"
+      }
+    ]
+  },
+  {
+    "id": "Q40",
+    "qNo": 40,
+    "sec": "C",
+    "type": "LONG",
+    "marks": 5,
+    "ch": 8,
+    "chTa": "புள்ளியியலும் நிகழ்தகவும்",
+    "chEn": "Statistics and Probability",
+    "competency": "Application",
+    "ta": "24, 26, 33, 37, 29, 31 ஆகிய தரவின் மாறுபாட்டுக் கெழுவைக் காண்க.",
+    "en": "Find the coefficient of variation of 24, 26, 33, 37, 29, 31.",
+    "rubric": [
+      {
+        "step": 1,
+        "marks": 1,
+        "ta": "சராசரி x̄ = Σx / n = 180 / 6 = 30",
+        "en": "Mean x̄ = Σx / n = 180 / 6 = 30"
+      },
+      {
+        "step": 2,
+        "marks": 1,
+        "ta": "d²: 36, 16, 9, 49, 1, 1; Σd² = 112",
+        "en": "d²: 36, 16, 9, 49, 1, 1; Σd² = 112"
+      },
+      {
+        "step": 3,
+        "marks": 1,
+        "ta": "σ = √(112/6) = √18.67 ≈ 4.32",
+        "en": "σ = √(112/6) = √18.67 ≈ 4.32"
+      },
+      {
+        "step": 4,
+        "marks": 1,
+        "ta": "C.V. = (σ / x̄) × 100",
+        "en": "C.V. = (σ / x̄) × 100"
+      },
+      {
+        "step": 5,
+        "marks": 1,
+        "ta": "= (4.32 / 30) × 100 = 14.40%",
+        "en": "= (4.32 / 30) × 100 = 14.40%"
+      }
+    ]
+  },
+  {
+    "id": "Q41",
+    "qNo": 41,
+    "sec": "C",
+    "type": "LONG",
+    "marks": 5,
+    "ch": 8,
+    "chTa": "புள்ளியியலும் நிகழ்தகவும்",
+    "chEn": "Statistics and Probability",
+    "competency": "Analysis",
+    "ta": "சத்யா மற்றும் வித்யா ஆகிய இரு மாணவிகள் 5 பாடங்களில் பெற்ற மொத்த மதிப்பெண்கள் முறையே 460 மற்றும் 480; அவற்றின் திட்டவிலக்கங்கள் முறையே 4.6 மற்றும் 2.4 எனில், யாருடைய செயல்பாடு அதிக நிலைத்தன்மை கொண்டது?",
+    "en": "The total marks scored by two students Sathya and Vidhya in 5 subjects are 460 and 480 with standard deviation 4.6 and 2.4 respectively. Who is more consistent in performance?",
+    "rubric": [
+      {
+        "step": 1,
+        "marks": 1,
+        "ta": "சராசரி மதிப்பெண்: சத்யா = 460/5 = 92, வித்யா = 480/5 = 96",
+        "en": "Mean marks: Sathya = 460/5 = 92, Vidhya = 480/5 = 96"
+      },
+      {
+        "step": 2,
+        "marks": 1,
+        "ta": "C.V. = (σ / x̄) × 100",
+        "en": "C.V. = (σ / x̄) × 100"
+      },
+      {
+        "step": 3,
+        "marks": 1,
+        "ta": "சத்யா: (4.6 / 92) × 100 = 5%",
+        "en": "Sathya: (4.6 / 92) × 100 = 5%"
+      },
+      {
+        "step": 4,
+        "marks": 1,
+        "ta": "வித்யா: (2.4 / 96) × 100 = 2.5%",
+        "en": "Vidhya: (2.4 / 96) × 100 = 2.5%"
+      },
+      {
+        "step": 5,
+        "marks": 1,
+        "ta": "வித்யாவின் C.V. குறைவு; எனவே வித்யா அதிக நிலைத்தன்மை கொண்டவர்",
+        "en": "Vidhya has the lower C.V., so she is more consistent"
+      }
+    ]
+  },
+  {
+    "id": "Q42",
+    "qNo": 42,
+    "sec": "C",
+    "type": "LONG",
+    "marks": 5,
+    "compulsory": true,
+    "ch": 5,
+    "chTa": "ஆயத்தொலை வடிவியல்",
+    "chEn": "Coordinate Geometry",
+    "competency": "Application",
+    "ta": "(−3, 8) என்ற புள்ளி வழிச் செல்வதும், ஆய அச்சுகளின் மிகை வெட்டுத்துண்டுகளின் கூடுதல் 7 உடையதுமான நேர்க்கோட்டின் சமன்பாட்டைக் காண்க (கட்டாய வினா).",
+    "en": "A line makes positive intercepts on coordinate axes whose sum is 7 and it passes through (−3, 8). Find its equation (Compulsory).",
+    "rubric": [
+      {
+        "step": 1,
+        "marks": 1,
+        "ta": "வெட்டுத்துண்டுகள் a மற்றும் 7 − a என்க: x/a + y/(7 − a) = 1",
+        "en": "Let intercepts be a and 7 − a: x/a + y/(7 − a) = 1"
+      },
+      {
+        "step": 2,
+        "marks": 1,
+        "ta": "(−3, 8) வழியே செல்லும்: −3/a + 8/(7 − a) = 1",
+        "en": "Through (−3, 8): −3/a + 8/(7 − a) = 1"
+      },
+      {
+        "step": 3,
+        "marks": 1,
+        "ta": "−21 + 3a + 8a = 7a − a² ⇒ a² + 4a − 21 = 0",
+        "en": "−21 + 3a + 8a = 7a − a² ⇒ a² + 4a − 21 = 0"
+      },
+      {
+        "step": 4,
+        "marks": 1,
+        "ta": "(a + 7)(a − 3) = 0 ⇒ a = 3 (மிகை), b = 4",
+        "en": "(a + 7)(a − 3) = 0 ⇒ a = 3 (positive), b = 4"
+      },
+      {
+        "step": 5,
+        "marks": 1,
+        "ta": "x/3 + y/4 = 1 ⇒ 4x + 3y − 12 = 0",
+        "en": "x/3 + y/4 = 1 ⇒ 4x + 3y − 12 = 0"
+      }
+    ]
+  },
+  {
+    "id": "Q43",
+    "qNo": 43,
+    "sec": "D",
+    "type": "LONG",
+    "marks": 8,
+    "compulsory": true,
+    "ch": 4,
+    "chTa": "செய்முறை வடிவியல்",
+    "chEn": "Practical Geometry",
+    "competency": "Application",
+    "ta": "a) 6 செ.மீ விட்டமுள்ள வட்டத்தின் மையத்திலிருந்து 5 செ.மீ தொலைவில் உள்ள புள்ளியிலிருந்து வட்டத்திற்கு இரு தொடுகோடுகள் வரைக. மேலும் தொடுகோடுகளின் நீளங்களை அளந்து எழுதுக.\n(அல்லது)\nb) அடிப்பக்கம் BC = 8 செ.மீ, ∠A = 60° மற்றும் ∠A-இன் இருசமவெட்டியானது BC-ஐ D என்ற புள்ளியில் BD = 6 செ.மீ என்றவாறு சந்திக்குமாறு அமையும் முக்கோணம் ABC வரைக.",
+    "en": "a) Draw the two tangents from a point which is 5 cm away from the centre of a circle of diameter 6 cm. Also, measure the lengths of the tangents.\n(OR)\nb) Draw a triangle ABC of base BC = 8 cm, ∠A = 60° and the bisector of ∠A meets BC at D such that BD = 6 cm.",
+    "rubric": [
+      {
+        "step": 1,
+        "marks": 1,
+        "ta": "(a) உதவிப்படம் [அல்லது (b) உதவிப்படம்]",
+        "en": "(a) Rough diagram [OR (b) Rough diagram]"
+      },
+      {
+        "step": 2,
+        "marks": 2,
+        "ta": "(a) மையம் O, ஆரம் 3 செ.மீ வட்டம் & OP = 5 செ.மீ (2m) [அல்லது (b) BC = 8 செ.மீ (1m) + D(BD=6) & M இணைத்து A வரைதல் (1m)]",
+        "en": "(a) Circle centre O radius 3 cm & mark P with OP = 5 cm (2m) [OR (b) BC = 8 cm (1m) + mark D(BD=6 cm), M & join MD to A (1m)]"
+      },
+      {
+        "step": 3,
+        "marks": 3,
+        "ta": "(a) OP-இன் மையக்குத்துக்கோடு M; M மையமாக MO ஆரமாக இரண்டாம் வட்டம் வரைந்து A, B குறித்தல் [அல்லது (b) ∠CBE=60°, BF⊥BE, BC மையக்குத்துக்கோடு சந்திக்கும் O மையமாக OB ஆரமாக வட்டம் வரைதல்]",
+        "en": "(a) Bisect OP at M; draw 2nd circle centre M radius MO cutting at A, B [OR (b) Draw ∠CBE=60°, BF⊥BE, perp. bisector of BC meets BF at O; draw circle centre O radius OB]"
+      },
+      {
+        "step": 4,
+        "marks": 2,
+        "ta": "(a) PA, PB தொடுகோடுகள் இணைத்தல் (1m) + நீளம் PA = PB = √(5²−3²) ≈ 4 செ.மீ (1m) [அல்லது (b) AB, AC இணைத்து △ABC நிறைவு செய்தல் (2m)]",
+        "en": "(a) Join PA, PB (1m) + Length PA = PB = √(5²−3²) ≈ 4 cm (1m) [OR (b) Join AB, AC; △ABC is the required triangle (2m)]"
+      }
+    ]
+  },
+  {
+    "id": "Q44",
+    "qNo": 44,
+    "sec": "D",
+    "type": "LONG",
+    "marks": 8,
+    "compulsory": true,
+    "ch": 3,
+    "chTa": "வரைபடம் (Graph)",
+    "chEn": "Graph",
+    "competency": "Application",
+    "ta": "a) ஒரு துணிக்கடை தனது வாடிக்கையாளர்களுக்கு வாங்கும் ஒவ்வொரு பொருளின் மீதும் 50% தள்ளுபடி அறிவிக்கிறது. குறித்த விலைக்கும் தள்ளுபடிக்கும் இடையேயான உறவிற்கு வரைபடம் வரைக. மேலும் வரைபடத்திலிருந்து (i) ஒரு வாடிக்கையாளர் ₹3250 தள்ளுபடி பெற்றால் குறித்த விலை என்ன? (ii) குறித்த விலை ₹2500 எனில் தள்ளுபடி என்ன? எனக் காண்க.\n(அல்லது)\nb) y = x² − 4x + 3 இன் வரைபடம் வரைந்து, அதன் மூலம் x² − 6x + 9 = 0 என்ற சமன்பாட்டைத் தீர்க்கவும்.",
+    "en": "a) A garment shop announces a flat 50% discount on every purchase of items for their customers. Draw the graph for the relation between the Marked Price and the Discount. Hence find (i) the marked price when a customer gets a discount of ₹3250 (from graph) (ii) the discount when the marked price is ₹2500.\n(OR)\nb) Draw the graph of y = x² − 4x + 3 and use it to solve x² − 6x + 9 = 0.",
+    "rubric": [
+      {
+        "step": 1,
+        "marks": 1,
+        "ta": "X அச்சு, Y அச்சு குறித்தல்",
+        "en": "X axis, Y axis"
+      },
+      {
+        "step": 2,
+        "marks": 1,
+        "ta": "அளவுத்திட்டம்: (a) X=₹1000, Y=₹500 [அல்லது (b) X=1 அலகு, Y=1 அலகு]",
+        "en": "Scale: (a) X axis 1 cm = ₹1000, Y axis 1 cm = ₹500 [OR (b) X=1 unit, Y=1 unit]"
+      },
+      {
+        "step": 3,
+        "marks": 2,
+        "ta": "(a) அட்டவணை y = (1/2)x (1000→500, 2000→1000, …, 5000→2500) [அல்லது (b) y = x²−4x+3 மதிப்பு அட்டவணை x=−3..3]",
+        "en": "(a) Table y = (1/2)x (1000→500..5000→2500) [OR (b) Table for y = x²−4x+3 for x=−3..3]"
+      },
+      {
+        "step": 4,
+        "marks": 2,
+        "ta": "(a) புள்ளிகள் குறித்து நேர்க்கோடு வரைதல் (2m) [அல்லது (b) பரவளையம் வரைதல் (1m) + கழித்து y = 2x − 6 அட்டவணை (1m)]",
+        "en": "(a) Plot points & draw straight line (2m) [OR (b) Plot & draw parabola (1m) + subtract to get y = 2x − 6 table (1m)]"
+      },
+      {
+        "step": 5,
+        "marks": 2,
+        "ta": "(a) (i) y=3250 ⇒ x=₹6500 (1m), (ii) x=2500 ⇒ y=₹1250 (1m) [அல்லது (b) நேர்க்கோடு வரைதல் (1m) + வெட்டும் புள்ளி (3,0), தீர்வு x = 3, 3 (1m)]",
+        "en": "(a) (i) y=3250 ⇒ x=₹6500 (1m), (ii) x=2500 ⇒ y=₹1250 (1m) [OR (b) Draw straight line (1m) + intersection (3,0), solutions x = 3, 3 (1m)]"
+      }
+    ]
+  }
+]

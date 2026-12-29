@@ -14,7 +14,7 @@
 </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sivagangai E-Descriptive • Class 10 Mathematics | exam.ceosvg.in</title>
+  <title>Sivagangai E-Descriptive • Class 10 Mathematics | cg.ceosvg.in</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -1746,6 +1746,25 @@ const EXAM_CATALOG = {
       { k: 'C', ta: 'Sec C (5m)', en: 'Sec C (5m)' }
     ]
   },
+  SVG_10_MATH_PRE_HY_01: {
+    exam_id: 'SVG_10_MATH_PRE_HY_01',
+    exam_no: 'Pre-HY',
+    subject_code: 'MAT',
+    pill: 'LIVE • முன் அரையாண்டு (100m)',
+    title_ta: '10-ஆம் வகுப்பு கணிதம் — முன் அரையாண்டுத் தேர்வு (100 மதிப்பெண்கள் • 3 மணி நேரம்)',
+    title_en: 'Class X Mathematics — Pre Half Yearly Examination (100 Marks • 3.00 Hours)',
+    short_ta: 'முன் அரையாண்டு • கணிதம் (100m)',
+    json_file: './class10_maths_pre_hy.json?v=1.46',
+    total_marks: 100, mcq_marks: 14, desc_marks: 86, duration_sec: 180 * 60,
+    desc_range: 'Q.15 – Q.44',
+    tags: ['Part I: 14×1 = 14', 'Part II: 10×2 = 20 (Q.28 கட்டாயம்)', 'Part III: 10×5 = 50 (Q.42 கட்டாயம்)', 'Part IV: 2×8 = 16'],
+    sections: [
+      { k: 'A', ta: 'Part I (1m)', en: 'Part I (1m)' },
+      { k: 'B', ta: 'Part II (2m)', en: 'Part II (2m)' },
+      { k: 'C', ta: 'Part III (5m)', en: 'Part III (5m)' },
+      { k: 'D', ta: 'Part IV (8m)', en: 'Part IV (8m)' }
+    ]
+  },
   SVG_10_MATH_TEST_02: {
     exam_id: 'SVG_10_MATH_TEST_02',
     exam_no: '#02',
@@ -2683,7 +2702,7 @@ function renderQuestions() {
     const bPages = (state.bulkPages && state.bulkPages[bulkKey]) || [];
     const totKb = bPages.reduce((s, p) => s + (p.compKb || 0), 0);
     const hasDirPdf = Boolean(state.bulkDirectPdf && state.bulkDirectPdf[bulkKey]);
-    const isExam2 = meta.exam_id === 'SVG_10_MATH_TEST_02';
+    const isExam2 = (meta.total_marks || 25) >= 100;
     const rangeTxt = meta.desc_range || 'Q.15 – Q.18';
     const subDesc = isExam2
       ? '<strong>பகுதி II (2 மதிப்பெண்) + பகுதி III (5 மதிப்பெண்) + பகுதி IV (8 மதிப்பெண் வடிவியல்/வரைபடம்) அனைத்தும் ஒன்றாக!</strong> — தாளில் வினா எண்ணை (<code>Q.15</code> ... <code>Q.44</code>) தெளிவாக எழுதி அனைத்துப் பக்கங்களையும் ஒரே முறையில் படம் எடுக்கவும் அல்லது ஒரே PDF கோப்பாகப் பதிவேற்றவும். Gemini AI தானாகப் பிரித்துத் திருத்தும்.'
@@ -2743,7 +2762,34 @@ function renderQuestions() {
         ` : (!hasDirPdf ? `<div style="font-size:0.78rem; color:#475569; background:rgba(255,255,255,0.75); padding:8px 12px; border-radius:8px; border:1px dashed #94a3b8;">💡 <strong>📸 நேரடி கேமராவில் பக்கங்கள் எடு</strong> பயன்படுத்தினால் முழுத்திரை உடையாமலேயே அனைத்துப் பக்கங்களையும் ஒன்றன்பின் ஒன்றாகப் படம் எடுக்கலாம்; அல்லது ஏற்கனவே உள்ள PDF கோப்பை <strong>📄 நேரடி முழு PDF பதிவேற்று</strong> மூலம் எச்சரிக்கையின்றி இணைக்கலாம்.</div>` : '')}
       </div>`;
   }
-  wrap.innerHTML = bulkHeaderHtml + list.map(q => {
+  const _mMeta = getActiveExamMeta();
+  const _is100Paper = (_mMeta.total_marks || 25) >= 100;
+  let partNoteHtml = '';
+  if (_is100Paper) {
+    const pNotes = {
+      A: {
+        ta: 'பகுதி – I • 14 × 1 = 14 — குறிப்பு: (i) அனைத்து வினாக்களுக்கும் விடையளிக்கவும். (ii) கொடுக்கப்பட்டுள்ள நான்கு மாற்று விடைகளில் மிகப் பொருத்தமான விடையைத் தேர்ந்தெடுக்கவும்.',
+        en: 'Part – I • 14 × 1 = 14 — Note: (i) Answer all the questions. (ii) Choose the most appropriate answer from the given four alternatives.'
+      },
+      B: {
+        ta: 'பகுதி – II • 10 × 2 = 20 — எவையேனும் 10 வினாக்களுக்கு விடையளிக்கவும். வினா எண் 28 கட்டாய வினா.',
+        en: 'Part – II • 10 × 2 = 20 — Answer any 10 questions. Question No. 28 is compulsory.'
+      },
+      C: {
+        ta: 'பகுதி – III • 10 × 5 = 50 — எவையேனும் 10 வினாக்களுக்கு விடையளிக்கவும். வினா எண் 42 கட்டாய வினா.',
+        en: 'Part – III • 10 × 5 = 50 — Answer any 10 questions. Question No. 42 is compulsory.'
+      },
+      D: {
+        ta: 'பகுதி – IV • 2 × 8 = 16 — அனைத்து வினாக்களுக்கும் விடையளிக்கவும் (a அல்லது b).',
+        en: 'Part – IV • 2 × 8 = 16 — Answer all the questions (a OR b).'
+      }
+    };
+    const pn = pNotes[activeSection];
+    if (pn) {
+      partNoteHtml = `<div style="background:#eff6ff;border:1.5px solid #bfdbfe;border-radius:10px;padding:9px 12px;margin-bottom:10px;font-size:0.84rem;font-weight:800;color:#1e3a8a;line-height:1.45;">${currentLang === 'ta' ? pn.ta : pn.en}</div>`;
+    }
+  }
+  wrap.innerHTML = partNoteHtml + bulkHeaderHtml + list.map(q => {
     const qText = currentLang === 'ta' ? q.ta : q.en;
     const chName = currentLang === 'ta' ? q.chTa : q.chEn;
     if (q.type === 'MCQ') {
@@ -2753,8 +2799,9 @@ function renderQuestions() {
           <div class="q-meta" style="align-items:center;gap:8px;margin-bottom:8px;">
             <span class="q-num-badge">Q.${q.qNo}</span>
             <span class="q-mark-badge">${q.marks}m</span>
+            ${q.compulsory ? `<span style="background:#fee2e2;color:#b91c1c;padding:2px 8px;border-radius:999px;font-size:0.72rem;font-weight:800;">${currentLang === 'ta' ? 'கட்டாய வினா' : 'Compulsory'}</span>` : ''}
           </div>
-          <div class="q-text">${qText}</div>
+          <div class="q-text" style="white-space:pre-line;">${String(qText || '').replace(/\n\((OR|அல்லது)\)\n/g, '<div style="text-align:center;font-weight:900;color:#1e3a8a;margin:6px 0;">($1)</div>')}${q.svg || ''}</div>
           <div class="opt-grid">
             ${q.opts.map(o => `
               <button class="opt-btn ${sel === o.k ? 'selected' : ''}" onclick="selectMcq('${q.id}','${o.k}')">
@@ -3071,6 +3118,12 @@ async function submitStudentAttempt() {
     examTimerRunning = false;
     state.submitted = true;
     try { localStorage.removeItem(getPauseStorageKey(ACTIVE_EXAM_ID)); } catch(e){}
+    // v1.46-live: Exit fullscreen immediately once the student submits
+    try {
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      else if (document.webkitFullscreenElement) document.webkitExitFullscreen();
+      if (isEmbeddedInCg()) window.parent.postMessage({ type: 'EDESC_EMBED_ACTION', action: 'exit_fullscreen' }, '*');
+    } catch (e) {}
     const m = document.getElementById('examDoneModal');
     const s = document.getElementById('examDoneSummary');
     if (s) s.textContent = '🤖 உங்கள் விடைத்தாள்கள் AI மூலம் படிநிலையாகத் திருத்தப்படுகின்றன... தயவுசெய்து சிறிது நேரம் காத்திருக்கவும்.';
@@ -3528,21 +3581,9 @@ function renderTeacherAttemptsTable(list, summary) {
     const hasAttempt2 = stuAtts.some(x => Number(x.attempt_no || 1) >= 2 && !['IN_PROGRESS', 'PAUSED'].includes(x.status));
     const needsAi = !['IN_PROGRESS', 'PAUSED'].includes(a.status) && fc > 0 && ec === 0;
     const canPublish = ['SUBMITTED', 'AI_EVALUATED', 'ESCALATED_TO_TEACHER', 'TEACHER_VERIFIED'].includes(a.status);
-    const retakeSt = String(a.retake_status || '');
-    let retakeBadge = '';
-    let retakeBtns = '';
-    if (attNo === 1 && a.status === 'PUBLISHED' && !hasAttempt2) {
-      if (retakeSt === 'REQUESTED') {
-        retakeBadge = `<div style="margin-top:4px;font-size:0.72rem;background:#fef3c7;color:#92400e;padding:2px 6px;border-radius:6px;font-weight:800;">📩 2-ஆம் முயற்சி விண்ணப்பம்${a.retake_reason ? ': ' + a.retake_reason : ''}</div>`;
-        retakeBtns = `<button type="button" class="btn btn-primary btn-sm" style="margin-left:4px;background:#0f766e;" onclick="decideStudentRetake('${a.attempt_id}','APPROVED','${(a.student_name || '').replace(/'/g, '')}')">✅ 2-ஆம் முயற்சி அனுமதி</button><button type="button" class="btn btn-outline btn-sm" style="margin-left:4px;color:#b91c1c;" onclick="decideStudentRetake('${a.attempt_id}','REJECTED','${(a.student_name || '').replace(/'/g, '')}')">❌ நிராகரி</button>`;
-      } else if (retakeSt === 'APPROVED') {
-        retakeBadge = `<div style="margin-top:4px;font-size:0.72rem;background:#dcfce7;color:#166534;padding:2px 6px;border-radius:6px;font-weight:800;">🟢 2-ஆம் முயற்சி அனுமதிக்கப்பட்டது</div>`;
-      } else if (retakeSt === 'REJECTED') {
-        retakeBadge = `<div style="margin-top:4px;font-size:0.72rem;background:#fee2e2;color:#991b1b;padding:2px 6px;border-radius:6px;font-weight:800;">❌ 2-ஆம் முயற்சி நிராகரிக்கப்பட்டது</div>`;
-      } else {
-        retakeBtns = `<button type="button" class="btn btn-outline btn-sm" style="margin-left:4px;border-color:#0f766e;color:#0f766e;" onclick="decideStudentRetake('${a.attempt_id}','APPROVED','${(a.student_name || '').replace(/'/g, '')}')">🔁 2-ஆம் முயற்சி அனுமதி</button>`;
-      }
-    }
+    // v1.46-live: 2nd Attempt / Retake option removed across Student, Teacher, CEO & Admin views
+    const retakeBadge = '';
+    const retakeBtns = '';
     let stHtml = '<span class="tag tag-blue">🟢 தேர்வெழுதுகிறார்</span>';
     if (a.status === 'PAUSED') stHtml = '<span class="tag tag-amber">⏸️ இடைநிறுத்தப்பட்டது</span>';
     else if (a.status === 'PUBLISHED') stHtml = '<span class="tag tag-green">✅ வெளியிடப்பட்டது</span>';
@@ -3726,7 +3767,7 @@ async function refreshD1Attempts(autoLoadFirst = false) {
     const data = await resp.json();
     const list = (data && data.ok && Array.isArray(data.attempts)) ? data.attempts : [];
     const optsHtml = (list.length ? '' : `<option value="">— சமர்ப்பித்த விடைத்தாள்கள் இல்லை —</option>`) +
-      list.map(a => `<option value="${a.attempt_id}">${a.student_name || a.student_emis} (${a.student_emis || ''}) • ${a.file_count ? (a.file_count + ' தாள்கள் • ') : ''}[${a.status}] • ${a.total_score || a.mcq_score || 0}/${a.exam_id === 'SVG_10_MATH_TEST_02' ? 100 : 25}</option>`).join('');
+      list.map(a => `<option value="${a.attempt_id}">${a.student_name || a.student_emis} (${a.student_emis || ''}) • ${a.file_count ? (a.file_count + ' தாள்கள் • ') : ''}[${a.status}] • ${a.total_score || a.mcq_score || 0}/${['SVG_10_MATH_TEST_02','SVG_10_MATH_PRE_HY_01'].includes(a.exam_id) ? 100 : 25}</option>`).join('');
     ['d1AttemptSelect', 'aiD1AttemptSelect'].forEach(id => {
       const el = document.getElementById(id);
       if (el) el.innerHTML = optsHtml;
@@ -4983,7 +5024,7 @@ async function downloadStepWiseReportPdf(autoTriggered = false) {
       fctx.beginPath(); fctx.moveTo(M, H - 56); fctx.lineTo(W - M, H - 56); fctx.stroke();
       fctx.fillStyle = '#64748b';
       fctx.font = '16px ' + FONT;
-      fctx.fillText('exam.ceosvg.in • முதன்மைக் கல்வி அலுவலகம், சிவகங்கை (AI Step-Wise Evaluation)', M, H - 30);
+      fctx.fillText('cg.ceosvg.in • முதன்மைக் கல்வி அலுவலகம், சிவகங்கை (AI Step-Wise Evaluation)', M, H - 30);
       fctx.fillText(`பக்கம் ${idx + 1} / ${totalPages}`, W - M - 120, H - 30);
       return { dataUrl: c.toDataURL('image/jpeg', 0.9), width: W, height: H };
     });
