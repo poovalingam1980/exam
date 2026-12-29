@@ -333,6 +333,68 @@
       justify-content: center;
       margin: 10px 0 4px;
     }
+    .paper-sheet {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 20px 24px 16px;
+      box-shadow: 0 2px 10px rgba(15,23,42,0.05);
+      color: #0f172a;
+      font-family: Georgia, "Noto Serif Tamil", "Noto Sans Tamil", "Times New Roman", serif;
+    }
+    .paper-part-hdr {
+      text-align: center;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #0f172a;
+      margin: 0 0 6px;
+    }
+    .paper-part-sub {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #1e293b;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      border-bottom: 1.5px solid #0f172a;
+    }
+    .paper-q-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 13px;
+      font-size: 0.96rem;
+      line-height: 1.6;
+    }
+    .paper-q-row:last-child { margin-bottom: 4px; }
+    .paper-q-no {
+      flex: 0 0 30px;
+      font-weight: 800;
+      text-align: right;
+      color: #0f172a;
+    }
+    .paper-q-body {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    .paper-or-sep {
+      text-align: center;
+      font-weight: 900;
+      font-size: 0.9rem;
+      color: #0f172a;
+      margin: 6px 0;
+      letter-spacing: 0.04em;
+    }
+    @media (max-width: 640px) {
+      .paper-sheet { padding: 14px 12px 12px; border-radius: 0; border-left: none; border-right: none; }
+      .paper-q-row { font-size: 0.92rem; gap: 7px; margin-bottom: 12px; }
+      .paper-q-no { flex: 0 0 24px; }
+    }
     .q-diagram-box svg {
       max-width: 100%;
       height: auto;
@@ -2842,70 +2904,93 @@ function renderQuestions() {
   }
   const _mMeta = getActiveExamMeta();
   const _is100Paper = (_mMeta.total_marks || 25) >= 100;
+  const isDescSection = list.length > 0 && list[0].type !== 'MCQ';
   let partNoteHtml = '';
-  if (_is100Paper) {
-    const pNotes = {
-      A: {
-        ta: 'பகுதி – I • 14 × 1 = 14 — குறிப்பு: (i) அனைத்து வினாக்களுக்கும் விடையளிக்கவும். (ii) கொடுக்கப்பட்டுள்ள நான்கு மாற்று விடைகளில் மிகப் பொருத்தமான விடையைத் தேர்ந்தெடுக்கவும்.',
-        en: 'Part – I • 14 × 1 = 14 — Note: (i) Answer all the questions. (ii) Choose the most appropriate answer from the given four alternatives.'
-      },
+
+  if (isDescSection) {
+    const _partMeta100 = {
       B: {
-        ta: 'பகுதி – II • 10 × 2 = 20 — எவையேனும் 10 வினாக்களுக்கு விடையளிக்கவும். வினா எண் 28 கட்டாய வினா.',
-        en: 'Part – II • 10 × 2 = 20 — Answer any 10 questions. Question No. 28 is compulsory.'
+        titleTa: 'பகுதி – II', titleEn: 'Part – II',
+        noteTa: 'எவையேனும் 10 வினாக்களுக்கு விடையளிக்கவும். வினா எண் 28 கட்டாய வினா.',
+        noteEn: 'Answer any 10 questions. Question No. 28 is compulsory.',
+        marks: '10 × 2 = 20'
       },
       C: {
-        ta: 'பகுதி – III • 10 × 5 = 50 — எவையேனும் 10 வினாக்களுக்கு விடையளிக்கவும். வினா எண் 42 கட்டாய வினா.',
-        en: 'Part – III • 10 × 5 = 50 — Answer any 10 questions. Question No. 42 is compulsory.'
+        titleTa: 'பகுதி – III', titleEn: 'Part – III',
+        noteTa: 'எவையேனும் 10 வினாக்களுக்கு விடையளிக்கவும். வினா எண் 42 கட்டாய வினா.',
+        noteEn: 'Answer any 10 questions. Question No. 42 is compulsory.',
+        marks: '10 × 5 = 50'
       },
       D: {
-        ta: 'பகுதி – IV • 2 × 8 = 16 — அனைத்து வினாக்களுக்கும் விடையளிக்கவும் (a அல்லது b).',
-        en: 'Part – IV • 2 × 8 = 16 — Answer all the questions (a OR b).'
+        titleTa: 'பகுதி – IV', titleEn: 'Part – IV',
+        noteTa: 'அனைத்து வினாக்களுக்கும் விடையளிக்கவும்.',
+        noteEn: 'Answer all the questions.',
+        marks: '2 × 8 = 16'
       }
     };
-    const pn = pNotes[activeSection];
-    if (pn) {
-      partNoteHtml = `<div style="background:#eff6ff;border:1.5px solid #bfdbfe;border-radius:10px;padding:9px 12px;margin-bottom:10px;font-size:0.84rem;font-weight:800;color:#1e3a8a;line-height:1.45;">${currentLang === 'ta' ? pn.ta : pn.en}</div>`;
-    }
+    const _partMeta25 = {
+      B: { titleTa: 'பிரிவு – B', titleEn: 'Section – B', noteTa: 'அனைத்து 2 மதிப்பெண் வினாக்களுக்கும் விடையளிக்கவும்.', noteEn: 'Answer all 2-mark questions.', marks: '3 × 2 = 6' },
+      C: { titleTa: 'பிரிவு – C', titleEn: 'Section – C', noteTa: '5 மதிப்பெண் வினாவிற்கு விடையளிக்கவும்.', noteEn: 'Answer the 5-mark question.', marks: '1 × 5 = 5' }
+    };
+    const pm = (_is100Paper ? _partMeta100 : _partMeta25)[activeSection] || {
+      titleTa: `பகுதி – ${activeSection}`, titleEn: `Part – ${activeSection}`, noteTa: '', noteEn: '', marks: ''
+    };
+    const rowsHtml = list.map(q => {
+      const qText = currentLang === 'ta' ? (q.ta_html || q.ta) : (q.en_html || q.en);
+      const formattedQText = String(qText || '').replace(/\n\((OR|அல்லது)\)\n/g, '<div class="paper-or-sep">($1)</div>');
+      const qSvgHtml = q.svg ? `<div class="q-diagram-box">${q.svg}</div>` : '';
+      const compInline = (q.compulsory && _is100Paper && activeSection !== 'D')
+        ? ` <span style="font-size:0.78rem;font-weight:700;color:#b91c1c;">(${currentLang === 'ta' ? 'கட்டாய வினா' : 'Compulsory'})</span>`
+        : '';
+      return `
+        <div class="paper-q-row">
+          <div class="paper-q-no">${q.qNo}.</div>
+          <div class="paper-q-body">
+            <div style="white-space:pre-line;">${formattedQText}${compInline}</div>
+            ${qSvgHtml}
+          </div>
+        </div>`;
+    }).join('');
+    wrap.innerHTML = `
+      <div class="paper-sheet">
+        <div class="paper-part-hdr">${currentLang === 'ta' ? pm.titleTa : pm.titleEn}</div>
+        <div class="paper-part-sub">
+          <span>${currentLang === 'ta' ? pm.noteTa : pm.noteEn}</span>
+          <span style="white-space:nowrap;">${pm.marks}</span>
+        </div>
+        ${rowsHtml}
+      </div>` + bulkFooterHtml;
+    updateAttemptSummary();
+    return;
+  }
+
+  if (_is100Paper && activeSection === 'A') {
+    partNoteHtml = `<div style="background:#eff6ff;border:1.5px solid #bfdbfe;border-radius:10px;padding:9px 12px;margin-bottom:10px;font-size:0.84rem;font-weight:800;color:#1e3a8a;line-height:1.45;">${currentLang === 'ta'
+      ? 'பகுதி – I • 14 × 1 = 14 — குறிப்பு: (i) அனைத்து வினாக்களுக்கும் விடையளிக்கவும். (ii) கொடுக்கப்பட்டுள்ள நான்கு மாற்று விடைகளில் மிகப் பொருத்தமான விடையைத் தேர்ந்தெடுக்கவும்.'
+      : 'Part – I • 14 × 1 = 14 — Note: (i) Answer all the questions. (ii) Choose the most appropriate answer from the given four alternatives.'}</div>`;
   }
   wrap.innerHTML = partNoteHtml + bulkHeaderHtml + list.map(q => {
     const qText = currentLang === 'ta' ? (q.ta_html || q.ta) : (q.en_html || q.en);
-    const formattedQText = String(qText || '').replace(/\n\((OR|அல்லது)\)\n/g, '<div style="text-align:center;font-weight:900;color:#1e3a8a;margin:6px 0;">($1)</div>');
+    const formattedQText = String(qText || '').replace(/\n\((OR|அல்லது)\)\n/g, '<div class="paper-or-sep">($1)</div>');
     const qSvgHtml = q.svg ? `<div class="q-diagram-box">${q.svg}</div>` : '';
-    const compBadge = q.compulsory ? `<span style="background:#fee2e2;color:#b91c1c;padding:2px 8px;border-radius:999px;font-size:0.72rem;font-weight:800;">${currentLang === 'ta' ? 'கட்டாய வினா' : 'Compulsory'}</span>` : '';
-    if (q.type === 'MCQ') {
-      const sel = state.mcq[q.id] || '';
-      return `
-        <div class="q-card">
-          <div class="q-meta" style="align-items:center;gap:8px;margin-bottom:8px;">
-            <span class="q-num-badge">Q.${q.qNo}</span>
-            <span class="q-mark-badge">${q.marks}m</span>
-            ${compBadge}
-          </div>
-          <div class="q-text" style="white-space:pre-line;">${formattedQText}${qSvgHtml}</div>
-          <div class="opt-grid">
-            ${q.opts.map(o => `
-              <button class="opt-btn ${sel === o.k ? 'selected' : ''}" onclick="selectMcq('${q.id}','${o.k}')">
-                <strong>(${o.k})</strong> <span>${o.html || (currentLang === 'ta' ? o.ta : o.en)}</span>
-              </button>
-            `).join('')}
-          </div>
-        </div>`;
-    } else {
-
-      return `
-        <div class="q-card">
-          <div class="q-meta" style="align-items:center;gap:8px;margin-bottom:8px;">
-            <span class="q-num-badge">Q.${q.qNo}</span>
-            <span class="q-mark-badge">${q.marks}m</span>
-            ${compBadge}
-          </div>
-          <div class="q-text" style="white-space:pre-line;">${formattedQText}${qSvgHtml}</div>
-
-
-        </div>`;
-    }
+    const sel = state.mcq[q.id] || '';
+    return `
+      <div class="q-card">
+        <div class="q-meta" style="align-items:center;gap:8px;margin-bottom:8px;">
+          <span class="q-num-badge">Q.${q.qNo}</span>
+          <span class="q-mark-badge">${q.marks}m</span>
+        </div>
+        <div class="q-text" style="white-space:pre-line;">${formattedQText}${qSvgHtml}</div>
+        <div class="opt-grid">
+          ${q.opts.map(o => `
+            <button class="opt-btn ${sel === o.k ? 'selected' : ''}" onclick="selectMcq('${q.id}','${o.k}')">
+              <strong>(${o.k})</strong> <span>${o.html || (currentLang === 'ta' ? o.ta : o.en)}</span>
+            </button>
+          `).join('')}
+        </div>
+      </div>`;
   }).join('') + bulkFooterHtml;
-  updateAttemptSummary();
+    updateAttemptSummary();
 }
 
 function goToSection(sec) {
