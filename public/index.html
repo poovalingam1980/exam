@@ -2900,12 +2900,7 @@ function renderQuestions() {
             ${compBadge}
           </div>
           <div class="q-text" style="white-space:pre-line;">${formattedQText}${qSvgHtml}</div>
-          <details style="font-size:0.8rem; color:var(--muted); margin-bottom:8px;">
-            <summary style="cursor:pointer; font-weight:700; color:var(--primary);">📋 ${currentLang === 'ta' ? 'படிநிலை மதிப்பெண் திட்டம் (Marking Scheme)' : 'Step-Wise Marking Scheme'}</summary>
-            <ul style="margin:6px 0 0 18px; padding:0;">
-              ${q.rubric.map(r => `<li><strong>Step ${r.step} (${r.marks}m):</strong> ${currentLang === 'ta' ? r.ta : r.en}</li>`).join('')}
-            </ul>
-          </details>
+
 
         </div>`;
     }
