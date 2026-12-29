@@ -552,6 +552,30 @@ function isQuotaOrKeyFailure(status, msg) {
   const m = String(msg || "").toLowerCase();
   return s === 429 || s === 402 || s === 403 || m.includes("quota") || m.includes("rate limit") || m.includes("resource_exhausted") || m.includes("billing");
 }
+function isFatalKeyAuthFailure(status, msg) {
+  const s = Number(status || 0);
+  const m = String(msg || "").toLowerCase();
+  return s === 401 || (s === 403 && (m.includes("api key") || m.includes("permission") || m.includes("billing"))) || m.includes("api_key_invalid");
+}
+function buildGeminiCandidateModels(env, preferLite = false) {
+  const envPrimary = String((env && env.GEMINI_MODEL) || "").trim();
+  const envLite = String((env && env.GEMINI_LITE_MODEL) || "gemini-2.5-flash-lite").trim();
+  const stdFlash = "gemini-2.5-flash";
+  const list = preferLite
+    ? [envLite, envPrimary, stdFlash, "gemini-2.5-flash-lite"]
+    : [envPrimary, stdFlash, envLite, "gemini-2.5-flash-lite"];
+  return list.filter((v, i, a) => v && a.indexOf(v) === i);
+}
+function buildGeminiGenConfig(env, baseCfg, thinkingBudgetDefault = 0) {
+  const cfg = { ...baseCfg };
+  const envBudget = env && env.GEMINI_THINKING_BUDGET != null && String(env.GEMINI_THINKING_BUDGET).trim() !== ""
+    ? Number(env.GEMINI_THINKING_BUDGET)
+    : thinkingBudgetDefault;
+  if (Number.isFinite(envBudget) && envBudget >= 0) {
+    cfg.thinkingConfig = { thinkingBudget: Math.floor(envBudget) };
+  }
+  return cfg;
+}
 
 const BLIND_EVAL_RULE =
   "STRICT BLIND RE-EVALUATION RULE (CRITICAL): The uploaded answer script may already have been graded by a human teacher. " +
@@ -811,7 +835,7 @@ async function handleEdescApi(request, env, path) {
     } catch (e) {}
     return jsonResponse({
       ok: true,
-      version: "v1.53-live",
+      version: "v1.54-live",
       r2_connected: Boolean(env.EDESC_R2),
       d1_connected: Boolean(env.DB),
       gemini_configured: Boolean(env.GEMINI_FREE_API_KEY || env.GEMINI_API_KEY || env.GEMINI_PAID_API_KEY),
@@ -1109,8 +1133,7 @@ async function handleEdescApi(request, env, path) {
         error: "GEMINI_API_KEY / GEMINI_FREE_API_KEY secret is not configured yet."
       }, 200);
     }
-    const primaryModel = env.GEMINI_MODEL || "gemini-3.8-flash";
-    const candidateModels = [primaryModel, "gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3.5-flash"].filter((v, i, a) => v && a.indexOf(v) === i);
+    const candidateModels = buildGeminiCandidateModels(env, maxMarks <= 2);
     const attemptId = String(body.attempt_id || "").trim();
     const questionId = String(body.question_id || "Q15").trim();
     const questionText = String(body.question_text || "").slice(0, 1500);
@@ -1178,10 +1201,11 @@ async function handleEdescApi(request, env, path) {
           { inline_data: { mime_type: mimeType, data: b64Data } }
         ]
       }],
-      generationConfig: {
+      generationConfig: buildGeminiGenConfig(env, {
         temperature: 0.1,
+        maxOutputTokens: 1024,
         responseMimeType: "application/json"
-      }
+      }, maxMarks <= 2 ? 0 : 256)
     });
 
     let lastErr = "No Gemini model succeeded.";
@@ -1196,7 +1220,7 @@ async function handleEdescApi(request, env, path) {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: reqPayload,
-          signal: AbortSignal.timeout(keyItem.tier === "FREE" && keyChain.length > 1 ? 14000 : 24000)
+          signal: AbortSignal.timeout(keyItem.tier === "FREE" && keyChain.length > 1 ? 22000 : 28000)
         });
       } catch (tErr) {
         lastErr = `[${keyItem.tier}] ${mdl} timeout/network: ${tErr && tErr.message ? tErr.message : String(tErr)}`;
@@ -1369,19 +1393,24 @@ async function handleEdescApi(request, env, path) {
       "Read ALL attached pages carefully in order. Match handwritten question numbers in Tamil or English (e.g., Q.15, Q15, 15, 15., (15), வி.15, 16, 17, 18, etc.) to the Question list below. If a student forgot to write a question number, match the written solution to the corresponding question by its mathematical/scientific/historical content.",
       BLIND_EVAL_RULE,
       bulkSubjProf.gradingRules,
-      "STRICT SKIP RULE: ONLY include a question in the evaluations array if the student ACTUALLY WROTE an answer for it in the PDF. NEVER emit 0-mark placeholder entries for unattempted or skipped questions! For EVERY genuinely written answer (even if mathematically wrong), award accurate step-by-step marks against the rubric and the exact 1-based page_number where it appears. Return the evaluations array in the EXACT chronological order the student wrote them (from Page 1 top to the last page bottom), NOT sorted by question number. Keep ocr_extracted_text <= 80 chars, each step note <= 50 chars, feedback_ta <= 90 chars, feedback_en <= 60 chars so JSON stays compact and valid.",
+      "STRICT SKIP RULE: ONLY include a question in the evaluations array if the student ACTUALLY WROTE an answer for it in the PDF. NEVER emit 0-mark placeholder entries for unattempted or skipped questions! For EVERY genuinely written answer (even if mathematically wrong), award accurate step-by-step marks against the rubric and the exact 1-based page_number where it appears. Return the evaluations array in the EXACT chronological order the student wrote them (from Page 1 top to the last page bottom), NOT sorted by question number. Keep ocr_extracted_text <= 60 chars, each step note <= 40 chars, feedback_ta <= 80 chars, and leave feedback_en empty to save output tokens.",
       "Questions & Rubrics:",
       qListText,
       "Respond STRICTLY as valid JSON matching this schema:",
       '{"evaluations":[{"question_id":"Q15","page_number":1,"ocr_extracted_text":"short summary","steps":[{"step":1,"awarded":1,"max":1,"note":"short note"}],"ai_suggested_marks":1.5,"confidence_score":0.92,"uncertainty_flag":false,"uncertainty_reason":"","feedback_ta":"தமிழ் பின்னூட்டம்","feedback_en":"English feedback"}]}'
     ].join("\n");
 
-    const primaryModel = env.GEMINI_MODEL || "gemini-3.8-flash";
-    const candidateModels = [primaryModel, "gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3.5-flash"].filter((v, i, a) => v && a.indexOf(v) === i);
+    const preferLiteForBatch = (section === "B");
+    const candidateModels = buildGeminiCandidateModels(env, preferLiteForBatch);
+    const bulkThinkBudget = (section === "B") ? 0 : 256;
 
     const reqPayload = JSON.stringify({
       contents: [{ parts: [{ text: bulkPrompt }, ...imgParts] }],
-      generationConfig: { temperature: 0.1, maxOutputTokens: questions.length > 8 ? 8192 : (section === "ALL" ? 4096 : 3072), responseMimeType: "application/json" }
+      generationConfig: buildGeminiGenConfig(env, {
+        temperature: 0.1,
+        maxOutputTokens: questions.length > 8 ? 6144 : (section === "ALL" ? 4096 : 2560),
+        responseMimeType: "application/json"
+      }, bulkThinkBudget)
     });
 
     const errList = [];
@@ -1396,14 +1425,15 @@ async function handleEdescApi(request, env, path) {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: reqPayload,
-          signal: AbortSignal.timeout(keyItem.tier === "FREE" && keyChain.length > 1 ? (imgParts.length >= 16 || r2Keys.length >= 8 || questions.length > 8 ? 38000 : 26000) : (imgParts.length >= 16 || r2Keys.length >= 8 || questions.length > 8 ? 60000 : 42000))
+          signal: AbortSignal.timeout(keyItem.tier === "FREE" && keyChain.length > 1 ? (imgParts.length >= 16 || r2Keys.length >= 8 || questions.length > 8 ? 48000 : 32000) : (imgParts.length >= 16 || r2Keys.length >= 8 || questions.length > 8 ? 60000 : 42000))
         });
         const gJson = await gResp.json().catch(() => null);
         if (!gResp.ok || !gJson) {
           const msg = (gJson && gJson.error && gJson.error.message) || `HTTP ${gResp.status}`;
           errList.push(`[${keyItem.tier}] ${mdl}: ${msg}`);
           lastErr = errList.join(" | ");
-          if (isQuotaOrKeyFailure(gResp.status, msg)) { jumpToPaidKey = true; break; }
+          // Only abort FREE key early on invalid/unauthorized key; on HTTP 429 (model-specific RPM/RPD), try the next model (e.g. flash-lite) on FREE key FIRST!
+          if (isFatalKeyAuthFailure(gResp.status, msg)) { jumpToPaidKey = true; break; }
           continue;
         }
         const rawTxt = gJson.candidates?.[0]?.content?.parts?.[0]?.text || "";
@@ -1635,13 +1665,19 @@ async function handleEdescApi(request, env, path) {
     ].filter(Boolean).join("\n");
 
     parts.push({ text: recheckPrompt });
-    for (const sp of scriptParts) parts.push(sp);
+    const needsVisualRecheck = !prevOcr || prevOcr.trim().length < 12 || /(எழுதி|பார்|மீண்டும்|சரிபார்|தவறு|மதிப்பெண்|கூட்டு|பக்கம்|படி|wrote|written|check|recheck|sheet|page|script|mark|wrong|step|diagram|graph)/i.test(stuMsg);
+    if (needsVisualRecheck) {
+      for (const sp of scriptParts) parts.push(sp);
+    }
 
-    const primaryModel = env.GEMINI_MODEL || "gemini-3.8-flash";
-    const candidateModels = [primaryModel, "gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3.5-flash"].filter((v, i, a) => v && a.indexOf(v) === i);
+    const candidateModels = buildGeminiCandidateModels(env, true);
     const reqPayload = JSON.stringify({
       contents: [{ parts }],
-      generationConfig: { temperature: 0.1, responseMimeType: "application/json" }
+      generationConfig: buildGeminiGenConfig(env, {
+        temperature: 0.1,
+        maxOutputTokens: 768,
+        responseMimeType: "application/json"
+      }, 0)
     });
 
     let parsed = null;
@@ -1666,7 +1702,7 @@ async function handleEdescApi(request, env, path) {
             break;
           } else {
             lastErr = `[${keyItem.tier}] ${mdl} HTTP ${gResp.status}`;
-            if ((gResp.status === 429 || gResp.status === 403 || gResp.status >= 500) && keyItem.tier === "FREE" && keyChain.length > 1) {
+            if (isFatalKeyAuthFailure(gResp.status, "") && keyItem.tier === "FREE" && keyChain.length > 1) {
               switchKey = true;
               break;
             }
