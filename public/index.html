@@ -4092,11 +4092,57 @@ async function decideStudentRetake(attemptId, decision, stuLabel) {
   }
 }
 
-async function resetStudentAttempt(attemptId, stuLabel) {
+let _pendingResetAttemptId = '';
+let _pendingResetStuLabel = '';
+
+function ensureResetAttemptModal() {
+  if (document.getElementById('resetAttemptModal')) return;
+  const div = document.createElement('div');
+  div.id = 'resetAttemptModal';
+  div.style.cssText = 'display:none;position:fixed;inset:0;background:rgba(15,23,42,0.72);z-index:10020;align-items:center;justify-content:center;padding:16px;';
+  div.innerHTML = `
+    <div style="background:#fff;border-radius:16px;max-width:440px;width:100%;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,0.3);text-align:left;">
+      <h3 style="margin:0 0 8px;color:#b91c1c;font-size:1.04rem;">🔄 மாணவர் தேர்வை Reset செய்யவா?</h3>
+      <p id="resetModalMsg" style="margin:0 0 12px;font-size:0.84rem;color:#334155;line-height:1.55;"></p>
+      <label style="display:block;font-size:0.78rem;font-weight:700;color:#475569;margin-bottom:4px;">Reset காரணம் (விருப்பம்):</label>
+      <input id="resetReasonInput" type="text" value="தவறாக சமர்ப்பித்தார் / மீண்டும் எழுத அனுமதி" style="width:100%;padding:8px 10px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:0.84rem;margin-bottom:14px;" />
+      <div id="resetModalBtns" style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-outline" style="flex:1;padding:9px;font-weight:700;" onclick="closeResetAttemptModal()">ரத்து செய்</button>
+        <button type="button" id="btnConfirmResetAtt" class="btn btn-primary" style="flex:1;padding:9px;background:#dc2626;border-color:#dc2626;font-weight:800;" onclick="executeResetStudentAttempt()">🔄 ஆம், Reset செய்</button>
+      </div>
+    </div>`;
+  document.body.appendChild(div);
+}
+
+function closeResetAttemptModal() {
+  const m = document.getElementById('resetAttemptModal');
+  if (m) m.style.display = 'none';
+  _pendingResetAttemptId = '';
+  _pendingResetStuLabel = '';
+}
+
+function resetStudentAttempt(attemptId, stuLabel) {
   if (!attemptId) return;
-  const ok = window.confirm(`⚠️ "${stuLabel || attemptId}" மாணவரின் இந்தத் தேர்வை Reset செய்யவா?\n\nஇதை Reset செய்தால் மாணவரின் பழைய விடைத்தாள்கள் நீக்கப்பட்டு, மாணவர் மீண்டும் தேர்வு #01-ஐ புதிதாக எழுத முடியும்.`);
-  if (!ok) return;
-  const reason = window.prompt('Reset செய்வதற்கான காரணம் (விருப்பம்):', 'தவறாக சமர்ப்பித்தார் / மீண்டும் எழுத அனுமதி') || 'ஆசிரியர் மறுதேர்வு அனுமதி';
+  ensureResetAttemptModal();
+  _pendingResetAttemptId = attemptId;
+  _pendingResetStuLabel = stuLabel || attemptId;
+  const msgEl = document.getElementById('resetModalMsg');
+  if (msgEl) {
+    msgEl.innerHTML = `<strong>${escHtmlLocal(_pendingResetStuLabel)}</strong> மாணவரின் இந்தத் தேர்வை Reset செய்தால் பழைய விடைத்தாள்கள் நீக்கப்பட்டு, மாணவர் மீண்டும் புதிதாகத் தேர்வெழுத முடியும்.`;
+  }
+  const btn = document.getElementById('btnConfirmResetAtt');
+  if (btn) { btn.disabled = false; btn.textContent = '🔄 ஆம், Reset செய்'; }
+  const m = document.getElementById('resetAttemptModal');
+  if (m) m.style.display = 'flex';
+}
+
+async function executeResetStudentAttempt() {
+  const attemptId = _pendingResetAttemptId;
+  const stuLabel = _pendingResetStuLabel;
+  if (!attemptId) return;
+  const btn = document.getElementById('btnConfirmResetAtt');
+  const reason = (document.getElementById('resetReasonInput') && document.getElementById('resetReasonInput').value.trim()) || 'ஆசிரியர் மறுதேர்வு அனுமதி';
+  if (btn) { btn.disabled = true; btn.textContent = '⏳ Reset ஆகிறது...'; }
   try {
     const resp = await fetch('/api/edesc/reset-attempt', {
       method: 'POST',
@@ -4106,8 +4152,10 @@ async function resetStudentAttempt(attemptId, stuLabel) {
     const d = await resp.json().catch(() => ({}));
     if (!resp.ok || !d.ok) {
       showToast('⚠️ Reset தோல்வி: ' + (d.error || 'மீண்டும் முயற்சிக்கவும்.'));
+      if (btn) { btn.disabled = false; btn.textContent = '🔄 ஆம், Reset செய்'; }
       return;
     }
+    closeResetAttemptModal();
     if (state.attemptId === attemptId) {
       state.loadedAttempt = null;
       state.loadedMcqResponses = [];
@@ -4123,6 +4171,7 @@ async function resetStudentAttempt(attemptId, stuLabel) {
     showToast(`✅ ${stuLabel || 'மாணவர்'} தேர்வு Reset செய்யப்பட்டது! இப்போது மாணவர் மீண்டும் தேர்வெழுதலாம்.`);
   } catch (e) {
     showToast('⚠️ Reset இணையப் பிழை. மீண்டும் முயற்சிக்கவும்.');
+    if (btn) { btn.disabled = false; btn.textContent = '🔄 ஆம், Reset செய்'; }
   }
 }
 

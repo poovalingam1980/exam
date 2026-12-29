@@ -559,11 +559,12 @@ function isFatalKeyAuthFailure(status, msg) {
 }
 function buildGeminiCandidateModels(env, preferLite = false) {
   const envPrimary = String((env && env.GEMINI_MODEL) || "").trim();
-  const envLite = String((env && env.GEMINI_LITE_MODEL) || "gemini-2.5-flash-lite").trim();
-  const stdFlash = "gemini-2.5-flash";
+  const envLite = String((env && env.GEMINI_LITE_MODEL) || "gemini-3.5-flash-lite").trim();
+  const stdFlash = "gemini-3.8-flash";
+  const fallbackFlash = "gemini-3.5-flash";
   const list = preferLite
-    ? [envLite, envPrimary, stdFlash, "gemini-2.5-flash-lite", "gemini-2.0-flash"]
-    : [envPrimary, stdFlash, envLite, "gemini-2.5-flash-lite", "gemini-2.0-flash"];
+    ? [envLite, envPrimary, stdFlash, "gemini-3.5-flash-lite", fallbackFlash]
+    : [envPrimary, stdFlash, envLite, "gemini-3.5-flash-lite", fallbackFlash];
   return list.filter((v, i, a) => v && a.indexOf(v) === i);
 }
 function extractGeminiText(gJson) {
@@ -575,7 +576,7 @@ function extractGeminiText(gJson) {
 function buildGeminiGenConfig(env, baseCfg, thinkingBudgetDefault = 0, modelName = "") {
   const cfg = { ...baseCfg };
   const mLow = String(modelName || "").toLowerCase();
-  const supportsBudget = mLow.includes("2.5-flash") && !mLow.includes("lite");
+  const supportsBudget = (mLow.includes("3.8-flash") || mLow.includes("3.5-flash")) && !mLow.includes("lite");
   if (supportsBudget) {
     const envBudget = env && env.GEMINI_THINKING_BUDGET != null && String(env.GEMINI_THINKING_BUDGET).trim() !== ""
       ? Number(env.GEMINI_THINKING_BUDGET)
@@ -867,7 +868,7 @@ async function handleEdescApi(request, env, path) {
     } catch (e) {}
     return jsonResponse({
       ok: true,
-      version: "v1.57-live",
+      version: "v1.58-live",
       r2_connected: Boolean(env.EDESC_R2),
       d1_connected: Boolean(env.DB),
       gemini_configured: Boolean(env.GEMINI_FREE_API_KEY || env.GEMINI_API_KEY || env.GEMINI_PAID_API_KEY),
@@ -2037,8 +2038,9 @@ async function handleEdescApi(request, env, path) {
       }
     }
 
-    // Delete D1 child records & parent attempt row so student can retake Exam #01
+    // Delete ALL D1 child records (including edesc_ai_chats) & parent attempt row so student can retake cleanly
     for (const delSql of [
+      `DELETE FROM edesc_ai_chats WHERE attempt_id = ?`,
       `DELETE FROM edesc_teacher_approvals WHERE attempt_id = ?`,
       `DELETE FROM edesc_ai_evaluations WHERE attempt_id = ?`,
       `DELETE FROM edesc_answer_files WHERE attempt_id = ?`,
@@ -2046,6 +2048,10 @@ async function handleEdescApi(request, env, path) {
       `DELETE FROM edesc_attempts WHERE attempt_id = ?`
     ]) {
       await env.DB.prepare(delSql).bind(attemptId).run().catch(() => {});
+    }
+    const stillThere = await env.DB.prepare(`SELECT attempt_id FROM edesc_attempts WHERE attempt_id = ?`).bind(attemptId).first().catch(() => null);
+    if (stillThere) {
+      return jsonResponse({ ok: false, error: "தரவுத்தளத்தில் பழைய பதிவை நீக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்." }, 500);
     }
 
     // Record immutable audit trail
