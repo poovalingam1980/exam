@@ -303,6 +303,14 @@
       padding: 1px 4px 0;
       text-align: center;
     }
+    .m-paren {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 1px;
+    }
+    .m-paren::before { content: '('; font-size: 2.1em; font-weight: 300; line-height: 1; margin-right: 1px; }
+    .m-paren::after { content: ')'; font-size: 2.1em; font-weight: 300; line-height: 1; margin-left: 1px; }
     .m-abs {
       display: inline-flex;
       align-items: center;
@@ -316,6 +324,26 @@
       height: 2.35em;
       background: currentColor;
       margin: 0 2px;
+    }
+    .m-sqrt-tall {
+      display: inline-flex;
+      align-items: stretch;
+      vertical-align: middle;
+      margin: 0 2px;
+    }
+    .m-sqrt-tall::before {
+      content: '√';
+      font-size: 2.35em;
+      line-height: 0.92;
+      font-weight: 400;
+      margin-right: -1px;
+      align-self: center;
+    }
+    .m-sqrt-tall .m-rad-tall {
+      border-top: 1.6px solid currentColor;
+      padding: 2px 4px 0;
+      display: inline-flex;
+      align-items: center;
     }
     .m-sqrt {
       display: inline-flex;
@@ -5530,9 +5558,14 @@ function renderStudentAiReviewCards() {
       <div style="font-weight:900;color:#991b1b;font-size:0.84rem;margin-bottom:6px;">❌ தவறான / விடையளிக்காத 1 மதிப்பெண் வினாக்கள் (${wrongMcqs.length})</div>
       ${wrongMcqs.map(wq => {
         const sel = (state.mcq && state.mcq[wq.id]) || '';
-        return `<div style="font-size:0.79rem;color:#1e293b;padding:5px 0;border-top:1px dashed #fecaca;">
-          <strong>Q.${wq.qNo}.</strong> ${escHtmlLocal((wq.ta || wq.en || '').slice(0, 120))}
-          <div style="margin-top:2px;font-weight:700;"><span style="color:#b91c1c;">உங்கள் விடை: ${sel || 'விடுபட்டது'} (0/1)</span> • <span style="color:#047857;">சரியான விடை: (${wq.ans})</span></div>
+        const corrOpt = (wq.opts || []).find(o => o.k === wq.ans);
+        const corrValHtml = corrOpt ? (corrOpt.html || escHtmlLocal(currentLang === 'ta' ? (corrOpt.ta || corrOpt.en) : (corrOpt.en || corrOpt.ta))) : '';
+        const qDispHtml = currentLang === 'ta' ? (wq.ta_html || escHtmlLocal((wq.ta || wq.en || '').slice(0, 140))) : (wq.en_html || escHtmlLocal((wq.en || wq.ta || '').slice(0, 140)));
+        const expDispHtml = wq.exp_html || escHtmlLocal(currentLang === 'ta' ? (wq.expTa || wq.expEn || '') : (wq.expEn || wq.expTa || ''));
+        return `<div style="font-size:0.8rem;color:#1e293b;padding:6px 0;border-top:1px dashed #fecaca;line-height:1.55;">
+          <div><strong>Q.${wq.qNo}.</strong> ${qDispHtml}</div>
+          <div style="margin-top:3px;font-weight:700;"><span style="color:#b91c1c;">உங்கள் விடை: ${sel || 'விடுபட்டது'} (0/1)</span> • <span style="color:#047857;">சரியான விடை: (${wq.ans}) ${corrValHtml}</span></div>
+          ${expDispHtml ? `<div style="margin-top:4px;padding:5px 8px;background:#fff;border:1px solid #fecaca;border-radius:8px;color:#334155;font-size:0.78rem;">💡 <strong>விளக்கம்:</strong> ${expDispHtml}</div>` : ''}
         </div>`;
       }).join('')}
     </div>`;

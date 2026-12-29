@@ -189,7 +189,8 @@
     "expTa": "(15×16/2)² − (15×16/2) = 120² − 120 = 14400 − 120 = 14280.",
     "expEn": "(15×16/2)² − (15×16/2) = 14400 − 120 = 14280.",
     "en_html": "The value of (1<sup>3</sup> + 2<sup>3</sup> + 3<sup>3</sup> + &middot;&middot;&middot; + 15<sup>3</sup>) &minus; (1 + 2 + 3 + &middot;&middot;&middot; + 15) is",
-    "ta_html": "(1<sup>3</sup> + 2<sup>3</sup> + 3<sup>3</sup> + &middot;&middot;&middot; + 15<sup>3</sup>) &minus; (1 + 2 + 3 + &middot;&middot;&middot; + 15) -இன் மதிப்பு:"
+    "ta_html": "(1<sup>3</sup> + 2<sup>3</sup> + 3<sup>3</sup> + &middot;&middot;&middot; + 15<sup>3</sup>) &minus; (1 + 2 + 3 + &middot;&middot;&middot; + 15) -இன் மதிப்பு:",
+    "exp_html": "<span class=\"m-paren\"><span class=\"m-frac\"><span class=\"m-num\">15 &times; 16</span><span class=\"m-den\">2</span></span></span><sup style=\"font-size:0.78em;vertical-align:top;\">2</sup> &minus; <span class=\"m-frac\"><span class=\"m-num\">15 &times; 16</span><span class=\"m-den\">2</span></span> = 14400 &minus; 120 = <strong>14280</strong>"
   },
   {
     "id": "Q06",
@@ -233,7 +234,8 @@
     "expTa": "√((256x²z⁴)/(25y²)) = (16/5) |xz² / y|.",
     "expEn": "√((256x²z⁴)/(25y²)) = (16/5) |xz² / y|.",
     "en_html": "The square root of <span class=\"m-frac\"><span class=\"m-num\">256<em>x</em><sup>8</sup><em>y</em><sup>4</sup><em>z</em><sup>10</sup></span><span class=\"m-den\">25<em>x</em><sup>6</sup><em>y</em><sup>6</sup><em>z</em><sup>6</sup></span></span> is equal to",
-    "ta_html": "<span class=\"m-frac\"><span class=\"m-num\">256<em>x</em><sup>8</sup><em>y</em><sup>4</sup><em>z</em><sup>10</sup></span><span class=\"m-den\">25<em>x</em><sup>6</sup><em>y</em><sup>6</sup><em>z</em><sup>6</sup></span></span> -இன் வர்க்கமூலம்:"
+    "ta_html": "<span class=\"m-frac\"><span class=\"m-num\">256<em>x</em><sup>8</sup><em>y</em><sup>4</sup><em>z</em><sup>10</sup></span><span class=\"m-den\">25<em>x</em><sup>6</sup><em>y</em><sup>6</sup><em>z</em><sup>6</sup></span></span> -இன் வர்க்கமூலம்:",
+    "exp_html": "<span class=\"m-sqrt-tall\"><span class=\"m-rad-tall\"><span class=\"m-frac\"><span class=\"m-num\">256<em>x</em><sup>2</sup><em>z</em><sup>4</sup></span><span class=\"m-den\">25<em>y</em><sup>2</sup></span></span></span></span> = <span class=\"m-frac\"><span class=\"m-num\">16</span><span class=\"m-den\">5</span></span><span class=\"m-abs\"><span class=\"m-frac\"><span class=\"m-num\"><em>x</em><em>z</em><sup>2</sup></span><span class=\"m-den\"><em>y</em></span></span></span>"
   },
   {
     "id": "Q07",
@@ -309,7 +311,8 @@
     ],
     "ans": "C",
     "expTa": "பக்க அளவுகள் = 1, 1, √(1² + 1²) = √2. சுற்றளவு = 1 + 1 + √2 = 2 + √2.",
-    "expEn": "Side lengths are 1, 1, √(1² + 1²) = √2; perimeter = 2 + √2."
+    "expEn": "Side lengths are 1, 1, √(1² + 1²) = √2; perimeter = 2 + √2.",
+    "exp_html": "பக்க அளவுகள் = 1, 1, <span class=\"m-sqrt\">√<span class=\"m-rad\">1<sup>2</sup> + 1<sup>2</sup></span></span> = <span class=\"m-sqrt\">√<span class=\"m-rad\">2</span></span>. சுற்றளவு = 2 + <span class=\"m-sqrt\">√<span class=\"m-rad\">2</span></span>"
   },
   {
     "id": "Q09",
@@ -391,7 +394,8 @@
     "expTa": "செங்குத்துக் கோட்டின் சாய்வு = −1/m = −1/(1/√3) = −√3.",
     "expEn": "Perpendicular slope = −1/m = −√3.",
     "en_html": "If slope of the line <em>PQ</em> is <span class=\"m-frac\"><span class=\"m-num\">1</span><span class=\"m-den\"><span class=\"m-sqrt\">√<span class=\"m-rad\">3</span></span></span></span> then slope of the perpendicular bisector of <em>PQ</em> is",
-    "ta_html": "<em>PQ</em> என்ற கோட்டின் சாய்வு <span class=\"m-frac\"><span class=\"m-num\">1</span><span class=\"m-den\"><span class=\"m-sqrt\">√<span class=\"m-rad\">3</span></span></span></span> எனில், <em>PQ</em>-க்கு செங்குத்தான இருசமவெட்டியின் சாய்வு:"
+    "ta_html": "<em>PQ</em> என்ற கோட்டின் சாய்வு <span class=\"m-frac\"><span class=\"m-num\">1</span><span class=\"m-den\"><span class=\"m-sqrt\">√<span class=\"m-rad\">3</span></span></span></span> எனில், <em>PQ</em>-க்கு செங்குத்தான இருசமவெட்டியின் சாய்வு:",
+    "exp_html": "செங்குத்துக் கோட்டின் சாய்வு = <span class=\"m-frac\"><span class=\"m-num\">−1</span><span class=\"m-den\"><em>m</em></span></span> = <span class=\"m-frac\"><span class=\"m-num\">−1</span><span class=\"m-den\"><span class=\"m-frac\"><span class=\"m-num\">1</span><span class=\"m-den\"><span class=\"m-sqrt\">√<span class=\"m-rad\">3</span></span></span></span></span></span> = <strong>−<span class=\"m-sqrt\">√<span class=\"m-rad\">3</span></span></strong>"
   },
   {
     "id": "Q11",
@@ -435,7 +439,8 @@
     "expTa": "sin θ = cos θ ⇒ θ = 45°, tan θ = 1, sin²θ = 1/2. எனவே 2(1) + 1/2 − 1 = 3/2.",
     "expEn": "tan θ = 1, sin²θ = 1/2 ⇒ 2 + 1/2 − 1 = 3/2.",
     "en_html": "If sin <em>θ</em> = cos <em>θ</em>, then 2 tan<sup>2</sup> <em>θ</em> + sin<sup>2</sup> <em>θ</em> − 1 is equal to",
-    "ta_html": "sin <em>θ</em> = cos <em>θ</em> எனில், 2 tan<sup>2</sup> <em>θ</em> + sin<sup>2</sup> <em>θ</em> − 1 -இன் மதிப்பு:"
+    "ta_html": "sin <em>θ</em> = cos <em>θ</em> எனில், 2 tan<sup>2</sup> <em>θ</em> + sin<sup>2</sup> <em>θ</em> − 1 -இன் மதிப்பு:",
+    "exp_html": "sin <em>θ</em> = cos <em>θ</em> &rArr; <em>θ</em> = 45&deg;, tan <em>θ</em> = 1, sin<sup>2</sup><em>θ</em> = <span class=\"m-frac\"><span class=\"m-num\">1</span><span class=\"m-den\">2</span></span> &rArr; 2(1) + <span class=\"m-frac\"><span class=\"m-num\">1</span><span class=\"m-den\">2</span></span> &minus; 1 = <strong><span class=\"m-frac\"><span class=\"m-num\">3</span><span class=\"m-den\">2</span></span></strong>"
   },
   {
     "id": "Q12",
@@ -479,7 +484,8 @@
     "expTa": "ஒவ்வொரு தரவு மதிப்புடனும் ஒரு மாறிலியைக் கூட்டும்போது திட்டவிலக்கம் மாறாது; எனவே √2.",
     "expEn": "Adding a constant to every observation does not change the standard deviation (√2).",
     "en_html": "The standard deviation of a data is <span class=\"m-sqrt\">√<span class=\"m-rad\">2</span></span>. If 2 is added to each value, the standard deviation of the new data is",
-    "ta_html": "ஒரு தரவின் திட்டவிலக்கம் <span class=\"m-sqrt\">√<span class=\"m-rad\">2</span></span> ஆகும். ஒவ்வொரு மதிப்புடனும் 2-ஐக் கூட்டினால் கிடைக்கும் புதிய தரவின் திட்டவிலக்கம்:"
+    "ta_html": "ஒரு தரவின் திட்டவிலக்கம் <span class=\"m-sqrt\">√<span class=\"m-rad\">2</span></span> ஆகும். ஒவ்வொரு மதிப்புடனும் 2-ஐக் கூட்டினால் கிடைக்கும் புதிய தரவின் திட்டவிலக்கம்:",
+    "exp_html": "ஒவ்வொரு தரவு மதிப்புடனும் ஒரு மாறிலியைக் கூட்டும்போது திட்டவிலக்கம் மாறாது; எனவே <strong><span class=\"m-sqrt\">√<span class=\"m-rad\">2</span></span></strong>"
   },
   {
     "id": "Q13",
@@ -523,7 +529,8 @@
     "expTa": "P(சிவப்பு) = சிவப்பு / மொத்தம் = p / (p + q + r).",
     "expEn": "P(red) = red / total = p / (p + q + r).",
     "en_html": "The probability a red marble selected at random from a jar containing <em>p</em> red, <em>q</em> blue and <em>r</em> green marbles is",
-    "ta_html": "<em>p</em> சிவப்பு, <em>q</em> நீல மற்றும் <em>r</em> பச்சை நிறக் கூழாங்கற்கள் உள்ள ஒரு குடுவையிலிருந்து சமவாய்ப்பு முறையில் எடுக்கப்படும் ஒரு கூழாங்கல் சிவப்பாக இருப்பதற்கான நிகழ்தகவு:"
+    "ta_html": "<em>p</em> சிவப்பு, <em>q</em> நீல மற்றும் <em>r</em> பச்சை நிறக் கூழாங்கற்கள் உள்ள ஒரு குடுவையிலிருந்து சமவாய்ப்பு முறையில் எடுக்கப்படும் ஒரு கூழாங்கல் சிவப்பாக இருப்பதற்கான நிகழ்தகவு:",
+    "exp_html": "<em>P</em>(சிவப்பு) = <span class=\"m-frac\"><span class=\"m-num\"><em>p</em></span><span class=\"m-den\"><em>p</em> + <em>q</em> + <em>r</em></span></span>"
   },
   {
     "id": "Q14",
@@ -567,7 +574,8 @@
     "expTa": "மொத்த நோட்டுகள் = 10 + 15 + 25 = 50. P(₹500 அல்லது ₹200) = (15 + 25)/50 = 40/50 = 4/5.",
     "expEn": "Total notes = 50; P(₹500 or ₹200) = (15 + 25)/50 = 4/5.",
     "en_html": "A purse contains 10 notes of ₹2000, 15 notes of ₹500, and 25 notes of ₹200. One note is drawn at random. What is the probability that the note is either a ₹500 note or ₹200 note?",
-    "ta_html": "ஒரு பணப்பையில் ₹2000 நோட்டுகள் 10-ம், ₹500 நோட்டுகள் 15-ம், ₹200 நோட்டுகள் 25-ம் உள்ளன. சமவாய்ப்பு முறையில் ஒரு நோட்டு எடுக்கப்படுகிறது எனில், அந்நோட்டு ₹500 நோட்டாகவோ அல்லது ₹200 நோட்டாகவோ இருப்பதற்கான நிகழ்தகவு என்ன?"
+    "ta_html": "ஒரு பணப்பையில் ₹2000 நோட்டுகள் 10-ம், ₹500 நோட்டுகள் 15-ம், ₹200 நோட்டுகள் 25-ம் உள்ளன. சமவாய்ப்பு முறையில் ஒரு நோட்டு எடுக்கப்படுகிறது எனில், அந்நோட்டு ₹500 நோட்டாகவோ அல்லது ₹200 நோட்டாகவோ இருப்பதற்கான நிகழ்தகவு என்ன?",
+    "exp_html": "மொத்த நோட்டுகள் = 50. <em>P</em>(₹500 அல்லது ₹200) = <span class=\"m-frac\"><span class=\"m-num\">15 + 25</span><span class=\"m-den\">50</span></span> = <span class=\"m-frac\"><span class=\"m-num\">40</span><span class=\"m-den\">50</span></span> = <strong><span class=\"m-frac\"><span class=\"m-num\">4</span><span class=\"m-den\">5</span></span></strong>"
   },
   {
     "id": "Q15",
