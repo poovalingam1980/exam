@@ -1748,12 +1748,12 @@ const EXAM_CATALOG = {
   },
   SVG_10_MATH_PRE_HY_01: {
     exam_id: 'SVG_10_MATH_PRE_HY_01',
-    exam_no: 'Pre-HY',
+    exam_no: 'மாதிரி-1',
     subject_code: 'MAT',
-    pill: 'LIVE • முன் அரையாண்டு (100m)',
-    title_ta: '10-ஆம் வகுப்பு கணிதம் — முன் அரையாண்டுத் தேர்வு (100 மதிப்பெண்கள் • 3 மணி நேரம்)',
-    title_en: 'Class X Mathematics — Pre Half Yearly Examination (100 Marks • 3.00 Hours)',
-    short_ta: 'முன் அரையாண்டு • கணிதம் (100m)',
+    pill: 'LIVE • மாதிரித் தேர்வு-1 (100m)',
+    title_ta: '10-ஆம் வகுப்பு கணிதம் — மாதிரித் தேர்வு - 1 (100 மதிப்பெண்கள் • 3 மணி நேரம்)',
+    title_en: 'Class X Mathematics — Model Test - 1 (100 Marks • 3.00 Hours)',
+    short_ta: 'மாதிரித் தேர்வு - 1 • கணிதம் (100m)',
     json_file: './class10_maths_pre_hy.json?v=1.46',
     total_marks: 100, mcq_marks: 14, desc_marks: 86, duration_sec: 180 * 60,
     desc_range: 'Q.15 – Q.44',
@@ -3128,6 +3128,9 @@ async function submitStudentAttempt() {
     const s = document.getElementById('examDoneSummary');
     if (s) s.textContent = '🤖 உங்கள் விடைத்தாள்கள் AI மூலம் படிநிலையாகத் திருத்தப்படுகின்றன... தயவுசெய்து சிறிது நேரம் காத்திருக்கவும்.';
     if (m) m.style.display = 'flex';
+    const cb = document.getElementById('stuCongratsBanner');
+    if (cb) cb.style.display = 'block';
+    if (typeof launchExamConfetti === 'function') launchExamConfetti();
     if (typeof startStudentAiEvalTimer === 'function') startStudentAiEvalTimer('AI திருத்தம் தொடங்குகிறது...');
     try {
       const anyBulk = hasBulkAll || hasPdfAll || hasBulkB || hasBulkC || hasPdfB || hasPdfC;
@@ -4641,10 +4644,16 @@ window.addEventListener('keydown', (e) => {
 <!-- POST-EXAM 3-TIER AI REVIEW, CHAT & TEACHER FORWARD MODAL (v1.30-live) -->
 <div id="examDoneModal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,0.78);z-index:9999;align-items:center;justify-content:center;padding:14px;">
   <div style="background:#fff;border-radius:18px;max-width:780px;width:100%;max-height:92vh;overflow-y:auto;padding:22px;text-align:left;box-shadow:0 24px 60px rgba(0,0,0,0.35);">
+    <div id="stuCongratsBanner" style="display:none;text-align:center;background:linear-gradient(135deg,#eff6ff 0%,#ecfdf5 100%);border:1.5px solid #93c5fd;border-radius:14px;padding:14px 12px 12px;margin-bottom:12px;">
+      <div style="width:52px;height:52px;margin:0 auto 6px;border-radius:50%;background:linear-gradient(135deg,#3b82f6,#1d4ed8);display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.65rem;box-shadow:0 8px 20px rgba(59,130,246,0.35);animation:stuPopIn 0.55s cubic-bezier(0.34,1.56,0.64,1);">✓</div>
+      <div style="font-size:1.15rem;font-weight:900;color:#0f172a;">🎉 வாழ்த்துகள்! / Congratulations!</div>
+      <div style="font-size:0.81rem;color:#334155;font-weight:700;margin-top:2px;">தேர்வு வெற்றிகரமாகச் சமர்ப்பிக்கப்பட்டது • Exam submitted successfully!</div>
+    </div>
+    <style>@keyframes stuPopIn{0%{transform:scale(0.3);opacity:0}70%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}@keyframes stuMicPulse{0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,0.5)}50%{box-shadow:0 0 0 8px rgba(220,38,38,0)}}</style>
     <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1.5px solid #e2e8f0;padding-bottom:10px;margin-bottom:12px;">
       <div>
         <h3 style="margin:0;color:#0f766e;font-size:1.12rem;">🤖 உடனடி AI விடைத்தாள் மதிப்பீடு &amp; உரையாடல்</h3>
-        <div style="font-size:0.78rem;color:#64748b;margin-top:2px;">படிநிலை மதிப்பெண்ணைச் சரிபார்க்கவும் • சந்தேகம் இருந்தால் AI-உடன் உரையாடலாம் • திருப்தி இல்லையென்றால் ஆசிரியருக்கு Forward செய்யலாம்</div>
+        <div style="font-size:0.78rem;color:#64748b;margin-top:2px;">முழு மதிப்பெண் கிடைக்காத வினாக்களைச் சரிபார்த்து AI-உடன் உரை அல்லது குரல் மூலம் உரையாடலாம்</div>
       </div>
       <span id="stuAiScorePill" style="background:#eff6ff;color:#1e3a8a;border:1.5px solid #93c5fd;padding:6px 12px;border-radius:999px;font-weight:900;font-size:0.86rem;">⏳ மதிப்பீடு நடக்கிறது...</span>
     </div>
@@ -4661,10 +4670,10 @@ window.addEventListener('keydown', (e) => {
     <div id="stuAiReviewCards" style="display:flex;flex-direction:column;gap:12px;margin-bottom:14px;"></div>
 
     <div id="stuAiDecisionBar" style="display:none;background:#f0fdf4;border:1.5px solid #86efac;border-radius:12px;padding:12px;margin-bottom:12px;">
-      <div style="font-size:0.82rem;font-weight:800;color:#166534;margin-bottom:8px;">இந்த AI மதிப்பீட்டில் உங்கள் முடிவைத் தேர்ந்தெடுக்கவும்:</div>
+      <div style="font-size:0.82rem;font-weight:800;color:#166534;margin-bottom:8px;">இந்த AI மதிப்பீட்டில் உங்கள் முடிவைத் தேர்ந்தெடுக்கவும் / Choose your decision:</div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;">
-        <button type="button" id="btnAcceptAiScore" class="btn btn-primary" style="flex:1;min-width:210px;background:#059669;padding:11px;" onclick="acceptStudentAiResult()">✅ AI மதிப்பீட்டில் திருப்தி — முடிவை ஏற்றுக்கொள்</button>
-        <button type="button" id="btnForwardTeacher" class="btn btn-outline" style="flex:1;min-width:210px;border-color:#d97706;color:#b45309;background:#fffbeb;padding:11px;font-weight:800;" onclick="escalateStudentToTeacher()">👩‍🏫 திருப்தி இல்லை — கணித ஆசிரியருக்கு அனுப்பு (Forward)</button>
+        <button type="button" id="btnAcceptAiScore" class="btn btn-primary" style="flex:1;min-width:230px;background:#059669;padding:11px;font-weight:900;" onclick="acceptStudentAiResult()">✅ AI மதிப்பீட்டை ஏற்றுக்கொள்கிறேன் (I Accept AI Evaluation)</button>
+        <button type="button" id="btnForwardTeacher" class="btn btn-outline" style="flex:1;min-width:210px;border-color:#d97706;color:#b45309;background:#fffbeb;padding:11px;font-weight:800;" onclick="escalateStudentToTeacher()">👩‍🏫 ஆசிரியர் மறுஆய்விற்கு அனுப்பு (Forward to Teacher)</button>
       </div>
     </div>
 
@@ -5184,42 +5193,17 @@ async function openStudentAiReviewInModal(attemptId, mcqScore) {
 
     if (pillEl) pillEl.textContent = `MCQ: ${_stuReviewState.mcqScore}/${meta.mcq_marks || 14} + AI: ${_stuReviewState.descScore}/${_stuReviewState.descMax} = ${tot}/${_stuReviewState.totalMarks}`;
     const hasUploadedFiles = Boolean(d && Array.isArray(d.files) && d.files.length > 0);
-    const evalQNums = Object.keys(_mMap).map(k => Number(k.replace(/^Q/, ''))).filter(n => !isNaN(n));
-    const hasB = evalQNums.some(n => n >= 15 && n <= 28);
-    const hasC = evalQNums.some(n => n >= 29 && n <= 42);
-    const missingSecs = [];
-    if (_capRes.is100 && hasUploadedFiles) {
-      if (!hasB) missingSecs.push('பகுதி II (2m)');
-      if (!hasC) missingSecs.push('பகுதி III (5m)');
-    }
-    const isIncomplete = hasUploadedFiles && (!evals.length || _stuReviewState.descScore === 0 || missingSecs.length > 0);
-    const retryBtnHtml = isIncomplete
-      ? `<div style="margin-top:8px;"><button type="button" id="btnStuRetryAi" class="btn btn-primary btn-sm" style="background:#0f766e;" onclick="retryStudentAiEvaluation()">🔄 விடுபட்ட பகுதிகளை AI திருத்து (Re-Evaluate Answer Sheet)</button></div>`
-      : '';
     if (sumEl) {
-      if (missingSecs.length > 0) {
-        sumEl.innerHTML = `⚠️ <strong>முக்கிய அறிவிப்பு:</strong> ${missingSecs.join(' & ')} விடைகள் இன்னும் AI மதிப்பீட்டில் சேரவில்லை. முதலில் கீழே உள்ள <strong>"🔄 விடுபட்ட பகுதிகளை AI திருத்து"</strong> பொத்தானை அழுத்தி முழு மதிப்பீடும் முடிந்த பிறகே முடிவை ஏற்கவும்.${retryBtnHtml}`;
-      } else {
-        sumEl.innerHTML = evals.length
-          ? `✅ <strong>AI திருத்தம் நிறைவடைந்தது!</strong> கீழே ஒவ்வொரு வினாவிற்கான AI மதிப்பீட்டைப் பார்க்கவும். ஏதேனும் வினாவில் சந்தேகம் இருந்தால் <strong>💬 AI-உடன் உரையாடு</strong> பகுதியில் கேட்கலாம் (மதிப்பெண் உயர்ந்தால் உடனடியாகச் சேமிக்கப்படும்).${retryBtnHtml}`
-          : `✅ <strong>தேர்வு சமர்ப்பிக்கப்பட்டது!</strong> ஒரு மதிப்பெண் (MCQ): <strong>${_stuReviewState.mcqScore} / ${meta.mcq_marks || 14}</strong>. ${hasUploadedFiles ? 'AI மதிப்பீட்டில் தற்காலிகத் தாமதம் ஏற்பட்டுள்ளது — கீழே உள்ள பொத்தானை அழுத்தி உடனே மீண்டும் AI திருத்தத்தை இயக்கலாம்.' : 'விரிவுரை விடைத்தாள்கள் பதிவேற்றப்படவில்லை.'}${retryBtnHtml}`;
-      }
+      sumEl.innerHTML = evals.length
+        ? `✅ <strong>AI மதிப்பீடு நிறைவடைந்தது!</strong> கீழே <strong>முழு மதிப்பெண் கிடைக்காத, விடுபட்ட மற்றும் தவறான வினாக்கள்</strong> மட்டும் காட்டப்படுகின்றன. சந்தேகம் இருந்தால் <strong>🎤 குரல்</strong> அல்லது <strong>💬 உரை</strong> வழியாக AI-உடன் உரையாடலாம்.`
+        : `✅ <strong>தேர்வு சமர்ப்பிக்கப்பட்டது!</strong> ஒரு மதிப்பெண் (MCQ): <strong>${_stuReviewState.mcqScore} / ${meta.mcq_marks || 14}</strong>. ${hasUploadedFiles ? 'விரிவுரை விடைகளில் சந்தேகம் இருந்தால் கீழே AI-உடன் உரையாடலாம் அல்லது ஆசிரியருக்கு அனுப்பலாம்.' : 'விரிவுரை விடைத்தாள்கள் பதிவேற்றப்படவில்லை.'}`;
     }
     renderStudentAiReviewCards();
     const pdfBar = document.getElementById('stuPdfDownloadBar');
     if (pdfBar) pdfBar.style.display = 'flex';
     if (decBar) decBar.style.display = 'block';
     const accBtn = document.getElementById('btnAcceptAiScore');
-    if (accBtn) {
-      if (missingSecs.length > 0) {
-        accBtn.disabled = true;
-        accBtn.style.opacity = '0.55';
-        accBtn.title = 'முதலில் விடுபட்ட பகுதிகளை AI திருத்தவும்';
-      } else {
-        accBtn.disabled = false;
-        accBtn.style.opacity = '1';
-      }
-    }
+    if (accBtn) { accBtn.disabled = false; accBtn.style.opacity = '1'; }
     // v1.45-live: Download PDF only when the student clicks the PDF Download button (no forced auto-download)
   } catch (e) {
     if (sumEl) sumEl.textContent = `✅ தேர்வு சமர்ப்பிக்கப்பட்டது! MCQ: ${mcqScore}. AI மதிப்பீட்டை ஏற்றுவதில் தற்காலிகப் பிழை — ஆசிரியர் மறுஆய்விற்கு அனுப்பலாம்.`;
@@ -5244,11 +5228,115 @@ async function retryStudentAiEvaluation() {
   await openStudentAiReviewInModal(_stuReviewState.attemptId || state.attemptId, _stuReviewState.mcqScore);
 }
 
+function launchExamConfetti() {
+  try {
+    const existing = document.getElementById('examConfettiCanvas');
+    if (existing) existing.remove();
+    const cv = document.createElement('canvas');
+    cv.id = 'examConfettiCanvas';
+    cv.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:10050;';
+    cv.width = window.innerWidth;
+    cv.height = window.innerHeight;
+    document.body.appendChild(cv);
+    const ctx = cv.getContext('2d');
+    const colors = ['#ef4444','#f59e0b','#10b981','#3b82f6','#8b5cf6','#ec4899','#06b6d4','#facc15'];
+    const parts = Array.from({ length: 110 }, () => ({
+      x: Math.random() * cv.width,
+      y: -20 - Math.random() * cv.height * 0.6,
+      w: 7 + Math.random() * 7,
+      h: 4 + Math.random() * 6,
+      vx: (Math.random() - 0.5) * 3.2,
+      vy: 2.6 + Math.random() * 4.2,
+      rot: Math.random() * Math.PI * 2,
+      vr: (Math.random() - 0.5) * 0.2,
+      col: colors[Math.floor(Math.random() * colors.length)],
+      circ: Math.random() < 0.28
+    }));
+    const t0 = Date.now();
+    (function frame() {
+      const elapsed = Date.now() - t0;
+      if (elapsed > 3800) { try { cv.remove(); } catch (e) {} return; }
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      const alpha = elapsed > 2900 ? Math.max(0, 1 - (elapsed - 2900) / 900) : 1;
+      ctx.globalAlpha = alpha;
+      for (const p of parts) {
+        p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.col;
+        if (p.circ) { ctx.beginPath(); ctx.arc(0, 0, p.w * 0.45, 0, Math.PI * 2); ctx.fill(); }
+        else { ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); }
+        ctx.restore();
+      }
+      requestAnimationFrame(frame);
+    })();
+  } catch (e) {}
+}
+
+let _activeVoiceRec = null;
+function startStudentVoiceQuestion(qId) {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const micBtn = document.getElementById('stuAiMic_' + qId);
+  const inp = document.getElementById('stuAiIn_' + qId);
+  if (!SR) {
+    showToast('⚠️ உங்கள் உலாவியில் குரல் உள்ளீடு (Voice Input) ஆதரவு இல்லை. Chrome உலாவியைப் பயன்படுத்தவும்.');
+    return;
+  }
+  if (_activeVoiceRec) {
+    try { _activeVoiceRec.stop(); } catch (e) {}
+    _activeVoiceRec = null;
+  }
+  const rec = new SR();
+  _activeVoiceRec = rec;
+  rec.lang = (typeof currentLang !== 'undefined' && currentLang === 'en') ? 'en-IN' : 'ta-IN';
+  rec.interimResults = true;
+  rec.maxAlternatives = 1;
+  if (micBtn) {
+    micBtn.textContent = '🔴 பேசுக...';
+    micBtn.style.background = '#dc2626';
+    micBtn.style.color = '#fff';
+    micBtn.style.animation = 'stuMicPulse 1s infinite';
+  }
+  const resetMic = () => {
+    if (micBtn) {
+      micBtn.textContent = '🎤';
+      micBtn.style.background = '#eff6ff';
+      micBtn.style.color = '#1d4ed8';
+      micBtn.style.animation = 'none';
+    }
+    _activeVoiceRec = null;
+  };
+  rec.onresult = (ev) => {
+    let transcript = '';
+    for (let i = 0; i < ev.results.length; i++) transcript += ev.results[i][0].transcript;
+    if (inp && transcript.trim()) inp.value = transcript.trim();
+  };
+  rec.onerror = () => { resetMic(); showToast('⚠️ குரல் பதிவில் சிக்கல் — மைக்ரோஃபோன் அனுமதியைச் சரிபார்க்கவும்.'); };
+  rec.onend = () => {
+    resetMic();
+    if (inp && inp.value.trim()) showToast('🎤 உங்கள் கேள்வி பதிவு செய்யப்பட்டது — "AI-உடன் கேள்" அழுத்தவும்.');
+  };
+  try { rec.start(); } catch (e) { resetMic(); }
+}
+
+function speakStudentAiReply(text) {
+  try {
+    if (!('speechSynthesis' in window)) { showToast('⚠️ உங்கள் உலாவியில் குரல் வாசிப்பு வசதி இல்லை.'); return; }
+    window.speechSynthesis.cancel();
+    const utt = new SpeechSynthesisUtterance(String(text || '').slice(0, 600));
+    utt.lang = /[\u0B80-\u0BFF]/.test(text) ? 'ta-IN' : 'en-IN';
+    utt.rate = 0.98;
+    window.speechSynthesis.speak(utt);
+  } catch (e) {}
+}
+
 function renderStudentAiReviewCards() {
   const wrap = document.getElementById('stuAiReviewCards');
   if (!wrap) return;
-  const descQs = (typeof PILOT_QUESTIONS !== 'undefined' ? PILOT_QUESTIONS : []).filter(q => q.sec === 'B' || q.sec === 'C' || q.sec === 'D' || q.section === 'B' || q.section === 'C' || q.section === 'D');
-  if (!descQs.length) { wrap.innerHTML = ''; return; }
+  const allQs = (typeof PILOT_QUESTIONS !== 'undefined' ? PILOT_QUESTIONS : []);
+  const mcqQs = allQs.filter(q => q.type === 'MCQ');
+  const descQs = allQs.filter(q => q.sec === 'B' || q.sec === 'C' || q.sec === 'D' || q.section === 'B' || q.section === 'C' || q.section === 'D');
   const stuMarksMap = {};
   Object.keys(_stuReviewState.evalsByQ || {}).forEach(k => {
     const eObj = _stuReviewState.evalsByQ[k];
@@ -5256,35 +5344,94 @@ function renderStudentAiReviewCards() {
   });
   const stuCapped = computeCappedDescriptiveClient(stuMarksMap);
 
-  wrap.innerHTML = descQs.map(q => {
+  // Wrong / missed MCQs
+  const wrongMcqs = mcqQs.filter(q => {
+    const sel = state.mcq && state.mcq[q.id];
+    return !sel || sel !== q.ans;
+  });
+
+  // Only show descriptive questions that did NOT get full marks (incomplete / missed / wrong / extra / active chat)
+  let fullMarkDescCount = 0;
+  const focusDescQs = descQs.filter(q => {
     const ev = _stuReviewState.evalsByQ[q.id] || null;
     const chats = _stuReviewState.chatsByQ[q.id] || [];
     const marks = ev ? Number(ev.ai_suggested_marks || 0) : 0;
     const isExtraQ = stuCapped.extraIds.has(q.id);
-    const fb = ev ? (ev.feedback_ta || ev.feedback_en || 'மதிப்பீடு செய்யப்பட்டது.') : 'இவ்வினாவிற்கு விடைத்தாள் / AI மதிப்பீடு இல்லை.';
+    const isFullMark = Boolean(ev) && !isExtraQ && marks >= Number(q.marks || 0);
+    if (isFullMark) fullMarkDescCount++;
+    return !isFullMark || chats.length > 0;
+  });
+
+  let html = '';
+  const rightMcqCount = mcqQs.length - wrongMcqs.length;
+  if (fullMarkDescCount > 0 || rightMcqCount > 0) {
+    html += `<div style="background:#ecfdf5;border:1px solid #6ee7b7;border-radius:10px;padding:8px 12px;font-size:0.8rem;color:#065f46;font-weight:800;">✅ முழு மதிப்பெண் பெற்றவை: MCQ ${rightMcqCount}/${mcqQs.length} • விரிவுரை ${fullMarkDescCount} வினாக்கள் (முழு விவரம் PDF-இல் உள்ளது). கீழே <strong>முழு மதிப்பெண் கிடைக்காத / விடுபட்ட / தவறான வினாக்கள்</strong> மட்டும் காட்டப்படுகின்றன:</div>`;
+  }
+
+  if (wrongMcqs.length) {
+    html += `<div style="border:1.5px solid #fca5a5;border-radius:12px;padding:10px 12px;background:#fef2f2;">
+      <div style="font-weight:900;color:#991b1b;font-size:0.84rem;margin-bottom:6px;">❌ தவறான / விடையளிக்காத 1 மதிப்பெண் வினாக்கள் (${wrongMcqs.length})</div>
+      ${wrongMcqs.map(wq => {
+        const sel = (state.mcq && state.mcq[wq.id]) || '';
+        return `<div style="font-size:0.79rem;color:#1e293b;padding:5px 0;border-top:1px dashed #fecaca;">
+          <strong>Q.${wq.qNo}.</strong> ${escHtmlLocal((wq.ta || wq.en || '').slice(0, 120))}
+          <div style="margin-top:2px;font-weight:700;"><span style="color:#b91c1c;">உங்கள் விடை: ${sel || 'விடுபட்டது'} (0/1)</span> • <span style="color:#047857;">சரியான விடை: (${wq.ans})</span></div>
+        </div>`;
+      }).join('')}
+    </div>`;
+  }
+
+  if (!focusDescQs.length && !wrongMcqs.length) {
+    html += `<div style="background:#f0fdf4;border:1.5px solid #4ade80;border-radius:12px;padding:16px;text-align:center;color:#166534;font-weight:900;font-size:0.95rem;">🏆 அருமை! அனைத்து வினாக்களுக்கும் முழு மதிப்பெண் பெற்றுள்ளீர்கள்!</div>`;
+    wrap.innerHTML = html;
+    return;
+  }
+
+  html += focusDescQs.map(q => {
+    const ev = _stuReviewState.evalsByQ[q.id] || null;
+    const chats = _stuReviewState.chatsByQ[q.id] || [];
+    const marks = ev ? Number(ev.ai_suggested_marks || 0) : 0;
+    const isExtraQ = stuCapped.extraIds.has(q.id);
+    const isMissed = !ev;
+    const isWrongZero = Boolean(ev) && !isExtraQ && marks <= 0;
+    const fb = ev ? (ev.feedback_ta || ev.feedback_en || 'மதிப்பீடு செய்யப்பட்டது.') : 'இவ்வினா விடையளிக்கப்படவில்லை / விடுபட்டது (0 மதிப்பெண்).';
     const rem = Math.max(0, 2 - chats.length);
-    const chatHtml = chats.map(c => `
+    const badgeBg = isExtraQ ? '#fef3c7' : (isMissed || isWrongZero ? '#fee2e2' : '#dbeafe');
+    const badgeCol = isExtraQ ? '#92400e' : (isMissed || isWrongZero ? '#991b1b' : '#1e3a8a');
+    const badgeLabel = isExtraQ
+      ? `கூடுதல் வினா (0)`
+      : (isMissed ? `விடுபட்டது: 0 / ${q.marks}` : (isWrongZero ? `தவறு: 0 / ${q.marks}` : `மதிப்பெண்: ${marks} / ${q.marks}`));
+
+    const chatHtml = chats.map(c => {
+      const safeSpeech = JSON.stringify(String(c.ai_reply_ta || '')).replace(/"/g, '&quot;');
+      return `
       <div style="margin-top:6px;padding:8px 10px;border-radius:8px;background:#fff;border:1px solid #cbd5e1;font-size:0.8rem;">
         <div style="color:#1e40af;font-weight:700;">👨‍🎓 நீங்கள்: ${escHtmlLocal(c.student_message)}</div>
-        <div style="color:#0f172a;margin-top:4px;line-height:1.45;">🤖 <strong>AI:</strong> ${escHtmlLocal(c.ai_reply_ta)}</div>
+        <div style="color:#0f172a;margin-top:4px;line-height:1.45;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">
+          <span>🤖 <strong>AI:</strong> ${escHtmlLocal(c.ai_reply_ta)}</span>
+          <button type="button" class="btn btn-outline btn-sm" style="padding:2px 7px;font-size:0.75rem;flex-shrink:0;" title="AI பதிலை ஒலியாகக் கேள்" onclick="speakStudentAiReply(${safeSpeech})">🔊</button>
+        </div>
         ${Number(c.score_upgraded) === 1 ? `<div style="margin-top:4px;display:inline-block;background:#dcfce7;color:#166534;padding:2px 8px;border-radius:999px;font-weight:800;font-size:0.75rem;">🎉 மதிப்பெண் உயர்த்தப்பட்டு உடனே சேமிக்கப்பட்டது: ${c.prev_marks} → ${c.new_marks} / ${q.marks}</div>` : ''}
-      </div>`).join('');
+      </div>`;
+    }).join('');
 
     return `
-      <div id="stuAiCard_${q.id}" style="border:1.5px solid #cbd5e1;border-radius:12px;padding:12px 14px;background:#f8fafc;">
+      <div id="stuAiCard_${q.id}" style="border:1.5px solid ${isWrongZero || isMissed ? '#fca5a5' : (isExtraQ ? '#fcd34d' : '#cbd5e1')};border-radius:12px;padding:12px 14px;background:${isWrongZero || isMissed ? '#fffafa' : '#f8fafc'};">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
           <div style="font-weight:900;color:#0f172a;font-size:0.88rem;">Q.${q.qNo} (${q.marks} மதிப்பெண்) — ${escHtmlLocal((q.ta || q.en || '').slice(0, 95))}</div>
-          <span id="stuAiMark_${q.id}" style="background:${isExtraQ ? '#fef3c7' : '#dbeafe'};color:${isExtraQ ? '#92400e' : '#1e3a8a'};padding:3px 10px;border-radius:999px;font-weight:900;font-size:0.82rem;">AI மதிப்பெண்: ${marks} / ${q.marks}${isExtraQ ? ' • கூடுதல் வினா (சேர்க்கப்படவில்லை)' : ''}</span>
+          <span id="stuAiMark_${q.id}" style="background:${badgeBg};color:${badgeCol};padding:3px 10px;border-radius:999px;font-weight:900;font-size:0.82rem;">${badgeLabel}</span>
         </div>
         <div style="font-size:0.81rem;color:#334155;margin-top:6px;line-height:1.5;white-space:pre-line;">📝 ${escHtmlLocal(fb)}</div>
         <div id="stuAiChatLog_${q.id}">${chatHtml}</div>
         ${rem > 0 ? `
-          <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;">
-            <input type="text" id="stuAiIn_${q.id}" maxlength="350" placeholder="💬 சந்தேகம் / மறுஆய்வு கேட்கவும் (எ.கா: சூத்திரம் சரியாக எழுதியுள்ளேன்)..." style="flex:1;min-width:200px;padding:7px 10px;border:1px solid #94a3b8;border-radius:8px;font-size:0.8rem;"/>
+          <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <input type="text" id="stuAiIn_${q.id}" maxlength="350" placeholder="💬 சந்தேகம் கேட்கவும் அல்லது 🎤 அழுத்திப் பேசவும்..." style="flex:1;min-width:170px;padding:7px 10px;border:1px solid #94a3b8;border-radius:8px;font-size:0.8rem;"/>
+            <button type="button" id="stuAiMic_${q.id}" class="btn btn-outline btn-sm" style="background:#eff6ff;border-color:#93c5fd;color:#1d4ed8;padding:7px 10px;font-weight:900;" title="குரல் மூலம் கேள் (Voice Question)" onclick="startStudentVoiceQuestion('${q.id}')">🎤</button>
             <button type="button" id="stuAiBtn_${q.id}" class="btn btn-primary btn-sm" style="background:#0f766e;padding:7px 12px;" onclick="sendStudentAiChat('${q.id}')">💬 AI-உடன் கேள் (${rem}/2)</button>
-          </div>` : `<div style="margin-top:6px;font-size:0.75rem;color:#b45309;font-weight:700;">ℹ️ இவ்வினாவின் 2 AI உரையாடல் வாய்ப்புகள் நிறைவடைந்தன. இன்னும் திருப்தி இல்லையென்றால் கீழே 'ஆசிரியருக்கு அனுப்பு' அழுத்தவும்.</div>`}
+          </div>` : `<div style="margin-top:6px;font-size:0.75rem;color:#b45309;font-weight:700;">ℹ️ இவ்வினாவின் 2 AI உரையாடல் வாய்ப்புகள் நிறைவடைந்தன. இன்னும் திருப்தி இல்லையென்றால் கீழே 'ஆசிரியர் மறுஆய்விற்கு அனுப்பு' அழுத்தவும்.</div>`}
       </div>`;
   }).join('');
+  wrap.innerHTML = html;
 }
 
 async function sendStudentAiChat(qId) {
@@ -5358,6 +5505,7 @@ async function acceptStudentAiResult() {
       if (decBar) {
         decBar.innerHTML = `<div style="font-weight:900;color:#047857;font-size:0.9rem;">✅ AI மதிப்பீடு ஏற்றுக்கொள்ளப்பட்டு இறுதி மதிப்பெண் (${d.total_score} / ${_stuReviewState.totalMarks}) உங்கள் மாணவர் முகப்பில் உடனடியாக வெளியிடப்பட்டது!</div>`;
       }
+      if (typeof launchExamConfetti === 'function') launchExamConfetti();
       showToast('✅ மதிப்பெண் வெற்றிகரமாக வெளியிடப்பட்டது!');
       return;
     }
@@ -5365,7 +5513,7 @@ async function acceptStudentAiResult() {
   } catch (e) {
     showToast('⚠️ இணையப் பிழை.');
   }
-  if (b1) { b1.disabled = false; b1.textContent = '✅ AI மதிப்பீட்டில் திருப்தி — முடிவை ஏற்றுக்கொள்'; }
+  if (b1) { b1.disabled = false; b1.textContent = '✅ AI மதிப்பீட்டை ஏற்றுக்கொள்கிறேன் (I Accept AI Evaluation)'; }
   if (b2) b2.disabled = false;
 }
 
