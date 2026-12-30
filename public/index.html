@@ -56,7 +56,8 @@
       box-shadow: 0 4px 16px rgba(15, 23, 42, 0.16);
     }
     .topbar-inner {
-      max-width: 1220px;
+      max-width: 100%;
+      width: 100%;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -137,13 +138,14 @@
     .btn-sm { padding: 5px 10px; font-size: 0.78rem; border-radius: 8px; }
 
     .container {
-      max-width: 1220px;
-      margin: 18px auto 40px;
-      padding: 0 14px;
+      max-width: 100%;
+      width: 100%;
+      margin: 14px auto 36px;
+      padding: 0 18px;
     }
     .role-tabs {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 10px;
       margin-bottom: 18px;
     }
@@ -3661,7 +3663,7 @@ function renderTeacherScoreSummary() {
       ${state.bulkPdfUrls && state.bulkPdfUrls.ALL ? `<a href="${state.bulkPdfUrls.ALL}" target="_blank" class="btn btn-outline btn-sm" style="background:#fff;text-decoration:none;border-color:#0d9488;color:#0f766e;font-weight:800;">📄 முழு விடைத்தாள் PDF (${getActiveExamMeta().desc_range || 'Q.15–Q.18'})</a>` : ''}
       ${state.bulkPdfUrls && state.bulkPdfUrls.B ? `<a href="${state.bulkPdfUrls.B}" target="_blank" class="btn btn-outline btn-sm" style="background:#fff;text-decoration:none;">📄 பிரிவு B PDF</a>` : ''}
       ${state.bulkPdfUrls && state.bulkPdfUrls.C ? `<a href="${state.bulkPdfUrls.C}" target="_blank" class="btn btn-outline btn-sm" style="background:#fff;text-decoration:none;">📄 பிரிவு C PDF</a>` : ''}
-      ${(unEvalCount > 0 || (((state.bulkPages.ALL||[]).length + (state.bulkPages.B||[]).length + (state.bulkPages.C||[]).length + (state.bulkPdfKeys && (state.bulkPdfKeys.ALL || state.bulkPdfKeys.B || state.bulkPdfKeys.C) ? 1 : 0)) > 0 && Object.keys(state.aiEvals).length === 0)) ? `<button type="button" class="btn btn-primary btn-sm" onclick="runTeacherAiOnPending()">🤖 AI திருத்து</button>` : '<span class="tag tag-green">🤖 AI திருத்தம் முடிந்தது</span>'}
+      ${(activeUserRole !== 'CEO' && (unEvalCount > 0 || (((state.bulkPages.ALL||[]).length + (state.bulkPages.B||[]).length + (state.bulkPages.C||[]).length + (state.bulkPdfKeys && (state.bulkPdfKeys.ALL || state.bulkPdfKeys.B || state.bulkPdfKeys.C) ? 1 : 0)) > 0 && Object.keys(state.aiEvals).length === 0))) ? `<button type="button" class="btn btn-primary btn-sm" onclick="runTeacherAiOnPending()">🤖 AI திருத்து</button>` : (Object.keys(state.aiEvals).length > 0 ? '<span class="tag tag-green">🤖 AI திருத்தம் முடிந்தது</span>' : '')}
     </div>
   </div>`;
 }
@@ -3782,7 +3784,7 @@ function renderTeacherAttemptsTable(list, summary) {
       <td>${stHtml}</td>
       <td style="white-space:nowrap;">
         <button type="button" class="btn btn-outline btn-sm" onclick="loadAttemptFromD1('${a.attempt_id}')">👁️ சரிபார்</button>
-        ${needsAi ? `<button type="button" class="btn btn-primary btn-sm" style="margin-left:4px;" onclick="triggerTeacherAiForAttempt('${a.attempt_id}')">🤖 AI திருத்து</button>` : ''}
+        ${(needsAi && activeUserRole !== 'CEO') ? `<button type="button" class="btn btn-primary btn-sm" style="margin-left:4px;" onclick="triggerTeacherAiForAttempt('${a.attempt_id}')">🤖 AI திருத்து</button>` : ''}
         ${canPublish ? `<button type="button" class="btn btn-accent btn-sm" style="margin-left:4px;" onclick="approveAndPublish('${a.attempt_id}')">✅ ஒப்புதல்</button>` : ''}
         ${retakeBtns}
         <button type="button" class="btn btn-outline btn-sm" style="margin-left:4px;border-color:#dc2626;color:#dc2626;" onclick="resetStudentAttempt('${a.attempt_id}', '${(a.student_name || a.student_emis || '').replace(/'/g, '')}')">🔄 Reset</button>
@@ -4448,9 +4450,9 @@ function applyRolePermissions() {
   tabs.forEach((t, idx) => {
     let locked = !activeUserRole;
     if (activeUserRole === 'STUDENT' && idx > 0) locked = true;
-    if (isTchOrSch && (idx === 0 || idx === 3)) locked = true;
-    if (isCeo && idx === 0) locked = true;
-    const hideTab = (isTchOrSch && (idx === 0 || idx === 3)) || (isCeo && idx === 0);
+    if (isTchOrSch && (idx === 0 || idx === 1 || idx === 3)) locked = true;
+    if (isCeo && (idx === 0 || idx === 1)) locked = true;
+    const hideTab = (isTchOrSch && (idx === 0 || idx === 1 || idx === 3)) || (isCeo && (idx === 0 || idx === 1));
     t.style.display = hideTab ? 'none' : '';
     t.style.opacity = locked ? '0.4' : '1';
     t.style.pointerEvents = locked ? 'none' : 'auto';
