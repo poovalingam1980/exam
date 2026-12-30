@@ -2317,7 +2317,7 @@ async function startCameraStream() {
     vid.srcObject = _camStream;
   } catch (err) {
     closeCameraModal();
-    showToast('⚠️ கேமரா அனுமதி கிடைக்கவில்லை (' + (err.message || 'Permission denied') + '). "📁 கோப்பு பதிவேற்று" பயன்படுத்தவும்.');
+    showToast('⚠️ உலாவி கேமரா அனுமதி மறுக்கப்பட்டது. Chrome முகவரிப் பட்டியில் உள்ள 🔒 பூட்டு குறியீட்டைத் தட்டி Camera → Allow என மாற்றவும்.');
   }
 }
 
@@ -2887,7 +2887,7 @@ function renderQuestions() {
       ? 'Capture all written answer-sheet pages one by one using the camera.'
       : 'Upload all written answer-sheet pages as a single PDF or image files.';
     const compactControls = isMobDev
-      ? `<button type="button" class="btn btn-accent btn-sm" style="font-weight:800;" onclick="openBulkCameraModal('${bulkKey}')">📸 புகைப்படம் எடு</button>`
+      ? `<label class="btn btn-accent btn-sm" style="cursor:pointer; font-weight:800; display:inline-flex; align-items:center; gap:5px;" onclick="notifyParentFilePickerStart('camera')">📸 புகைப்படம் எடு<input type="file" accept="image/*" capture="environment" style="display:none;" onchange="handleBulkScanInput('${bulkKey}', this)" /></label>`
       : `<label class="btn btn-outline btn-sm" style="cursor:pointer; background:#fff; border-color:#0d9488; color:#0f766e; font-weight:800;" onclick="notifyParentFilePickerStart('pdf')">📄 PDF பதிவேற்று<input type="file" accept="application/pdf,.pdf" style="display:none;" onchange="handleDirectPdfInput('${bulkKey}', this)" /></label>
          <label class="btn btn-primary btn-sm" style="cursor:pointer;" onclick="notifyParentFilePickerStart('gallery')">🖼️ படங்கள் தேர்ந்தெடு<input type="file" accept="image/*" multiple style="display:none;" onchange="handleBulkScanInput('${bulkKey}', this)" /></label>`;
     bulkFooterHtml = `
