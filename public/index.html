@@ -1912,6 +1912,25 @@ const EXAM_CATALOG = {
       { k: 'D', ta: 'Part IV (8m)', en: 'Part IV (8m)' }
     ]
   },
+  SVG_10_SOC_PRE_HY_01: {
+    exam_id: 'SVG_10_SOC_PRE_HY_01',
+    exam_no: 'மாதிரி-1',
+    subject_code: 'SOC',
+    pill: 'LIVE • சமூக அறிவியல் மாதிரி-1 (100m)',
+    title_ta: '10-ஆம் வகுப்பு சமூக அறிவியல் — மாதிரித் தேர்வு - 1 (100 மதிப்பெண்கள் • 3 மணி நேரம்)',
+    title_en: 'Class X Social Science — Model Test - 1 (100 Marks • 3.00 Hours)',
+    short_ta: 'மாதிரித் தேர்வு - 1 • சமூக அறிவியல் (100m)',
+    json_file: './class10_social_pre_hy.json?v=1.63',
+    total_marks: 100, mcq_marks: 14, desc_marks: 86, duration_sec: 180 * 60,
+    desc_range: 'Q.15 – Q.44',
+    tags: ['Part I: 14×1 = 14', 'Part II: 10×2 = 20 (Q.28 கட்டாயம்)', 'Part III: 10×5 = 50 (Q.42 கட்டாயம்)', 'Part IV: 2×8 = 16'],
+    sections: [
+      { k: 'A', ta: 'Part I (1m)', en: 'Part I (1m)' },
+      { k: 'B', ta: 'Part II (2m)', en: 'Part II (2m)' },
+      { k: 'C', ta: 'Part III (5m)', en: 'Part III (5m)' },
+      { k: 'D', ta: 'Part IV (8m)', en: 'Part IV (8m)' }
+    ]
+  },
   SVG_10_MATH_TEST_02: {
     exam_id: 'SVG_10_MATH_TEST_02',
     exam_no: '#02',
@@ -2786,7 +2805,7 @@ async function runBulkAiEvaluation(sectionsToGrade = null) {
       const dQs = allDescQs.filter(q => q.sec === 'D');
       if (bQs.length) batches.push({ reqSec: 'B', label: 'பகுதி II (2 மதிப்பெண்)', qs: bQs });
       if (cQs.length) batches.push({ reqSec: 'C', label: 'பகுதி III (5 மதிப்பெண்)', qs: cQs });
-      if (dQs.length) batches.push({ reqSec: 'D', label: 'பகுதி IV — வடிவியல் & வரைபடம் (8m)', qs: dQs });
+      if (dQs.length) batches.push({ reqSec: 'D', label: isCurrentExamMath() ? 'பகுதி IV — வடிவியல் & வரைபடம் (8m)' : 'பகுதி IV — கட்டுரை & வரைபடம் (8m)', qs: dQs });
     } else {
       const secDesc = sec === 'ALL' ? `முழு விரிவான விடைத்தாள் (${getActiveExamMeta().desc_range || 'Q.15–Q.18'})` : `பிரிவு ${sec}`;
       batches.push({ reqSec: sec, label: secDesc, qs: allDescQs });
@@ -3914,7 +3933,7 @@ async function refreshD1Attempts(autoLoadFirst = false) {
     const data = await resp.json();
     const list = (data && data.ok && Array.isArray(data.attempts)) ? data.attempts : [];
     const optsHtml = (list.length ? '' : `<option value="">— சமர்ப்பித்த விடைத்தாள்கள் இல்லை —</option>`) +
-      list.map(a => `<option value="${a.attempt_id}">${a.student_name || a.student_emis} (${a.student_emis || ''}) • ${a.file_count ? (a.file_count + ' தாள்கள் • ') : ''}[${a.status}] • ${a.total_score || a.mcq_score || 0}/${['SVG_10_MATH_TEST_02','SVG_10_MATH_PRE_HY_01'].includes(a.exam_id) ? 100 : 25}</option>`).join('');
+      list.map(a => `<option value="${a.attempt_id}">${a.student_name || a.student_emis} (${a.student_emis || ''}) • ${a.file_count ? (a.file_count + ' தாள்கள் • ') : ''}[${a.status}] • ${a.total_score || a.mcq_score || 0}/${['SVG_10_MATH_TEST_02','SVG_10_MATH_PRE_HY_01','SVG_10_SOC_PRE_HY_01'].includes(a.exam_id) ? 100 : 25}</option>`).join('');
     ['d1AttemptSelect', 'aiD1AttemptSelect'].forEach(id => {
       const el = document.getElementById(id);
       if (el) el.innerHTML = optsHtml;

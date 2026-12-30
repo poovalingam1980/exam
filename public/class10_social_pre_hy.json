@@ -1,0 +1,1468 @@
+[
+  {
+    "id": "Q01",
+    "qNo": 1,
+    "sec": "A",
+    "type": "MCQ",
+    "marks": 1,
+    "ch": 1,
+    "chTa": "வரலாறு – முதல் உலகப்போர்",
+    "chEn": "History – Outbreak of World War I",
+    "competency": "Knowledge",
+    "ta": "முதல் உலகப்போரின் இறுதியில் நிலை குலைந்து போன மூன்று பெரும் பேரரசுகள் யாவை?",
+    "en": "Which three major empires collapsed at the end of the First World War?",
+    "opts": [
+      {
+        "k": "A",
+        "ta": "ஜெர்மனி, ஆஸ்திரியா ஹங்கேரி, உதுமானியர்",
+        "en": "Germany, Austria-Hungary, Ottoman"
+      },
+      {
+        "k": "B",
+        "ta": "ஜெர்மனி, ஆஸ்திரியா ஹங்கேரி, ரஷ்யா",
+        "en": "Germany, Austria-Hungary, Russia"
+      },
+      {
+        "k": "C",
+        "ta": "ஸ்பெயின், போர்ச்சுக்கல், இத்தாலி",
+        "en": "Spain, Portugal, Italy"
+      },
+      {
+        "k": "D",
+        "ta": "ஜெர்மனி, ஆஸ்திரியா ஹங்கேரி, இத்தாலி",
+        "en": "Germany, Austria-Hungary, Italy"
+      }
+    ],
+    "ans": "A",
+    "expTa": "முதல் உலகப்போரின் முடிவில் ஜெர்மனி, ஆஸ்திரியா-ஹங்கேரி மற்றும் உதுமானியப் பேரரசுகள் சிதைந்தன.",
+    "expEn": "At the end of World War I, the German, Austro-Hungarian, and Ottoman empires collapsed."
+  },
+  {
+    "id": "Q02",
+    "qNo": 2,
+    "sec": "A",
+    "type": "MCQ",
+    "marks": 1,
+    "ch": 2,
+    "chTa": "வரலாறு – இரு உலகப்போர்களுக்கு இடையில் உலகம்",
+    "chEn": "History – The World between Two World Wars",
+    "competency": "Knowledge",
+    "ta": "உலகத்தின் எந்தப் பகுதி டாலர் அரசியல் ஏகாதிபத்தியத்தை விரும்பவில்லை?",
+    "en": "Which region of the world did not like dollar imperialism?",
+    "opts": [
+      {
+        "k": "A",
+        "ta": "ஐரோப்பா",
+        "en": "Europe"
+      },
+      {
+        "k": "B",
+        "ta": "லத்தின் அமெரிக்கா",
+        "en": "Latin America"
+      },
+      {
+        "k": "C",
+        "ta": "இந்தியா",
+        "en": "India"
+      },
+      {
+        "k": "D",
+        "ta": "சீனா",
+        "en": "China"
+      }
+    ],
+    "ans": "B",
+    "expTa": "அமெரிக்காவின் டாலர் ஏகாதிபத்தியத்தை லத்தின் அமெரிக்க நாடுகள் விரும்பவில்லை.",
+    "expEn": "Latin America opposed the United States' policy of Dollar Imperialism."
+  },
+  {
+    "id": "Q03",
+    "qNo": 3,
+    "sec": "A",
+    "type": "MCQ",
+    "marks": 1,
+    "ch": 5,
+    "chTa": "வரலாறு – 19ஆம் நூற்றாண்டில் சமூக சமய சீர்திருத்த இயக்கங்கள்",
+    "chEn": "History – Social and Religious Reform Movements in the 19th Century",
+    "competency": "Knowledge",
+    "ta": "எந்த ஆண்டில் உடன்கட்டை ஏறுதல் (சதி) ஒழிக்கப்பட்டது?",
+    "en": "In which year was the abolition of Sati enacted?",
+    "opts": [
+      {
+        "k": "A",
+        "ta": "1827",
+        "en": "1827"
+      },
+      {
+        "k": "B",
+        "ta": "1829",
+        "en": "1829"
+      },
+      {
+        "k": "C",
+        "ta": "1826",
+        "en": "1826"
+      },
+      {
+        "k": "D",
+        "ta": "1927",
+        "en": "1927"
+      }
+    ],
+    "ans": "B",
+    "expTa": "ராஜா ராம்மோகன் ராயின் முயற்சியால் 1829-ஆம் ஆண்டு வில்லியம் பெண்டிங் பிரபு சதி ஒழிப்புச் சட்டத்தை இயற்றினார்.",
+    "expEn": "Lord William Bentinck abolished Sati in 1829 largely due to Raja Ram Mohan Roy's efforts."
+  },
+  {
+    "id": "Q04",
+    "qNo": 4,
+    "sec": "A",
+    "type": "MCQ",
+    "marks": 1,
+    "ch": 7,
+    "chTa": "வரலாறு – காலனியத்திற்கு எதிரான இயக்கங்கள்",
+    "chEn": "History – Anti-Colonial Movements",
+    "competency": "Knowledge",
+    "ta": "1916-ஆம் ஆண்டு ஏப்ரல் மாதம் தன்னாட்சி இயக்கத்தை முதலில் தொடங்கியவர்?",
+    "en": "Who first started the Home Rule Movement in April 1916?",
+    "opts": [
+      {
+        "k": "A",
+        "ta": "அன்னிபெசண்ட் அம்மையார்",
+        "en": "Annie Besant"
+      },
+      {
+        "k": "B",
+        "ta": "பிபின் சந்திரபால்",
+        "en": "Bipin Chandra Pal"
+      },
+      {
+        "k": "C",
+        "ta": "லாலா லஜபதி ராய்",
+        "en": "Lala Lajpat Rai"
+      },
+      {
+        "k": "D",
+        "ta": "திலகர்",
+        "en": "Tilak"
+      }
+    ],
+    "ans": "D",
+    "expTa": "1916 ஏப்ரலில் பால கங்காதர திலகர் முதலில் தன்னாட்சி இயக்கத்தைத் தொடங்கினார் (அன்னிபெசண்ட் செப்டம்பர் 1916-இல் தொடங்கினார்).",
+    "expEn": "Bal Gangadhar Tilak launched the first Home Rule League in April 1916 (Annie Besant started hers in September 1916)."
+  },
+  {
+    "id": "Q05",
+    "qNo": 5,
+    "sec": "A",
+    "type": "MCQ",
+    "marks": 1,
+    "ch": 8,
+    "chTa": "வரலாறு – தேசியம்: காந்திய காலகட்டம்",
+    "chEn": "History – Nationalism: Gandhian Phase",
+    "competency": "Analysis",
+    "ta": "கூற்று: காங்கிரஸ் முதலாவது வட்டமேசை மாநாட்டில் கலந்து கொண்டது.\nகாரணம்: காங்கிரஸ் இரண்டாவது வட்டமேசை மாநாட்டில் கலந்து கொள்ள காந்தி-இர்வின் ஒப்பந்தம் வழி செய்தது.",
+    "en": "Assertion: The Congress participated in the First Round Table Conference.\nReason: The Gandhi-Irwin Pact paved the way for the Congress to participate in the Second Round Table Conference.",
+    "opts": [
+      {
+        "k": "A",
+        "ta": "கூற்று மற்றும் காரணம் இரண்டும் சரியானது ஆனால் காரணம் கூற்றுக்கான சரியான விளக்கம் இல்லை",
+        "en": "Both assertion and reason are true, but reason is not the correct explanation of assertion"
+      },
+      {
+        "k": "B",
+        "ta": "கூற்று சரியானது ஆனால் காரணம் தவறானது",
+        "en": "Assertion is true, but reason is false"
+      },
+      {
+        "k": "C",
+        "ta": "கூற்று தவறானது ஆனால் காரணம் சரியானது",
+        "en": "Assertion is false, but reason is true"
+      },
+      {
+        "k": "D",
+        "ta": "கூற்று மற்றும் காரணம் இரண்டும் சரியானது மற்றும் காரணம் கூற்றுக்கான சரியான விளக்கமாகும்",
+        "en": "Both assertion and reason are true, and reason is the correct explanation of assertion"
+      }
+    ],
+    "ans": "C",
+    "expTa": "காங்கிரஸ் முதலாவது வட்டமேசை மாநாட்டில் பங்கேற்கவில்லை (கூற்று தவறு); காந்தி-இர்வின் ஒப்பந்தம் மூலம் இரண்டாவது மாநாட்டில் பங்கேற்றது (காரணம் சரி).",
+    "expEn": "Congress boycotted the First Round Table Conference (Assertion is false), and participated in the Second via the Gandhi-Irwin Pact (Reason is true)."
+  },
+  {
+    "id": "Q06",
+    "qNo": 6,
+    "sec": "A",
+    "type": "MCQ",
+    "marks": 1,
+    "ch": 1,
+    "chTa": "புவியியல் – இந்தியா: அமைவிடம் & நிலத்தோற்றம்",
+    "chEn": "Geography – India: Location, Relief and Drainage",
+    "competency": "Knowledge",
+    "ta": "இந்தியாவின் வடக்கு தெற்கு பரவல்:",
+    "en": "The north-south extent of India is:",
+    "opts": [
+      {
+        "k": "A",
+        "ta": "2500 கி.மீ",
+        "en": "2500 km"
+      },
+      {
+        "k": "B",
+        "ta": "2933 கி.மீ",
+        "en": "2933 km"
+      },
+      {
+        "k": "C",
+        "ta": "3214 கி.மீ",
+        "en": "3214 km"
+      },
+      {
+        "k": "D",
+        "ta": "2814 கி.மீ",
+        "en": "2814 km"
+      }
+    ],
+    "ans": "C",
+    "expTa": "இந்தியாவின் வடக்கு-தெற்கு பரவல் 3214 கி.மீ (கிழக்கு-மேற்கு பரவல் 2933 கி.மீ).",
+    "expEn": "India's north-south extent from Indira Col to Kanyakumari is 3214 km."
+  },
+  {
+    "id": "Q07",
+    "qNo": 7,
+    "sec": "A",
+    "type": "MCQ",
+    "marks": 1,
+    "ch": 3,
+    "chTa": "புவியியல் – இந்திய வேளாண்மை",
+    "chEn": "Geography – India: Agriculture",
+    "competency": "Knowledge",
+    "ta": "உலகிலேயே மிக நீளமான அணை .........",
+    "en": "The longest dam in the world is:",
+    "opts": [
+      {
+        "k": "A",
+        "ta": "மேட்டூர் அணை",
+        "en": "Mettur Dam"
+      },
+      {
+        "k": "B",
+        "ta": "கோசி அணை",
+        "en": "Kosi Dam"
+      },
+      {
+        "k": "C",
+        "ta": "ஹிராகுட் அணை",
+        "en": "Hirakud Dam"
+      },
+      {
+        "k": "D",
+        "ta": "பக்ராநங்கல் அணை",
+        "en": "Bhakra Nangal Dam"
+      }
+    ],
+    "ans": "C",
+    "expTa": "ஒடிசா மாநிலம் மகாநதியின் குறுக்கே கட்டப்பட்டுள்ள ஹிராகுட் அணை உலகின் மிக நீளமான அணையாகும்.",
+    "expEn": "Hirakud Dam across the Mahanadi River in Odisha is the longest dam in the world."
+  },
+  {
+    "id": "Q08",
+    "qNo": 8,
+    "sec": "A",
+    "type": "MCQ",
+    "marks": 1,
+    "ch": 4,
+    "chTa": "புவியியல் – இந்திய வளங்கள் மற்றும் தொழிலகங்கள்",
+    "chEn": "Geography – India: Resources and Industries",
+    "competency": "Knowledge",
+    "ta": "பெட்ரோலியத்தில் உள்ள முக்கிய கனிமங்கள் ஹைட்ரஜன் மற்றும் .........",
+    "en": "The main elements found in petroleum are hydrogen and:",
+    "opts": [
+      {
+        "k": "A",
+        "ta": "ஆக்சிஜன்",
+        "en": "Oxygen"
+      },
+      {
+        "k": "B",
+        "ta": "நீர்",
+        "en": "Water"
+      },
+      {
+        "k": "C",
+        "ta": "கார்பன்",
+        "en": "Carbon"
+      },
+      {
+        "k": "D",
+        "ta": "நைட்ரஜன்",
+        "en": "Nitrogen"
+      }
+    ],
+    "ans": "C",
+    "expTa": "பெட்ரோலியம் என்பது ஹைட்ரஜன் மற்றும் கார்பன் (ஹைட்ரோகார்பன்கள்) கலந்த எரிபொருளாகும்.",
+    "expEn": "Petroleum primarily consists of hydrocarbons—hydrogen and carbon."
+  },
+  {
+    "id": "Q09",
+    "qNo": 9,
+    "sec": "A",
+    "type": "MCQ",
+    "marks": 1,
+    "ch": 5,
+    "chTa": "புவியியல் – மக்கள் தொகை & போக்குவரத்து",
+    "chEn": "Geography – Population, Transport & Communication",
+    "competency": "Knowledge",
+    "ta": "இந்தியாவில் தங்க நாற்கர சாலையின் நீளம்?",
+    "en": "What is the length of the Golden Quadrilateral highway in India?",
+    "opts": [
+      {
+        "k": "A",
+        "ta": "5846 கி.மீ",
+        "en": "5846 km"
+      },
+      {
+        "k": "B",
+        "ta": "5942 கி.மீ",
+        "en": "5942 km"
+      },
+      {
+        "k": "C",
+        "ta": "5630 கி.மீ",
+        "en": "5630 km"
+      },
+      {
+        "k": "D",
+        "ta": "5800 கி.மீ",
+        "en": "5800 km"
+      }
+    ],
+    "ans": "A",
+    "expTa": "டெல்லி, மும்பை, சென்னை, கொல்கத்தா ஆகிய நகரங்களை இணைக்கும் தங்க நாற்கர சாலையின் நீளம் 5846 கி.மீ ஆகும்.",
+    "expEn": "The Golden Quadrilateral highway connecting Delhi, Mumbai, Chennai, and Kolkata is 5846 km long."
+  },
+  {
+    "id": "Q10",
+    "qNo": 10,
+    "sec": "A",
+    "type": "MCQ",
+    "marks": 1,
+    "ch": 6,
+    "chTa": "புவியியல் – தமிழ்நாடு இயற்கைப் பிரிவுகள்",
+    "chEn": "Geography – Physical Geography of Tamil Nadu",
+    "competency": "Knowledge",
+    "ta": "கீழ்க்கண்டவற்றில் அரபிக்கடலில் கலக்கும் ஆறு எது?",
+    "en": "Which of the following rivers drains into the Arabian Sea?",
+    "opts": [
+      {
+        "k": "A",
+        "ta": "பெரியார்",
+        "en": "Periyar"
+      },
+      {
+        "k": "B",
+        "ta": "காவிரி",
+        "en": "Cauvery"
+      },
+      {
+        "k": "C",
+        "ta": "சிற்றார்",
+        "en": "Chittar"
+      },
+      {
+        "k": "D",
+        "ta": "பவானி",
+        "en": "Bhavani"
+      }
+    ],
+    "ans": "A",
+    "expTa": "மேற்கு நோக்கிப் பாயும் பெரியார் ஆறு அரபிக்கடலில் கலக்கிறது.",
+    "expEn": "Periyar is a west-flowing river that drains into the Arabian Sea."
+  },
+  {
+    "id": "Q11",
+    "qNo": 11,
+    "sec": "A",
+    "type": "MCQ",
+    "marks": 1,
+    "ch": 1,
+    "chTa": "குடிமையியல் – இந்திய அரசியலமைப்பு",
+    "chEn": "Civics – Indian Constitution",
+    "competency": "Knowledge",
+    "ta": "எந்தப் பிரிவின் கீழ் நிதி அவசர நிலையை அறிவிக்க முடியும்?",
+    "en": "Under which article can a financial emergency be declared?",
+    "opts": [
+      {
+        "k": "A",
+        "ta": "சட்டப்பிரிவு 352",
+        "en": "Article 352"
+      },
+      {
+        "k": "B",
+        "ta": "சட்டப்பிரிவு 356",
+        "en": "Article 356"
+      },
+      {
+        "k": "C",
+        "ta": "சட்டப்பிரிவு 360",
+        "en": "Article 360"
+      },
+      {
+        "k": "D",
+        "ta": "சட்டப்பிரிவு 368",
+        "en": "Article 368"
+      }
+    ],
+    "ans": "C",
+    "expTa": "இந்திய அரசியலமைப்பின் சட்டப்பிரிவு 360-இன் கீழ் குடியரசுத் தலைவர் நிதி அவசர நிலையை அறிவிக்கலாம்.",
+    "expEn": "Article 360 empowers the President of India to declare a Financial Emergency."
+  },
+  {
+    "id": "Q12",
+    "qNo": 12,
+    "sec": "A",
+    "type": "MCQ",
+    "marks": 1,
+    "ch": 4,
+    "chTa": "குடிமையியல் – இந்தியாவின் வெளியுறவுக் கொள்கை",
+    "chEn": "Civics – India's Foreign Policy",
+    "competency": "Knowledge",
+    "ta": "கீழ்க்கண்டவைகளில் அணிசேரா இயக்கத்தில் நிறுவன உறுப்பினர் அல்லாத நாடு எது?",
+    "en": "Which of the following is not a founding member of the Non-Aligned Movement (NAM)?",
+    "opts": [
+      {
+        "k": "A",
+        "ta": "யுகோஸ்லாவியா",
+        "en": "Yugoslavia"
+      },
+      {
+        "k": "B",
+        "ta": "இந்தோனேசியா",
+        "en": "Indonesia"
+      },
+      {
+        "k": "C",
+        "ta": "எகிப்து",
+        "en": "Egypt"
+      },
+      {
+        "k": "D",
+        "ta": "பாகிஸ்தான்",
+        "en": "Pakistan"
+      }
+    ],
+    "ans": "D",
+    "expTa": "இந்தியா, யுகோஸ்லாவியா, எகிப்து, இந்தோனேசியா மற்றும் கானா ஆகியவை அணிசேரா இயக்கத்தின் நிறுவன நாடுகள்; பாகிஸ்தான் அல்ல.",
+    "expEn": "Pakistan was not a founding member of the Non-Aligned Movement (NAM)."
+  },
+  {
+    "id": "Q13",
+    "qNo": 13,
+    "sec": "A",
+    "type": "MCQ",
+    "marks": 1,
+    "ch": 1,
+    "chTa": "பொருளியல் – மொத்த உள்நாட்டு உற்பத்தி",
+    "chEn": "Economics – Gross Domestic Product",
+    "competency": "Knowledge",
+    "ta": "இந்தியாவில் சராசரி ஆயுட்காலம் ......... ஆண்டுகள் ஆகும்.",
+    "en": "The average life expectancy in India is ....... years.",
+    "opts": [
+      {
+        "k": "A",
+        "ta": "65",
+        "en": "65"
+      },
+      {
+        "k": "B",
+        "ta": "60",
+        "en": "60"
+      },
+      {
+        "k": "C",
+        "ta": "70",
+        "en": "70"
+      },
+      {
+        "k": "D",
+        "ta": "55",
+        "en": "55"
+      }
+    ],
+    "ans": "A",
+    "expTa": "பாடப்புத்தகத்தின்படி இந்தியாவின் சராசரி ஆயுட்காலம் 65 ஆண்டுகள் ஆகும்.",
+    "expEn": "As per the textbook, the average life expectancy in India is 65 years."
+  },
+  {
+    "id": "Q14",
+    "qNo": 14,
+    "sec": "A",
+    "type": "MCQ",
+    "marks": 1,
+    "ch": 3,
+    "chTa": "பொருளியல் – உணவுப் பாதுகாப்பு மற்றும் ஊட்டச்சத்து",
+    "chEn": "Economics – Food Security and Nutrition",
+    "competency": "Knowledge",
+    "ta": "நீட்டிக்கப்பட்ட உதவிப் பொதுச்சட்டம் 480 (PL 480) கொண்டு வந்த நாடு .........",
+    "en": "Which country introduced the Public Law 480 (PL 480) extension of assistance?",
+    "opts": [
+      {
+        "k": "A",
+        "ta": "அமெரிக்கா",
+        "en": "USA"
+      },
+      {
+        "k": "B",
+        "ta": "இந்தியா",
+        "en": "India"
+      },
+      {
+        "k": "C",
+        "ta": "சிங்கப்பூர்",
+        "en": "Singapore"
+      },
+      {
+        "k": "D",
+        "ta": "இங்கிலாந்து",
+        "en": "England"
+      }
+    ],
+    "ans": "A",
+    "expTa": "அமெரிக்க ஐக்கிய நாடுகள் (USA) பொதுச்சட்டம் 480 (PL 480) உணவு உதவித் திட்டத்தைக் கொண்டு வந்தது.",
+    "expEn": "The United States (USA) introduced the Public Law 480 (PL 480) food assistance programme."
+  },
+  {
+    "id": "Q15",
+    "qNo": 15,
+    "sec": "B",
+    "type": "SHORT",
+    "marks": 2,
+    "ch": 1,
+    "chTa": "வரலாறு – முதல் உலகப்போர்",
+    "chEn": "History – World War I",
+    "competency": "Understanding",
+    "ta": "முஸ்தபா கமால் பாட்சா வகித்த பாத்திரம் என்ன?",
+    "en": "What was the role played by Mustafa Kemal Pasha?",
+    "rubric": [
+      {
+        "step": 1,
+        "marks": 1,
+        "ta": "துருக்கிக்கு விடுதலை பெற்றுத் தந்து, துருக்கியை நவீனமாக்கினார்.",
+        "en": "Secured independence for Turkey and modernized the country."
+      },
+      {
+        "step": 2,
+        "marks": 1,
+        "ta": "துருக்கி மறுபிறவி எடுக்க வைத்தார்; துருக்கியின் மீதான எதிர்மறை எண்ணங்களைப் போக்கினார்.",
+        "en": "Gave Turkey a rebirth and removed negative impressions about Turkey."
+      }
+    ]
+  },
+  {
+    "id": "Q16",
+    "qNo": 16,
+    "sec": "B",
+    "type": "SHORT",
+    "marks": 2,
+    "ch": 3,
+    "chTa": "வரலாறு – இரண்டாம் உலகப்போர்",
+    "chEn": "History – World War II",
+    "competency": "Knowledge",
+    "ta": "பன்னாட்டு நிதி அமைப்பின் (IMF) நோக்கங்கள் யாவை?",
+    "en": "What are the objectives of the International Monetary Fund (IMF)?",
+    "rubric": [
+      {
+        "step": 1,
+        "marks": 1,
+        "ta": "உலக அளவில் நிதி சார்ந்த ஒத்துழைப்பைப் பேணுவது மற்றும் நிதி நிலைமையை உறுதியாக வைத்தல்.",
+        "en": "Maintain global monetary cooperation and secure financial stability."
+      },
+      {
+        "step": 2,
+        "marks": 1,
+        "ta": "வேலைவாய்ப்பைப் பெருக்குதல் மற்றும் உலகம் முழுவதும் வறுமையை ஒழித்தல்.",
+        "en": "Promote high employment and reduce poverty around the world."
+      }
+    ]
+  },
+  {
+    "id": "Q17",
+    "qNo": 17,
+    "sec": "B",
+    "type": "SHORT",
+    "marks": 2,
+    "ch": 6,
+    "chTa": "வரலாறு – ஆங்கிலேய ஆட்சிக்கு எதிரான தொடக்ககால கிளர்ச்சிகள்",
+    "chEn": "History – Early Revolts against British Rule in Tamil Nadu",
+    "competency": "Knowledge",
+    "ta": "கிழக்கு மற்றும் மேற்கில் அமையப்பெற்ற பாளையங்களைக் கண்டறிந்து எழுதுக.",
+    "en": "Identify and write the Palayams located in the East and the West.",
+    "rubric": [
+      {
+        "step": 1,
+        "marks": 1,
+        "ta": "கிழக்குப் பாளையங்கள்: சாத்தூர், நாகலாபுரம், எட்டயபுரம், பாஞ்சாலங்குறிச்சி.",
+        "en": "Eastern Palayams: Sattur, Nagalapuram, Ettayapuram, Panchalankurichi."
+      },
+      {
+        "step": 2,
+        "marks": 1,
+        "ta": "மேற்குப் பாளையங்கள்: ஊத்துமலை, தலைவன்கோட்டை, நடுவக்குறிச்சி, சிங்கம்பட்டி, சேத்தூர்.",
+        "en": "Western Palayams: Uthumalai, Thalaivankottai, Naduvakurichi, Singampatti, Sethur."
+      }
+    ]
+  },
+  {
+    "id": "Q18",
+    "qNo": 18,
+    "sec": "B",
+    "type": "SHORT",
+    "marks": 2,
+    "ch": 7,
+    "chTa": "வரலாறு – காலனியத்திற்கு எதிரான இயக்கங்கள்",
+    "chEn": "History – Anti-Colonial Movements",
+    "competency": "Knowledge",
+    "ta": "வாரிசு இழப்புக் கொள்கையின் அடிப்படையில் பிரிட்டிஷ் அரசில் இணைத்துக் கொள்ளப்பட்ட பகுதிகளைப் பட்டியலிடுக.",
+    "en": "List out the territories annexed by the British under the Doctrine of Lapse.",
+    "rubric": [
+      {
+        "step": 1,
+        "marks": 1,
+        "ta": "சதாரா, ஜான்சி, சம்பல்பூர்.",
+        "en": "Satara, Jhansi, Sambalpur."
+      },
+      {
+        "step": 2,
+        "marks": 1,
+        "ta": "நாக்பூர் மற்றும் பஞ்சாபின் சில பகுதிகள்.",
+        "en": "Nagpur and parts of Punjab."
+      }
+    ]
+  },
+  {
+    "id": "Q19",
+    "qNo": 19,
+    "sec": "B",
+    "type": "SHORT",
+    "marks": 2,
+    "ch": 7,
+    "chTa": "வரலாறு – இந்திய விடுதலைப் போராட்டம்",
+    "chEn": "History – Indian Freedom Struggle",
+    "competency": "Understanding",
+    "ta": "இந்திய விடுதலைப் போராட்டத்தில் அன்னிபெசண்டின் பங்களிப்பு யாது?",
+    "en": "What was Annie Besant's contribution to the Indian freedom struggle?",
+    "rubric": [
+      {
+        "step": 1,
+        "marks": 1,
+        "ta": "1916-இல் தன்னாட்சி இயக்கத்தைத் தொடங்கி அகில இந்திய அளவில் தன்னாட்சி கோரினார்.",
+        "en": "Started the Home Rule Movement in 1916 demanding all-India self-rule."
+      },
+      {
+        "step": 2,
+        "marks": 1,
+        "ta": "'நியூ இந்தியா', 'காமன் வீல்' இதழ்கள் மற்றும் 'விடுதலை பெற இந்தியா எப்படித் துயருற்றது', 'இந்தியா ஒரு தேசம்' நூல்களை எழுதினார்.",
+        "en": "Started New India & Commonweal newspapers and authored How India Wrought for Freedom & India: A Nation."
+      }
+    ]
+  },
+  {
+    "id": "Q20",
+    "qNo": 20,
+    "sec": "B",
+    "type": "SHORT",
+    "marks": 2,
+    "ch": 1,
+    "chTa": "புவியியல் – இந்தியா அமைவிடம்",
+    "chEn": "Geography – India Location & Relief",
+    "competency": "Knowledge",
+    "ta": "லட்சத்தீவுக் கூட்டங்கள் பற்றி விவரி.",
+    "en": "Describe the Lakshadweep islands.",
+    "rubric": [
+      {
+        "step": 1,
+        "marks": 1,
+        "ta": "இந்தியாவின் மேற்குக் கடற்கரைப் பகுதியில் அமைந்துள்ள முருகைப் பாறைகளால் ஆன தீவுகள்; பரப்பளவு 32 ச.கி.மீ.",
+        "en": "Coral islands located off the west coast of India covering 32 sq. km."
+      },
+      {
+        "step": 2,
+        "marks": 1,
+        "ta": "மனிதர்கள் வசிக்காத பிட்தீவு (Pitt Island) பறவைகள் சரணாலயத்திற்குப் பெயர் பெற்றது; தலைநகர் கவரத்தி.",
+        "en": "Famous for the uninhabited Pitt Island bird sanctuary (Capital: Kavaratti)."
+      }
+    ]
+  },
+  {
+    "id": "Q21",
+    "qNo": 21,
+    "sec": "B",
+    "type": "SHORT",
+    "marks": 2,
+    "ch": 3,
+    "chTa": "புவியியல் – இந்திய வேளாண்மை",
+    "chEn": "Geography – India Agriculture",
+    "competency": "Knowledge",
+    "ta": "வேளாண்மை வரையறு.",
+    "en": "Define agriculture.",
+    "rubric": [
+      {
+        "step": 1,
+        "marks": 1,
+        "ta": "குறிப்பிட்ட பயிர்களை உற்பத்தி செய்வதும் கால்நடைகளை வளர்ப்பதும் வேளாண்மை எனப்படும்.",
+        "en": "Process of producing specified crops and rearing livestock."
+      },
+      {
+        "step": 2,
+        "marks": 1,
+        "ta": "மக்களுக்கு உணவு, கால்நடைகளுக்குத் தீவனம், நார் மற்றும் இதர பொருட்களை வழங்குகிறது.",
+        "en": "Provides food for people, fodder for livestock, fiber and other necessary materials."
+      }
+    ]
+  },
+  {
+    "id": "Q22",
+    "qNo": 22,
+    "sec": "B",
+    "type": "SHORT",
+    "marks": 2,
+    "ch": 4,
+    "chTa": "புவியியல் – வளங்கள் & தொழிலகங்கள்",
+    "chEn": "Geography – Resources and Industries",
+    "competency": "Knowledge",
+    "ta": "கனிமங்கள் மற்றும் அவற்றின் வகைகள் யாவை?",
+    "en": "What are minerals and what are their types?",
+    "rubric": [
+      {
+        "step": 1,
+        "marks": 1,
+        "ta": "குறிப்பிட்ட வேதியியல் மற்றும் இயற்பியல் பண்புகளைக் கொண்ட உயிருள்ள மற்றும் உயிரற்ற இயற்கை மூலங்கள் கனிமங்கள் எனப்படும்.",
+        "en": "Natural resources (organic or inorganic) with definite chemical and physical properties."
+      },
+      {
+        "step": 2,
+        "marks": 1,
+        "ta": "வகைகள்: உலோகக் கனிமங்கள் (இரும்பு, மாங்கனீசு) மற்றும் அலோகக் கனிமங்கள் (மைக்கா, நிலக்கரி).",
+        "en": "Types: Metallic minerals (iron, manganese) and Non-metallic minerals (mica, coal)."
+      }
+    ]
+  },
+  {
+    "id": "Q23",
+    "qNo": 23,
+    "sec": "B",
+    "type": "SHORT",
+    "marks": 2,
+    "ch": 5,
+    "chTa": "புவியியல் – தகவல் தொடர்பு",
+    "chEn": "Geography – Communication",
+    "competency": "Knowledge",
+    "ta": "தகவல் தொடர்பு என்றால் என்ன? அதன் வகைகள் யாவை?",
+    "en": "What is communication and what are its types?",
+    "rubric": [
+      {
+        "step": 1,
+        "marks": 1,
+        "ta": "தகவல்கள், எண்ணங்கள் மற்றும் கருத்துக்களின் பரிமாற்றமே தகவல் தொடர்பு எனப்படும்.",
+        "en": "Exchange of information, thoughts, and ideas."
+      },
+      {
+        "step": 2,
+        "marks": 1,
+        "ta": "வகைகள்: 1. தனிமனித தகவல் தொடர்பு, 2. பொதுத் தகவல் தொடர்பு.",
+        "en": "Types: 1. Personal communication, 2. Mass communication."
+      }
+    ]
+  },
+  {
+    "id": "Q24",
+    "qNo": 24,
+    "sec": "B",
+    "type": "SHORT",
+    "marks": 2,
+    "ch": 1,
+    "chTa": "குடிமையியல் – இந்திய அரசியலமைப்பு",
+    "chEn": "Civics – Indian Constitution",
+    "competency": "Knowledge",
+    "ta": "குடியுரிமை என்பதன் பொருள் என்ன?",
+    "en": "What is the meaning of citizenship?",
+    "rubric": [
+      {
+        "step": 1,
+        "marks": 1,
+        "ta": "'சிட்டிசன்' (Citizen) என்ற சொல் 'சிவிஸ்' (Civis) என்ற இலத்தீன் சொல்லிலிருந்து பெறப்பட்டது.",
+        "en": "Derived from the Latin word 'Civis'."
+      },
+      {
+        "step": 2,
+        "marks": 1,
+        "ta": "இதன் பொருள் ஒரு நகர அரசில் வசிப்பவர் என்பதாகும்.",
+        "en": "Means a resident of a city-state enjoying full civil and political rights."
+      }
+    ]
+  },
+  {
+    "id": "Q25",
+    "qNo": 25,
+    "sec": "B",
+    "type": "SHORT",
+    "marks": 2,
+    "ch": 4,
+    "chTa": "குடிமையியல் – வெளியுறவுக் கொள்கை",
+    "chEn": "Civics – India's Foreign Policy",
+    "competency": "Knowledge",
+    "ta": "சார்க் (SAARC) உறுப்பு நாடுகளைப் பட்டியலிடுக.",
+    "en": "List the member countries of SAARC.",
+    "rubric": [
+      {
+        "step": 1,
+        "marks": 1,
+        "ta": "இந்தியா, நேபாளம், வங்காளதேசம், மாலத்தீவு.",
+        "en": "India, Nepal, Bangladesh, Maldives."
+      },
+      {
+        "step": 2,
+        "marks": 1,
+        "ta": "ஆப்கானிஸ்தான், பூடான், இலங்கை, பாகிஸ்தான் (மொத்தம் 8 நாடுகள்).",
+        "en": "Afghanistan, Bhutan, Sri Lanka, Pakistan (8 member countries)."
+      }
+    ]
+  },
+  {
+    "id": "Q26",
+    "qNo": 26,
+    "sec": "B",
+    "type": "SHORT",
+    "marks": 2,
+    "ch": 5,
+    "chTa": "குடிமையியல் – இந்தியாவின் சர்வதேச உறவுகள்",
+    "chEn": "Civics – India's International Relations",
+    "competency": "Knowledge",
+    "ta": "பிரிக்ஸ் (BRICS) உறுப்பு நாடுகளின் பெயர்களைக் குறிப்பிடுக.",
+    "en": "Mention the names of the BRICS member countries.",
+    "rubric": [
+      {
+        "step": 1,
+        "marks": 1,
+        "ta": "பிரேசில் (Brazil), ரஷ்யா (Russia), இந்தியா (India).",
+        "en": "Brazil, Russia, India."
+      },
+      {
+        "step": 2,
+        "marks": 1,
+        "ta": "சீனா (China), தென்னாப்பிரிக்கா (South Africa).",
+        "en": "China, South Africa."
+      }
+    ]
+  },
+  {
+    "id": "Q27",
+    "qNo": 27,
+    "sec": "B",
+    "type": "SHORT",
+    "marks": 2,
+    "ch": 4,
+    "chTa": "பொருளியல் – அரசாங்கமும் வரிகளும்",
+    "chEn": "Economics – Government and Taxes",
+    "competency": "Understanding",
+    "ta": "அரசுக்கு ஏன் வரி செலுத்த வேண்டும்?",
+    "en": "Why should taxes be paid to the government?",
+    "rubric": [
+      {
+        "step": 1,
+        "marks": 1,
+        "ta": "அரசு மக்களுக்குப் போக்குவரத்து, குடிநீர், சுகாதாரம், கல்வி, அறிவியல் ஆராய்ச்சி, பொதுப்பணி போன்ற உள்கட்டமைப்புச் சேவைகளை வழங்குகிறது.",
+        "en": "Government provides public services and infrastructure like transport, water, healthcare, education, and public works."
+      },
+      {
+        "step": 2,
+        "marks": 1,
+        "ta": "இச்செலவினங்களுக்கு நாட்டின் வருவாயை உயர்த்தப் பொதுமக்கள் வரி செலுத்த வேண்டும்.",
+        "en": "Taxes raise national revenue needed to fund these public expenditures."
+      }
+    ]
+  },
+  {
+    "id": "Q28",
+    "qNo": 28,
+    "sec": "B",
+    "type": "SHORT",
+    "marks": 2,
+    "compulsory": true,
+    "ch": 1,
+    "chTa": "பொருளியல் – மொத்த உள்நாட்டு உற்பத்தி & வளர்ச்சி",
+    "chEn": "Economics – GDP and Growth",
+    "competency": "Understanding",
+    "ta": "மனித மேம்பாட்டுக் குறியீடு (HDI) சிறு குறிப்பு தருக.",
+    "en": "Write a short note on the Human Development Index (HDI).",
+    "rubric": [
+      {
+        "step": 1,
+        "marks": 1,
+        "ta": "1990-இல் பாகிஸ்தான் பொருளியல் அறிஞர் மஹபூப் உல் ஹக் அறிமுகப்படுத்தினார் (UNDP வெளியிடுகிறது).",
+        "en": "Introduced in 1990 by Pakistani economist Mahbub ul Haq (published by UNDP)."
+      },
+      {
+        "step": 2,
+        "marks": 1,
+        "ta": "பிறப்பின்போது எதிர்பார்க்கப்படும் ஆயுட்காலம், கல்வியறிவு மற்றும் வாழ்க்கைத் தரம் (தலா வருமானம்) ஆகிய மூன்று குறியீடுகளின் கூட்டு அளவீடு.",
+        "en": "Composite index measuring Life Expectancy at birth, Education/Literacy, and Per Capita Income / Standard of Living."
+      }
+    ]
+  },
+  {
+    "id": "Q29",
+    "qNo": 29,
+    "sec": "C",
+    "type": "LONG",
+    "marks": 5,
+    "ch": 0,
+    "chTa": "கோடிட்ட இடங்களை நிரப்புக",
+    "chEn": "Fill in the Blanks",
+    "competency": "Knowledge",
+    "ta": "கோடிட்ட இடங்களை நிரப்புக:\ni) பால்கனில் ......... நாடு பல்வகை இன மக்களைக் கொண்டிருந்தது.\nii) பாளையக்காரர் முறை தமிழகத்தில் ......... என்பவரால் அறிமுகப்படுத்தப்பட்டது.\niii) தேசிய காற்றாற்றல் நிறுவனம் அமைந்துள்ள இடம் .........\niv) இந்தியாவில் மக்கள் அடர்த்தி மிகக் குறைந்த மாநிலம் .........\nv) இந்திய அரசியலமைப்புச் சட்டத்தின் பாதுகாவலன் ......... ஆகும்.",
+    "en": "Fill in the blanks:\ni) In the Balkans, the ......... country consisted of people of multiple nationalities.\nii) The Palaiyakkarar system was introduced in Tamil Nadu by .........\niii) The National Institute of Wind Energy is located at .........\niv) The state with the lowest population density in India is .........\nv) The guardian of the Indian Constitution is .........",
+    "rubric": [
+      {
+        "step": 1,
+        "marks": 1,
+        "ta": "i) மாசிடோனியா (Macedonia)",
+        "en": "i) Macedonia"
+      },
+      {
+        "step": 2,
+        "marks": 1,
+        "ta": "ii) விஸ்வநாத நாயக்கர் (Viswanatha Nayak)",
+        "en": "ii) Viswanatha Nayak"
+      },
+      {
+        "step": 3,
+        "marks": 1,
+        "ta": "iii) சென்னை (Chennai)",
+        "en": "iii) Chennai"
+      },
+      {
+        "step": 4,
+        "marks": 1,
+        "ta": "iv) அருணாச்சலப் பிரதேசம் (Arunachal Pradesh)",
+        "en": "iv) Arunachal Pradesh"
+      },
+      {
+        "step": 5,
+        "marks": 1,
+        "ta": "v) உச்ச நீதிமன்றம் (Supreme Court)",
+        "en": "v) Supreme Court"
+      }
+    ]
+  },
+  {
+    "id": "Q30",
+    "qNo": 30,
+    "sec": "C",
+    "type": "LONG",
+    "marks": 5,
+    "ch": 3,
+    "chTa": "வரலாறு – இரண்டாம் உலகப்போர்",
+    "chEn": "History – World War II",
+    "competency": "Understanding",
+    "ta": "ஐக்கிய நாடுகள் சபையின் அமைப்பு மற்றும் செயல்பாடுகளை ஆய்வு செய்க.",
+    "en": "Examine the structure and functions of the United Nations Organization (UNO).",
+    "rubric": [
+      {
+        "step": 1,
+        "marks": 2,
+        "ta": "அமைப்பு: பொதுச்சபை, பாதுகாப்புச் சபை (5 நிரந்தர + 10 தற்காலிக உறுப்பினர்கள்), பொருளாதார சமூக மன்றம், பன்னாட்டு நீதிமன்றம், செயலகம்.",
+        "en": "Structure: General Assembly, Security Council (5 permanent + 10 non-permanent), ECOSOC, ICJ, Secretariat."
+      },
+      {
+        "step": 2,
+        "marks": 2,
+        "ta": "செயல்பாடுகள்: உலக அமைதி & பாதுகாப்பு பேணுதல், மனித உரிமைகள் பாதுகாப்பு, அகதிகள் & பருவநிலை/வளர்ச்சி உதவி.",
+        "en": "Functions: Peacekeeping, human rights protection, climate/development aid, resolving international disputes."
+      },
+      {
+        "step": 3,
+        "marks": 1,
+        "ta": "துணை நிறுவனங்கள் (WHO, UNESCO, UNICEF, FAO, IMF, உலக வங்கி).",
+        "en": "Specialized agencies (WHO, UNESCO, UNICEF, FAO, IMF, World Bank)."
+      }
+    ]
+  },
+  {
+    "id": "Q31",
+    "qNo": 31,
+    "sec": "C",
+    "type": "LONG",
+    "marks": 5,
+    "ch": 7,
+    "chTa": "வரலாறு – 1857 பெரும் கிளர்ச்சி",
+    "chEn": "History – Great Revolt of 1857",
+    "competency": "Analysis",
+    "ta": "1857-ஆம் ஆண்டின் பெரும் கிளர்ச்சிக்கான காரணங்கள் குறித்து விரிவாக ஆராயவும்.",
+    "en": "Discuss in detail the causes for the Great Revolt of 1857.",
+    "rubric": [
+      {
+        "step": 1,
+        "marks": 1,
+        "ta": "பிரிட்டிஷ் இணைப்புக் கொள்கைகள்: துணைப்படைத் திட்டம் & வாரிசு இழப்புக் கொள்கை.",
+        "en": "Annexation policies: Subsidiary Alliance & Doctrine of Lapse."
+      },
+      {
+        "step": 2,
+        "marks": 1,
+        "ta": "இந்தியப் பண்பாடு & சமய உணர்வுகளை மதிக்காமை (சதி ஒழிப்பு, விதவை மறுமணம், மதமாற்ற அச்சம்).",
+        "en": "Insensitivity to Indian cultural and religious sentiments."
+      },
+      {
+        "step": 3,
+        "marks": 1,
+        "ta": "பொருளாதாரக் காரணங்கள்: அதிக நிலவரி, இந்தியக் கைத்தொழில் அழிவு.",
+        "en": "Economic exploitation, heavy land revenue, ruin of Indian handicrafts."
+      },
+      {
+        "step": 4,
+        "marks": 1,
+        "ta": "சிப்பாய்களின் குறைகள்: குறைந்த ஊதியம், பதவி உயர்வு மறுப்பு, கடல் கடந்து செல்லும் சட்டம்.",
+        "en": "Sepoys' grievances: low pay, no promotion, General Service Enlistment Act."
+      },
+      {
+        "step": 5,
+        "marks": 1,
+        "ta": "உடனடிக் காரணம்: புதிய என்ஃபீல்டு துப்பாக்கி கொழுப்பு தடவிய தோட்டாக்கள் (பசு & பன்றி கொழுப்பு).",
+        "en": "Immediate cause: Greased cartridges of the new Enfield rifle (cow/pig fat)."
+      }
+    ]
+  },
+  {
+    "id": "Q32",
+    "qNo": 32,
+    "sec": "C",
+    "type": "LONG",
+    "marks": 5,
+    "ch": 8,
+    "chTa": "வரலாறு – தேசியம்: காந்திய காலகட்டம்",
+    "chEn": "History – Nationalism: Gandhian Phase",
+    "competency": "Analysis",
+    "ta": "காந்தியடிகளை ஒரு மக்கள் தலைவராக உருமாற்றம் செய்ய உதவிய காரணிகள் என்ன என்று ஆராய்க.",
+    "en": "Analyze the factors that helped transform Mahatma Gandhi into a mass leader.",
+    "rubric": [
+      {
+        "step": 1,
+        "marks": 1,
+        "ta": "தென்னாப்பிரிக்காவில் சத்தியாகிரகப் போராட்ட அனுபவம் & அகிம்சைக் கொள்கை.",
+        "en": "Satyagraha & non-violence experience in South Africa."
+      },
+      {
+        "step": 2,
+        "marks": 1,
+        "ta": "சம்பரான் (இண்டிகோ விவசாயிகள்), கேதா, அகமதாபாத் ஆலைத் தொழிலாளர் போராட்ட வெற்றிகள்.",
+        "en": "Successes in Champaran, Kheda, and Ahmedabad mill strike."
+      },
+      {
+        "step": 3,
+        "marks": 1,
+        "ta": "எளிய வாழ்க்கை முறை, கதர் ஆடை, சாமானிய மக்களின் மொழியில் உரையாடல்.",
+        "en": "Simple lifestyle, khadi, connecting directly with peasants and common people."
+      },
+      {
+        "step": 4,
+        "marks": 2,
+        "ta": "ரௌலட் சத்தியாகிரகம், ஒத்துழையாமை, உப்பு சத்தியாகிரகம், வெள்ளையனே வெளியேறு ஆகிய தேசிய இயக்கங்கள்.",
+        "en": "Mass movements: Rowlatt, Non-Cooperation, Salt Satyagraha, Quit India Movement."
+      }
+    ]
+  },
+  {
+    "id": "Q33",
+    "qNo": 33,
+    "sec": "C",
+    "type": "LONG",
+    "marks": 5,
+    "ch": 1,
+    "chTa": "புவியியல் – வேறுபடுத்துக & காரணம் கூறுக",
+    "chEn": "Geography – Distinguish & Give Reasons",
+    "competency": "Analysis",
+    "ta": "a) வேறுபடுத்துக:\n   i) இமயமலை ஆறுகள் – தீபகற்ப ஆறுகள்\n   ii) புதுப்பிக்கக் கூடிய வளம் – புதுப்பிக்க இயலாத வளம்\nb) காரணம் கூறுக: வேளாண்மை இந்தியாவின் முதுகெலும்பு என்று அழைக்கப்படுகிறது.",
+    "en": "a) Distinguish between:\n   i) Himalayan rivers – Peninsular rivers\n   ii) Renewable resources – Non-renewable resources\nb) Give reasons: Agriculture is called the backbone of India.",
+    "rubric": [
+      {
+        "step": 1,
+        "marks": 2,
+        "ta": "a(i) இமயமலை ஆறுகள் (வற்றாதவை, பனி உருகுதல் + மழை, நீளமானவை: கங்கை/சிந்து) vs தீபகற்ப ஆறுகள் (பருவகால ஆறுகள், மழை மட்டும், குறுகியவை: காவிரி/கோதாவரி).",
+        "en": "a(i) Himalayan (perennial, snow+rain, long) vs Peninsular (seasonal, rain-fed, shorter)."
+      },
+      {
+        "step": 2,
+        "marks": 2,
+        "ta": "a(ii) புதுப்பிக்கக் கூடிய வளம் (மீண்டும் உருவாக்கலாம், மாசு குறைவு: சூரியன்/காற்று) vs புதுப்பிக்க இயலாத வளம் (மீண்டும் உருவாகாது, தீர்ந்துவிடும்: நிலக்கரி/பெட்ரோலியம்).",
+        "en": "a(ii) Renewable (replenished naturally, eco-friendly: solar/wind) vs Non-renewable (exhaustible: coal/petroleum)."
+      },
+      {
+        "step": 3,
+        "marks": 1,
+        "ta": "b) இந்திய மக்கள் தொகையில் 50%-க்கும் மேற்பட்டோருக்கு வேலைவாய்ப்பு & நாட்டின் GDP-இல் முக்கியப் பங்கு வகிக்கிறது.",
+        "en": "b) Employs over 50% of India's workforce and contributes significantly to GDP and food security."
+      }
+    ]
+  },
+  {
+    "id": "Q34",
+    "qNo": 34,
+    "sec": "C",
+    "type": "LONG",
+    "marks": 5,
+    "ch": 1,
+    "chTa": "புவியியல் – இந்தியா நிலத்தோற்றம்",
+    "chEn": "Geography – India Relief",
+    "competency": "Understanding",
+    "ta": "இமயமலையின் உட்பிரிவுகள் மற்றும் முக்கியத்துவத்தை விவரி.",
+    "en": "Describe the subdivisions and importance of the Himalayas.",
+    "rubric": [
+      {
+        "step": 1,
+        "marks": 3,
+        "ta": "மூன்று உட்பிரிவுகள்: 1) டிரான்ஸ் இமயமலை (மேற்கு இமயமலை), 2) இமயமலை (இமாத்ரி, இமாச்சல், சிவாலிக்), 3) பூர்வாஞ்சல் குன்றுகள் (கிழக்கு இமயமலை).",
+        "en": "Three subdivisions: Trans-Himalayas, Himalayas (Himadri, Himachal, Siwaliks), Purvanchal Hills."
+      },
+      {
+        "step": 2,
+        "marks": 2,
+        "ta": "முக்கியத்துவம்: தென்மேற்குப் பருவக்காற்றைத் தடுத்து மழை தருகிறது, இயற்கை அரண், வற்றாத நதிகளின் பிறப்பிடம், பல்லுயிர் & சுற்றுலாத் தலம்.",
+        "en": "Importance: Blocks SW monsoon for rainfall, natural barrier, source of perennial rivers, biodiversity & tourism."
+      }
+    ]
+  },
+  {
+    "id": "Q35",
+    "qNo": 35,
+    "sec": "C",
+    "type": "LONG",
+    "marks": 5,
+    "ch": 3,
+    "chTa": "புவியியல் – இந்திய வேளாண்மை",
+    "chEn": "Geography – India Agriculture",
+    "competency": "Understanding",
+    "ta": "தீவிர வேளாண்மை மற்றும் கலப்பு வேளாண்மைப் பண்புகளை விளக்குக.",
+    "en": "Explain the characteristics of intensive agriculture and mixed farming.",
+    "rubric": [
+      {
+        "step": 1,
+        "marks": 2.5,
+        "ta": "தீவிர வேளாண்மை: சிறிய நிலப்பரப்பில் அதிக விளைச்சல் பெற நவீன இயந்திரங்கள், பூச்சிக்கொல்லிகள், ரசாயன உரங்கள், பாசனம் அதிகம் பயன்படுத்துதல் (பஞ்சாப், ராஜஸ்தான், உ.பி., ம.பி.).",
+        "en": "Intensive farming: Maximizing output from small land using fertilizers, pesticides, irrigation, and mechanization."
+      },
+      {
+        "step": 2,
+        "marks": 2.5,
+        "ta": "கலப்பு வேளாண்மை: பயிரிடுதலுடன் கால்நடை வளர்ப்பு, கோழி வளர்ப்பு, மீன் வளர்ப்பு, தேனீ வளர்ப்பு ஆகியவற்றை இணைத்துச் செய்வதால் விவசாயிகளுக்குக் கூடுதல் வருமானம்.",
+        "en": "Mixed farming: Combining crop cultivation with livestock, poultry, fisheries, beekeeping for diversified farm income."
+      }
+    ]
+  },
+  {
+    "id": "Q36",
+    "qNo": 36,
+    "sec": "C",
+    "type": "LONG",
+    "marks": 5,
+    "ch": 6,
+    "chTa": "புவியியல் – தமிழ்நாடு இயற்கைப் பிரிவுகள்",
+    "chEn": "Geography – Physical Geography of Tamil Nadu",
+    "competency": "Understanding",
+    "ta": "காவிரி ஆறு குறித்துத் தொகுத்து எழுதுக.",
+    "en": "Write an essay on the Cauvery River.",
+    "rubric": [
+      {
+        "step": 1,
+        "marks": 1,
+        "ta": "பிறப்பிடம்: கர்நாடக மாநிலம் குடகு மலையில் உள்ள தலைக்காவிரி; மொத்த நீளம் 805 கி.மீ (தமிழ்நாட்டில் 416 கி.மீ).",
+        "en": "Origin: Talakaveri in Coorg (Karnataka); length 805 km (416 km in Tamil Nadu)."
+      },
+      {
+        "step": 2,
+        "marks": 1,
+        "ta": "தர்மபுரி ஒகேனக்கல் நீர்வீழ்ச்சி & சேலம் மேட்டூர் (ஸ்டான்லி) அணை.",
+        "en": "Forms Hogenakkal Falls in Dharmapuri and Mettur Dam (Stanley Reservoir) in Salem."
+      },
+      {
+        "step": 3,
+        "marks": 1,
+        "ta": "துணை ஆறுகள்: பவானி, நொய்யல், அமராவதி.",
+        "en": "Tributaries: Bhavani, Noyyal, Amaravathi."
+      },
+      {
+        "step": 4,
+        "marks": 2,
+        "ta": "திருச்சியில் கொள்ளிடம், காவிரி என இரண்டாகப் பிரிந்து ஸ்ரீரங்கம் தீவை உருவாக்கி, கல்லணை வழியாகத் 'தென்னிந்தியாவின் தோட்டம்' (டெல்டா) உருவாக்கி பூம்புகாரில் வங்காள விரிகுடாவில் கலக்கிறது.",
+        "en": "Splits into Kollidam & Cauvery at Srirangam, flows via Grand Anicut (Kallanai) forming fertile delta ('Garden of South India'), drains into Bay of Bengal at Poompuhar."
+      }
+    ]
+  },
+  {
+    "id": "Q37",
+    "qNo": 37,
+    "sec": "C",
+    "type": "LONG",
+    "marks": 5,
+    "ch": 2,
+    "chTa": "குடிமையியல் – நடுவண் அரசு",
+    "chEn": "Civics – Central Government",
+    "competency": "Understanding",
+    "ta": "இந்தியப் பிரதம அமைச்சரின் பணிகள் மற்றும் கடமைகள் யாவை?",
+    "en": "What are the powers and functions of the Prime Minister of India?",
+    "rubric": [
+      {
+        "step": 1,
+        "marks": 1,
+        "ta": "அமைச்சர்களின் தரம் மற்றும் துறைகளை ஒதுக்கீடு செய்தல்.",
+        "en": "Decides rank of ministers and allocates portfolios."
+      },
+      {
+        "step": 2,
+        "marks": 1,
+        "ta": "அமைச்சரவைக் கூட்டங்களுக்குத் தலைமை தாங்கி முடிவுகளை வழிநடத்துதல்.",
+        "en": "Presides over Cabinet meetings and coordinates departments."
+      },
+      {
+        "step": 3,
+        "marks": 1,
+        "ta": "குடியரசுத் தலைவருக்கும் அமைச்சரவைக்கும் இடையே பாலமாகச் செயல்படுதல் (பிரிவு 78).",
+        "en": "Acts as link between the President and Council of Ministers (Article 78)."
+      },
+      {
+        "step": 4,
+        "marks": 1,
+        "ta": "நாட்டின் முதன்மைத் தலைவராகவும் செய்தித் தொடர்பாளராகவும் செயல்படுதல்.",
+        "en": "Leader of the nation and chief spokesperson of the government."
+      },
+      {
+        "step": 5,
+        "marks": 1,
+        "ta": "காமன்வெல்த், அணிசேரா, சார்க் போன்ற பன்னாட்டு மாநாடுகளில் இந்தியாவைப் பிரதிநிதித்துவப்படுத்துதல்.",
+        "en": "Represents India at international conferences like Commonwealth, NAM, and SAARC."
+      }
+    ]
+  },
+  {
+    "id": "Q38",
+    "qNo": 38,
+    "sec": "C",
+    "type": "LONG",
+    "marks": 5,
+    "ch": 4,
+    "chTa": "குடிமையியல் – இந்தியாவின் வெளியுறவுக் கொள்கை",
+    "chEn": "Civics – India's Foreign Policy",
+    "competency": "Understanding",
+    "ta": "அணிசேரா இயக்கம் பற்றி விரிவான குறிப்பு எழுதுக.",
+    "en": "Write a detailed note on the Non-Aligned Movement (NAM).",
+    "rubric": [
+      {
+        "step": 1,
+        "marks": 1,
+        "ta": "அணிசேராமை (Non-Alignment) என்ற சொல்லை வி.கிருஷ்ணமேனன் 1953-இல் ஐ.நா.வில் உருவாக்கினார்; 1961 பெல்கிரேட் மாநாட்டில் தொடங்கப்பட்டது.",
+        "en": "Term coined by V.K. Krishna Menon (1953); formally founded at Belgrade Conference (1961)."
+      },
+      {
+        "step": 2,
+        "marks": 1,
+        "ta": "நிறுவனத் தலைவர்கள்: நேரு (இந்தியா), டிட்டோ (யுகோஸ்லாவியா), நாசர் (எகிப்து), சுகர்னோ (இந்தோனேசியா), நிக்ருமா (கானா).",
+        "en": "Founding leaders: Nehru (India), Tito (Yugoslavia), Nasser (Egypt), Sukarno (Indonesia), Nkrumah (Ghana)."
+      },
+      {
+        "step": 3,
+        "marks": 2,
+        "ta": "நோக்கம்: அமெரிக்கா மற்றும் சோவியத் ரஷ்யா இராணுவக் கூட்டணிகளில் சேராமல் சுதந்திரமான வெளியுறவுக் கொள்கையைப் பின்பற்றுதல், உலக அமைதி & ஒத்துழைப்பு.",
+        "en": "Objective: Maintain independent foreign policy without joining US or Soviet military blocs; promote peace and cooperation."
+      },
+      {
+        "step": 4,
+        "marks": 1,
+        "ta": "120 உறுப்பு நாடுகள், 17 பார்வையாளர் நாடுகள், 10 பன்னாட்டு அமைப்புகள்; அரசியல் இயக்கத்திலிருந்து பொருளாதார இயக்கமாக மாறியுள்ளது.",
+        "en": "120 member states, 17 observer countries, 10 organizations; evolved from political to economic movement."
+      }
+    ]
+  },
+  {
+    "id": "Q39",
+    "qNo": 39,
+    "sec": "C",
+    "type": "LONG",
+    "marks": 5,
+    "ch": 3,
+    "chTa": "பொருளியல் – உணவுப் பாதுகாப்பு",
+    "chEn": "Economics – Food Security",
+    "competency": "Understanding",
+    "ta": "பசுமைப்புரட்சி ஏன் தோன்றியது என்பதைப் பற்றி விவரி.",
+    "en": "Explain why the Green Revolution emerged.",
+    "rubric": [
+      {
+        "step": 1,
+        "marks": 1,
+        "ta": "1960-களில் ஏற்பட்ட கடும் வறட்சி, உணவுப் பற்றாக்குறை மற்றும் அமெரிக்காவின் PL 480 உணவு உதவி சார்ந்திருந்த நிலை.",
+        "en": "Severe droughts and food shortage in early 1960s; dependence on US PL 480 food aid."
+      },
+      {
+        "step": 2,
+        "marks": 2,
+        "ta": "அமெரிக்காவின் ஃபோர்டு அறக்கட்டளை, எம்.எஸ். சுவாமிநாதன், சி. சுப்பிரமணியம் ஆகியோர் அதிக மகசூல் தரும் கோதுமை & நெல் (HYV) விதைகளை அறிமுகப்படுத்தினர்.",
+        "en": "Ford Foundation, M.S. Swaminathan, and C. Subramaniam introduced High Yielding Variety (HYV) seeds of wheat and rice."
+      },
+      {
+        "step": 3,
+        "marks": 2,
+        "ta": "நீர்ப்பாசனம், ரசாயன உரங்கள், பூச்சிக்கொல்லிகள் மற்றும் வேளாண் இயந்திரங்கள் மூலம் உணவு தானிய உற்பத்தியில் தன்னிறைவு (Self-sufficiency) எட்டப்பட்டது.",
+        "en": "Combined with irrigation, fertilizers, pesticides, and mechanization, India achieved self-sufficiency in foodgrain production."
+      }
+    ]
+  },
+  {
+    "id": "Q40",
+    "qNo": 40,
+    "sec": "C",
+    "type": "LONG",
+    "marks": 5,
+    "ch": 4,
+    "chTa": "பொருளியல் – அரசாங்கமும் வரிகளும்",
+    "chEn": "Economics – Government and Taxes",
+    "competency": "Understanding",
+    "ta": "கருப்புப் பணம் என்றால் என்ன? அதற்கான காரணங்களை எழுதுக.",
+    "en": "What is black money? Write its causes.",
+    "rubric": [
+      {
+        "step": 1,
+        "marks": 1,
+        "ta": "கருப்புப் பணம்: வரி நிர்வாகத்திற்குக் கணக்குக் காட்டாமல் மறைத்து வைக்கப்படும் பணம் (வரி ஏய்ப்புப் பணம்).",
+        "en": "Black money: Funds earned on the black market on which income and other taxes have not been paid / unaccounted money."
+      },
+      {
+        "step": 2,
+        "marks": 4,
+        "ta": "காரணங்கள் (எவையேனும் 4): 1) பண்டங்களின் பற்றாக்குறை, 2) உரிமம் பெறும் முறை, 3) தொழில் துறையின் பங்கு, 4) கடத்தல், 5) அதிக வரி விகித அமைப்பு.",
+        "en": "Causes (any 4): 1) Shortage of goods, 2) Licensing proceeding, 3) Contribution of industrial sector, 4) Smuggling, 5) Tax structure."
+      }
+    ]
+  },
+  {
+    "id": "Q41",
+    "qNo": 41,
+    "sec": "C",
+    "type": "LONG",
+    "marks": 5,
+    "ch": 8,
+    "chTa": "வரலாறு – காலக்கோடு (Timeline)",
+    "chEn": "History – Timeline (1920–1950)",
+    "competency": "Application",
+    "ta": "1920 முதல் 1950 வரையிலான ஏதேனும் ஐந்து இந்திய நிகழ்வுகளைக் காலக்கோட்டில் குறிக்கவும்.",
+    "en": "Mark any five Indian events from 1920 to 1950 on a timeline.",
+    "rubric": [
+      {
+        "step": 1,
+        "marks": 5,
+        "ta": "சரியான அளவுகோலுடன் 1920–1950 காலக்கட்டத்தில் ஏதேனும் 5 இந்திய நிகழ்வுகள் (நிகழ்விற்கு 1 மதிப்பெண்): எ.கா. 1920 ஒத்துழையாமை இயக்கம், 1922 சௌரி சௌரா/கைவிடல், 1927 சைமன் குழு, 1928 சைமன் குழு வருகை, 1930 முதல் வட்டமேசை மாநாடு/தண்டி யாத்திரை, 1931 இரண்டாம் வட்டமேசை மாநாடு, 1932 மூன்றாம் வட்டமேசை மாநாடு, 1935 இந்திய அரசு சட்டம், 1942 வெள்ளையனே வெளியேறு இயக்கம், 1947 இந்திய சுதந்திரம், 1948 காந்தியடிகள் மறைவு, 1950 இந்தியக் குடியரசு.",
+        "en": "1 mark each for any 5 accurate Indian events (1920–1950) plotted on a proper timeline scale (e.g., 1920 Non-Cooperation, 1922 Chauri Chaura, 1927/28 Simon Commission, 1930 Dandi/1st RTC, 1931 2nd RTC, 1932 3rd RTC, 1935 Govt of India Act, 1942 Quit India, 1947 Independence, 1948 Gandhi assassination, 1950 Republic of India)."
+      }
+    ]
+  },
+  {
+    "id": "Q42",
+    "qNo": 42,
+    "sec": "C",
+    "type": "LONG",
+    "marks": 5,
+    "compulsory": true,
+    "ch": 1,
+    "chTa": "வரலாறு – உலக வரைபடம் (கட்டாய வினா)",
+    "chEn": "History – World Map (Compulsory)",
+    "competency": "Application",
+    "ta": "உலக வரைபடத்தில் பின்வரும் இடங்களைக் குறிக்கவும்:\n1) இங்கிலாந்து   2) ஜெர்மனி   3) பல்கேரியா   4) துருக்கி   5) ஹிரோஷிமா",
+    "en": "Mark the following places on a world map:\n1) England   2) Germany   3) Bulgaria   4) Turkey   5) Hiroshima",
+    "rubric": [
+      {
+        "step": 1,
+        "marks": 1,
+        "ta": "1) இங்கிலாந்து (England — மேற்கு ஐரோப்பியத் தீவு)",
+        "en": "1) England (British Isles, Western Europe)"
+      },
+      {
+        "step": 2,
+        "marks": 1,
+        "ta": "2) ஜெர்மனி (Germany — மத்திய ஐரோப்பா)",
+        "en": "2) Germany (Central Europe)"
+      },
+      {
+        "step": 3,
+        "marks": 1,
+        "ta": "3) பல்கேரியா (Bulgaria — தென்கிழக்கு ஐரோப்பா / பால்கன்)",
+        "en": "3) Bulgaria (SE Europe / Balkans, north of Greece/Turkey)"
+      },
+      {
+        "step": 4,
+        "marks": 1,
+        "ta": "4) துருக்கி (Turkey — அனடோலியா, கருங்கடலுக்குத் தெற்கே)",
+        "en": "4) Turkey (Anatolia, south of Black Sea)"
+      },
+      {
+        "step": 5,
+        "marks": 1,
+        "ta": "5) ஹிரோஷிமா (Hiroshima — ஜப்பான் தென்மேற்கு ஹோன்ஷு)",
+        "en": "5) Hiroshima (SW Honshu, Japan)"
+      }
+    ]
+  },
+  {
+    "id": "Q43",
+    "qNo": 43,
+    "sec": "D",
+    "type": "LONG",
+    "marks": 8,
+    "compulsory": true,
+    "ch": 3,
+    "chTa": "வரலாறு – விரிவான கட்டுரை (8 மதிப்பெண்)",
+    "chEn": "History – Essay Question (8 Marks)",
+    "competency": "Analysis",
+    "ta": "a) 1. ஜெர்மனியோடு தொடர்புடைய வெர்செயில்ஸ் உடன்படிக்கையின் சரத்துகள் யாவை?\n   2. இரண்டாம் உலகப்போரின் விளைவுகளை எழுதுக.\n(அல்லது)\nb) பெண்களின் மேம்பாட்டிற்கு 19-ஆம் நூற்றாண்டு சீர்திருத்தவாதிகள் ஆற்றிய பணிகள் குறித்துக் கட்டுரை எழுதுக.",
+    "en": "a) 1. Write the provisions of the Treaty of Versailles associated with Germany.\n   2. Write the consequences of the Second World War.\n(OR)\nb) Write an essay on the work done by 19th-century reformers for the empowerment of women.",
+    "rubric": [
+      {
+        "step": 1,
+        "marks": 4,
+        "ta": "பிரிவு (a) 1: வெர்செயில்ஸ் உடன்படிக்கை — போர் குற்றப்பொறுப்பு & இழப்பீடு, 1 லட்சம் இராணுவ வரம்பு, அல்சேஸ்-லொரைன் பிரான்சுக்கு, ரைன்லாந்து படைநீக்கம், காலனிகள் பறிப்பு. (அல்லது) பிரிவு (b): ராஜா ராம்மோகன் ராய் (சதி ஒழிப்பு 1829), ஈஸ்வர சந்திர வித்யாசாகர் (விதவை மறுமணச் சட்டம் 1856).",
+        "en": "Option (a) Part 1: Treaty of Versailles clauses on Germany (war guilt, reparations, army capped at 100k, Alsace-Lorraine to France, Rhineland demilitarized, colonies lost). OR Option (b): Raja Ram Mohan Roy (Sati 1829), Vidyasagar (Widow Remarriage Act 1856)."
+      },
+      {
+        "step": 2,
+        "marks": 4,
+        "ta": "பிரிவு (a) 2: இரண்டாம் உலகப்போரின் விளைவுகள் — இரு துருவ உலகம் (அமெரிக்கா vs ரஷ்யா), அணு ஆயுதப் போட்டி, ஐ.நா. சபை தோற்றம், ஆசிய-ஆப்பிரிக்க காலனி விடுதலை, சமூக-பொருளாதார மாற்றம். (அல்லது) பிரிவு (b): எம்.ஜி. ரானடே, சுவாமி தயானந்த சரஸ்வதி, ஜோதிபா & சாவித்ரிபாய் பூலே (பெண் கல்வி), கேசவ் சந்திர சென்.",
+        "en": "Option (a) Part 2: Effects of WWII (bi-polar world US vs USSR, nuclear proliferation, UNO formed, decolonization, socio-economic impact). OR Option (b): Ranade, Dayananda Saraswati, Jyotiba & Savitribai Phule (women's education), Keshab Chandra Sen."
+      }
+    ]
+  },
+  {
+    "id": "Q44",
+    "qNo": 44,
+    "sec": "D",
+    "type": "LONG",
+    "marks": 8,
+    "compulsory": true,
+    "ch": 6,
+    "chTa": "புவியியல் – இந்தியா / தமிழ்நாடு வரைபடம் (8 மதிப்பெண்)",
+    "chEn": "Geography – India / Tamil Nadu Map (8 Marks)",
+    "competency": "Application",
+    "ta": "a) கொடுக்கப்பட்டுள்ள இந்திய வரைபடத்தில் கீழ்க்கண்ட இடங்களைக் குறிக்கவும்:\ni) கோதுமை விளையும் பகுதி   ii) கங்கை ஆறு   iii) காட்வின் ஆஸ்டின் (K2)\niv) உயிர்க்கோளப் பெட்டகம் ஒன்று   v) சோட்டா நாகபுரி பீடபூமி   vi) அதிக மழைபெறும் பகுதி\nvii) மன்னார் வளைகுடா   viii) அதிக கல்வியறிவு கொண்ட மாநிலம்\n(அல்லது)\nb) கொடுக்கப்பட்டுள்ள தமிழ்நாடு வரைபடத்தில் கீழ்க்காணும் இடங்களைக் குறிக்கவும்:\ni) காவிரி ஆறு   ii) சோழமண்டலக் கடற்கரை   iii) காபி விளையும் பகுதி\niv) தமிழ்நாட்டின் மான்செஸ்டர்   v) பன்னாட்டு விமான நிலையம் ஒன்று   vi) ஆசியாவின் டெட்ராய்ட்\nvii) காற்றாலை மூலம் மின் உற்பத்தி   viii) இந்தியப் பெருங்கடல்",
+    "en": "a) Mark the following places on the given outline map of India:\ni) Wheat-producing region   ii) River Ganges   iii) Godwin Austen (K2)\niv) A biosphere reserve   v) Chota Nagpur Plateau   vi) Region of heavy rainfall\nvii) Gulf of Mannar   viii) State with the highest literacy rate\n(OR)\nb) Mark the following places on the given outline map of Tamil Nadu:\ni) River Cauvery   ii) Coromandel Coast   iii) Coffee-growing region\niv) Manchester of Tamil Nadu   v) An international airport   vi) Detroit of Asia\nvii) Wind power electricity generation   viii) Indian Ocean",
+    "rubric": [
+      {
+        "step": 1,
+        "marks": 4,
+        "ta": "இந்தியா (a) i–iv: கோதுமை (பஞ்சாப்/ஹரியானா/உ.பி.), கங்கை ஆறு, K2 (ஜம்மு-காஷ்மீர்/காரகோரம்), உயிர்க்கோளப் பெட்டகம் (பன்னா/நீலகிரி/மன்னார்/சுந்தரவனக்காடு) — தலா 1 மதிப்பெண். (அல்லது) தமிழ்நாடு (b) i–iv: காவிரி ஆறு, சோழமண்டலக் கடற்கரை, காபி (நீலகிரி/ஏற்காடு), கோவை (தமிழ்நாட்டின் மான்செஸ்டர்) — தலா 1 மதிப்பெண்.",
+        "en": "India (a) i–iv: Wheat region (Punjab/Haryana/UP), River Ganges, K2 (Karakoram), Biosphere reserve (Panna/Nilgiri/Sundarbans/Gulf of Mannar) — 1m each. OR TN (b) i–iv: River Cauvery, Coromandel Coast, Coffee region (Nilgiris/Yercaud), Coimbatore (Manchester of TN) — 1m each."
+      },
+      {
+        "step": 2,
+        "marks": 4,
+        "ta": "இந்தியா (a) v–viii: சோட்டா நாகபுரி பீடபூமி (ஜார்க்கண்ட்), அதிக மழை (மௌசின்ராம்/மேகாலயா/மேற்குத் தொடர்ச்சி மலை), மன்னார் வளைகுடா, கேரளா (அதிக கல்வியறிவு) — தலா 1 மதிப்பெண். (அல்லது) தமிழ்நாடு (b) v–viii: பன்னாட்டு விமான நிலையம் (சென்னை/மதுரை/திருச்சி/கோவை), சென்னை (ஆசியாவின் டெட்ராய்ட்), முப்பந்தல்/கன்னியாகுமரி (காற்றாலை மின் உற்பத்தி), இந்தியப் பெருங்கடல் — தலா 1 மதிப்பெண்.",
+        "en": "India (a) v–viii: Chota Nagpur Plateau (Jharkhand), Heavy rainfall (Mawsynram/Meghalaya/Western Ghats), Gulf of Mannar, Kerala (highest literacy) — 1m each. OR TN (b) v–viii: International airport (Chennai/Madurai/Trichy/Coimbatore), Chennai (Detroit of Asia), Muppandal/Kanyakumari (Wind power), Indian Ocean — 1m each."
+      }
+    ]
+  }
+]
