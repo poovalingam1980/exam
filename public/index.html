@@ -3670,7 +3670,7 @@ function renderTeacherScoreSummary() {
       ${state.bulkPdfUrls && state.bulkPdfUrls.C ? `<a href="${state.bulkPdfUrls.C}" target="_blank" class="btn btn-outline btn-sm" style="background:#fff;text-decoration:none;">📄 பிரிவு C PDF</a>` : ''}
       ${(activeUserRole !== 'CEO' && (unEvalCount > 0 || (((state.bulkPages.ALL||[]).length + (state.bulkPages.B||[]).length + (state.bulkPages.C||[]).length + (state.bulkPdfKeys && (state.bulkPdfKeys.ALL || state.bulkPdfKeys.B || state.bulkPdfKeys.C) ? 1 : 0)) > 0 && Object.keys(state.aiEvals).length === 0))) ? `<button type="button" class="btn btn-primary btn-sm" onclick="runTeacherAiOnPending()">🤖 AI திருத்து</button>` : (Object.keys(state.aiEvals).length > 0 ? '<span class="tag tag-green">🤖 AI திருத்தம் முடிந்தது</span>' : '')}
     </div>
-  </div>`;
+  </div>${att.escalation_reason ? `<div style="margin-top:10px;background:${att.status === 'ESCALATED_TO_TEACHER' ? '#fffbeb' : '#f0fdf4'};border:1.5px solid ${att.status === 'ESCALATED_TO_TEACHER' ? '#f59e0b' : '#86efac'};border-radius:10px;padding:9px 12px;font-size:0.82rem;color:${att.status === 'ESCALATED_TO_TEACHER' ? '#92400e' : '#166534'};"><strong>${att.status === 'ESCALATED_TO_TEACHER' ? '🔔 மாணவர் மறுஆய்வு கோரிய வினாக்கள் &amp; காரணங்கள்:' : '📌 ஒப்புதல் குறிப்பு:'}</strong> ${String(att.escalation_reason).replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div>` : ''}`;
 }
 
 async function runTeacherAiOnPending() {
@@ -4147,7 +4147,7 @@ function ensureResetAttemptModal() {
       <h3 style="margin:0 0 8px;color:#b91c1c;font-size:1.04rem;">🔄 மாணவர் தேர்வை Reset செய்யவா?</h3>
       <p id="resetModalMsg" style="margin:0 0 12px;font-size:0.84rem;color:#334155;line-height:1.55;"></p>
       <label style="display:block;font-size:0.78rem;font-weight:700;color:#475569;margin-bottom:4px;">Reset காரணம் (விருப்பம்):</label>
-      <input id="resetReasonInput" type="text" value="தவறாக சமர்ப்பித்தார் / மீண்டும் எழுத அனுமதி" style="width:100%;padding:8px 10px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:0.84rem;margin-bottom:14px;" />
+      <input id="resetReasonInput" type="text" value="மாணவர் முறையீடு / தவறாக வெளியேறியதால் மறுதேர்வு அனுமதி" style="width:100%;padding:8px 10px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:0.84rem;margin-bottom:14px;" />
       <div id="resetModalBtns" style="display:flex;gap:10px;flex-wrap:wrap;">
         <button type="button" class="btn btn-outline" style="flex:1;padding:9px;font-weight:700;" onclick="closeResetAttemptModal()">ரத்து செய்</button>
         <button type="button" id="btnConfirmResetAtt" class="btn btn-primary" style="flex:1;padding:9px;background:#dc2626;border-color:#dc2626;font-weight:800;" onclick="executeResetStudentAttempt()">🔄 ஆம், Reset செய்</button>
@@ -5795,6 +5795,24 @@ async function sendStudentAiChat(qId) {
   }
 }
 
+// v1.71-live: Auto-accept AI evaluation immediately if student exits without choosing Accept or Escalate
+function _triggerAutoAcceptOnStudentExit() {
+  try {
+    if (typeof _stuReviewState === 'undefined' || !_stuReviewState || !_stuReviewState.attemptId) return;
+    if (_stuReviewState.decisionMade) return;
+    if (typeof activeUserRole !== 'undefined' && activeUserRole !== 'STUDENT') return;
+    _stuReviewState.decisionMade = true;
+    const payload = JSON.stringify({ attempt_id: _stuReviewState.attemptId, auto_on_exit: true });
+    if (navigator.sendBeacon) {
+      navigator.sendBeacon('/api/edesc/student-accept-ai', new Blob([payload], { type: 'text/plain' }));
+    } else {
+      fetch('/api/edesc/student-accept-ai', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload, keepalive: true }).catch(() => {});
+    }
+  } catch (e) {}
+}
+window.addEventListener('pagehide', _triggerAutoAcceptOnStudentExit);
+window.addEventListener('beforeunload', _triggerAutoAcceptOnStudentExit);
+
 async function acceptStudentAiResult() {
   const b1 = document.getElementById('btnAcceptAiScore');
   const b2 = document.getElementById('btnForwardTeacher');
@@ -5808,6 +5826,7 @@ async function acceptStudentAiResult() {
     });
     const d = await r.json();
     if (r.ok && d && d.ok) {
+      _stuReviewState.decisionMade = true;
       const decBar = document.getElementById('stuAiDecisionBar');
       if (decBar) {
         decBar.innerHTML = `<div style="font-weight:900;color:#047857;font-size:0.9rem;">✅ AI மதிப்பீடு ஏற்றுக்கொள்ளப்பட்டு இறுதி மதிப்பெண் (${d.total_score} / ${_stuReviewState.totalMarks}) உங்கள் மாணவர் முகப்பில் உடனடியாக வெளியிடப்பட்டது!</div>`;
@@ -5817,6 +5836,7 @@ async function acceptStudentAiResult() {
       return;
     }
     if (d && d.was_reset) {
+      _stuReviewState.decisionMade = true;
       const decBar = document.getElementById('stuAiDecisionBar');
       if (decBar) {
         decBar.innerHTML = `<div style="font-weight:800;color:#b45309;font-size:0.88rem;">⚠️ ${d.error}</div>`;
@@ -5832,35 +5852,119 @@ async function acceptStudentAiResult() {
   if (b2) b2.disabled = false;
 }
 
-async function escalateStudentToTeacher() {
-  const reason = 'மாணவர் ஆசிரியர் மறுஆய்வு கோரிக்கை';
+function closeEscalateTeacherModal() {
+  const m = document.getElementById('escalateTeacherModal');
+  if (m) m.remove();
+}
+
+function escalateStudentToTeacher() {
+  closeEscalateTeacherModal();
+  const qs = (_stuReviewState && Array.isArray(_stuReviewState.questions)) ? _stuReviewState.questions : [];
+  // Sort so questions where marks were lost appear first
+  const sortedQs = [...qs].sort((a, b) => ((Number(b.maxMarks || 0) - Number(b.aiMarks || 0)) - (Number(a.maxMarks || 0) - Number(a.aiMarks || 0))));
+  const rowsHtml = sortedQs.length
+    ? sortedQs.map((q, idx) => {
+        const lost = Number(q.aiMarks || 0) < Number(q.maxMarks || 0);
+        const qIdSafe = String(q.questionId || q.id || ('Q' + (idx + 1))).replace(/[^a-zA-Z0-9_-]/g, '');
+        return `<div style="border:1.5px solid ${lost ? '#fed7aa' : '#e2e8f0'};background:${lost ? '#fffbeb' : '#f8fafc'};border-radius:10px;padding:10px 12px;margin-bottom:8px;">
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:800;font-size:0.86rem;color:#0f172a;">
+            <input type="checkbox" class="esc-q-chk" data-qid="${qIdSafe}" data-qno="${q.qNo || ''}" data-ai="${q.aiMarks ?? 0}" data-max="${q.maxMarks ?? 0}" onchange="document.getElementById('escReason_${qIdSafe}').style.display=this.checked?'block':'none';" />
+            <span>வினா Q.${q.qNo || qIdSafe} — AI மதிப்பெண்: <strong style="color:${lost ? '#b45309' : '#047857'};">${q.aiMarks ?? 0} / ${q.maxMarks ?? 0}</strong></span>
+          </label>
+          <input type="text" id="escReason_${qIdSafe}" class="input-sm" style="display:none;width:100%;margin-top:8px;background:#fff;" placeholder="இந்த வினாவிற்கு மறுஆய்வு கோருவதற்கான காரணம் (எ.கா: படிநிலை சரியாக எழுதியுள்ளேன் / படம் வரைந்துள்ளேன்)..." />
+        </div>`;
+      }).join('')
+    : '<div style="font-size:0.84rem;color:#475569;margin-bottom:8px;">கீழே மறுஆய்வு கோரும் வினா எண் மற்றும் காரணத்தைத் தெளிவாகக் குறிப்பிடவும்.</div>';
+
+  const modal = document.createElement('div');
+  modal.id = 'escalateTeacherModal';
+  modal.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,0.72);display:flex;align-items:center;justify-content:center;padding:16px;';
+  modal.innerHTML = `<div style="background:#fff;border-radius:16px;max-width:580px;width:100%;max-height:88vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,0.35);">
+    <div style="background:linear-gradient(135deg,#92400e,#d97706);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;">
+      <strong style="font-size:0.96rem;">👩‍🏫 ஆசிரியர் மறுஆய்வு கோரிக்கை (வினா &amp; காரணம் குறிப்பிடவும்)</strong>
+      <button type="button" onclick="closeEscalateTeacherModal()" style="background:rgba(255,255,255,0.2);border:none;color:#fff;border-radius:8px;padding:4px 10px;cursor:pointer;font-weight:900;">✕</button>
+    </div>
+    <div style="padding:14px 18px;overflow-y:auto;flex:1;">
+      <p style="margin:0 0 10px;font-size:0.83rem;color:#334155;">மறுஆய்வு தேவைப்படும் வினாக்களைத் தேர்ந்தெடுத்து, ஒவ்வொன்றிற்கும் தெளிவான காரணத்தை எழுதவும்:</p>
+      ${rowsHtml}
+      <div style="margin-top:10px;">
+        <label style="display:block;font-size:0.82rem;font-weight:800;color:#334155;margin-bottom:4px;">பொதுக் குறிப்பு / கூடுதல் விளக்கம்:</label>
+        <textarea id="escGeneralNote" rows="2" class="input-sm" style="width:100%;resize:vertical;" placeholder="எ.கா: பக்க எண் 4-இல் Q.29 விடை முழுமையாக எழுதியுள்ளேன்..."></textarea>
+      </div>
+      <div id="escModalErr" style="display:none;margin-top:8px;color:#dc2626;font-size:0.82rem;font-weight:800;"></div>
+    </div>
+    <div style="padding:12px 18px;background:#f8fafc;border-top:1px solid #e2e8f0;display:flex;justify-content:flex-end;gap:8px;">
+      <button type="button" class="btn btn-outline btn-sm" onclick="closeEscalateTeacherModal()">ரத்து செய்</button>
+      <button type="button" id="btnSubmitEscalation" class="btn btn-primary btn-sm" style="background:#d97706;" onclick="submitStructuredEscalation()">📤 ஆசிரியருக்கு மறுஆய்வுக்கு அனுப்பு</button>
+    </div>
+  </div>`;
+  document.body.appendChild(modal);
+}
+
+async function submitStructuredEscalation() {
+  const errEl = document.getElementById('escModalErr');
+  const chks = Array.from(document.querySelectorAll('#escalateTeacherModal .esc-q-chk:checked'));
+  const generalNote = (document.getElementById('escGeneralNote') && document.getElementById('escGeneralNote').value.trim()) || '';
+  const disputed = [];
+  for (const c of chks) {
+    const qid = c.getAttribute('data-qid');
+    const rInp = document.getElementById('escReason_' + qid);
+    const rTxt = rInp ? rInp.value.trim() : '';
+    if (!rTxt && !generalNote) {
+      if (errEl) { errEl.style.display = 'block'; errEl.textContent = `⚠️ வினா Q.${c.getAttribute('data-qno') || qid}-க்கான மறுஆய்வு காரணத்தை எழுதவும்.`; }
+      if (rInp) rInp.focus();
+      return;
+    }
+    disputed.push({
+      question_id: qid,
+      q_no: c.getAttribute('data-qno') || qid,
+      ai_marks: Number(c.getAttribute('data-ai') || 0),
+      max_marks: Number(c.getAttribute('data-max') || 0),
+      reason: rTxt || generalNote
+    });
+  }
+  if (!disputed.length && !generalNote) {
+    if (errEl) { errEl.style.display = 'block'; errEl.textContent = '⚠️ குறைந்தது ஒரு வினாவைத் தேர்ந்தெடுத்து மறுஆய்வுக்கான காரணத்தைக் குறிப்பிடவும்.'; }
+    return;
+  }
+  if (errEl) errEl.style.display = 'none';
+  const sBtn = document.getElementById('btnSubmitEscalation');
   const b1 = document.getElementById('btnAcceptAiScore');
   const b2 = document.getElementById('btnForwardTeacher');
+  if (sBtn) { sBtn.disabled = true; sBtn.textContent = '⏳ அனுப்பப்படுகிறது...'; }
   if (b1) b1.disabled = true;
   if (b2) { b2.disabled = true; b2.textContent = '⏳ ஆசிரியருக்கு அனுப்பப்படுகிறது...'; }
   try {
     const r = await fetch('/api/edesc/escalate-teacher', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ attempt_id: _stuReviewState.attemptId, reason })
+      body: JSON.stringify({
+        attempt_id: _stuReviewState.attemptId,
+        disputed_questions: disputed,
+        general_note: generalNote,
+        reason: generalNote || 'மாணவர் வினா வாரியான ஆசிரியர் மறுஆய்வு கோரிக்கை'
+      })
     });
     const d = await r.json();
     if (r.ok && d && d.ok) {
+      _stuReviewState.decisionMade = true;
+      closeEscalateTeacherModal();
       const decBar = document.getElementById('stuAiDecisionBar');
       if (decBar) {
         decBar.style.background = '#fffbeb';
         decBar.style.borderColor = '#f59e0b';
-        decBar.innerHTML = `<div style="font-weight:900;color:#92400e;font-size:0.9rem;">👩‍🏫 ${escHtmlLocal(d.message || 'உங்கள் விடைத்தாள் மற்றும் AI உரையாடல் பதிவு உங்கள் கணித ஆசிரியரின் மறுஆய்விற்கு அனுப்பப்பட்டுவிட்டது!')} ஆசிரியர் சரிபார்த்தவுடன் இறுதி மதிப்பெண் மாணவர் முகப்பில் தோன்றும்.</div>`;
+        decBar.innerHTML = `<div style="font-weight:900;color:#92400e;font-size:0.9rem;">👩‍🏫 ${escHtmlLocal(d.message || 'நீங்கள் குறிப்பிட்ட வினாக்கள் மற்றும் காரணங்களுடன் விடைத்தாள் ஆசிரியரின் மறுஆய்விற்கு அனுப்பப்பட்டுவிட்டது!')} ஆசிரியர் சரிபார்த்தவுடன் இறுதி மதிப்பெண் மாணவர் முகப்பில் தோன்றும்.</div>`;
       }
-      showToast('👩‍🏫 கணித ஆசிரியருக்கு Forward செய்யப்பட்டது!');
+      showToast('👩‍🏫 வினா வாரியான காரணங்களுடன் ஆசிரியருக்கு அனுப்பப்பட்டது!');
       return;
     }
-    showToast('⚠️ ' + ((d && d.error) || 'அனுப்புவதில் பிழை.'));
+    if (errEl) { errEl.style.display = 'block'; errEl.textContent = '⚠️ ' + ((d && d.error) || 'அனுப்புவதில் பிழை.'); }
   } catch (e) {
-    showToast('⚠️ இணையப் பிழை.');
+    if (errEl) { errEl.style.display = 'block'; errEl.textContent = '⚠️ இணையப் பிழை.'; }
   }
+  if (sBtn) { sBtn.disabled = false; sBtn.textContent = '📤 ஆசிரியருக்கு மறுஆய்வுக்கு அனுப்பு'; }
   if (b1) b1.disabled = false;
-  if (b2) { b2.disabled = false; b2.textContent = '👩‍🏫 திருப்தி இல்லை — கணித ஆசிரியருக்கு அனுப்பு (Forward)'; }
+  if (b2) { b2.disabled = false; b2.textContent = '👩‍🏫 திருப்தி இல்லை — ஆசிரியருக்கு அனுப்பு (Forward)'; }
 }
 </script>
 </body>

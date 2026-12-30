@@ -908,7 +908,7 @@ async function handleEdescApi(request, env, path) {
     } catch (e) {}
     return jsonResponse({
       ok: true,
-      version: "v1.70-live",
+      version: "v1.71-live",
       r2_connected: Boolean(env.EDESC_R2),
       d1_connected: Boolean(env.DB),
       gemini_configured: Boolean(env.GEMINI_FREE_API_KEY || env.GEMINI_FREE_API_KEY_2 || env.GEMINI_FREE_API_KEY_3 || env.GEMINI_API_KEY || env.GEMINI_PAID_API_KEY),
@@ -1900,12 +1900,19 @@ async function handleEdescApi(request, env, path) {
   // 4D) POST /api/edesc/student-accept-ai — Student accepts AI evaluation -> Immediately Publish as AI-Verified
   if (path === "/api/edesc/student-accept-ai" && request.method === "POST") {
     let body = {};
-    try { body = await request.json(); } catch {}
+    try {
+      const rawTxt = await request.text();
+      body = rawTxt ? JSON.parse(rawTxt) : {};
+    } catch {}
     const attemptId = String(body.attempt_id || "").trim();
+    const autoOnExit = !!body.auto_on_exit;
     if (!attemptId) return jsonResponse({ ok: false, error: "attempt_id required." }, 400);
 
     const attRow = await env.DB.prepare("SELECT * FROM edesc_attempts WHERE attempt_id = ? LIMIT 1").bind(attemptId).first().catch(() => null);
     if (!attRow) return jsonResponse({ ok: false, error: "தேர்வுப் பதிவு கிடைக்கவில்லை." }, 404);
+    if (autoOnExit && attRow.status !== "AI_EVALUATED") {
+      return jsonResponse({ ok: true, skipped: true, status: attRow.status });
+    }
 
     const evals = (await env.DB.prepare(
       "SELECT question_id, ai_suggested_marks, feedback_ta FROM edesc_ai_evaluations WHERE attempt_id = ?"
@@ -1964,7 +1971,20 @@ async function handleEdescApi(request, env, path) {
     let body = {};
     try { body = await request.json(); } catch {}
     const attemptId = String(body.attempt_id || "").trim();
-    const reason = String(body.reason || "").trim().slice(0, 400);
+    const disputed = Array.isArray(body.disputed_questions) ? body.disputed_questions : [];
+    const generalNote = String(body.general_note || "").trim().slice(0, 400);
+    let formattedReason = String(body.reason || "").trim();
+    if (disputed.length) {
+      const lines = disputed.map(dq => {
+        const qLbl = dq.q_no ? `Q.${dq.q_no}` : String(dq.question_id || "வினா");
+        const scLbl = (dq.ai_marks !== undefined && dq.max_marks !== undefined) ? ` (${dq.ai_marks}/${dq.max_marks})` : "";
+        const rTxt = String(dq.reason || "மறுஆய்வு கோரிக்கை").trim();
+        return `${qLbl}${scLbl}: ${rTxt}`;
+      });
+      if (generalNote) lines.push(`பொதுக் குறிப்பு: ${generalNote}`);
+      formattedReason = lines.join(" | ");
+    }
+    const reason = formattedReason.slice(0, 1500);
     if (!attemptId) return jsonResponse({ ok: false, error: "attempt_id required." }, 400);
 
     const attRow = await env.DB.prepare("SELECT * FROM edesc_attempts WHERE attempt_id = ? LIMIT 1").bind(attemptId).first().catch(() => null);
@@ -2111,19 +2131,7 @@ async function handleEdescApi(request, env, path) {
     const reason = String(body.reason || "ஆசிரியர் மறுதேர்வு அனுமதி (Teacher Reset)").trim();
     if (!attemptId) return jsonResponse({ ok: false, error: "attempt_id required." }, 400);
 
-    const existing = await env.DB.prepare(`SELECT attempt_id, exam_id, student_emis, student_name, status, submitted_at, created_at FROM edesc_attempts WHERE attempt_id = ?`).bind(attemptId).first();
-    if (existing && existing.status === 'AI_EVALUATED' && !body.force) {
-      // Only block Teacher reset during active 15-minute student review window; allow reset for stale/abandoned AI_EVALUATED attempts
-      const refTs = Date.parse(existing.submitted_at || existing.created_at || "") || 0;
-      const ageMin = refTs > 0 ? Math.floor((Date.now() - refTs) / 60000) : 999;
-      if (ageMin < 15) {
-        return jsonResponse({
-          ok: false,
-          in_student_review: true,
-          error: `மாணவர் தற்போது AI மதிப்பீட்டைப் பரிசீலித்துக்கொண்டிருக்கிறார் (${Math.max(1, 15 - ageMin)} நிமிடங்களுக்குப் பிறகு அல்லது மாணவர் ஒப்புதல் அளித்த பின் Reset செய்யலாம்).`
-        }, 409);
-      }
-    }
+    const existing = await env.DB.prepare(`SELECT attempt_id, exam_id, student_emis, student_name, status, submitted_at, started_at FROM edesc_attempts WHERE attempt_id = ?`).bind(attemptId).first();
     if (!existing) return jsonResponse({ ok: false, error: "தேர்வுப் பதிவு கிடைக்கவில்லை." }, 404);
 
     // Delete stored R2 answer-sheet images cleanly
@@ -2198,6 +2206,7 @@ async function handleEdescApi(request, env, path) {
 
   // 6) GET /api/edesc/attempts — Filtered by school_udise (Teacher) or published_only (CEO)
   if (path === "/api/edesc/attempts" && request.method === "GET") {
+    await autoAcceptStaleAiAttempts(env);
     const schoolUdise = String(url.searchParams.get("school_udise") || "").trim();
     const teacherNameQ = String(url.searchParams.get("teacher_name") || "").trim();
     const teacherMobQ = clean10Digits(url.searchParams.get("teacher_mobile") || "");
@@ -2382,6 +2391,7 @@ async function handleEdescApi(request, env, path) {
 
   // 8) GET /api/edesc/analytics — Live District / Block / R2 Stats from D1
   if (path === "/api/edesc/analytics" && request.method === "GET") {
+    await autoAcceptStaleAiAttempts(env);
     const agg = await env.DB.prepare(
       `SELECT
         COUNT(*) AS total_attempts,
@@ -2728,6 +2738,54 @@ function withCeosvgCors(resp, corsHdrs) {
   const out = new Response(resp.body, resp);
   for (const [k, v] of Object.entries(corsHdrs)) out.headers.set(k, v);
   return out;
+}
+
+
+async function autoAcceptStaleAiAttempts(env) {
+  if (!env || !env.DB) return 0;
+  try {
+    const stale = (await env.DB.prepare(
+      `SELECT attempt_id, exam_id, mcq_score
+       FROM edesc_attempts
+       WHERE status = 'AI_EVALUATED'
+         AND datetime(COALESCE(NULLIF(submitted_at, ''), started_at)) <= datetime('now', '-15 minutes')
+       LIMIT 30`
+    ).all().catch(() => ({ results: [] }))).results || [];
+    if (!stale.length) return 0;
+    const nowIso = new Date().toISOString();
+    let count = 0;
+    for (const att of stale) {
+      try {
+        const capped = await recomputeAttemptAiScore(env.DB, att.attempt_id, att.exam_id);
+        const descScore = capped.total;
+        const mcqScore = Number(att.mcq_score || 0);
+        const totalScore = getSubjectProfileForExam(att.exam_id).code === "MAT"
+          ? Math.round(mcqScore + descScore)
+          : Math.round((mcqScore + descScore) * 2) / 2;
+        await env.DB.batch([
+          env.DB.prepare(
+            `UPDATE edesc_attempts
+             SET status = 'PUBLISHED',
+                 student_review_status = 'AUTO_ACCEPTED_AI',
+                 descriptive_ai_score = ?,
+                 descriptive_final_score = ?,
+                 total_score = ?,
+                 escalation_reason = 'தானியங்கி AI ஒப்புதல் (மாணவர் நேர வரம்பிற்குள் மறுஆய்வு கோராததால்)',
+                 published_at = COALESCE(NULLIF(published_at, ''), ?)
+             WHERE attempt_id = ? AND status = 'AI_EVALUATED'`
+          ).bind(descScore, descScore, totalScore, nowIso, att.attempt_id),
+          env.DB.prepare(
+            `INSERT INTO edesc_audit_logs (actor_role, actor_id, action, target_type, target_id, old_val_json, new_val_json, created_at)
+             VALUES ('SYSTEM', 'AUTO_AI_ACCEPT', 'AUTO_ACCEPT_STALE_AI', 'ATTEMPT', ?, '{"status":"AI_EVALUATED"}', ?, ?)`
+          ).bind(att.attempt_id, JSON.stringify({ status: "PUBLISHED", total_score: totalScore }), nowIso)
+        ]);
+        count++;
+      } catch {}
+    }
+    return count;
+  } catch {
+    return 0;
+  }
 }
 
 export default {
