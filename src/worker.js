@@ -540,11 +540,20 @@ function base64ToUint8Array(b64) {
 }
 
 function buildGeminiKeyChain(env) {
-  const freeKey = String((env && env.GEMINI_FREE_API_KEY) || "").trim();
+  const freeRaw = [
+    String((env && env.GEMINI_FREE_API_KEY) || "").trim(),
+    String((env && env.GEMINI_FREE_API_KEY_2) || "").trim(),
+    String((env && env.GEMINI_FREE_API_KEY_3) || "").trim()
+  ].filter(Boolean);
+  const uniqueFree = freeRaw.filter((k, i, a) => a.indexOf(k) === i);
+  if (uniqueFree.length > 1) {
+    const startIdx = Math.floor(Math.random() * uniqueFree.length);
+    const rotated = uniqueFree.slice(startIdx).concat(uniqueFree.slice(0, startIdx));
+    uniqueFree.splice(0, uniqueFree.length, ...rotated);
+  }
   const paidKey = String((env && (env.GEMINI_API_KEY || env.GEMINI_PAID_API_KEY)) || "").trim();
-  const chain = [];
-  if (freeKey) chain.push({ tier: "FREE", key: freeKey });
-  if (paidKey && paidKey !== freeKey) chain.push({ tier: "PAID", key: paidKey });
+  const chain = uniqueFree.map(k => ({ tier: "FREE", key: k }));
+  if (paidKey && !uniqueFree.includes(paidKey)) chain.push({ tier: "PAID", key: paidKey });
   return chain;
 }
 function isQuotaOrKeyFailure(status, msg) {
@@ -898,11 +907,12 @@ async function handleEdescApi(request, env, path) {
     } catch (e) {}
     return jsonResponse({
       ok: true,
-      version: "v1.60-live",
+      version: "v1.62-live",
       r2_connected: Boolean(env.EDESC_R2),
       d1_connected: Boolean(env.DB),
-      gemini_configured: Boolean(env.GEMINI_FREE_API_KEY || env.GEMINI_API_KEY || env.GEMINI_PAID_API_KEY),
-      gemini_free_configured: Boolean(env.GEMINI_FREE_API_KEY),
+      gemini_configured: Boolean(env.GEMINI_FREE_API_KEY || env.GEMINI_FREE_API_KEY_2 || env.GEMINI_FREE_API_KEY_3 || env.GEMINI_API_KEY || env.GEMINI_PAID_API_KEY),
+      gemini_free_configured: Boolean(env.GEMINI_FREE_API_KEY || env.GEMINI_FREE_API_KEY_2 || env.GEMINI_FREE_API_KEY_3),
+      gemini_free_keys_count: [env.GEMINI_FREE_API_KEY, env.GEMINI_FREE_API_KEY_2, env.GEMINI_FREE_API_KEY_3].filter(k => String(k || "").trim()).length,
       gemini_paid_configured: Boolean(env.GEMINI_API_KEY || env.GEMINI_PAID_API_KEY),
       auto_fallback_ready: Boolean(env.GEMINI_FREE_API_KEY && (env.GEMINI_API_KEY || env.GEMINI_PAID_API_KEY)),
       stored_files_count: r2Count
@@ -1466,7 +1476,7 @@ async function handleEdescApi(request, env, path) {
       '{"evaluations":[{"question_id":"Q15","page_number":1,"ocr_extracted_text":"short summary","steps":[{"step":1,"awarded":1,"max":1,"note":"short note"}],"ai_suggested_marks":2,"confidence_score":0.92,"uncertainty_flag":false,"uncertainty_reason":"","feedback_ta":"தமிழ் பின்னூட்டம்","feedback_en":"English feedback"}]}'
     ].join("\n");
 
-    const candidateModels = buildGeminiCandidateModels(env, false);
+    const candidateModels = buildGeminiCandidateModels(env, section === "B");
     const bulkThinkBudget = (section === "B") ? 0 : 256;
     const bulkContents = [{ parts: [{ text: bulkPrompt }, ...imgParts] }];
     const bulkBaseCfg = {
