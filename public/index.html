@@ -3406,9 +3406,9 @@ async function runAiEvaluation(tryLiveApi, targetQIds = null) {
       ocr: 'Numeric GCD(6,3)=3; Division remainder -(x-1)(x-2); [erased region]; Final GCD=(x-2)',
       steps: [
         { step: 1, awarded: 1, max: 1, note: 'பொதுக் காரணிகள் 6, 3 சரியாகப் பிரிக்கப்பட்டுள்ளன' },
-        { step: 2, awarded: 1.5, max: 1.5, note: 'முதல் வகுத்தல் படிநிலை சரியானது' },
-        { step: 3, awarded: 1, max: 1.5, note: 'இரண்டாம் படிநிலையில் அடித்தல்/திருத்தம் உள்ளதால் முழுமையாகப் படிக்க இயலவில்லை' },
-        { step: 4, awarded: 0.5, max: 1, note: 'இறுதி விடையில் எண் காரணி 3 விடுபட்டுள்ளது' }
+        { step: 2, awarded: 2, max: 2, note: 'முதல் வகுத்தல் படிநிலை சரியானது' },
+        { step: 3, awarded: 1, max: 1, note: 'இரண்டாம் படிநிலையில் அடித்தல்/திருத்தம் உள்ளதால் முழுமையாகப் படிக்க இயலவில்லை' },
+        { step: 4, awarded: 0, max: 1, note: 'இறுதி விடையில் எண் காரணி 3 விடுபட்டுள்ளது' }
       ],
       suggested: 4, max: 5, conf: 0.71, flag: true,
       flagReason: 'படிநிலை 3-இல் கையெழுத்து அடித்தல் உள்ளதால் ஆசிரியர் நேரடிச் சரிபார்ப்பு தேவை (Confidence 71% < 80%)',
@@ -3418,8 +3418,8 @@ async function runAiEvaluation(tryLiveApi, targetQIds = null) {
     Q26: {
       ocr: 'V1 = 540π cm³; V2 = (1/3)πr²h + (2/3)πr³ = 54π cm³; Count = 540π/54π = 10',
       steps: [
-        { step: 1, awarded: 1.5, max: 1.5, note: 'உருளை கன அளவு 540π சரியானது' },
-        { step: 2, awarded: 1.5, max: 1.5, note: 'கூம்பு + அரைக்கோளம் சூத்திரம் சரி' },
+        { step: 1, awarded: 2, max: 2, note: 'உருளை கன அளவு 540π சரியானது' },
+        { step: 2, awarded: 1, max: 1, note: 'கூம்பு + அரைக்கோளம் சூத்திரம் சரி' },
         { step: 3, awarded: 1, max: 1, note: '54π மதிப்பு சரியானது' },
         { step: 4, awarded: 1, max: 1, note: '10 கூம்புகள் — இறுதி விடை சரி' }
       ],
@@ -3866,7 +3866,7 @@ function renderTeacherQuestion() {
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">
         <div class="field">
           <label>ஆசிரியர் இறுதி மதிப்பெண் (Max ${q.marks})</label>
-          <input id="tFinalMarks" type="number" step="0.5" min="0" max="${q.marks}" class="input-sm" value="${tr.finalMarks}" />
+          <input id="tFinalMarks" type="number" step="${isCurrentExamMath() ? 1 : 0.5}" min="0" max="${q.marks}" class="input-sm" value="${isCurrentExamMath() ? Math.round(Number(tr.finalMarks || 0)) : tr.finalMarks}" />
         </div>
         <div class="field">
           <label>மாற்றக் காரணம் (Override Reason)</label>
@@ -4021,8 +4021,14 @@ async function loadAttemptFromD1(attemptId) {
   } catch (e) {}
 }
 
+function isCurrentExamMath() {
+  const eid = String(activeExamId || (state && state.examId) || '').toUpperCase();
+  return !eid.includes('_SCI_') && !eid.includes('_SOC_') && !eid.includes('_TAM_') && !eid.includes('_ENG_');
+}
+
 async function saveTeacherMark(qId) {
-  const newMark = parseFloat(document.getElementById('tFinalMarks').value);
+  const rawMark = parseFloat(document.getElementById('tFinalMarks').value);
+  const newMark = isCurrentExamMath() ? Math.round(Number.isFinite(rawMark) ? rawMark : 0) : rawMark;
   const reason = document.getElementById('tOverrideReason').value;
   const remark = document.getElementById('tRemark').value;
   const oldMark = (state.aiEvals[qId] ? state.aiEvals[qId].suggested : 0);

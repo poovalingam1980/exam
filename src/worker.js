@@ -840,9 +840,39 @@ function getSubjectProfileForExam(examId) {
     code: "MAT",
     nameEn: "Mathematics",
     nameTa: "கணிதம்",
-    gradingRules: "Award step marks fairly even if an alternate valid mathematical method is used. For Practical Geometry (வடிவியல் — 8 marks): verify Rough Diagram (உதவிப்படம்) with labels and measurements, Fair Diagram with visible compass construction arcs (கவராய விற்க்கள்), accurate labeling of vertices/tangents/similar triangles, written measurements, and Construction Steps (வரைமுறைப் படிகள்); since physical ruler/protractor measurement is not possible on a photo, judge by visible arcs, labels, and visual geometric proportion without penalizing photo perspective. For Graph (வரைபடம் — 8 marks): verify Table of Values (மதிப்பு அட்டவணை), Scale (அளவுத்திட்டம்) on X & Y axes, labeled X/Y axes and origin, plotted points, smooth parabola or straight line, intersection point(s), and final Solution / Nature of Roots (தீர்வு); award partial step marks cleanly even if one plotted point has a minor slip.",
-    chatRules: "ONLY increase revised_marks if you genuinely verify valid mathematical steps, formulas, answers, or Geometry/Graph elements (rough diagram, compass arcs, construction steps, table of values, scale, axes, plotted curve, or intersection solution) visibly written/drawn in the handwritten script that were missed or misread during initial grading."
+    gradingRules: "STRICT WHOLE-NUMBER MARKS RULE (MATHEMATICS): NEVER award 0.5 or any half/decimal marks (no 0.5, 1.5, 2.5, etc.) for any step or total in Mathematics! Every step awarded mark, step max mark, and ai_suggested_marks MUST be a whole integer (0, 1, 2, 3, ...). Award step marks fairly even if an alternate valid mathematical method is used. For Practical Geometry (வடிவியல் — 8 marks): verify Rough Diagram (உதவிப்படம்) with labels and measurements, Fair Diagram with visible compass construction arcs (கவராய விற்க்கள்), accurate labeling of vertices/tangents/similar triangles, written measurements, and Construction Steps (வரைமுறைப் படிகள்); since physical ruler/protractor measurement is not possible on a photo, judge by visible arcs, labels, and visual geometric proportion without penalizing photo perspective. For Graph (வரைபடம் — 8 marks): verify Table of Values (மதிப்பு அட்டவணை), Scale (அளவுத்திட்டம்) on X & Y axes, labeled X/Y axes and origin, plotted points, smooth parabola or straight line, intersection point(s), and final Solution / Nature of Roots (தீர்வு); award partial whole-number step marks cleanly even if one plotted point has a minor slip.",
+    chatRules: "STRICT WHOLE-NUMBER MARKS RULE (MATHEMATICS): NEVER award 0.5 or half marks — revised_marks and every step awarded mark MUST be whole integers (0, 1, 2, ...). ONLY increase revised_marks if you genuinely verify valid mathematical steps, formulas, answers, or Geometry/Graph elements (rough diagram, compass arcs, construction steps, table of values, scale, axes, plotted curve, or intersection solution) visibly written/drawn in the handwritten script that were missed or misread during initial grading."
   };
+}
+
+function sanitizeSubjectStepsAndScore(steps, rawMarks, maxMarks, subjCode) {
+  const isMath = String(subjCode || "MAT").toUpperCase() === "MAT";
+  const roundMark = (v) => {
+    const n = Number(v);
+    if (!Number.isFinite(n) || n <= 0) return 0;
+    return isMath ? Math.round(n) : Math.round(n * 2) / 2;
+  };
+  const capMax = isMath ? Math.max(1, Math.round(Number(maxMarks || 1))) : Math.max(0.5, Number(maxMarks || 1));
+  const cleanSteps = Array.isArray(steps)
+    ? steps.map((s, idx) => {
+        const sMax = Math.max(1, roundMark(s && s.max != null ? s.max : 1));
+        const sAw = Math.min(sMax, Math.max(0, roundMark(s && s.awarded != null ? s.awarded : 0)));
+        return {
+          step: Number(s && s.step ? s.step : idx + 1),
+          awarded: sAw,
+          max: sMax,
+          note: String((s && s.note) || "")
+        };
+      })
+    : [];
+  let score = Math.min(capMax, Math.max(0, roundMark(rawMarks)));
+  if (isMath && cleanSteps.length > 0) {
+    const stepSum = cleanSteps.reduce((acc, s) => acc + Number(s.awarded || 0), 0);
+    if (stepSum >= 0 && stepSum <= capMax && Math.abs(stepSum - score) <= 1) {
+      score = Math.round(stepSum);
+    }
+  }
+  return { steps: cleanSteps, score };
 }
 
 function extractSecKeyFromClassGroup(classGroup) {
@@ -868,7 +898,7 @@ async function handleEdescApi(request, env, path) {
     } catch (e) {}
     return jsonResponse({
       ok: true,
-      version: "v1.59-live",
+      version: "v1.60-live",
       r2_connected: Boolean(env.EDESC_R2),
       d1_connected: Boolean(env.DB),
       gemini_configured: Boolean(env.GEMINI_FREE_API_KEY || env.GEMINI_API_KEY || env.GEMINI_PAID_API_KEY),
@@ -1265,6 +1295,9 @@ async function handleEdescApi(request, env, path) {
         const rawText = extractGeminiText(gJson) || "{}";
         let parsed = {};
         try { parsed = JSON.parse(rawText); } catch (e) { parsed = { raw: rawText }; }
+        const sanSingle = sanitizeSubjectStepsAndScore(parsed.steps, parsed.ai_suggested_marks ?? 0, maxMarks, subjProf.code);
+        if (Array.isArray(parsed.steps)) parsed.steps = sanSingle.steps;
+        parsed.ai_suggested_marks = sanSingle.score;
 
         let savedToD1 = false;
         if (attemptId) {
@@ -1430,7 +1463,7 @@ async function handleEdescApi(request, env, path) {
       "Questions & Rubrics:",
       qListText,
       "Respond STRICTLY as valid JSON matching this schema:",
-      '{"evaluations":[{"question_id":"Q15","page_number":1,"ocr_extracted_text":"short summary","steps":[{"step":1,"awarded":1,"max":1,"note":"short note"}],"ai_suggested_marks":1.5,"confidence_score":0.92,"uncertainty_flag":false,"uncertainty_reason":"","feedback_ta":"தமிழ் பின்னூட்டம்","feedback_en":"English feedback"}]}'
+      '{"evaluations":[{"question_id":"Q15","page_number":1,"ocr_extracted_text":"short summary","steps":[{"step":1,"awarded":1,"max":1,"note":"short note"}],"ai_suggested_marks":2,"confidence_score":0.92,"uncertainty_flag":false,"uncertainty_reason":"","feedback_ta":"தமிழ் பின்னூட்டம்","feedback_en":"English feedback"}]}'
     ].join("\n");
 
     const candidateModels = buildGeminiCandidateModels(env, false);
@@ -1500,8 +1533,9 @@ async function handleEdescApi(request, env, path) {
           const normId = normalizeQuestionId(ev.question_id, validQIds);
           if (!normId || (validQIds.size > 0 && !validQIds.has(normId))) continue;
           const maxM = qMaxMap[normId] || (section === "D" ? 8 : (section === "C" ? 5 : 2));
-          const sug = Math.min(maxM, Math.max(0, Number(ev.ai_suggested_marks || 0)));
-          const cleanedEv = { ...ev, question_id: normId, ai_suggested_marks: sug };
+          const sanEv = sanitizeSubjectStepsAndScore(ev.steps, ev.ai_suggested_marks || 0, maxM, bulkSubjProf.code);
+          const sug = sanEv.score;
+          const cleanedEv = { ...ev, question_id: normId, steps: sanEv.steps.length ? sanEv.steps : ev.steps, ai_suggested_marks: sug };
           if (!dedupMap.has(normId) || sug > Number(dedupMap.get(normId).ai_suggested_marks || 0)) {
             dedupMap.set(normId, cleanedEv);
           }
@@ -1674,7 +1708,7 @@ async function handleEdescApi(request, env, path) {
       "2. STRICT BLIND RULE: Completely IGNORE any prior human/teacher markings on the script (red/green ticks ✓, crosses ✗, marginal/circled scores like 2/2 or 5/5, signatures, or teacher-written corrections). Never award or adjust marks based on prior teacher ticks/scores — rely ONLY on the student's own original handwritten work.",
       "3. NEVER increase marks merely because the student asks, pleads, or demands more marks without written proof in the script.",
       `4. ${chatSubjProf.chatRules}`,
-      `5. NEVER decrease marks below the previous awarded marks (${prevMarks}). revised_marks MUST satisfy: ${prevMarks} <= revised_marks <= ${maxMarks} (in 0.5 increments).`,
+      `5. NEVER decrease marks below the previous awarded marks (${prevMarks}). revised_marks MUST satisfy: ${prevMarks} <= revised_marks <= ${maxMarks} (${chatSubjProf.code === "MAT" ? "WHOLE INTEGERS ONLY: 0, 1, 2, ... — NEVER 0.5" : "in 0.5 increments"}).`,
       "6. Reply warmly, clearly, and concisely in Tamil (3-5 sentences) explaining step-by-step why marks were kept or upgraded.",
       `Question (${questionId}): ${questionText}`,
       `Max Marks: ${maxMarks}`,
@@ -1738,8 +1772,10 @@ async function handleEdescApi(request, env, path) {
 
     let rawRev = Number(parsed.revised_marks);
     if (!Number.isFinite(rawRev)) rawRev = prevMarks;
-    rawRev = Math.round(rawRev * 2) / 2;
-    const newMarks = Math.max(prevMarks, Math.min(maxMarks, rawRev));
+    const sanChat = sanitizeSubjectStepsAndScore(parsed.steps, rawRev, maxMarks, chatSubjProf.code);
+    if (Array.isArray(parsed.steps)) parsed.steps = sanChat.steps;
+    const floorPrev = chatSubjProf.code === "MAT" ? Math.round(prevMarks) : prevMarks;
+    const newMarks = Math.max(floorPrev, Math.min(maxMarks, sanChat.score));
     const upgraded = newMarks > prevMarks;
     const replyTa = String(parsed.reply_ta || (upgraded ? "உங்கள் விடைத்தாளை மீண்டும் சரிபார்த்ததில் கூடுதல் படிநிலை மதிப்பெண் வழங்கப்பட்டு உடனடியாகச் சேமிக்கப்பட்டுள்ளது." : "விடைத்தாளை மீண்டும் சரிபார்த்ததில் தற்போதைய மதிப்பெண்ணே சரியானதாக உள்ளது.")).trim();
     const upgradeReason = String(parsed.upgrade_reason || "").trim();
@@ -1942,8 +1978,11 @@ async function handleEdescApi(request, env, path) {
     if (!attemptId) return jsonResponse({ ok: false, error: "attempt_id required." }, 400);
 
     if (questionId) {
-      const aiMarks = Number(body.ai_marks || 0);
-      const finalMarks = Number(body.final_marks ?? aiMarks);
+      const attMeta = await env.DB.prepare("SELECT exam_id FROM edesc_attempts WHERE attempt_id = ? LIMIT 1").bind(attemptId).first().catch(() => null);
+      const tvSubj = getSubjectProfileForExam(attMeta && attMeta.exam_id);
+      const aiMarks = tvSubj.code === "MAT" ? Math.round(Number(body.ai_marks || 0)) : Number(body.ai_marks || 0);
+      const rawFinal = Number(body.final_marks ?? aiMarks);
+      const finalMarks = tvSubj.code === "MAT" ? Math.round(rawFinal) : rawFinal;
       const reason = String(body.override_reason || "").trim();
       const remark = String(body.teacher_remark || "").trim();
 
