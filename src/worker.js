@@ -824,8 +824,8 @@ function getSubjectProfileForExam(examId) {
       code: "SOC",
       nameEn: "Social Science (History, Geography, Civics & Economics)",
       nameTa: "சமூக அறிவியல்",
-      gradingRules: "Award point-wise marks for accurate historical facts, causes/effects, distinctions, constitutional rights, and neatly drawn chronological Timelines (check scale, years, and event order) or map markings. Accept concise bullet points in Tamil or English.",
-      chatRules: "ONLY increase revised_marks if you genuinely verify historical/geographical/civics facts, point-wise answers, or timeline years/events visibly written in the handwritten script that were missed during initial grading."
+      gradingRules: "HALF-MARKS (0.5) ALLOWED & EXPECTED (SOCIAL SCIENCE): Unlike Mathematics, you MAY and SHOULD award or deduct 0.5 marks (e.g., 1.5/2, 3.5/5, 4.5/5, 7.5/8) whenever minor keywords, a sub-point, a sub-division, or a secondary detail is missing or slightly imprecise. STRICT FILL-IN-THE-BLANKS VERIFICATION (Q.29): For Fill in the Blanks (Q.29 i-v), FIRST transcribe the EXACT handwritten words the student actually wrote in the script into ocr_extracted_text (e.g. 'i) மும்பை ii) ஆந்திரா ...') — NEVER copy the answer key blindly! Compare each transcribed word strictly against the key and award 0 for any wrong place/name/term. STRICT FACTUAL & MAP ACCURACY: Deduct 0.5 to 1 mark for factual errors (wrong state/place/year, missing required sub-divisions like Siwaliks/சிவாலிக், or generic/irrelevant filler points). For Timelines (Q.41), verify scale, years, and chronological event order. For World/India/Tamil Nadu Maps (Q.42, Q.44), verify the ACTUAL geographic location of each marked dot/region on the outline map before awarding 1 mark (e.g., Wind Power/காற்றாலை must be at southern tip Kanyakumari/Muppandal, not central-south; deduct 0.5 to 1 mark for misplaced locations). Accept concise bullet points in Tamil or English.",
+      chatRules: "Half-marks (0.5) are allowed in Social Science (e.g., 1.5, 3.5, 4.5). ONLY increase revised_marks if you genuinely verify accurate historical/geographical/civics facts, exact Fill-in-the-Blanks words, point-wise answers, map positions, or timeline years/events visibly written in the handwritten script that were missed during initial grading."
     };
   }
   if (e.includes("_TAM_") || e.includes("TAMIL")) {
@@ -865,7 +865,7 @@ function sanitizeSubjectStepsAndScore(steps, rawMarks, maxMarks, subjCode) {
   const capMax = isMath ? Math.max(1, Math.round(Number(maxMarks || 1))) : Math.max(0.5, Number(maxMarks || 1));
   const cleanSteps = Array.isArray(steps)
     ? steps.map((s, idx) => {
-        const sMax = Math.max(1, roundMark(s && s.max != null ? s.max : 1));
+        const sMax = Math.max(isMath ? 1 : 0.5, roundMark(s && s.max != null ? s.max : 1));
         const sAw = Math.min(sMax, Math.max(0, roundMark(s && s.awarded != null ? s.awarded : 0)));
         return {
           step: Number(s && s.step ? s.step : idx + 1),
@@ -908,7 +908,7 @@ async function handleEdescApi(request, env, path) {
     } catch (e) {}
     return jsonResponse({
       ok: true,
-      version: "v1.65-live",
+      version: "v1.66-live",
       r2_connected: Boolean(env.EDESC_R2),
       d1_connected: Boolean(env.DB),
       gemini_configured: Boolean(env.GEMINI_FREE_API_KEY || env.GEMINI_FREE_API_KEY_2 || env.GEMINI_FREE_API_KEY_3 || env.GEMINI_API_KEY || env.GEMINI_PAID_API_KEY),
@@ -1344,7 +1344,7 @@ async function handleEdescApi(request, env, path) {
             const cappedSingle = await recomputeAttemptAiScore(env.DB, attemptId, evalExamId);
             const descAi = cappedSingle.total;
             await env.DB.prepare(
-              `UPDATE edesc_attempts SET descriptive_ai_score = ?, total_score = CASE WHEN status = 'PUBLISHED' THEN total_score ELSE CAST(ROUND(mcq_score + ?) AS INTEGER) END, status = CASE WHEN status IN ('IN_PROGRESS','SUBMITTED') THEN 'AI_EVALUATED' ELSE status END WHERE attempt_id = ?`
+              `UPDATE edesc_attempts SET descriptive_ai_score = ?, total_score = CASE WHEN status = 'PUBLISHED' THEN total_score ELSE ROUND(mcq_score + ?, 1) END, status = CASE WHEN status IN ('IN_PROGRESS','SUBMITTED') THEN 'AI_EVALUATED' ELSE status END WHERE attempt_id = ?`
             ).bind(descAi, descAi, attemptId).run();
 
             await env.DB.prepare(
@@ -1467,14 +1467,14 @@ async function handleEdescApi(request, env, path) {
             ? "The attached PDF is a COMPLETE multi-section answer booklet containing Part II (2-mark), Part III (5-mark), and Part IV (8-mark) answers. FOCUS EXCLUSIVELY ON PART II — 2-MARK QUESTIONS (Q.15 to Q.28 listed below). Completely IGNORE all 5-mark (Q.29–Q.42) and 8-mark (Q.43–Q.44) answers."
             : (section === "C"
               ? (bulkSubjProf.code === "SOC"
-                ? "The attached PDF is a COMPLETE multi-section Class 10 Social Science answer booklet. FOCUS EXCLUSIVELY ON PART III — 5-MARK QUESTIONS (Q.29 to Q.42 listed below), including Fill in the Blanks (Q.29), Distinguish/Give Reasons (Q.33), Timeline 1920–1950 (Q.41), and Compulsory World Map (Q.42: England, Germany, Bulgaria, Turkey, Hiroshima — 1 mark per accurately located place). Completely IGNORE all 2-mark (Q.15–Q.28) and 8-mark (Q.43–Q.44) answers."
+                ? "The attached PDF is a COMPLETE multi-section Class 10 Social Science answer booklet. FOCUS EXCLUSIVELY ON PART III — 5-MARK QUESTIONS (Q.29 to Q.42 listed below), including Fill in the Blanks (Q.29 — MUST transcribe all 5 exact handwritten words written by the student before grading each blank strictly against the key!), Distinguish/Give Reasons (Q.33), Timeline 1920–1950 (Q.41), and Compulsory World Map (Q.42: England, Germany, Bulgaria, Turkey, Hiroshima — verify exact geographic position before awarding 1 mark per place). Completely IGNORE all 2-mark (Q.15–Q.28) and 8-mark (Q.43–Q.44) answers."
                 : "The attached PDF is a COMPLETE multi-section answer booklet containing Part II (2-mark), Part III (5-mark), and Part IV (8-mark) answers. FOCUS EXCLUSIVELY ON PART III — 5-MARK QUESTIONS (Q.29 to Q.42 listed below). Completely IGNORE all 2-mark (Q.15–Q.28) and 8-mark (Q.43–Q.44) answers.")
               : `The student uploaded handwritten answer sheet pages/PDF for Section ${section}.`))),
       "CRITICAL QUESTION ID RULE: Always return the exact canonical question_id from the Question list below (e.g., \"Q15\", \"Q28\", \"Q42\", \"Q43\", \"Q44\"). NEVER append sub-option letters like \"Q43(a)\", \"Q43a\", or \"Q44(b)\". For internal-choice questions (Q43 a/b or Q44 a/b), if a student attempted both (a) and (b), evaluate both mentally and return the higher-scoring one under \"Q43\" or \"Q44\".",
       "Read ALL attached pages carefully in order. Match handwritten question numbers in Tamil or English (e.g., Q.15, Q15, 15, 15., (15), வி.15, 16, 17, 18, etc.) to the Question list below. If a student forgot to write a question number, match the written solution to the corresponding question by its mathematical/scientific/historical content.",
       BLIND_EVAL_RULE,
       bulkSubjProf.gradingRules,
-      "STRICT SKIP RULE: ONLY include a question in the evaluations array if the student ACTUALLY WROTE an answer for it in the PDF. NEVER emit 0-mark placeholder entries for unattempted or skipped questions! For EVERY genuinely written answer (even if mathematically wrong), award accurate step-by-step marks against the rubric and the exact 1-based page_number where it appears. Return the evaluations array in the EXACT chronological order the student wrote them (from Page 1 top to the last page bottom), NOT sorted by question number. Keep ocr_extracted_text <= 60 chars, each step note <= 40 chars, feedback_ta <= 80 chars, and leave feedback_en empty to save output tokens.",
+      "STRICT SKIP RULE: ONLY include a question in the evaluations array if the student ACTUALLY WROTE an answer for it in the PDF. NEVER emit 0-mark placeholder entries for unattempted or skipped questions! For EVERY genuinely written answer (even if mathematically wrong), award accurate step-by-step marks against the rubric and the exact 1-based page_number where it appears. Return the evaluations array in the EXACT chronological order the student wrote them (from Page 1 top to the last page bottom), NOT sorted by question number. Keep ocr_extracted_text <= 60 chars (up to 120 chars for Fill-in-the-Blanks Q29 so all 5 student-written words are transcribed verbatim), each step note <= 40 chars, feedback_ta <= 80 chars, and leave feedback_en empty to save output tokens.",
       "Questions & Rubrics:",
       qListText,
       "Respond STRICTLY as valid JSON matching this schema:",
@@ -1604,11 +1604,11 @@ async function handleEdescApi(request, env, path) {
             const syncedFin = await recomputeAttemptFinalScore(env.DB, attemptId);
             const finSum = syncedFin.total;
             await env.DB.prepare(
-              `UPDATE edesc_attempts SET descriptive_ai_score = ?, descriptive_final_score = ?, total_score = CAST(ROUND(mcq_score + ?) AS INTEGER) WHERE attempt_id = ?`
+              `UPDATE edesc_attempts SET descriptive_ai_score = ?, descriptive_final_score = ?, total_score = ROUND(mcq_score + ?, 1) WHERE attempt_id = ?`
             ).bind(aiSum, finSum, finSum, attemptId).run().catch(() => {});
           } else {
             await env.DB.prepare(
-              `UPDATE edesc_attempts SET descriptive_ai_score = ?, total_score = CASE WHEN status = 'PUBLISHED' THEN total_score ELSE CAST(ROUND(mcq_score + ?) AS INTEGER) END, status = CASE WHEN status IN ('IN_PROGRESS','SUBMITTED') THEN 'AI_EVALUATED' ELSE status END WHERE attempt_id = ?`
+              `UPDATE edesc_attempts SET descriptive_ai_score = ?, total_score = CASE WHEN status = 'PUBLISHED' THEN total_score ELSE ROUND(mcq_score + ?, 1) END, status = CASE WHEN status IN ('IN_PROGRESS','SUBMITTED') THEN 'AI_EVALUATED' ELSE status END WHERE attempt_id = ?`
             ).bind(aiSum, aiSum, attemptId).run().catch(() => {});
           }
         }
@@ -1830,7 +1830,7 @@ async function handleEdescApi(request, env, path) {
       const cappedChat = await recomputeAttemptAiScore(env.DB, attemptId, body.exam_id || (attRow && attRow.exam_id) || "");
       updatedDescScore = cappedChat.total;
       const mcqSc = Number(attRow.mcq_score || 0);
-      updatedTotalScore = Math.round(mcqSc + updatedDescScore);
+      updatedTotalScore = chatSubjProf.code === "MAT" ? Math.round(mcqSc + updatedDescScore) : Math.round((mcqSc + updatedDescScore) * 2) / 2;
 
       await env.DB.prepare(
         `UPDATE edesc_attempts
@@ -1882,7 +1882,7 @@ async function handleEdescApi(request, env, path) {
     const cappedAccept = await recomputeAttemptAiScore(env.DB, attemptId, attRow.exam_id);
     const descScore = cappedAccept.total;
     const mcqScore = Number(attRow.mcq_score || 0);
-    const totalScore = Math.round(mcqScore + descScore);
+    const totalScore = getSubjectProfileForExam(attRow.exam_id).code === "MAT" ? Math.round(mcqScore + descScore) : Math.round((mcqScore + descScore) * 2) / 2;
 
     const stmts = [];
     for (const ev of evals) {
@@ -2055,7 +2055,7 @@ async function handleEdescApi(request, env, path) {
 
     if (publishNow) {
       await env.DB.prepare(
-        `UPDATE edesc_attempts SET descriptive_final_score = ?, total_score = CAST(ROUND(mcq_score + ?) AS INTEGER), status = 'PUBLISHED', verified_by = ?, verified_at = datetime('now'), published_at = datetime('now') WHERE attempt_id = ?`
+        `UPDATE edesc_attempts SET descriptive_final_score = ?, total_score = ROUND(mcq_score + ?, 1), status = 'PUBLISHED', verified_by = ?, verified_at = datetime('now'), published_at = datetime('now') WHERE attempt_id = ?`
       ).bind(descFinal, descFinal, teacherId, attemptId).run();
       await env.DB.prepare(
         `INSERT INTO edesc_audit_logs (actor_role, actor_id, action, target_type, target_id, new_val_json)
@@ -2063,7 +2063,7 @@ async function handleEdescApi(request, env, path) {
       ).bind(teacherId, attemptId, JSON.stringify({ descriptive_final_score: descFinal })).run();
     } else {
       await env.DB.prepare(
-        `UPDATE edesc_attempts SET descriptive_final_score = ?, total_score = CAST(ROUND(mcq_score + ?) AS INTEGER), status = 'TEACHER_VERIFIED', verified_by = ?, verified_at = datetime('now') WHERE attempt_id = ?`
+        `UPDATE edesc_attempts SET descriptive_final_score = ?, total_score = ROUND(mcq_score + ?, 1), status = 'TEACHER_VERIFIED', verified_by = ?, verified_at = datetime('now') WHERE attempt_id = ?`
       ).bind(descFinal, descFinal, teacherId, attemptId).run();
     }
 

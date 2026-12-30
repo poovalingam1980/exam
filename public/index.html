@@ -5202,7 +5202,8 @@ async function downloadStepWiseReportPdf(autoTriggered = false) {
         stepHeight += rowH;
         return { step: s.step, awarded: s.awarded, max: s.max, noteLines, rowH };
       });
-      const qTitleLines = _pdfWrapLines(ctx, `Q.${q.qNo} (${q.marks} மதிப்பெண்): ${(q.ta || q.en || '').slice(0, 140)}`, CW - 320).slice(0, 2);
+      ctx.font = 'bold 18px ' + FONT;
+      const qTitleLines = _pdfWrapLines(ctx, `Q.${q.qNo} (${q.marks} மதிப்பெண்): ${(q.ta || q.en || '').slice(0, 150)}`, CW - 285).slice(0, 3);
       const cardH = 38 + qTitleLines.length * 24
         + (ocrLines.length ? ocrLines.length * 22 + 12 : 0)
         + (renderedSteps.length ? 32 + stepHeight + 10 : 28)
