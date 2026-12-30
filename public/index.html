@@ -4051,7 +4051,7 @@ async function loadAttemptFromD1(attemptId) {
 }
 
 function isCurrentExamMath() {
-  const eid = String(activeExamId || (state && state.examId) || '').toUpperCase();
+  const eid = String((typeof ACTIVE_EXAM_ID !== 'undefined' ? ACTIVE_EXAM_ID : '') || (state && state.examId) || '').toUpperCase();
   return !eid.includes('_SCI_') && !eid.includes('_SOC_') && !eid.includes('_TAM_') && !eid.includes('_ENG_');
 }
 
