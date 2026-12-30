@@ -3030,7 +3030,7 @@ function renderQuestions() {
         <div class="q-text" style="white-space:pre-line;">${formattedQText}${qSvgHtml}</div>
         <div class="opt-grid">
           ${q.opts.map(o => `
-            <button class="opt-btn ${sel === o.k ? 'selected' : ''}" onclick="selectMcq('${q.id}','${o.k}')">
+            <button type="button" class="opt-btn ${sel === o.k ? 'selected' : ''}" data-qid="${q.id}" data-opt="${o.k}" onclick="selectMcq('${q.id}','${o.k}')">
               <strong>(${o.k})</strong> <span>${o.html || (currentLang === 'ta' ? o.ta : o.en)}</span>
             </button>
           `).join('')}
@@ -3099,8 +3099,18 @@ function removeDirectPdf(sec) {
 }
 
 function selectMcq(qId, opt) {
+  if (!qId) return;
   state.mcq[qId] = opt;
-  renderQuestions();
+  const btns = document.querySelectorAll('.opt-btn[data-qid="' + qId + '"]');
+  if (btns && btns.length) {
+    btns.forEach(b => {
+      if (b.getAttribute('data-opt') === opt) b.classList.add('selected');
+      else b.classList.remove('selected');
+    });
+    updateAttemptSummary();
+  } else {
+    renderQuestions();
+  }
 }
 
 async function handleFileUpload(qId, input) {
@@ -4450,15 +4460,13 @@ function applyRolePermissions() {
     const ea = document.getElementById('studentExamArena');
     if (dv) dv.style.display = 'none';
     if (ea) ea.style.display = 'block';
-    // Auto-resume paused exam ONLY if it strictly matches BOTH this student's EMIS and this exam_id
+    // Prepare candidate paused draft (applied ONLY if server confirms this is a resumed attempt, never after a Teacher Reset)
+    let _pendingPaused = null;
+    const _pauseKeyNow = getPauseStorageKey(ACTIVE_EXAM_ID);
     try {
-      const pKey = getPauseStorageKey(ACTIVE_EXAM_ID);
-      const saved = pKey ? JSON.parse(localStorage.getItem(pKey) || 'null') : null;
+      const saved = _pauseKeyNow ? JSON.parse(localStorage.getItem(_pauseKeyNow) || 'null') : null;
       if (saved && saved.remSecs && saved.emis && saved.emis === String(activeUserEmis || '').trim() && (!saved.exam_id || saved.exam_id === ACTIVE_EXAM_ID)) {
-        remSecs = Number(saved.remSecs);
-        if (saved.attemptId) state.attemptId = saved.attemptId;
-        if (saved.mcq) state.mcq = saved.mcq;
-        if (saved.uploads) state.uploads = saved.uploads;
+        _pendingPaused = saved;
       }
     } catch (e) {}
     renderQuestions();
@@ -4469,7 +4477,7 @@ function applyRolePermissions() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           exam_id: ACTIVE_EXAM_ID,
-          attempt_id: state.attemptId,
+          attempt_id: (_pendingPaused && _pendingPaused.attemptId) || state.attemptId,
           student_emis: activeUserEmis || (document.getElementById('stuEmis') && document.getElementById('stuEmis').value) || '',
           student_name: activeUserName || (document.getElementById('stuName') && document.getElementById('stuName').value) || '',
           school_udise: activeUserSchoolUdise || '',
@@ -4485,6 +4493,14 @@ function applyRolePermissions() {
           if (m) m.style.display = 'flex';
         } else if (d && d.ok && d.attempt_id) {
           state.attemptId = d.attempt_id;
+          if (d.resumed && _pendingPaused && (!_pendingPaused.attemptId || _pendingPaused.attemptId === d.attempt_id)) {
+            if (_pendingPaused.remSecs) remSecs = Number(_pendingPaused.remSecs);
+            if (_pendingPaused.mcq && Object.keys(state.mcq || {}).length === 0) state.mcq = { ..._pendingPaused.mcq };
+            if (_pendingPaused.uploads && Object.keys(state.uploads || {}).length === 0) state.uploads = _pendingPaused.uploads;
+            renderQuestions();
+          } else if (!d.resumed) {
+            try { if (_pauseKeyNow) localStorage.removeItem(_pauseKeyNow); } catch (e) {}
+          }
         }
       }).catch(() => {});
     } catch (e) {}

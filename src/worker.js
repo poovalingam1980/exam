@@ -908,7 +908,7 @@ async function handleEdescApi(request, env, path) {
     } catch (e) {}
     return jsonResponse({
       ok: true,
-      version: "v1.63-live",
+      version: "v1.64-live",
       r2_connected: Boolean(env.EDESC_R2),
       d1_connected: Boolean(env.DB),
       gemini_configured: Boolean(env.GEMINI_FREE_API_KEY || env.GEMINI_FREE_API_KEY_2 || env.GEMINI_FREE_API_KEY_3 || env.GEMINI_API_KEY || env.GEMINI_PAID_API_KEY),
@@ -1080,7 +1080,7 @@ async function handleEdescApi(request, env, path) {
       String(body.block_name || "").trim(),
       attemptNo
     ).run().catch(() => {});
-    return jsonResponse({ ok: true, attempt_id: attemptId, attempt_no: attemptNo, status: "IN_PROGRESS" });
+    return jsonResponse({ ok: true, attempt_id: attemptId, attempt_no: attemptNo, status: "IN_PROGRESS", resumed: false, is_fresh_attempt: true });
   }
 
   // 3) POST /api/edesc/submit — Save student attempt & auto-graded MCQ responses in D1
