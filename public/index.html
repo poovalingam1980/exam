@@ -4334,7 +4334,26 @@ function exportAnalyticsCsv() {
 let remSecs = getActiveExamMeta().duration_sec;
 let examTimerRunning = false;
 setInterval(() => {
-  if (examTimerRunning && remSecs > 0) remSecs--;
+  if (examTimerRunning && remSecs > 0) {
+    remSecs--;
+    if (remSecs === 0) {
+      examTimerRunning = false;
+      (async () => {
+        try {
+          if (typeof ACTIVE_ATTEMPT_ID !== 'undefined' && ACTIVE_ATTEMPT_ID) {
+            await fetch('/api/edesc/leave-attempt', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ attempt_id: ACTIVE_ATTEMPT_ID, expired: true })
+            });
+          }
+          try { if (typeof clearPausedExamState === 'function') clearPausedExamState(); } catch {}
+        } catch {}
+        showToast('⏰ தேர்வு நேரம் நிறைவடைந்துவிட்டதால் முடிக்கப்படாத தேர்வு தானாக ரத்து செய்யப்பட்டது. நீங்கள் மீண்டும் புதிதாகத் தேர்வைத் தொடங்கலாம்.');
+        setTimeout(() => { try { window.location.reload(); } catch {} }, 2500);
+      })();
+    }
+  }
   const h = String(Math.floor(remSecs / 3600)).padStart(2, '0');
   const m = String(Math.floor((remSecs % 3600) / 60)).padStart(2, '0');
   const s = String(remSecs % 60).padStart(2, '0');
@@ -5790,6 +5809,14 @@ async function acceptStudentAiResult() {
       showToast('✅ மதிப்பெண் வெற்றிகரமாக வெளியிடப்பட்டது!');
       return;
     }
+    if (d && d.was_reset) {
+      const decBar = document.getElementById('stuAiDecisionBar');
+      if (decBar) {
+        decBar.innerHTML = `<div style="font-weight:800;color:#b45309;font-size:0.88rem;">⚠️ ${d.error}</div>`;
+      }
+      showToast('⚠️ ' + d.error);
+      return;
+    }
     showToast('⚠️ ' + ((d && d.error) || 'சேமிப்பதில் பிழை.'));
   } catch (e) {
     showToast('⚠️ இணையப் பிழை.');
@@ -5799,12 +5826,7 @@ async function acceptStudentAiResult() {
 }
 
 async function escalateStudentToTeacher() {
-  const totalChats = Object.values(_stuReviewState.chatsByQ).reduce((s, arr) => s + (arr ? arr.length : 0), 0);
-  if (totalChats === 0) {
-    const proceed = window.confirm('முதலில் எந்த வினாவில் சந்தேகம் உள்ளதோ அதில் "💬 AI-உடன் கேள்" மூலம் விளக்கம் பெறலாம். ஆனாலும் நேரடியாக ஆசிரியருக்கு அனுப்ப வேண்டுமா?');
-    if (!proceed) return;
-  }
-  const reason = window.prompt('கணித ஆசிரியருக்கான சுருக்கமான குறிப்பு (எந்த வினாவை மறுஆய்வு செய்ய வேண்டும்?):', '') || '';
+  const reason = 'மாணவர் ஆசிரியர் மறுஆய்வு கோரிக்கை';
   const b1 = document.getElementById('btnAcceptAiScore');
   const b2 = document.getElementById('btnForwardTeacher');
   if (b1) b1.disabled = true;

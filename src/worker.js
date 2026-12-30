@@ -908,7 +908,7 @@ async function handleEdescApi(request, env, path) {
     } catch (e) {}
     return jsonResponse({
       ok: true,
-      version: "v1.67-live",
+      version: "v1.68-live",
       r2_connected: Boolean(env.EDESC_R2),
       d1_connected: Boolean(env.DB),
       gemini_configured: Boolean(env.GEMINI_FREE_API_KEY || env.GEMINI_FREE_API_KEY_2 || env.GEMINI_FREE_API_KEY_3 || env.GEMINI_API_KEY || env.GEMINI_PAID_API_KEY),
@@ -1060,15 +1060,35 @@ async function handleEdescApi(request, env, path) {
       }
     }
     const existingOpen = await env.DB.prepare(
-      `SELECT attempt_id, attempt_no FROM edesc_attempts
+      `SELECT attempt_id, attempt_no, started_at, status FROM edesc_attempts
        WHERE exam_id = ? AND TRIM(student_emis) = ? AND status IN ('IN_PROGRESS', 'PAUSED') ORDER BY rowid DESC LIMIT 1`
     ).bind(examId, emis).first().catch(() => null);
+    let autoExpiredPrev = false;
     if (existingOpen && existingOpen.attempt_id) {
-      attemptId = existingOpen.attempt_id;
-      await env.DB.prepare(
-        `UPDATE edesc_attempts SET status = 'IN_PROGRESS', attempt_no = ?, started_at = datetime('now') WHERE attempt_id = ?`
-      ).bind(attemptNo, attemptId).run().catch(() => {});
-      return jsonResponse({ ok: true, attempt_id: attemptId, attempt_no: attemptNo, status: "IN_PROGRESS", resumed: true });
+      const limitMins = (examId.includes("TEST_02") || examId.includes("PRE_HY_01")) ? 195 : 105;
+      const startedMs = existingOpen.started_at ? Date.parse(String(existingOpen.started_at).replace(" ", "T") + "Z") : 0;
+      const elapsedMins = startedMs > 0 ? (Date.now() - startedMs) / 60000 : 0;
+      if (startedMs > 0 && elapsedMins > limitMins) {
+        // Auto-cancel expired incomplete attempt so student can start fresh
+        for (const delSql of [
+          `DELETE FROM edesc_answer_files WHERE attempt_id = ?`,
+          `DELETE FROM edesc_responses WHERE attempt_id = ?`,
+          `DELETE FROM edesc_attempts WHERE attempt_id = ? AND status IN ('IN_PROGRESS', 'PAUSED')`
+        ]) {
+          await env.DB.prepare(delSql).bind(existingOpen.attempt_id).run().catch(() => {});
+        }
+        await env.DB.prepare(
+          `INSERT INTO edesc_audit_logs (actor_role, actor_id, action, target_type, target_id, new_val_json, created_at)
+           VALUES ('SYSTEM', ?, 'AUTO_EXPIRED_ATTEMPT', 'ATTEMPT', ?, ?, datetime('now'))`
+        ).bind(emis, existingOpen.attempt_id, JSON.stringify({ exam_id: examId, elapsed_mins: Math.round(elapsedMins), limit_mins: limitMins })).run().catch(() => {});
+        autoExpiredPrev = true;
+      } else {
+        attemptId = existingOpen.attempt_id;
+        await env.DB.prepare(
+          `UPDATE edesc_attempts SET status = 'IN_PROGRESS', attempt_no = ? WHERE attempt_id = ?`
+        ).bind(attemptNo, attemptId).run().catch(() => {});
+        return jsonResponse({ ok: true, attempt_id: attemptId, attempt_no: attemptNo, status: "IN_PROGRESS", resumed: true });
+      }
     }
     await env.DB.prepare(
       `INSERT OR IGNORE INTO edesc_attempts (attempt_id, exam_id, student_emis, student_name, school_udise, block_name, status, attempt_no, started_at)
@@ -1080,7 +1100,7 @@ async function handleEdescApi(request, env, path) {
       String(body.block_name || "").trim(),
       attemptNo
     ).run().catch(() => {});
-    return jsonResponse({ ok: true, attempt_id: attemptId, attempt_no: attemptNo, status: "IN_PROGRESS", resumed: false, is_fresh_attempt: true });
+    return jsonResponse({ ok: true, attempt_id: attemptId, attempt_no: attemptNo, status: "IN_PROGRESS", resumed: false, is_fresh_attempt: true, auto_expired_prev: autoExpiredPrev });
   }
 
   // 3) POST /api/edesc/submit — Save student attempt & auto-graded MCQ responses in D1
@@ -1179,13 +1199,25 @@ async function handleEdescApi(request, env, path) {
     if (attemptId) {
       try {
         const att = await env.DB.prepare(`SELECT attempt_id, status FROM edesc_attempts WHERE attempt_id = ? LIMIT 1`).bind(attemptId).first();
-        if (att && att.status === "IN_PROGRESS") {
-          const fc = await env.DB.prepare(`SELECT COUNT(*) AS c FROM edesc_answer_files WHERE attempt_id = ?`).bind(attemptId).first();
-          const rc = await env.DB.prepare(`SELECT COUNT(*) AS c FROM edesc_responses WHERE attempt_id = ?`).bind(attemptId).first();
-          if (Number(fc?.c || 0) === 0 && Number(rc?.c || 0) === 0) {
-            await env.DB.prepare(`DELETE FROM edesc_attempts WHERE attempt_id = ? AND status = 'IN_PROGRESS'`).bind(attemptId).run();
-          } else {
-            await env.DB.prepare(`UPDATE edesc_attempts SET status = 'PAUSED' WHERE attempt_id = ? AND status = 'IN_PROGRESS'`).bind(attemptId).run();
+        if (att && (att.status === "IN_PROGRESS" || att.status === "PAUSED")) {
+          if (body.expired === true) {
+            for (const delSql of [
+              `DELETE FROM edesc_answer_files WHERE attempt_id = ?`,
+              `DELETE FROM edesc_responses WHERE attempt_id = ?`,
+              `DELETE FROM edesc_attempts WHERE attempt_id = ? AND status IN ('IN_PROGRESS', 'PAUSED')`
+            ]) {
+              await env.DB.prepare(delSql).bind(attemptId).run().catch(() => {});
+            }
+            return jsonResponse({ ok: true, expired: true, cancelled: true });
+          }
+          if (att.status === "IN_PROGRESS") {
+            const fc = await env.DB.prepare(`SELECT COUNT(*) AS c FROM edesc_answer_files WHERE attempt_id = ?`).bind(attemptId).first();
+            const rc = await env.DB.prepare(`SELECT COUNT(*) AS c FROM edesc_responses WHERE attempt_id = ?`).bind(attemptId).first();
+            if (Number(fc?.c || 0) === 0 && Number(rc?.c || 0) === 0) {
+              await env.DB.prepare(`DELETE FROM edesc_attempts WHERE attempt_id = ? AND status = 'IN_PROGRESS'`).bind(attemptId).run();
+            } else {
+              await env.DB.prepare(`UPDATE edesc_attempts SET status = 'PAUSED' WHERE attempt_id = ? AND status = 'IN_PROGRESS'`).bind(attemptId).run();
+            }
           }
         }
       } catch (e) {}
@@ -1644,7 +1676,7 @@ async function handleEdescApi(request, env, path) {
     }
 
     const attRow = await env.DB.prepare("SELECT * FROM edesc_attempts WHERE attempt_id = ? LIMIT 1").bind(attemptId).first().catch(() => null);
-    if (!attRow) return jsonResponse({ ok: false, error: "தேர்வுப் பதிவு கிடைக்கவில்லை." }, 404);
+    if (!attRow) return jsonResponse({ ok: false, was_reset: true, error: "இந்தத் தேர்வுப் பதிவு ஏற்கனவே ரத்து (Reset) செய்யப்பட்டுவிட்டது. தயவுசெய்து மாணவர் முகப்புக்குச் சென்று தேர்வை மீண்டும் தொடங்கவும்." }, 404);
 
     const prevChats = (await env.DB.prepare(
       "SELECT id, turn_no, student_message, ai_reply_ta, prev_marks, new_marks, score_upgraded, created_at FROM edesc_ai_chats WHERE attempt_id = ? AND question_id = ? ORDER BY turn_no ASC"
@@ -2079,7 +2111,14 @@ async function handleEdescApi(request, env, path) {
     const reason = String(body.reason || "ஆசிரியர் மறுதேர்வு அனுமதி (Teacher Reset)").trim();
     if (!attemptId) return jsonResponse({ ok: false, error: "attempt_id required." }, 400);
 
-    const existing = await env.DB.prepare(`SELECT attempt_id, exam_id, student_emis, student_name FROM edesc_attempts WHERE attempt_id = ?`).bind(attemptId).first();
+    const existing = await env.DB.prepare(`SELECT attempt_id, exam_id, student_emis, student_name, status FROM edesc_attempts WHERE attempt_id = ?`).bind(attemptId).first();
+    if (existing && existing.status === 'AI_EVALUATED' && !body.force) {
+      return jsonResponse({
+        ok: false,
+        in_student_review: true,
+        error: "மாணவர் தற்போது AI மதிப்பீட்டைப் பரிசீலித்துக்கொண்டிருக்கிறார். மாணவர் ஒப்புதல் அளிக்க அல்லது ஆசிரியருக்கு அனுப்ப வாய்ப்பு அளித்த பின்னரே Reset செய்ய முடியும்."
+      }, 409);
+    }
     if (!existing) return jsonResponse({ ok: false, error: "தேர்வுப் பதிவு கிடைக்கவில்லை." }, 404);
 
     // Delete stored R2 answer-sheet images cleanly
