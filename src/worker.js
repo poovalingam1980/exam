@@ -908,7 +908,7 @@ async function handleEdescApi(request, env, path) {
     } catch (e) {}
     return jsonResponse({
       ok: true,
-      version: "v1.69-live",
+      version: "v1.70-live",
       r2_connected: Boolean(env.EDESC_R2),
       d1_connected: Boolean(env.DB),
       gemini_configured: Boolean(env.GEMINI_FREE_API_KEY || env.GEMINI_FREE_API_KEY_2 || env.GEMINI_FREE_API_KEY_3 || env.GEMINI_API_KEY || env.GEMINI_PAID_API_KEY),
@@ -2111,13 +2111,18 @@ async function handleEdescApi(request, env, path) {
     const reason = String(body.reason || "ஆசிரியர் மறுதேர்வு அனுமதி (Teacher Reset)").trim();
     if (!attemptId) return jsonResponse({ ok: false, error: "attempt_id required." }, 400);
 
-    const existing = await env.DB.prepare(`SELECT attempt_id, exam_id, student_emis, student_name, status FROM edesc_attempts WHERE attempt_id = ?`).bind(attemptId).first();
+    const existing = await env.DB.prepare(`SELECT attempt_id, exam_id, student_emis, student_name, status, submitted_at, created_at FROM edesc_attempts WHERE attempt_id = ?`).bind(attemptId).first();
     if (existing && existing.status === 'AI_EVALUATED' && !body.force) {
-      return jsonResponse({
-        ok: false,
-        in_student_review: true,
-        error: "மாணவர் தற்போது AI மதிப்பீட்டைப் பரிசீலித்துக்கொண்டிருக்கிறார். மாணவர் ஒப்புதல் அளிக்க அல்லது ஆசிரியருக்கு அனுப்ப வாய்ப்பு அளித்த பின்னரே Reset செய்ய முடியும்."
-      }, 409);
+      // Only block Teacher reset during active 15-minute student review window; allow reset for stale/abandoned AI_EVALUATED attempts
+      const refTs = Date.parse(existing.submitted_at || existing.created_at || "") || 0;
+      const ageMin = refTs > 0 ? Math.floor((Date.now() - refTs) / 60000) : 999;
+      if (ageMin < 15) {
+        return jsonResponse({
+          ok: false,
+          in_student_review: true,
+          error: `மாணவர் தற்போது AI மதிப்பீட்டைப் பரிசீலித்துக்கொண்டிருக்கிறார் (${Math.max(1, 15 - ageMin)} நிமிடங்களுக்குப் பிறகு அல்லது மாணவர் ஒப்புதல் அளித்த பின் Reset செய்யலாம்).`
+        }, 409);
+      }
     }
     if (!existing) return jsonResponse({ ok: false, error: "தேர்வுப் பதிவு கிடைக்கவில்லை." }, 404);
 

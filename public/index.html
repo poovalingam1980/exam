@@ -3233,20 +3233,25 @@ async function submitStudentAttempt() {
     }
     const bPages = state.bulkPages[sec] || [];
     if (!bPages.length) continue;
-    showToast(`📄 ${secLabel} (${bPages.length} பக்கங்கள்) தெளிவான PDF ஆக இணைத்துப் பதிவேற்றப்படுகிறது...`);
-    for (let i = 0; i < bPages.length; i++) {
-      if (!bPages[i].r2Key) await uploadPageToR2('BOOKLET_SEC_' + sec, bPages[i], i + 1);
-    }
+    showToast(`📄 ${secLabel} (${bPages.length} பக்கங்கள்) ஒரே தெளிவான PDF கோப்பாக இணைத்துப் பதிவேற்றப்படுகிறது...`);
+    let compiledPdfOk = false;
     try {
       const pdfBytes = buildMultiPagePdfFromJpegs(bPages);
       const pdfDataUrl = 'data:application/pdf;base64,' + uint8ToBase64(pdfBytes);
       const upComp = await uploadPageToR2('BOOKLET_PDF_' + sec, { dataUrl: pdfDataUrl, rot: 0 }, 1);
       if (upComp && upComp.r2_key) {
+        compiledPdfOk = true;
         if (!state.bulkPdfKeys) state.bulkPdfKeys = { ALL: '', B: '', C: '' };
         state.bulkPdfKeys[sec] = upComp.r2_key;
         state.bulkPdfUrls[sec] = upComp.file_url || '';
       }
     } catch (e) {}
+    // Fallback ONLY if PDF compilation/upload failed — eliminates 10-24 duplicate JPEG files in R2 per student!
+    if (!compiledPdfOk) {
+      for (let i = 0; i < bPages.length; i++) {
+        if (!bPages[i].r2Key) await uploadPageToR2('BOOKLET_SEC_' + sec, bPages[i], i + 1);
+      }
+    }
   }
   // Upload any individual question pages to R2
   for (const [qId, pages] of Object.entries(state.uploads)) {
@@ -4184,7 +4189,7 @@ async function executeResetStudentAttempt() {
     const resp = await fetch('/api/edesc/reset-attempt', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ attempt_id: attemptId, teacher_name: activeUserName || 'TEACHER', reason })
+      body: JSON.stringify({ attempt_id: attemptId, teacher_name: activeUserName || 'TEACHER', reason, force: (activeUserRole === 'CEO' || activeUserRole === 'ADMIN') })
     });
     const d = await resp.json().catch(() => ({}));
     if (!resp.ok || !d.ok) {
@@ -4386,7 +4391,7 @@ async function checkSystemHealth() {
         `<span class="tag ${d.r2_connected ? 'tag-green' : 'tag-red'}">${d.r2_connected ? '☁️ R2 (edesc-scripts): இணைக்கப்பட்டது' : '⚠️ R2: இணைக்கப்படவில்லை'}</span> ` +
         `<span class="tag ${d.d1_connected ? 'tag-green' : 'tag-red'}">${d.d1_connected ? '🗄️ D1: இணைக்கப்பட்டது' : '⚠️ D1: இல்லை'}</span> ` +
         `<span class="tag ${d.gemini_configured ? 'tag-green' : 'tag-amber'}">${d.gemini_configured ? '🤖 Gemini 3.8 Vision: தயார்' : '⚠️ Gemini Key இல்லை'}</span> ` +
-        `<span class="tag tag-blue">📁 சேமித்த விடைத்தாள்கள்: ${d.stored_files_count || 0}</span>`;
+        `<span class="tag tag-blue">📁 R2 கோப்புகள்: ${d.stored_files_count || 0}</span>`;
       return;
     }
   } catch (e) {}
