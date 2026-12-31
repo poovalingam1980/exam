@@ -721,18 +721,21 @@ function computeCappedDescriptiveScore(examId, rows) {
   let sec2 = 0, sec5 = 0, sec8 = 0;
 
   if (is100Mark) {
-    // Part II (2 Marks: Q15-Q28) — Compulsory Q28 + FIRST 9 optional answers written (by Page -> Script Order); LAST extra ones get 0
+    // Part II (2 Marks: Q15-Q28) — v1.72-live: Ignore 0-mark/struck-out rows; sort by highest marks first (tie-break by page/seq);
+    // if Q28 is attempted count Q28 + best 9 from Q15-Q27, else allow best 10 from Q15-Q27 (supports papers where another Q like Q26 is compulsory).
+    const hasQ28 = byQ.has("Q28") && byQ.get("Q28").m > 0;
+    const secBLimit = hasQ28 ? 9 : 10;
     const secBOpt = [];
     for (let n = 15; n <= 27; n++) {
       const k = "Q" + n;
-      if (byQ.has(k)) { const it = byQ.get(k); secBOpt.push({ id: k, m: Math.min(2, it.m), pg: it.pg, seq: it.seq }); }
+      if (byQ.has(k) && byQ.get(k).m > 0) { const it = byQ.get(k); secBOpt.push({ id: k, m: Math.min(2, it.m), pg: it.pg, seq: it.seq }); }
     }
-    secBOpt.sort((a, b) => (a.pg !== b.pg ? a.pg - b.pg : a.seq - b.seq));
+    secBOpt.sort((a, b) => (b.m !== a.m ? b.m - a.m : (a.pg !== b.pg ? a.pg - b.pg : a.seq - b.seq)));
     secBOpt.forEach((it, idx) => {
-      if (idx < 9) { countedIds.add(it.id); sec2 += it.m; }
+      if (idx < secBLimit) { countedIds.add(it.id); sec2 += it.m; }
       else { extraIds.add(it.id); }
     });
-    if (byQ.has("Q28")) {
+    if (hasQ28) {
       countedIds.add("Q28");
       sec2 += Math.min(2, byQ.get("Q28").m);
     }
@@ -824,7 +827,7 @@ function getSubjectProfileForExam(examId) {
       code: "SOC",
       nameEn: "Social Science (History, Geography, Civics & Economics)",
       nameTa: "சமூக அறிவியல்",
-      gradingRules: "HALF-MARKS (0.5) ALLOWED & EXPECTED (SOCIAL SCIENCE): Unlike Mathematics, you MAY and SHOULD award or deduct 0.5 marks (e.g., 1.5/2, 3.5/5, 4.5/5, 7.5/8) whenever minor keywords, a sub-point, a sub-division, or a secondary detail is missing or slightly imprecise. STRICT FILL-IN-THE-BLANKS VERIFICATION (Q.29): For Fill in the Blanks (Q.29 i-v), FIRST transcribe the EXACT handwritten words the student actually wrote in the script into ocr_extracted_text (e.g. 'i) மும்பை ii) ஆந்திரா ...') — NEVER copy the answer key blindly! Compare each transcribed word strictly against the key and award 0 for any wrong place/name/term. STRICT FACTUAL & MAP ACCURACY: Deduct 0.5 to 1 mark for factual errors (wrong state/place/year, missing required sub-divisions like Siwaliks/சிவாலிக், or generic/irrelevant filler points). For Timelines (Q.41), verify scale, years, and chronological event order. STRICT 5-MARK CALIBRATION (DISTINGUISH & ESSAYS): For Distinguish-Between pairs (e.g., Q.33a), award 2/2 ONLY when at least 2 distinct, substantive contrasting facts are written (NEVER award full marks for circular/tautological points like 'renewable resources are renewable in nature' — give 1/2 or 1.5/2 instead). For 5-mark descriptive questions (causes, notes, short essays), require 5 accurate points or complete subheadings for 5/5; if only 3 causes/points are written, sentences are left incomplete, or years/facts are wrong, cap at 3/5 or 3.5/5. ROTATED & OUT-OF-ORDER MAP DETECTION (Q.42, Q.44): ALWAYS scan EVERY SINGLE PAGE of the PDF (including early pages like Page 1–4 and pages rotated 90° sideways/landscape!) for outline maps of the World, India, or Tamil Nadu — NEVER skip a sideways-rotated or out-of-order map sheet! Verify the ACTUAL geographic location of each marked dot/region on the outline map before awarding 1 mark (e.g., Wind Power/காற்றாலை must be at southern tip Kanyakumari/Muppandal, not central-south; deduct 0.5 to 1 mark for misplaced locations). Accept concise bullet points in Tamil or English.",
+      gradingRules: "HALF-MARKS (0.5) ALLOWED & EXPECTED (SOCIAL SCIENCE): Unlike Mathematics, you MAY and SHOULD award or deduct 0.5 marks (e.g., 1.5/2, 3.5/5, 4.5/5, 7.5/8) whenever minor keywords, a sub-point, a sub-division, or a secondary detail is missing or slightly imprecise. STRICT FILL-IN-THE-BLANKS VERIFICATION (Q.29): For Fill in the Blanks (Q.29 i-v), FIRST transcribe the EXACT handwritten words the student actually wrote in the script into ocr_extracted_text (e.g. 'i) மும்பை ii) ஆந்திரா ...') — NEVER copy the answer key blindly! Compare each transcribed word strictly against the key and award 0 for any wrong place/name/term. STRICT FACTUAL & MAP ACCURACY: Deduct 0.5 to 1 mark for factual errors (wrong state/place/year, missing required sub-divisions like Siwaliks/சிவாலிக், or generic/irrelevant filler points). For Timelines (Q.41), verify scale, years, and chronological event order. STRICT 5-MARK CALIBRATION (DISTINGUISH & ESSAYS): For Distinguish-Between pairs (e.g., Q.33a), award 2/2 ONLY when at least 2 distinct, substantive contrasting facts are written (NEVER award full marks for circular/tautological points like 'renewable resources are renewable in nature' — give 1/2 or 1.5/2 instead). For 5-mark descriptive questions (causes, notes, short essays), require 5 accurate points or complete subheadings for 5/5; if only 3 causes/points are written, sentences are left incomplete, or years/facts are wrong, cap at 3/5 or 3.5/5. ROTATED & OUT-OF-ORDER MAP DETECTION (Q.42, Q.44): ALWAYS scan EVERY SINGLE PAGE of the PDF (including early pages like Page 1–4 and pages rotated 90° sideways/landscape!) for outline maps of the World, India, or Tamil Nadu — NEVER skip a sideways-rotated or out-of-order map sheet! Verify the ACTUAL geographic location of each marked dot/region on the outline map before awarding 1 mark (e.g., Wind Power/காற்றாலை must be at southern tip Kanyakumari/Muppandal, not central-south; deduct 0.5 to 1 mark for misplaced locations). STRUCK-OUT / CANCELLED ANSWERS RULE: If a student has crossed out or struck through an answer with a large 'X' or diagonal cancellation lines (e.g., cancelled Q.25), IGNORE it completely — DO NOT grade it, award 0 marks, and omit it from evaluated answers! STRICT EITHER/OR RULE FOR 8-MARK QUESTIONS (Q.43 & Q.44): Q.43 (a OR b) and Q.44 (a India Map OR b Tamil Nadu Map) are STRICT EITHER/OR choices worth a FULL 8 MARKS each. If the student attempts ONLY 44(b) Tamil Nadu Map (marking the 8 required TN locations), grade 44(b) out of the FULL 8/8 marks — NEVER expect India Map too, NEVER deduct 4 marks, and NEVER write 'Only TN map attempted here'! Accept concise bullet points in Tamil or English.",
       chatRules: "Half-marks (0.5) are allowed in Social Science (e.g., 1.5, 3.5, 4.5). ONLY increase revised_marks if you genuinely verify accurate historical/geographical/civics facts, exact Fill-in-the-Blanks words, point-wise answers, map positions, or timeline years/events visibly written in the handwritten script that were missed during initial grading."
     };
   }
@@ -908,7 +911,7 @@ async function handleEdescApi(request, env, path) {
     } catch (e) {}
     return jsonResponse({
       ok: true,
-      version: "v1.71-live",
+      version: "v1.72-live",
       r2_connected: Boolean(env.EDESC_R2),
       d1_connected: Boolean(env.DB),
       gemini_configured: Boolean(env.GEMINI_FREE_API_KEY || env.GEMINI_FREE_API_KEY_2 || env.GEMINI_FREE_API_KEY_3 || env.GEMINI_API_KEY || env.GEMINI_PAID_API_KEY),
@@ -1836,27 +1839,44 @@ async function handleEdescApi(request, env, path) {
     let updatedDescScore = Number(attRow.descriptive_ai_score || 0);
     let updatedTotalScore = Number(attRow.total_score || attRow.mcq_score || 0);
 
-    // IMMEDIATELY SAVE UPGRADED SCORE TO D1
+    // IMMEDIATELY SAVE UPGRADED SCORE TO D1 (v1.72-live: always keep step_breakdown_json & OCR synced with upgraded marks!)
+    let finalStepsArr = [];
+    let finalMergedFb = prevFb;
+    let finalOcrTxt = evalRow ? String(evalRow.ocr_extracted_text || "") : "";
     if (upgraded) {
-      const stepsJson = Array.isArray(parsed.steps) && parsed.steps.length ? JSON.stringify(parsed.steps) : prevSteps;
-      const mergedFb = prevFb ? `${prevFb}\n[AI மறுஆய்வு]: ${replyTa}` : replyTa;
+      const parsedSteps = Array.isArray(parsed.steps) ? parsed.steps : [];
+      const parsedSum = parsedSteps.reduce((s, st) => s + Number((st && st.marks) || 0), 0);
+      if (parsedSteps.length && Math.abs(parsedSum - newMarks) <= 0.01) {
+        finalStepsArr = parsedSteps;
+      } else {
+        finalStepsArr = [{
+          step: "AI மறுஆய்வு மதிப்பீடு (Re-evaluated)",
+          marks: newMarks,
+          max: maxMarks,
+          note: String(replyTa || "மாணவர் விடைத்தாள் மறுஆய்வு செய்யப்பட்டு மதிப்பெண் உயர்த்தப்பட்டது.").slice(0, 180)
+        }];
+      }
+      const stepsJson = JSON.stringify(finalStepsArr);
+      finalMergedFb = `[AI மறுஆய்வு]: ${replyTa}`;
+      if (!finalOcrTxt) finalOcrTxt = "[AI மறுஆய்வு மூலம் விடைத்தாள் சரிபார்க்கப்பட்டது]";
+      const mergedFb = finalMergedFb;
       if (evalRow) {
         await env.DB.prepare(
           `UPDATE edesc_ai_evaluations
-           SET ai_suggested_marks = ?, step_breakdown_json = ?, feedback_ta = ?, evaluated_at = datetime('now')
+           SET ai_suggested_marks = ?, step_breakdown_json = ?, feedback_ta = ?, ocr_extracted_text = ?, evaluated_at = datetime('now')
            WHERE attempt_id = ? AND question_id = ?`
-        ).bind(newMarks, stepsJson, mergedFb, attemptId, questionId).run();
+        ).bind(newMarks, stepsJson, mergedFb, finalOcrTxt, attemptId, questionId).run();
       } else {
         await env.DB.prepare(
           `INSERT INTO edesc_ai_evaluations (attempt_id, question_id, model_name, ocr_extracted_text, step_breakdown_json, ai_suggested_marks, max_marks, confidence_score, uncertainty_flag, uncertainty_reason, feedback_ta, evaluated_at)
-           VALUES (?, ?, ?, '', ?, ?, ?, 0.9, 0, '', ?, datetime('now'))
+           VALUES (?, ?, ?, ?, ?, ?, ?, 0.9, 0, '', ?, datetime('now'))
            ON CONFLICT(attempt_id, question_id) DO UPDATE SET
              model_name = excluded.model_name,
              step_breakdown_json = excluded.step_breakdown_json,
              ai_suggested_marks = excluded.ai_suggested_marks,
              feedback_ta = excluded.feedback_ta,
              evaluated_at = datetime('now')`
-        ).bind(attemptId, questionId, usedModel, stepsJson, newMarks, maxMarks, mergedFb).run();
+        ).bind(attemptId, questionId, usedModel, finalOcrTxt, stepsJson, newMarks, maxMarks, mergedFb).run();
       }
 
       const cappedChat = await recomputeAttemptAiScore(env.DB, attemptId, body.exam_id || (attRow && attRow.exam_id) || "");
@@ -1893,7 +1913,10 @@ async function handleEdescApi(request, env, path) {
       score_upgraded: upgraded,
       upgrade_reason: upgradeReason,
       updated_desc_score: updatedDescScore,
-      updated_total_score: updatedTotalScore
+      updated_total_score: updatedTotalScore,
+      updated_steps: upgraded ? finalStepsArr : undefined,
+      updated_feedback_ta: upgraded ? finalMergedFb : undefined,
+      updated_ocr: upgraded ? finalOcrTxt : undefined
     });
   }
 

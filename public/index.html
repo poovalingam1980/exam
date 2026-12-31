@@ -2727,17 +2727,19 @@ function computeCappedDescriptiveClient(marksByQ) {
   });
 
   if (is100) {
+    const hasQ28 = Boolean(entries['Q28'] && entries['Q28'].m > 0);
+    const secBLimit = hasQ28 ? 9 : 10;
     const secBOpt = [];
     for (let n = 15; n <= 27; n++) {
       const k = 'Q' + n;
-      if (entries[k]) secBOpt.push({ id: k, m: Math.min(2, entries[k].m), pg: entries[k].pg, seq: entries[k].seq });
+      if (entries[k] && entries[k].m > 0) secBOpt.push({ id: k, m: Math.min(2, entries[k].m), pg: entries[k].pg, seq: entries[k].seq });
     }
-    secBOpt.sort((a, b) => (a.pg !== b.pg ? a.pg - b.pg : a.seq - b.seq));
+    secBOpt.sort((a, b) => (b.m !== a.m ? b.m - a.m : (a.pg !== b.pg ? a.pg - b.pg : a.seq - b.seq)));
     secBOpt.forEach((it, idx) => {
-      if (idx < 9) { countedIds.add(it.id); sec2 += it.m; }
+      if (idx < secBLimit) { countedIds.add(it.id); sec2 += it.m; }
       else extraIds.add(it.id);
     });
-    if (entries['Q28']) {
+    if (hasQ28) {
       countedIds.add('Q28');
       sec2 += Math.min(2, entries['Q28'].m);
     }
@@ -3513,7 +3515,7 @@ function renderAiPanel() {
   const sec8Ai = cappedAi.sec8;
   const sec2Max = cappedAi.is100 ? 20 : 6;
   const sec5Max = cappedAi.is100 ? 50 : 5;
-  const grandTotal = Math.min(_totMax, Math.round(mcqTotal + aiDesc));
+  const _isMatKpi = String(ACTIVE_EXAM_ID || '').toUpperCase().includes('_MAT_'); const grandTotal = Math.min(_totMax, _isMatKpi ? Math.round(mcqTotal + aiDesc) : Math.round((mcqTotal + aiDesc) * 2) / 2);
   const grandPct = Math.round((grandTotal / _totMax) * 1000) / 10;
   const descBreakdown = cappedAi.is100
     ? `2m: ${sec2Ai}/20 • 5m: ${sec5Ai}/50 • 8m: ${sec8Ai}/16`
@@ -5055,7 +5057,7 @@ async function downloadStepWiseReportPdf(autoTriggered = false) {
       : (_stuReviewState && _stuReviewState.attemptId ? Number(_stuReviewState.mcqScore || 0) : mcqQs.reduce((a, q) => a + (state.mcq[q.id] === q.ans ? q.marks : 0), 0));
     const totalMarks = meta.total_marks || 25;
     const descMax = meta.desc_marks || 11;
-    const grandTotal = Math.min(totalMarks, Math.round(mcqScore + capped.total));
+    const _isMatPdf = String(ACTIVE_EXAM_ID || '').toUpperCase().includes('_MAT_'); const grandTotal = Math.min(totalMarks, _isMatPdf ? Math.round(mcqScore + capped.total) : Math.round((mcqScore + capped.total) * 2) / 2);
     const pct = Math.round((grandTotal / totalMarks) * 1000) / 10;
 
     // A4 150 DPI Canvas Builder
@@ -5781,9 +5783,18 @@ async function sendStudentAiChat(qId) {
     if (d.score_upgraded) {
       if (!_stuReviewState.evalsByQ[qId]) _stuReviewState.evalsByQ[qId] = { question_id: qId };
       _stuReviewState.evalsByQ[qId].ai_suggested_marks = d.new_marks;
+      if (Array.isArray(d.updated_steps)) {
+        _stuReviewState.evalsByQ[qId].steps = d.updated_steps;
+        _stuReviewState.evalsByQ[qId].step_breakdown_json = JSON.stringify(d.updated_steps);
+      }
+      if (d.updated_feedback_ta) _stuReviewState.evalsByQ[qId].feedback_ta = d.updated_feedback_ta;
+      if (d.updated_ocr) _stuReviewState.evalsByQ[qId].ocr_extracted_text = d.updated_ocr;
       _stuReviewState.descScore = Number(d.updated_desc_score || _stuReviewState.descScore);
       const pillEl = document.getElementById('stuAiScorePill');
-      const _mMeta = typeof getActiveExamMeta === 'function' ? getActiveExamMeta() : { mcq_marks: 14 }; if (pillEl) pillEl.textContent = `MCQ: ${_stuReviewState.mcqScore}/${_mMeta.mcq_marks || 14} + AI: ${_stuReviewState.descScore}/${_stuReviewState.descMax} = ${Math.round(Number(d.updated_total_score || 0))}/${_stuReviewState.totalMarks}`;
+      const _mMeta = typeof getActiveExamMeta === 'function' ? getActiveExamMeta() : { mcq_marks: 14 };
+      const _isMatChat = String(ACTIVE_EXAM_ID || '').toUpperCase().includes('_MAT_');
+      const _dispTot = _isMatChat ? Math.round(Number(d.updated_total_score || 0)) : Math.round(Number(d.updated_total_score || 0) * 2) / 2;
+      if (pillEl) pillEl.textContent = `MCQ: ${_stuReviewState.mcqScore}/${_mMeta.mcq_marks || 14} + AI: ${_stuReviewState.descScore}/${_stuReviewState.descMax} = ${_dispTot}/${_stuReviewState.totalMarks}`;
       showToast(`🎉 Q.${qObj.qNo} மதிப்பெண் ${d.prev_marks} → ${d.new_marks} என உயர்த்தப்பட்டு உடனடியாகச் சேமிக்கப்பட்டது!`);
     } else {
       showToast('🤖 AI விளக்கம் வழங்கப்பட்டது.');
