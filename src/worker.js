@@ -536,7 +536,26 @@ function base64ToUint8Array(b64) {
   return bytes;
 }
 
-function buildGeminiKeyChain(env) {
+function resolveSubjectPaidKey(env, examId) {
+  if (!env) return "";
+  const id = String(examId || "").toUpperCase();
+  if (id.includes("_TAM_") || id.includes("TAMIL")) return String(env.GEMINI_KEY_TAMIL || "").trim();
+  if (id.includes("_ENG_") || id.includes("ENGLISH")) return String(env.GEMINI_KEY_ENGLISH || "").trim();
+  if (id.includes("_MAT_") || id.includes("MATH")) return String(env.GEMINI_KEY_MATHS || "").trim();
+  if (id.includes("_SCI_") || id.includes("SCIENCE")) return String(env.GEMINI_KEY_SCIENCE || "").trim();
+  if (id.includes("_SOC_") || id.includes("SOCIAL")) return String(env.GEMINI_KEY_SOCIAL || "").trim();
+  return "";
+}
+
+function buildGeminiKeyChain(env, examId = "") {
+  // Dedicated Paid Tier project key per subject (100% ToS-compliant Paid Tier isolation)
+  const subjPaidKey = resolveSubjectPaidKey(env, examId);
+  const paidKey = String((env && (env.GEMINI_API_KEY || env.GEMINI_PAID_API_KEY)) || "").trim();
+  if (subjPaidKey) {
+    const chain = [{ tier: "PAID_SUBJECT", key: subjPaidKey }];
+    if (paidKey && paidKey !== subjPaidKey) chain.push({ tier: "PAID", key: paidKey });
+    return chain;
+  }
   const freeRaw = [
     String((env && env.GEMINI_FREE_API_KEY) || "").trim(),
     String((env && env.GEMINI_FREE_API_KEY_2) || "").trim(),
@@ -548,7 +567,6 @@ function buildGeminiKeyChain(env) {
     const rotated = uniqueFree.slice(startIdx).concat(uniqueFree.slice(0, startIdx));
     uniqueFree.splice(0, uniqueFree.length, ...rotated);
   }
-  const paidKey = String((env && (env.GEMINI_API_KEY || env.GEMINI_PAID_API_KEY)) || "").trim();
   const chain = uniqueFree.map(k => ({ tier: "FREE", key: k }));
   if (paidKey && !uniqueFree.includes(paidKey)) chain.push({ tier: "PAID", key: paidKey });
   return chain;
@@ -717,7 +735,7 @@ function computeCappedDescriptiveScore(examId, rows) {
   let sec2 = 0, sec5 = 0, sec8 = 0;
 
   if (is100Mark) {
-    // Part II (2 Marks: Q15-Q28) — v1.74-live: Ignore 0-mark/struck-out rows; sort by highest marks first (tie-break by page/seq);
+    // Part II (2 Marks: Q15-Q28) — v1.75-live: Ignore 0-mark/struck-out rows; sort by highest marks first (tie-break by page/seq);
     // if Q28 is attempted count Q28 + best 9 from Q15-Q27, else allow best 10 from Q15-Q27 (supports papers where another Q like Q26 is compulsory).
     const hasQ28 = byQ.has("Q28") && byQ.get("Q28").m > 0;
     const secBLimit = hasQ28 ? 9 : 10;
@@ -907,13 +925,13 @@ async function handleEdescApi(request, env, path) {
     } catch (e) {}
     return jsonResponse({
       ok: true,
-      version: "v1.74-live",
+      version: "v1.75-live",
       r2_connected: Boolean(env.EDESC_R2),
       d1_connected: Boolean(env.DB),
-      gemini_configured: Boolean(env.GEMINI_FREE_API_KEY || env.GEMINI_FREE_API_KEY_2 || env.GEMINI_FREE_API_KEY_3 || env.GEMINI_API_KEY || env.GEMINI_PAID_API_KEY),
+      gemini_configured: Boolean(env.GEMINI_FREE_API_KEY || env.GEMINI_FREE_API_KEY_2 || env.GEMINI_FREE_API_KEY_3 || env.GEMINI_API_KEY || env.GEMINI_PAID_API_KEY || env.GEMINI_KEY_TAMIL || env.GEMINI_KEY_ENGLISH || env.GEMINI_KEY_MATHS || env.GEMINI_KEY_SCIENCE || env.GEMINI_KEY_SOCIAL),
       gemini_free_configured: Boolean(env.GEMINI_FREE_API_KEY || env.GEMINI_FREE_API_KEY_2 || env.GEMINI_FREE_API_KEY_3),
       gemini_free_keys_count: [env.GEMINI_FREE_API_KEY, env.GEMINI_FREE_API_KEY_2, env.GEMINI_FREE_API_KEY_3].filter(k => String(k || "").trim()).length,
-      gemini_paid_configured: Boolean(env.GEMINI_API_KEY || env.GEMINI_PAID_API_KEY),
+      gemini_paid_configured: Boolean(env.GEMINI_API_KEY || env.GEMINI_PAID_API_KEY || env.GEMINI_KEY_TAMIL || env.GEMINI_KEY_ENGLISH || env.GEMINI_KEY_MATHS || env.GEMINI_KEY_SCIENCE || env.GEMINI_KEY_SOCIAL),
       auto_fallback_ready: Boolean(env.GEMINI_FREE_API_KEY && (env.GEMINI_API_KEY || env.GEMINI_PAID_API_KEY)),
       stored_files_count: r2Count
     });
@@ -1230,7 +1248,7 @@ async function handleEdescApi(request, env, path) {
     try { body = await request.json(); } catch (e) {
       return jsonResponse({ ok: false, error: "Invalid JSON body." }, 400);
     }
-    const keyChain = buildGeminiKeyChain(env);
+    const keyChain = buildGeminiKeyChain(env, body.exam_id || "");
     if (!keyChain.length) {
       return jsonResponse({
         ok: false,
@@ -1406,7 +1424,7 @@ async function handleEdescApi(request, env, path) {
     try { body = await request.json(); } catch (e) {
       return jsonResponse({ ok: false, error: "Invalid JSON body." }, 400);
     }
-    const keyChain = buildGeminiKeyChain(env);
+    const keyChain = buildGeminiKeyChain(env, body.exam_id || "");
     if (!keyChain.length) return jsonResponse({ ok: false, configured: false, error: "GEMINI_API_KEY / GEMINI_FREE_API_KEY not configured." }, 200);
 
     const attemptId = String(body.attempt_id || "").trim();
@@ -1741,7 +1759,7 @@ async function handleEdescApi(request, env, path) {
       }
     } catch (e) {}
 
-    const keyChain = buildGeminiKeyChain(env);
+    const keyChain = buildGeminiKeyChain(env, body.exam_id || (attRow && attRow.exam_id) || "");
     if (!keyChain.length) {
       return jsonResponse({ ok: false, error: "Gemini API key is not configured." }, 503);
     }
@@ -1837,7 +1855,7 @@ async function handleEdescApi(request, env, path) {
     let updatedDescScore = Number(attRow.descriptive_ai_score || 0);
     let updatedTotalScore = Number(attRow.total_score || attRow.mcq_score || 0);
 
-    // IMMEDIATELY SAVE UPGRADED SCORE TO D1 (v1.74-live: always keep step_breakdown_json & OCR synced with upgraded marks!)
+    // IMMEDIATELY SAVE UPGRADED SCORE TO D1 (v1.75-live: always keep step_breakdown_json & OCR synced with upgraded marks!)
     let finalStepsArr = [];
     let finalMergedFb = prevFb;
     let finalOcrTxt = evalRow ? String(evalRow.ocr_extracted_text || "") : "";

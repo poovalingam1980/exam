@@ -775,7 +775,7 @@
   <div class="role-tabs" id="roleTabsBar">
     <button class="role-tab active" onclick="switchRole('student', this)">
       <div class="rt-title" data-ta="👨‍🎓 1. மாணவர் தேர்வுத் தளம்" data-en="👨‍🎓 1. Student Exam Portal">👨‍🎓 1. மாணவர் தேர்வுத் தளம்</div>
-      <div class="rt-sub" data-ta="84 மதிப்பெண் • MCQ + விடைத்தாள் பதிவேற்றம்" data-en="84 Marks • MCQ + Compressed Script Upload">84 மதிப்பெண் • MCQ + விடைத்தாள் பதிவேற்றம்</div>
+      <div class="rt-sub" data-ta="100 மதிப்பெண் • MCQ + விடைத்தாள் பதிவேற்றம்" data-en="100 Marks • MCQ + Compressed Script Upload">100 மதிப்பெண் • MCQ + விடைத்தாள் பதிவேற்றம்</div>
     </button>
     <button class="role-tab" onclick="switchRole('ai', this)">
       <div class="rt-title" data-ta="🤖 2. Gemini Vision AI மதிப்பீடு" data-en="🤖 2. Gemini Vision AI Engine">🤖 2. Gemini Vision AI மதிப்பீடு</div>
@@ -1917,6 +1917,7 @@ const EXAM_CATALOG = {
     ]
   }
 };
+const _initUrlParams = new URLSearchParams(window.location.search);
 let ACTIVE_EXAM_ID = EXAM_CATALOG[_initUrlParams.get('exam_id')] ? _initUrlParams.get('exam_id') : 'SVG_10_MATH_PRE_HY_01';
 const _EXAM_BANK_CACHE = {};
 function getActiveExamMeta(eid) {
