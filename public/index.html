@@ -1878,23 +1878,6 @@ let PILOT_QUESTIONS = [
 
 // ==================== MULTI-EXAM CATALOG (#01 Algebra 31m & #02 Maths 100m) ====================
 const EXAM_CATALOG = {
-  SVG_10_MATH_PILOT_01: {
-    exam_id: 'SVG_10_MATH_PILOT_01',
-    exam_no: '#01',
-    pill: 'LIVE • தேர்வு #01 (25m)',
-    title_ta: 'தேர்வு எண்: #01 • 10-ஆம் வகுப்பு இயற்கணிதம் / Algebra (25 மதிப்பெண்கள்)',
-    title_en: 'Exam #01 • Class 10 Algebra — Quick Test (25 Marks)',
-    short_ta: '#01 • 10-ஆம் வகுப்பு இயற்கணிதம் (Algebra)',
-    json_file: './class10_maths_pilot.json?v=1.25',
-    total_marks: 25, mcq_marks: 14, desc_marks: 11, duration_sec: 45 * 60,
-    desc_range: 'Q.15 – Q.18',
-    tags: ['Sec A: 14×1 = 14', 'Sec B: 3×2 = 6', 'Sec C: 1×5 = 5'],
-    sections: [
-      { k: 'A', ta: 'Sec A (1m)', en: 'Sec A (1m)' },
-      { k: 'B', ta: 'Sec B (2m)', en: 'Sec B (2m)' },
-      { k: 'C', ta: 'Sec C (5m)', en: 'Sec C (5m)' }
-    ]
-  },
   SVG_10_MATH_PRE_HY_01: {
     exam_id: 'SVG_10_MATH_PRE_HY_01',
     exam_no: 'மாதிரி-1',
@@ -1932,67 +1915,12 @@ const EXAM_CATALOG = {
       { k: 'C', ta: 'Part III (5m)', en: 'Part III (5m)' },
       { k: 'D', ta: 'Part IV (8m)', en: 'Part IV (8m)' }
     ]
-  },
-  SVG_10_MATH_TEST_02: {
-    exam_id: 'SVG_10_MATH_TEST_02',
-    exam_no: '#02',
-    pill: 'LIVE • தேர்வு #02 (100m)',
-    title_ta: 'தேர்வு எண்: #02 • 10-ஆம் வகுப்பு கணிதம் (100 மதிப்பெண்கள் • 3 மணி நேரம்)',
-    title_en: 'Exam #02 • Class 10 Mathematics — Full Model Test (100 Marks • 3 Hrs)',
-    short_ta: '#02 • 10-ஆம் வகுப்பு கணிதம் (100 மதிப்பெண்கள்)',
-    json_file: './class10_maths_test02.json?v=1.22',
-    total_marks: 100, mcq_marks: 14, desc_marks: 86, duration_sec: 180 * 60,
-    desc_range: 'Q.15 – Q.44',
-    tags: ['பகுதி I: 14×1 = 14', 'பகுதி II: 10×2 = 20', 'பகுதி III: 10×5 = 50', 'பகுதி IV: 2×8 = 16'],
-    sections: [
-      { k: 'A', ta: 'Sec A (1m)', en: 'Sec A (1m)' },
-      { k: 'B', ta: 'Sec B (2m)', en: 'Sec B (2m)' },
-      { k: 'C', ta: 'Sec C (5m)', en: 'Sec C (5m)' },
-      { k: 'D', ta: 'Sec D (8m)', en: 'Sec D (8m)' }
-    ]
-  },
-  SVG_10_SCI_PILOT_01: {
-    exam_id: 'SVG_10_SCI_PILOT_01',
-    exam_no: '#03',
-    subject_code: 'SCI',
-    pill: 'LIVE • அறிவியல் #03 (25m)',
-    title_ta: 'தேர்வு எண்: #03 • 10-ஆம் வகுப்பு அறிவியல் / Science (25 மதிப்பெண்கள்)',
-    title_en: 'Exam #03 • Class 10 Science — Pilot Test 1 (25 Marks)',
-    short_ta: '#03 • 10-ஆம் வகுப்பு அறிவியல் (Science)',
-    json_file: './class10_science_pilot.json?v=1.32',
-    total_marks: 25, mcq_marks: 14, desc_marks: 11, duration_sec: 45 * 60,
-    desc_range: 'Q.15 – Q.18',
-    tags: ['Sec A: 14×1 = 14', 'Sec B: 3×2 = 6', 'Sec C: 1×5 = 5'],
-    sections: [
-      { k: 'A', ta: 'Sec A (1m)', en: 'Sec A (1m)' },
-      { k: 'B', ta: 'Sec B (2m)', en: 'Sec B (2m)' },
-      { k: 'C', ta: 'Sec C (5m)', en: 'Sec C (5m)' }
-    ]
-  },
-  SVG_10_SOC_PILOT_01: {
-    exam_id: 'SVG_10_SOC_PILOT_01',
-    exam_no: '#04',
-    subject_code: 'SOC',
-    pill: 'LIVE • சமூக அறிவியல் #04 (25m)',
-    title_ta: 'தேர்வு எண்: #04 • 10-ஆம் வகுப்பு சமூக அறிவியல் / Social Science (25 மதிப்பெண்கள்)',
-    title_en: 'Exam #04 • Class 10 Social Science — Pilot Test 1 (25 Marks)',
-    short_ta: '#04 • 10-ஆம் வகுப்பு சமூக அறிவியல் (Social Science)',
-    json_file: './class10_social_pilot.json?v=1.32',
-    total_marks: 25, mcq_marks: 14, desc_marks: 11, duration_sec: 45 * 60,
-    desc_range: 'Q.15 – Q.18',
-    tags: ['Sec A: 14×1 = 14', 'Sec B: 3×2 = 6', 'Sec C: 1×5 = 5'],
-    sections: [
-      { k: 'A', ta: 'Sec A (1m)', en: 'Sec A (1m)' },
-      { k: 'B', ta: 'Sec B (2m)', en: 'Sec B (2m)' },
-      { k: 'C', ta: 'Sec C (5m)', en: 'Sec C (5m)' }
-    ]
   }
 };
-const _initUrlParams = new URLSearchParams(window.location.search);
-let ACTIVE_EXAM_ID = EXAM_CATALOG[_initUrlParams.get('exam_id')] ? _initUrlParams.get('exam_id') : 'SVG_10_MATH_PILOT_01';
+let ACTIVE_EXAM_ID = EXAM_CATALOG[_initUrlParams.get('exam_id')] ? _initUrlParams.get('exam_id') : 'SVG_10_MATH_PRE_HY_01';
 const _EXAM_BANK_CACHE = {};
 function getActiveExamMeta(eid) {
-  return EXAM_CATALOG[eid || ACTIVE_EXAM_ID] || EXAM_CATALOG.SVG_10_MATH_PILOT_01;
+  return EXAM_CATALOG[eid || ACTIVE_EXAM_ID] || EXAM_CATALOG.SVG_10_MATH_PRE_HY_01;
 }
 function applyActiveExamUi() {
   const meta = getActiveExamMeta();
@@ -2227,7 +2155,7 @@ async function uploadPageToR2(qId, pageObj, pageOrder) {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        exam_id: 'SVG_10_MATH_PILOT_01',
+        exam_id: 'SVG_10_MATH_PRE_HY_01',
         attempt_id: state.attemptId,
         question_id: qId,
         page_order: pageOrder,
@@ -4612,7 +4540,7 @@ function resetStudentExamState(clearAllStorage = false) {
 function getPauseStorageKey(examId) {
   const emis = String(activeUserEmis || (document.getElementById('stuEmis') && document.getElementById('stuEmis').value) || '').trim();
   if (!emis) return '';
-  return 'edesc_paused_' + (examId || 'SVG_10_MATH_PILOT_01') + '_' + emis;
+  return 'edesc_paused_' + (examId || 'SVG_10_MATH_PRE_HY_01') + '_' + emis;
 }
 
 function notifyLeaveAttempt(reason) {
@@ -4809,7 +4737,7 @@ async function saveQuestionToD1() {
   try {
     const r = await fetch('/api/edesc/admin/question', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ exam_id: 'SVG_10_MATH_PILOT_01', q_no: qNo, section: sec, max_marks: marks, question_ta: ta, question_en: en, rubric })
+      body: JSON.stringify({ exam_id: 'SVG_10_MATH_PRE_HY_01', q_no: qNo, section: sec, max_marks: marks, question_ta: ta, question_en: en, rubric })
     });
     const d = await r.json();
     if (d.ok) {
@@ -5841,6 +5769,8 @@ async function acceptStudentAiResult() {
       if (decBar) {
         decBar.innerHTML = `<div style="font-weight:900;color:#047857;font-size:0.9rem;">✅ AI மதிப்பீடு ஏற்றுக்கொள்ளப்பட்டு இறுதி மதிப்பெண் (${d.total_score} / ${_stuReviewState.totalMarks}) உங்கள் மாணவர் முகப்பில் உடனடியாக வெளியிடப்பட்டது!</div>`;
       }
+      const pdfBar = document.getElementById('stuPdfDownloadBar');
+      if (pdfBar) pdfBar.style.display = 'flex';
       if (typeof launchExamConfetti === 'function') launchExamConfetti();
       showToast('✅ மதிப்பெண் வெற்றிகரமாக வெளியிடப்பட்டது!');
       return;

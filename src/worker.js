@@ -501,12 +501,8 @@ async function ensureEdescSchema(db) {
     try { await db.prepare(s).run(); } catch (e) {}
   }
   const seedStmts = [
-    `INSERT OR IGNORE INTO edesc_exams (exam_id, title_ta, title_en, class_level, subject_code, status) VALUES ('SVG_10_MATH_PILOT_01', '10-ஆம் வகுப்பு கணிதம் முன்னோட்டத் தேர்வு', 'Class 10 Maths Pilot Exam', 10, 'MAT', 'ACTIVE')`,
-    `INSERT OR IGNORE INTO edesc_exams (exam_id, title_ta, title_en, class_level, subject_code, status) VALUES ('SVG_10_MATH_TEST_02', '10-ஆம் வகுப்பு கணிதம் — முழுப் பாடத்திட்டத் தேர்வு 2', 'Class 10 Maths Full Model Test 2', 10, 'MAT', 'ACTIVE')`,
     `INSERT OR IGNORE INTO edesc_exams (exam_id, title_ta, title_en, class_level, subject_code, status) VALUES ('SVG_10_MATH_PRE_HY_01', '10-ஆம் வகுப்பு கணிதம் — மாதிரித் தேர்வு - 1 (Model Test - 1)', 'Class 10 Mathematics — Model Test - 1', 10, 'MAT', 'ACTIVE')`,
     `INSERT OR IGNORE INTO edesc_exams (exam_id, title_ta, title_en, class_level, subject_code, status) VALUES ('SVG_10_SOC_PRE_HY_01', '10-ஆம் வகுப்பு சமூக அறிவியல் — மாதிரித் தேர்வு - 1 (Model Test - 1)', 'Class 10 Social Science — Model Test - 1', 10, 'SOC', 'ACTIVE')`,
-    `INSERT OR IGNORE INTO edesc_exams (exam_id, title_ta, title_en, class_level, subject_code, status) VALUES ('SVG_10_SCI_PILOT_01', '10-ஆம் வகுப்பு அறிவியல் — மாதிரித் தேர்வு 1', 'Class 10 Science Pilot Test 1', 10, 'SCI', 'ACTIVE')`,
-    `INSERT OR IGNORE INTO edesc_exams (exam_id, title_ta, title_en, class_level, subject_code, status) VALUES ('SVG_10_SOC_PILOT_01', '10-ஆம் வகுப்பு சமூக அறிவியல் — மாதிரித் தேர்வு 1', 'Class 10 Social Science Pilot Test 1', 10, 'SOC', 'ACTIVE')`,
     `INSERT OR IGNORE INTO edesc_questions (question_id, exam_id, q_no, section, q_type, max_marks, question_ta, question_en) VALUES ('Q01','SVG_10_MATH_PILOT_01',1,'A','MCQ',1,'Q01','Q01'),('Q02','SVG_10_MATH_PILOT_01',2,'A','MCQ',1,'Q02','Q02'),('Q03','SVG_10_MATH_PILOT_01',3,'A','MCQ',1,'Q03','Q03'),('Q04','SVG_10_MATH_PILOT_01',4,'A','MCQ',1,'Q04','Q04'),('Q05','SVG_10_MATH_PILOT_01',5,'A','MCQ',1,'Q05','Q05'),('Q06','SVG_10_MATH_PILOT_01',6,'A','MCQ',1,'Q06','Q06'),('Q07','SVG_10_MATH_PILOT_01',7,'A','MCQ',1,'Q07','Q07'),('Q08','SVG_10_MATH_PILOT_01',8,'A','MCQ',1,'Q08','Q08'),('Q09','SVG_10_MATH_PILOT_01',9,'A','MCQ',1,'Q09','Q09'),('Q10','SVG_10_MATH_PILOT_01',10,'A','MCQ',1,'Q10','Q10'),('Q11','SVG_10_MATH_PILOT_01',11,'A','MCQ',1,'Q11','Q11'),('Q12','SVG_10_MATH_PILOT_01',12,'A','MCQ',1,'Q12','Q12'),('Q13','SVG_10_MATH_PILOT_01',13,'A','MCQ',1,'Q13','Q13'),('Q14','SVG_10_MATH_PILOT_01',14,'A','MCQ',1,'Q14','Q14'),('Q15','SVG_10_MATH_PILOT_01',15,'B','SHORT',2,'Q15','Q15'),('Q16','SVG_10_MATH_PILOT_01',16,'B','SHORT',2,'Q16','Q16'),('Q17','SVG_10_MATH_PILOT_01',17,'B','SHORT',2,'Q17','Q17'),('Q18','SVG_10_MATH_PILOT_01',18,'B','SHORT',2,'Q18','Q18'),('Q19','SVG_10_MATH_PILOT_01',19,'B','SHORT',2,'Q19','Q19'),('Q20','SVG_10_MATH_PILOT_01',20,'B','SHORT',2,'Q20','Q20'),('Q21','SVG_10_MATH_PILOT_01',21,'B','SHORT',2,'Q21','Q21'),('Q22','SVG_10_MATH_PILOT_01',22,'B','SHORT',2,'Q22','Q22'),('Q23','SVG_10_MATH_PILOT_01',23,'B','SHORT',2,'Q23','Q23'),('Q24','SVG_10_MATH_PILOT_01',24,'B','SHORT',2,'Q24','Q24'),('Q25','SVG_10_MATH_PILOT_01',25,'C','LONG',5,'Q25','Q25'),('Q26','SVG_10_MATH_PILOT_01',26,'C','LONG',5,'Q26','Q26'),('Q27','SVG_10_MATH_PILOT_01',27,'C','LONG',5,'Q27','Q27'),('Q28','SVG_10_MATH_PILOT_01',28,'C','LONG',5,'Q28','Q28'),('Q29','SVG_10_MATH_PILOT_01',29,'C','LONG',5,'Q29','Q29'),('Q30','SVG_10_MATH_PILOT_01',30,'C','LONG',5,'Q30','Q30'),('Q31','SVG_10_MATH_PILOT_01',31,'C','LONG',5,'Q31','Q31'),('Q32','SVG_10_MATH_PILOT_01',32,'C','LONG',5,'Q32','Q32'),('Q33','SVG_10_MATH_PILOT_01',33,'C','LONG',5,'Q33','Q33'),('Q34','SVG_10_MATH_PILOT_01',34,'C','LONG',5,'Q34','Q34')`
   ];
   for (const ss of seedStmts) { try { await db.prepare(ss).run(); } catch (e) {} }
@@ -721,7 +717,7 @@ function computeCappedDescriptiveScore(examId, rows) {
   let sec2 = 0, sec5 = 0, sec8 = 0;
 
   if (is100Mark) {
-    // Part II (2 Marks: Q15-Q28) — v1.73-live: Ignore 0-mark/struck-out rows; sort by highest marks first (tie-break by page/seq);
+    // Part II (2 Marks: Q15-Q28) — v1.74-live: Ignore 0-mark/struck-out rows; sort by highest marks first (tie-break by page/seq);
     // if Q28 is attempted count Q28 + best 9 from Q15-Q27, else allow best 10 from Q15-Q27 (supports papers where another Q like Q26 is compulsory).
     const hasQ28 = byQ.has("Q28") && byQ.get("Q28").m > 0;
     const secBLimit = hasQ28 ? 9 : 10;
@@ -911,7 +907,7 @@ async function handleEdescApi(request, env, path) {
     } catch (e) {}
     return jsonResponse({
       ok: true,
-      version: "v1.73-live",
+      version: "v1.74-live",
       r2_connected: Boolean(env.EDESC_R2),
       d1_connected: Boolean(env.DB),
       gemini_configured: Boolean(env.GEMINI_FREE_API_KEY || env.GEMINI_FREE_API_KEY_2 || env.GEMINI_FREE_API_KEY_3 || env.GEMINI_API_KEY || env.GEMINI_PAID_API_KEY),
@@ -929,7 +925,7 @@ async function handleEdescApi(request, env, path) {
     try { body = await request.json(); } catch (e) {
       return jsonResponse({ ok: false, error: "Invalid JSON body." }, 400);
     }
-    const examId = String(body.exam_id || "SVG_10_MATH_PILOT_01").replace(/[^A-Za-z0-9_-]/g, "");
+    const examId = String(body.exam_id || "SVG_10_MATH_PRE_HY_01").replace(/[^A-Za-z0-9_-]/g, "");
     const attemptId = String(body.attempt_id || ("ATT_" + Date.now().toString(36).toUpperCase())).replace(/[^A-Za-z0-9_-]/g, "");
     const questionId = String(body.question_id || "Q15").replace(/[^A-Za-z0-9_-]/g, "");
     const pageOrder = Math.max(1, Number(body.page_order || 1));
@@ -1030,7 +1026,7 @@ async function handleEdescApi(request, env, path) {
   if (path === "/api/edesc/start-attempt" && request.method === "POST") {
     let body = {};
     try { body = await request.json(); } catch (e) {}
-    const examId = String(body.exam_id || "SVG_10_MATH_PILOT_01").trim();
+    const examId = String(body.exam_id || "SVG_10_MATH_PRE_HY_01").trim();
     let attemptId = String(body.attempt_id || "").trim();
     const emis = String(body.student_emis || "").trim();
     if (!attemptId || !emis) return jsonResponse({ ok: false, error: "attempt_id & student_emis required" }, 400);
@@ -1112,7 +1108,7 @@ async function handleEdescApi(request, env, path) {
     try { body = await request.json(); } catch (e) {
       return jsonResponse({ ok: false, error: "Invalid JSON body." }, 400);
     }
-    const examId = String(body.exam_id || "SVG_10_MATH_PILOT_01").trim();
+    const examId = String(body.exam_id || "SVG_10_MATH_PRE_HY_01").trim();
     const attemptId = String(body.attempt_id || ("ATT_" + Date.now().toString(36).toUpperCase() + "_" + Math.random().toString(36).slice(2, 6).toUpperCase())).trim();
     const emis = String(body.student_emis || "").trim();
     const name = String(body.student_name || "").trim();
@@ -1841,7 +1837,7 @@ async function handleEdescApi(request, env, path) {
     let updatedDescScore = Number(attRow.descriptive_ai_score || 0);
     let updatedTotalScore = Number(attRow.total_score || attRow.mcq_score || 0);
 
-    // IMMEDIATELY SAVE UPGRADED SCORE TO D1 (v1.73-live: always keep step_breakdown_json & OCR synced with upgraded marks!)
+    // IMMEDIATELY SAVE UPGRADED SCORE TO D1 (v1.74-live: always keep step_breakdown_json & OCR synced with upgraded marks!)
     let finalStepsArr = [];
     let finalMergedFb = prevFb;
     let finalOcrTxt = evalRow ? String(evalRow.ocr_extracted_text || "") : "";
@@ -2446,7 +2442,7 @@ async function handleEdescApi(request, env, path) {
 
   // 9) GET /api/edesc/questions — Fetch custom/D1-saved questions for an exam
   if (path === "/api/edesc/questions" && request.method === "GET") {
-    const examId = String(url.searchParams.get("exam_id") || "SVG_10_MATH_PILOT_01").trim();
+    const examId = String(url.searchParams.get("exam_id") || "SVG_10_MATH_PRE_HY_01").trim();
     const res = await env.DB.prepare(
       `SELECT question_id, q_no, section, q_type, max_marks, chapter_no, chapter_name_ta, chapter_name_en, competency, question_ta, question_en, options_json, correct_option, marking_scheme_json
        FROM edesc_questions WHERE exam_id = ? AND LENGTH(question_ta) > 4 ORDER BY q_no ASC`
@@ -2460,7 +2456,7 @@ async function handleEdescApi(request, env, path) {
     try { body = await request.json(); } catch (e) {
       return jsonResponse({ ok: false, error: "Invalid JSON body." }, 400);
     }
-    const examId = String(body.exam_id || "SVG_10_MATH_PILOT_01").trim();
+    const examId = String(body.exam_id || "SVG_10_MATH_PRE_HY_01").trim();
     const qNo = Math.max(1, Number(body.q_no || 35));
     const qId = String(body.question_id || ("Q" + String(qNo).padStart(2, "0"))).trim();
     const sec = String(body.section || "B").toUpperCase();
