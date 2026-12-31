@@ -1453,15 +1453,51 @@
     "rubric": [
       {
         "step": 1,
-        "marks": 4,
-        "ta": "இந்தியா (a) i–iv: கோதுமை (பஞ்சாப்/ஹரியானா/உ.பி.), கங்கை ஆறு, K2 (ஜம்மு-காஷ்மீர்/காரகோரம்), உயிர்க்கோளப் பெட்டகம் (பன்னா/நீலகிரி/மன்னார்/சுந்தரவனக்காடு) — தலா 1 மதிப்பெண். (அல்லது) தமிழ்நாடு (b) i–iv: காவிரி ஆறு, சோழமண்டலக் கடற்கரை, காபி (நீலகிரி/ஏற்காடு), கோவை (தமிழ்நாட்டின் மான்செஸ்டர்) — தலா 1 மதிப்பெண்.",
-        "en": "India (a) i–iv: Wheat region (Punjab/Haryana/UP), River Ganges, K2 (Karakoram), Biosphere reserve (Panna/Nilgiri/Sundarbans/Gulf of Mannar) — 1m each. OR TN (b) i–iv: River Cauvery, Coromandel Coast, Coffee region (Nilgiris/Yercaud), Coimbatore (Manchester of TN) — 1m each."
+        "marks": 1,
+        "ta": "(a) i) கோதுமை விளையும் பகுதி (பஞ்சாப்/ஹரியானா/உ.பி.) (அல்லது) (b) i) காவிரி ஆறு",
+        "en": "(a) i) Wheat region (Punjab/Haryana/UP) OR (b) i) River Cauvery"
       },
       {
         "step": 2,
-        "marks": 4,
-        "ta": "இந்தியா (a) v–viii: சோட்டா நாகபுரி பீடபூமி (ஜார்க்கண்ட்), அதிக மழை (மௌசின்ராம்/மேகாலயா/மேற்குத் தொடர்ச்சி மலை), மன்னார் வளைகுடா, கேரளா (அதிக கல்வியறிவு) — தலா 1 மதிப்பெண். (அல்லது) தமிழ்நாடு (b) v–viii: பன்னாட்டு விமான நிலையம் (சென்னை/மதுரை/திருச்சி/கோவை), சென்னை (ஆசியாவின் டெட்ராய்ட்), முப்பந்தல்/கன்னியாகுமரி (காற்றாலை மின் உற்பத்தி), இந்தியப் பெருங்கடல் — தலா 1 மதிப்பெண்.",
-        "en": "India (a) v–viii: Chota Nagpur Plateau (Jharkhand), Heavy rainfall (Mawsynram/Meghalaya/Western Ghats), Gulf of Mannar, Kerala (highest literacy) — 1m each. OR TN (b) v–viii: International airport (Chennai/Madurai/Trichy/Coimbatore), Chennai (Detroit of Asia), Muppandal/Kanyakumari (Wind power), Indian Ocean — 1m each."
+        "marks": 1,
+        "ta": "(a) ii) கங்கை ஆறு (அல்லது) (b) ii) சோழமண்டலக் கடற்கரை",
+        "en": "(a) ii) River Ganges OR (b) ii) Coromandel Coast"
+      },
+      {
+        "step": 3,
+        "marks": 1,
+        "ta": "(a) iii) காட்வின் ஆஸ்டின் (K2 — காரகோரம்) (அல்லது) (b) iii) காபி விளையும் பகுதி (நீலகிரி/ஏற்காடு)",
+        "en": "(a) iii) Mount K2 (Karakoram) OR (b) iii) Coffee region (Nilgiris/Yercaud)"
+      },
+      {
+        "step": 4,
+        "marks": 1,
+        "ta": "(a) iv) உயிர்க்கோளப் பெட்டகம் ஒன்று (பன்னா/நீலகிரி/மன்னார்/சுந்தரவனக்காடு) (அல்லது) (b) iv) தமிழ்நாட்டின் மான்செஸ்டர் (கோயம்புத்தூர்)",
+        "en": "(a) iv) Any 1 Biosphere Reserve (Panna/Nilgiri/Sundarbans/Gulf of Mannar) OR (b) iv) Manchester of TN (Coimbatore)"
+      },
+      {
+        "step": 5,
+        "marks": 1,
+        "ta": "(a) v) சோட்டா நாகபுரி பீடபூமி (ஜார்க்கண்ட்) (அல்லது) (b) v) பன்னாட்டு விமான நிலையம் (சென்னை/மதுரை/திருச்சி/கோவை)",
+        "en": "(a) v) Chota Nagpur Plateau (Jharkhand) OR (b) v) International Airport (Chennai/Madurai/Trichy/Coimbatore)"
+      },
+      {
+        "step": 6,
+        "marks": 1,
+        "ta": "(a) vi) அதிக மழை பெறும் பகுதி (மௌசின்ராம்/சிரபுஞ்சி/மேகாலயா/மேற்குத் தொடர்ச்சி மலை) (அல்லது) (b) vi) ஆசியாவின் டெட்ராய்ட் (சென்னை)",
+        "en": "(a) vi) Heavy rainfall region (Mawsynram/Cherrapunji/Meghalaya/Western Ghats) OR (b) vi) Detroit of Asia (Chennai)"
+      },
+      {
+        "step": 7,
+        "marks": 1,
+        "ta": "(a) vii) மன்னார் வளைகுடா (அல்லது) (b) vii) காற்றாலை மின் உற்பத்தி (முப்பந்தல்/கன்னியாகுமரி)",
+        "en": "(a) vii) Gulf of Mannar OR (b) vii) Wind power (Muppandal/Kanyakumari)"
+      },
+      {
+        "step": 8,
+        "marks": 1,
+        "ta": "(a) viii) அதிக கல்வியறிவு கொண்ட மாநிலம் (கேரளா) (அல்லது) (b) viii) இந்தியப் பெருங்கடல்",
+        "en": "(a) viii) Highest literacy state (Kerala) OR (b) viii) Indian Ocean"
       }
     ]
   }
