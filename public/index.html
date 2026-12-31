@@ -2734,7 +2734,7 @@ function computeCappedDescriptiveClient(marksByQ) {
       const k = 'Q' + n;
       if (entries[k] && entries[k].m > 0) secBOpt.push({ id: k, m: Math.min(2, entries[k].m), pg: entries[k].pg, seq: entries[k].seq });
     }
-    secBOpt.sort((a, b) => (b.m !== a.m ? b.m - a.m : (a.pg !== b.pg ? a.pg - b.pg : a.seq - b.seq)));
+    secBOpt.sort((a, b) => (a.pg !== b.pg ? a.pg - b.pg : a.seq - b.seq));
     secBOpt.forEach((it, idx) => {
       if (idx < secBLimit) { countedIds.add(it.id); sec2 += it.m; }
       else extraIds.add(it.id);
@@ -3515,7 +3515,7 @@ function renderAiPanel() {
   const sec8Ai = cappedAi.sec8;
   const sec2Max = cappedAi.is100 ? 20 : 6;
   const sec5Max = cappedAi.is100 ? 50 : 5;
-  const _isMatKpi = String(ACTIVE_EXAM_ID || '').toUpperCase().includes('_MAT_'); const grandTotal = Math.min(_totMax, _isMatKpi ? Math.round(mcqTotal + aiDesc) : Math.round((mcqTotal + aiDesc) * 2) / 2);
+  const grandTotal = Math.min(_totMax, Math.round(mcqTotal + aiDesc));
   const grandPct = Math.round((grandTotal / _totMax) * 1000) / 10;
   const descBreakdown = cappedAi.is100
     ? `2m: ${sec2Ai}/20 • 5m: ${sec5Ai}/50 • 8m: ${sec8Ai}/16`
@@ -4953,8 +4953,8 @@ window.addEventListener('keydown', (e) => {
     <div id="stuAiDecisionBar" style="display:none;background:#f0fdf4;border:1.5px solid #86efac;border-radius:12px;padding:12px;margin-bottom:12px;">
       <div style="font-size:0.82rem;font-weight:800;color:#166534;margin-bottom:8px;">இந்த AI மதிப்பீட்டில் உங்கள் முடிவைத் தேர்ந்தெடுக்கவும் / Choose your decision:</div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;">
-        <button type="button" id="btnAcceptAiScore" class="btn btn-primary" style="flex:1;min-width:230px;background:#059669;padding:11px;font-weight:900;" onclick="acceptStudentAiResult()">✅ AI மதிப்பீட்டை ஏற்றுக்கொள்கிறேன் (I Accept AI Evaluation)</button>
-        <button type="button" id="btnForwardTeacher" class="btn btn-outline" style="flex:1;min-width:210px;border-color:#d97706;color:#b45309;background:#fffbeb;padding:11px;font-weight:800;" onclick="escalateStudentToTeacher()">👩‍🏫 ஆசிரியர் மறுஆய்விற்கு அனுப்பு (Forward to Teacher)</button>
+        <button type="button" id="btnAcceptAiScore" class="btn btn-primary" style="flex:1;min-width:220px;background:#059669;padding:11px;font-weight:900;" onclick="acceptStudentAiResult()">✅ AI மதிப்பீட்டை ஏற்கிறேன்</button>
+        <button type="button" id="btnForwardTeacher" class="btn btn-outline" style="flex:1;min-width:220px;border-color:#dc2626;color:#b91c1c;background:#fef2f2;padding:11px;font-weight:900;" onclick="escalateStudentToTeacher()">❌ AI மதிப்பீட்டை ஏற்கவில்லை (ஆசிரியர் மீளாய்வு)</button>
       </div>
     </div>
 
@@ -5057,7 +5057,7 @@ async function downloadStepWiseReportPdf(autoTriggered = false) {
       : (_stuReviewState && _stuReviewState.attemptId ? Number(_stuReviewState.mcqScore || 0) : mcqQs.reduce((a, q) => a + (state.mcq[q.id] === q.ans ? q.marks : 0), 0));
     const totalMarks = meta.total_marks || 25;
     const descMax = meta.desc_marks || 11;
-    const _isMatPdf = String(ACTIVE_EXAM_ID || '').toUpperCase().includes('_MAT_'); const grandTotal = Math.min(totalMarks, _isMatPdf ? Math.round(mcqScore + capped.total) : Math.round((mcqScore + capped.total) * 2) / 2);
+    const grandTotal = Math.min(totalMarks, Math.round(mcqScore + capped.total));
     const pct = Math.round((grandTotal / totalMarks) * 1000) / 10;
 
     // A4 150 DPI Canvas Builder
@@ -5501,7 +5501,7 @@ async function openStudentAiReviewInModal(attemptId, mcqScore) {
     }
     renderStudentAiReviewCards();
     const pdfBar = document.getElementById('stuPdfDownloadBar');
-    if (pdfBar) pdfBar.style.display = 'flex';
+    if (pdfBar) pdfBar.style.display = 'none';
     if (decBar) decBar.style.display = 'block';
     const accBtn = document.getElementById('btnAcceptAiScore');
     if (accBtn) { accBtn.disabled = false; accBtn.style.opacity = '1'; }
@@ -5792,8 +5792,7 @@ async function sendStudentAiChat(qId) {
       _stuReviewState.descScore = Number(d.updated_desc_score || _stuReviewState.descScore);
       const pillEl = document.getElementById('stuAiScorePill');
       const _mMeta = typeof getActiveExamMeta === 'function' ? getActiveExamMeta() : { mcq_marks: 14 };
-      const _isMatChat = String(ACTIVE_EXAM_ID || '').toUpperCase().includes('_MAT_');
-      const _dispTot = _isMatChat ? Math.round(Number(d.updated_total_score || 0)) : Math.round(Number(d.updated_total_score || 0) * 2) / 2;
+      const _dispTot = Math.round(Number(d.updated_total_score || 0));
       if (pillEl) pillEl.textContent = `MCQ: ${_stuReviewState.mcqScore}/${_mMeta.mcq_marks || 14} + AI: ${_stuReviewState.descScore}/${_stuReviewState.descMax} = ${_dispTot}/${_stuReviewState.totalMarks}`;
       showToast(`🎉 Q.${qObj.qNo} மதிப்பெண் ${d.prev_marks} → ${d.new_marks} என உயர்த்தப்பட்டு உடனடியாகச் சேமிக்கப்பட்டது!`);
     } else {
@@ -5868,21 +5867,70 @@ function closeEscalateTeacherModal() {
   if (m) m.remove();
 }
 
+let _escVoiceRec = null;
+function startEscalateVoiceInput(inputId, btnEl) {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) {
+    showToast('⚠️ இந்த உலாவியில் குரல் தட்டச்சு (Voice Typing) ஆதரவு இல்லை — நேரடியாகத் தட்டச்சு செய்யவும்.');
+    return;
+  }
+  try { if (_escVoiceRec) { _escVoiceRec.stop(); _escVoiceRec = null; } } catch (e) {}
+  const inp = document.getElementById(inputId);
+  if (!inp) return;
+  const rec = new SR();
+  rec.lang = 'ta-IN';
+  rec.interimResults = false;
+  rec.maxAlternatives = 1;
+  _escVoiceRec = rec;
+  if (btnEl) { btnEl.dataset.orig = btnEl.textContent; btnEl.textContent = '🔴 பேசுக...'; btnEl.disabled = true; }
+  rec.onresult = (ev) => {
+    const txt = (ev.results && ev.results[0] && ev.results[0][0] && ev.results[0][0].transcript) ? ev.results[0][0].transcript.trim() : '';
+    if (txt) {
+      inp.value = inp.value ? (inp.value.trim() + ' ' + txt) : txt;
+      inp.focus();
+    }
+  };
+  rec.onerror = () => { showToast('⚠️ குரல் பதிவில் பிழை — மீண்டும் முயற்சிக்கவும் அல்லது தட்டச்சு செய்யவும்.'); };
+  rec.onend = () => {
+    if (btnEl) { btnEl.textContent = btnEl.dataset.orig || '🎤'; btnEl.disabled = false; }
+    _escVoiceRec = null;
+  };
+  try { rec.start(); } catch (e) {
+    if (btnEl) { btnEl.textContent = btnEl.dataset.orig || '🎤'; btnEl.disabled = false; }
+  }
+}
+
 function escalateStudentToTeacher() {
   closeEscalateTeacherModal();
-  const qs = (_stuReviewState && Array.isArray(_stuReviewState.questions)) ? _stuReviewState.questions : [];
+  // Build full descriptive question list from PILOT_QUESTIONS + _stuReviewState.evalsByQ
+  const descQs = (typeof PILOT_QUESTIONS !== 'undefined' && Array.isArray(PILOT_QUESTIONS))
+    ? PILOT_QUESTIONS.filter(q => q.type !== 'MCQ').map(q => {
+        const qIdNorm = typeof normalizeClientQId === 'function' ? normalizeClientQId(q.id) : q.id;
+        const ev = (_stuReviewState && _stuReviewState.evalsByQ) ? (_stuReviewState.evalsByQ[q.id] || _stuReviewState.evalsByQ[qIdNorm]) : null;
+        return {
+          questionId: q.id,
+          qNo: q.qNo || String(q.id).replace(/^Q/i, ''),
+          aiMarks: ev ? Number(ev.ai_suggested_marks || 0) : 0,
+          maxMarks: Number(q.marks || (ev && ev.max_marks) || 0),
+          title: (q.title_ta || q.text_ta || '').slice(0, 65)
+        };
+      })
+    : [];
   // Sort so questions where marks were lost appear first
-  const sortedQs = [...qs].sort((a, b) => ((Number(b.maxMarks || 0) - Number(b.aiMarks || 0)) - (Number(a.maxMarks || 0) - Number(a.aiMarks || 0))));
+  const sortedQs = [...descQs].sort((a, b) => ((b.maxMarks - b.aiMarks) - (a.maxMarks - a.aiMarks)));
   const rowsHtml = sortedQs.length
     ? sortedQs.map((q, idx) => {
-        const lost = Number(q.aiMarks || 0) < Number(q.maxMarks || 0);
-        const qIdSafe = String(q.questionId || q.id || ('Q' + (idx + 1))).replace(/[^a-zA-Z0-9_-]/g, '');
+        const lost = q.aiMarks < q.maxMarks;
+        const qIdSafe = String(q.questionId || ('Q' + (idx + 1))).replace(/[^a-zA-Z0-9_-]/g, '');
         return `<div style="border:1.5px solid ${lost ? '#fed7aa' : '#e2e8f0'};background:${lost ? '#fffbeb' : '#f8fafc'};border-radius:10px;padding:10px 12px;margin-bottom:8px;">
           <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:800;font-size:0.86rem;color:#0f172a;">
-            <input type="checkbox" class="esc-q-chk" data-qid="${qIdSafe}" data-qno="${q.qNo || ''}" data-ai="${q.aiMarks ?? 0}" data-max="${q.maxMarks ?? 0}" onchange="document.getElementById('escReason_${qIdSafe}').style.display=this.checked?'block':'none';" />
-            <span>வினா Q.${q.qNo || qIdSafe} — AI மதிப்பெண்: <strong style="color:${lost ? '#b45309' : '#047857'};">${q.aiMarks ?? 0} / ${q.maxMarks ?? 0}</strong></span>
+            <input type="checkbox" class="esc-q-chk" data-qid="${qIdSafe}" data-qno="${q.qNo}" data-ai="${q.aiMarks}" data-max="${q.maxMarks}" onchange="document.getElementById('escRow_${qIdSafe}').style.display=this.checked?'flex':'none';" />
+            <span>வினா Q.${q.qNo} — AI மதிப்பெண்: <strong style="color:${lost ? '#b45309' : '#047857'};">${q.aiMarks} / ${q.maxMarks}</strong></span>
           </label>
-          <input type="text" id="escReason_${qIdSafe}" class="input-sm" style="display:none;width:100%;margin-top:8px;background:#fff;" placeholder="இந்த வினாவிற்கு மறுஆய்வு கோருவதற்கான காரணம் (எ.கா: படிநிலை சரியாக எழுதியுள்ளேன் / படம் வரைந்துள்ளேன்)..." />
+          <div id="escRow_${qIdSafe}" style="display:none;gap:6px;margin-top:8px;align-items:center;">
+            <input type="text" id="escReason_${qIdSafe}" class="input-sm" style="flex:1;background:#fff;" placeholder="காரணத்தைத் தட்டச்சு செய்யவும் அல்லது 🎤 அழுத்திப் பேசவும்..." />
+            <button type="button" class="btn btn-outline btn-sm" style="white-space:nowrap;border-color:#0f766e;color:#0f766e;" onclick="startEscalateVoiceInput('escReason_${qIdSafe}', this)" title="குரல் மூலம் தட்டச்சு செய்">🎤 குரல்</button>
+          </div>
         </div>`;
       }).join('')
     : '<div style="font-size:0.84rem;color:#475569;margin-bottom:8px;">கீழே மறுஆய்வு கோரும் வினா எண் மற்றும் காரணத்தைத் தெளிவாகக் குறிப்பிடவும்.</div>';
@@ -5890,23 +5938,26 @@ function escalateStudentToTeacher() {
   const modal = document.createElement('div');
   modal.id = 'escalateTeacherModal';
   modal.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,0.72);display:flex;align-items:center;justify-content:center;padding:16px;';
-  modal.innerHTML = `<div style="background:#fff;border-radius:16px;max-width:580px;width:100%;max-height:88vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,0.35);">
-    <div style="background:linear-gradient(135deg,#92400e,#d97706);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;">
-      <strong style="font-size:0.96rem;">👩‍🏫 ஆசிரியர் மறுஆய்வு கோரிக்கை (வினா &amp; காரணம் குறிப்பிடவும்)</strong>
+  modal.innerHTML = `<div style="background:#fff;border-radius:16px;max-width:600px;width:100%;max-height:88vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,0.35);">
+    <div style="background:linear-gradient(135deg,#991b1b,#dc2626);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;">
+      <strong style="font-size:0.96rem;">👩‍🏫 ஆசிரியர் மீளாய்வு கோரிக்கை (வினா தேர்வு &amp; காரணம்)</strong>
       <button type="button" onclick="closeEscalateTeacherModal()" style="background:rgba(255,255,255,0.2);border:none;color:#fff;border-radius:8px;padding:4px 10px;cursor:pointer;font-weight:900;">✕</button>
     </div>
     <div style="padding:14px 18px;overflow-y:auto;flex:1;">
-      <p style="margin:0 0 10px;font-size:0.83rem;color:#334155;">மறுஆய்வு தேவைப்படும் வினாக்களைத் தேர்ந்தெடுத்து, ஒவ்வொன்றிற்கும் தெளிவான காரணத்தை எழுதவும்:</p>
+      <p style="margin:0 0 10px;font-size:0.83rem;color:#334155;">ஆசிரியர் மீளாய்வு தேவைப்படும் வினாக்களைத் தேர்ந்தெடுத்து, அதற்கான காரணத்தை <strong>நேரடி உரை</strong> அல்லது <strong>🎤 குரல்</strong> வழியாகப் பதிவு செய்யவும்:</p>
       ${rowsHtml}
       <div style="margin-top:10px;">
-        <label style="display:block;font-size:0.82rem;font-weight:800;color:#334155;margin-bottom:4px;">பொதுக் குறிப்பு / கூடுதல் விளக்கம்:</label>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+          <label style="font-size:0.82rem;font-weight:800;color:#334155;">பொதுக் குறிப்பு / கூடுதல் விளக்கம்:</label>
+          <button type="button" class="btn btn-outline btn-sm" style="border-color:#0f766e;color:#0f766e;padding:3px 9px;" onclick="startEscalateVoiceInput('escGeneralNote', this)">🎤 குரல் தட்டச்சு</button>
+        </div>
         <textarea id="escGeneralNote" rows="2" class="input-sm" style="width:100%;resize:vertical;" placeholder="எ.கா: பக்க எண் 4-இல் Q.29 விடை முழுமையாக எழுதியுள்ளேன்..."></textarea>
       </div>
       <div id="escModalErr" style="display:none;margin-top:8px;color:#dc2626;font-size:0.82rem;font-weight:800;"></div>
     </div>
     <div style="padding:12px 18px;background:#f8fafc;border-top:1px solid #e2e8f0;display:flex;justify-content:flex-end;gap:8px;">
       <button type="button" class="btn btn-outline btn-sm" onclick="closeEscalateTeacherModal()">ரத்து செய்</button>
-      <button type="button" id="btnSubmitEscalation" class="btn btn-primary btn-sm" style="background:#d97706;" onclick="submitStructuredEscalation()">📤 ஆசிரியருக்கு மறுஆய்வுக்கு அனுப்பு</button>
+      <button type="button" id="btnSubmitEscalation" class="btn btn-primary btn-sm" style="background:#dc2626;" onclick="submitStructuredEscalation()">📤 ஆசிரியர் மீளாய்விற்கு அனுப்பு</button>
     </div>
   </div>`;
   document.body.appendChild(modal);

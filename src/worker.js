@@ -721,7 +721,7 @@ function computeCappedDescriptiveScore(examId, rows) {
   let sec2 = 0, sec5 = 0, sec8 = 0;
 
   if (is100Mark) {
-    // Part II (2 Marks: Q15-Q28) — v1.72-live: Ignore 0-mark/struck-out rows; sort by highest marks first (tie-break by page/seq);
+    // Part II (2 Marks: Q15-Q28) — v1.73-live: Ignore 0-mark/struck-out rows; sort by highest marks first (tie-break by page/seq);
     // if Q28 is attempted count Q28 + best 9 from Q15-Q27, else allow best 10 from Q15-Q27 (supports papers where another Q like Q26 is compulsory).
     const hasQ28 = byQ.has("Q28") && byQ.get("Q28").m > 0;
     const secBLimit = hasQ28 ? 9 : 10;
@@ -730,7 +730,7 @@ function computeCappedDescriptiveScore(examId, rows) {
       const k = "Q" + n;
       if (byQ.has(k) && byQ.get(k).m > 0) { const it = byQ.get(k); secBOpt.push({ id: k, m: Math.min(2, it.m), pg: it.pg, seq: it.seq }); }
     }
-    secBOpt.sort((a, b) => (b.m !== a.m ? b.m - a.m : (a.pg !== b.pg ? a.pg - b.pg : a.seq - b.seq)));
+    secBOpt.sort((a, b) => (a.pg !== b.pg ? a.pg - b.pg : a.seq - b.seq));
     secBOpt.forEach((it, idx) => {
       if (idx < secBLimit) { countedIds.add(it.id); sec2 += it.m; }
       else { extraIds.add(it.id); }
@@ -911,7 +911,7 @@ async function handleEdescApi(request, env, path) {
     } catch (e) {}
     return jsonResponse({
       ok: true,
-      version: "v1.72-live",
+      version: "v1.73-live",
       r2_connected: Boolean(env.EDESC_R2),
       d1_connected: Boolean(env.DB),
       gemini_configured: Boolean(env.GEMINI_FREE_API_KEY || env.GEMINI_FREE_API_KEY_2 || env.GEMINI_FREE_API_KEY_3 || env.GEMINI_API_KEY || env.GEMINI_PAID_API_KEY),
@@ -1295,6 +1295,7 @@ async function handleEdescApi(request, env, path) {
       "Read both Tamil and English handwriting carefully.",
       BLIND_EVAL_RULE,
       subjProf.gradingRules,
+          "UNIVERSAL STRUCK-OUT / CANCELLED ANSWER RULE (ALL SUBJECTS): If a student has crossed out, struck through, or drawn a large X or diagonal cancellation lines over any answer, IGNORE that cancelled answer completely — DO NOT grade it, award 0 marks, and DO NOT include it in your JSON output!",
       "If handwriting is blurry, scratched out, or uncertain, set uncertainty_flag to true and explain briefly in Tamil.",
       `Question: ${questionText}`,
       `Max Marks: ${maxMarks}`,
@@ -1509,6 +1510,7 @@ async function handleEdescApi(request, env, path) {
       "Read ALL attached pages carefully in order. Match handwritten question numbers in Tamil or English (e.g., Q.15, Q15, 15, 15., (15), வி.15, 16, 17, 18, etc.) to the Question list below. If a student forgot to write a question number, match the written solution to the corresponding question by its mathematical/scientific/historical content.",
       BLIND_EVAL_RULE,
       bulkSubjProf.gradingRules,
+          "UNIVERSAL STRUCK-OUT / CANCELLED ANSWER RULE (ALL SUBJECTS): If a student has crossed out, struck through, or drawn a large X or diagonal cancellation lines over any answer, IGNORE that cancelled answer completely — DO NOT grade it, award 0 marks, and DO NOT include it in your JSON output!",
       "STRICT SKIP RULE: ONLY include a question in the evaluations array if the student ACTUALLY WROTE an answer for it in the PDF. NEVER emit 0-mark placeholder entries for unattempted or skipped questions! For EVERY genuinely written answer (even if mathematically wrong), award accurate step-by-step marks against the rubric and the exact 1-based page_number where it appears. Return the evaluations array in the EXACT chronological order the student wrote them (from Page 1 top to the last page bottom), NOT sorted by question number. Keep ocr_extracted_text <= 60 chars (up to 120 chars for Fill-in-the-Blanks Q29 so all 5 student-written words are transcribed verbatim), each step note <= 40 chars, feedback_ta <= 80 chars, and leave feedback_en empty to save output tokens.",
       "Questions & Rubrics:",
       qListText,
@@ -1839,7 +1841,7 @@ async function handleEdescApi(request, env, path) {
     let updatedDescScore = Number(attRow.descriptive_ai_score || 0);
     let updatedTotalScore = Number(attRow.total_score || attRow.mcq_score || 0);
 
-    // IMMEDIATELY SAVE UPGRADED SCORE TO D1 (v1.72-live: always keep step_breakdown_json & OCR synced with upgraded marks!)
+    // IMMEDIATELY SAVE UPGRADED SCORE TO D1 (v1.73-live: always keep step_breakdown_json & OCR synced with upgraded marks!)
     let finalStepsArr = [];
     let finalMergedFb = prevFb;
     let finalOcrTxt = evalRow ? String(evalRow.ocr_extracted_text || "") : "";
@@ -1944,7 +1946,7 @@ async function handleEdescApi(request, env, path) {
     const cappedAccept = await recomputeAttemptAiScore(env.DB, attemptId, attRow.exam_id);
     const descScore = cappedAccept.total;
     const mcqScore = Number(attRow.mcq_score || 0);
-    const totalScore = getSubjectProfileForExam(attRow.exam_id).code === "MAT" ? Math.round(mcqScore + descScore) : Math.round((mcqScore + descScore) * 2) / 2;
+    const totalScore = Math.round(mcqScore + descScore);
 
     const stmts = [];
     for (const ev of evals) {
@@ -2782,9 +2784,7 @@ async function autoAcceptStaleAiAttempts(env) {
         const capped = await recomputeAttemptAiScore(env.DB, att.attempt_id, att.exam_id);
         const descScore = capped.total;
         const mcqScore = Number(att.mcq_score || 0);
-        const totalScore = getSubjectProfileForExam(att.exam_id).code === "MAT"
-          ? Math.round(mcqScore + descScore)
-          : Math.round((mcqScore + descScore) * 2) / 2;
+        const totalScore = Math.round(mcqScore + descScore);
         await env.DB.batch([
           env.DB.prepare(
             `UPDATE edesc_attempts
