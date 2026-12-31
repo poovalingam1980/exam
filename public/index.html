@@ -1902,10 +1902,10 @@ const EXAM_CATALOG = {
     exam_no: 'மாதிரி-1',
     subject_code: 'SOC',
     pill: 'LIVE • சமூக அறிவியல் மாதிரி-1 (100m)',
-    title_ta: '10-ஆம் வகுப்பு சமூக அறிவியல் — மாதிரித் தேர்வு - 1 (100 மதிப்பெண்கள் • 3 மணி நேரம்)',
+    title_ta: '10-ஆம் வகுப்பு சமூக அறிவியல் — மாதிரித்தேர்வு-1 (100 மதிப்பெண்கள் • 3 மணி நேரம்)',
     title_en: 'Class X Social Science — Model Test - 1 (100 Marks • 3.00 Hours)',
-    short_ta: 'மாதிரித் தேர்வு - 1 • சமூக அறிவியல் (100m)',
-    json_file: './class10_social_pre_hy.json?v=1.76',
+    short_ta: 'மாதிரித்தேர்வு-1 • சமூக அறிவியல் (100m)',
+    json_file: './class10_social_pre_hy.json?v=1.79',
     total_marks: 100, mcq_marks: 14, desc_marks: 86, duration_sec: 180 * 60,
     desc_range: 'Q.15 – Q.44',
     tags: ['Part I: 14×1 = 14', 'Part II: 10×2 = 20 (Q.28 கட்டாயம்)', 'Part III: 10×5 = 50 (Q.42 கட்டாயம்)', 'Part IV: 2×8 = 16'],
@@ -4872,11 +4872,6 @@ window.addEventListener('keydown', (e) => {
       உங்கள் விடைத்தாள்கள் பாதுகாப்பாகப் பதிவேற்றப்பட்டன. AI திருத்தம் தயாராகிறது...
     </p>
 
-    <div id="stuPdfDownloadBar" style="display:none;margin-bottom:12px;background:#ecfdf5;border:1.5px solid #6ee7b7;border-radius:12px;padding:10px 12px;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
-      <div style="font-size:0.81rem;color:#065f46;font-weight:700;">📄 உங்கள் விடைகள் &amp; படிநிலை மதிப்பெண் (Step-Wise Marks) PDF கோப்பாகத் தயாராக உள்ளது</div>
-      <button type="button" id="btnDownloadStepPdf" class="btn btn-primary btn-sm" style="background:#047857;padding:8px 14px;font-weight:800;" onclick="downloadStepWiseReportPdf(false)">📥 படிநிலை மதிப்பெண் PDF பதிவிறக்கு</button>
-    </div>
-
     <div id="stuAiReviewCards" style="display:flex;flex-direction:column;gap:12px;margin-bottom:14px;"></div>
 
     <div id="stuAiDecisionBar" style="display:none;background:#f0fdf4;border:1.5px solid #86efac;border-radius:12px;padding:12px;margin-bottom:12px;">
@@ -4889,7 +4884,7 @@ window.addEventListener('keydown', (e) => {
 
     <div id="stuAiDoneActions" style="display:none;flex-wrap:wrap;gap:9px;">
       <button type="button" class="btn btn-primary" style="flex:1;min-width:200px;padding:10px;" onclick="clearExamSessionAndReturn('https://cg.ceosvg.in/student-dashboard.html')">👨‍🎓 எனது மாணவர் முகப்பு (Student Dashboard)</button>
-      <button type="button" class="btn btn-outline" style="flex:1;min-width:200px;padding:10px;border-color:#dc2626;color:#dc2626;" onclick="logoutExamPortal()">🚪 வெளியேறு &amp; cg.ceosvg.in திரும்பு</button>
+      <button type="button" id="btnDownloadStepPdf" class="btn btn-primary" style="display:none;flex:1;min-width:200px;padding:10px;background:#047857;font-weight:800;" onclick="downloadStepWiseReportPdf(false)">📥 படிநிலை மதிப்பெண் PDF பதிவிறக்கு</button>
     </div>
   </div>
 </div>
@@ -5336,7 +5331,7 @@ function _renderAiEvalTimerTick() {
 
 function startStudentAiEvalTimer(stageLabel) {
   stopStudentAiEvalTimer();
-  ['stuAiDoneActions', 'stuAiDecisionBar', 'stuPdfDownloadBar'].forEach(id => {
+  ['stuAiDoneActions', 'stuAiDecisionBar', 'btnDownloadStepPdf'].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.style.display = 'none';
   });
@@ -5429,8 +5424,8 @@ async function openStudentAiReviewInModal(attemptId, mcqScore) {
         : `✅ <strong>தேர்வு சமர்ப்பிக்கப்பட்டது!</strong> ஒரு மதிப்பெண் (MCQ): <strong>${_stuReviewState.mcqScore} / ${meta.mcq_marks || 14}</strong>. ${hasUploadedFiles ? 'விரிவுரை விடைகளில் சந்தேகம் இருந்தால் கீழே AI-உடன் உரையாடலாம் அல்லது ஆசிரியருக்கு அனுப்பலாம்.' : 'விரிவுரை விடைத்தாள்கள் பதிவேற்றப்படவில்லை.'}`;
     }
     renderStudentAiReviewCards();
-    const pdfBar = document.getElementById('stuPdfDownloadBar');
-    if (pdfBar) pdfBar.style.display = 'none';
+    const pdfBtn = document.getElementById('btnDownloadStepPdf');
+    if (pdfBtn) pdfBtn.style.display = 'none';
     if (decBar) decBar.style.display = 'block';
     const accBtn = document.getElementById('btnAcceptAiScore');
     if (accBtn) { accBtn.disabled = false; accBtn.style.opacity = '1'; }
@@ -5770,8 +5765,8 @@ async function acceptStudentAiResult() {
       if (decBar) {
         decBar.innerHTML = `<div style="font-weight:900;color:#047857;font-size:0.9rem;">✅ AI மதிப்பீடு ஏற்றுக்கொள்ளப்பட்டு இறுதி மதிப்பெண் (${d.total_score} / ${_stuReviewState.totalMarks}) உங்கள் மாணவர் முகப்பில் உடனடியாக வெளியிடப்பட்டது!</div>`;
       }
-      const pdfBar = document.getElementById('stuPdfDownloadBar');
-      if (pdfBar) pdfBar.style.display = 'flex';
+      const pdfBtn = document.getElementById('btnDownloadStepPdf');
+      if (pdfBtn) pdfBtn.style.display = 'inline-flex';
       if (typeof launchExamConfetti === 'function') launchExamConfetti();
       showToast('✅ மதிப்பெண் வெற்றிகரமாக வெளியிடப்பட்டது!');
       return;

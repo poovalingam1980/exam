@@ -735,7 +735,7 @@ function computeCappedDescriptiveScore(examId, rows) {
   let sec2 = 0, sec5 = 0, sec8 = 0;
 
   if (is100Mark) {
-    // Part II (2 Marks: Q15-Q28) — v1.78-live: Ignore 0-mark/struck-out rows; sort by highest marks first (tie-break by page/seq);
+    // Part II (2 Marks: Q15-Q28) — v1.79-live: Ignore 0-mark/struck-out rows; sort by highest marks first (tie-break by page/seq);
     // if Q28 is attempted count Q28 + best 9 from Q15-Q27, else allow best 10 from Q15-Q27 (supports papers where another Q like Q26 is compulsory).
     const hasQ28 = byQ.has("Q28") && byQ.get("Q28").m > 0;
     const secBLimit = hasQ28 ? 9 : 10;
@@ -925,7 +925,7 @@ async function handleEdescApi(request, env, path) {
     } catch (e) {}
     return jsonResponse({
       ok: true,
-      version: "v1.78-live",
+      version: "v1.79-live",
       r2_connected: Boolean(env.EDESC_R2),
       d1_connected: Boolean(env.DB),
       gemini_configured: Boolean(env.GEMINI_FREE_API_KEY || env.GEMINI_FREE_API_KEY_2 || env.GEMINI_FREE_API_KEY_3 || env.GEMINI_API_KEY || env.GEMINI_PAID_API_KEY || env.GEMINI_KEY_TAMIL || env.GEMINI_KEY_ENGLISH || env.GEMINI_KEY_MATHS || env.GEMINI_KEY_SCIENCE || env.GEMINI_KEY_SOCIAL),
@@ -1859,7 +1859,7 @@ async function handleEdescApi(request, env, path) {
     let updatedDescScore = Number(attRow.descriptive_ai_score || 0);
     let updatedTotalScore = Number(attRow.total_score || attRow.mcq_score || 0);
 
-    // IMMEDIATELY SAVE UPGRADED SCORE TO D1 (v1.78-live: always keep step_breakdown_json & OCR synced with upgraded marks!)
+    // IMMEDIATELY SAVE UPGRADED SCORE TO D1 (v1.79-live: always keep step_breakdown_json & OCR synced with upgraded marks!)
     let finalStepsArr = [];
     let finalMergedFb = prevFb;
     let finalOcrTxt = evalRow ? String(evalRow.ocr_extracted_text || "") : "";
