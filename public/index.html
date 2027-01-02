@@ -935,6 +935,8 @@
       </div>
 
       
+      <!-- VIEW 1: LIVE STUDENT ATTEMPTS LIST + FILTERS -->
+      <div id="teacherAttemptsListView">
       <!-- LIVE TEACHER STATUS KPIs -->
       <div class="kpi-grid" id="teacherLiveKpis" style="margin-bottom:14px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));">
         <div class="kpi" style="border-top:4px solid #0ea5e9;"><div class="k-label">🟢 நடப்பு நேரத்தில் தேர்வெழுதுவோர்</div><div class="k-val" id="tkLiveWriting">0</div><div class="k-sub">Live Writing Now</div></div>
@@ -949,11 +951,39 @@
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; padding:10px 14px; background:#f8fafc; border-bottom:1px solid var(--border);">
           <strong style="font-size:0.88rem; color:var(--primary-dark);">👨‍🎓 தேர்வெழுதிய மாணவர்கள் பட்டியல் &amp; நிலை (Live Student Attempts)</strong>
           <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-            <select id="d1AttemptSelect" class="input-sm" onchange="loadAttemptFromD1(this.value)" style="max-width:250px;">
+            <select id="d1AttemptSelect" class="input-sm" onchange="if(this.value) openTeacherPaperReview(this.value)" style="max-width:240px;">
               <option value="">— மாணவர் தேர்ந்தெடு —</option>
             </select>
             <button class="btn btn-outline btn-sm" onclick="refreshD1Attempts(false)">🔄 புதுப்பி</button>
           </div>
+        </div>
+        <!-- v1.83-live: Teacher Review Table Filter Bar -->
+        <div id="teacherFilterBar" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;background:#f1f5f9;border-bottom:1px solid var(--border);">
+          <input id="tfSearch" type="text" class="input-sm" placeholder="🔍 மாணவர் / EMIS / பள்ளி தேடு..." oninput="applyTeacherAttemptsFilter()" style="min-width:190px;flex:1 1 190px;" />
+          <select id="tfExam" class="input-sm" onchange="applyTeacherAttemptsFilter()" style="min-width:140px;">
+            <option value="">அனைத்து தேர்வுகளும்</option>
+          </select>
+          <select id="tfBlock" class="input-sm" onchange="onTeacherBlockFilterChange()" style="min-width:130px;">
+            <option value="">அனைத்து ஒன்றியங்களும்</option>
+          </select>
+          <select id="tfSchool" class="input-sm" onchange="applyTeacherAttemptsFilter()" style="min-width:160px;max-width:220px;">
+            <option value="">அனைத்து பள்ளிகளும்</option>
+          </select>
+          <select id="tfStatus" class="input-sm" onchange="applyTeacherAttemptsFilter()" style="min-width:145px;">
+            <option value="">அனைத்து நிலைகளும்</option>
+            <option value="ESCALATED_TO_TEACHER">🔔 மறுஆய்வு கோரிக்கை</option>
+            <option value="PUBLISHED">✅ வெளியிடப்பட்டது</option>
+            <option value="TEACHER_VERIFIED">👩‍🏫 சரிபார்க்கப்பட்டது</option>
+            <option value="AI_EVALUATED">⏳ AI முடிந்தது</option>
+            <option value="SUBMITTED">📤 சமர்ப்பிக்கப்பட்டது</option>
+            <option value="IN_PROGRESS">🟢 தேர்வெழுதுகிறார்</option>
+            <option value="PAUSED">⏸️ இடைநிறுத்தம்</option>
+          </select>
+          <select id="tfDate" class="input-sm" onchange="applyTeacherAttemptsFilter()" style="min-width:120px;">
+            <option value="">அனைத்து தேதிகளும்</option>
+          </select>
+          <span id="tfCountPill" style="font-size:0.76rem;font-weight:800;color:#1e3a8a;background:#dbeafe;padding:4px 10px;border-radius:999px;white-space:nowrap;">0 / 0</span>
+          <button type="button" class="btn btn-outline btn-sm" onclick="clearTeacherAttemptsFilter()" style="font-size:0.74rem;">✖ தெளிவு</button>
         </div>
         <div style="overflow-x:auto;">
           <table class="step-table" style="width:100%; margin:0; font-size:0.8rem;">
@@ -976,6 +1006,23 @@
           </table>
         </div>
       </div>
+
+      </div><!-- /#teacherAttemptsListView -->
+
+      <!-- VIEW 2: DEDICATED FULL-WIDTH PAPER REVIEW SUB-TAB (opens on சரிபார் click) -->
+      <div id="teacherPaperReviewView" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:10px 14px;margin-bottom:12px;background:#eef2ff;border:1.5px solid #c7d2fe;border-radius:12px;">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="closeTeacherPaperReview()" style="font-weight:800;">← மாணவர் பட்டியலுக்குத் திரும்பு</button>
+            <strong style="font-size:0.88rem;color:#1e3a8a;">👁️ மாணவர் விடைத்தாள் மீள்பார்வை (Paper Review)</strong>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <select id="d1AttemptSelectReview" class="input-sm" onchange="if(this.value) openTeacherPaperReview(this.value)" style="max-width:260px;">
+              <option value="">— வேறு மாணவரைத் தேர்ந்தெடு —</option>
+            </select>
+            <button type="button" class="btn btn-accent btn-sm" onclick="approveAndPublish()">✅ ஒப்புதல் &amp; வெளியிடு</button>
+          </div>
+        </div>
 
       <!-- TEACHER AI PROCESSING PROGRESS BAR -->
       <div id="teacherAiProgressWrap" style="display:none; margin-bottom:12px; padding:10px 14px; background:#eff6ff; border:1.5px solid #93c5fd; border-radius:10px;">
@@ -1051,6 +1098,7 @@
         <h3 style="margin:0 0 8px; font-size:0.92rem; color:var(--primary-dark);" data-ta="🧾 மதிப்பெண் மாற்றத் தணிக்கைப் பதிவு (Immutable D1 Audit Log)" data-en="🧾 Immutable D1 Mark-Change Audit Log">🧾 மதிப்பெண் மாற்றத் தணிக்கைப் பதிவு (Immutable D1 Audit Log)</h3>
         <div id="auditLogContainer" style="background:var(--surface-2); border:1px solid var(--border); border-radius:10px; max-height:170px; overflow:auto;"></div>
       </div>
+      </div><!-- /#teacherPaperReviewView -->
     </div>
   </section>
 
@@ -3684,11 +3732,136 @@ async function runTeacherAiForQuestion(qId) {
 }
 
 async function triggerTeacherAiForAttempt(attemptId) {
-  await loadAttemptFromD1(attemptId);
+  await openTeacherPaperReview(attemptId);
   await runTeacherAiOnPending();
 }
 
-function renderTeacherAttemptsTable(list, summary) {
+
+// =========================================================================
+// v1.83-live: Teacher Review Table Filters + Dedicated Full-Width Sub-Tab
+// =========================================================================
+window._teacherAttemptsAll = [];
+window._teacherAttemptsSummary = null;
+
+function _attIstDateKey(a) {
+  const ts = a && (a.submitted_at || a.started_at);
+  if (!ts) return '';
+  const s = String(ts).trim();
+  const iso = s.includes('T') ? (s.endsWith('Z') ? s : s + 'Z') : s.replace(' ', 'T') + 'Z';
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return '';
+  try {
+    const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', day: '2-digit', month: '2-digit', year: 'numeric' }).format(d);
+    return parts.replace(/\//g, '-');
+  } catch (e) { return ''; }
+}
+
+function populateTeacherFilterDropdowns(list) {
+  const keepSet = (id, items, defLabel) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const prev = el.value;
+    el.innerHTML = `<option value="">${defLabel}</option>` + items.map(([val, lbl]) => `<option value="${String(val).replace(/"/g, '&quot;')}">${String(lbl).replace(/</g, '&lt;')}</option>`).join('');
+    if (prev && items.some(([v]) => v === prev)) el.value = prev;
+  };
+  const exams = new Map();
+  const blocks = new Set();
+  const schools = new Map();
+  const dates = new Set();
+  (list || []).forEach(a => {
+    const meta = getActiveExamMeta(a.exam_id);
+    if (a.exam_id) exams.set(a.exam_id, meta.short_ta || a.exam_id);
+    const blk = String(a.resolved_block || a.block_name || '').trim();
+    if (blk) blocks.add(blk);
+    const schKey = String(a.school_name || a.school_udise || '').trim();
+    if (schKey) schools.set(schKey, schKey);
+    const dt = _attIstDateKey(a);
+    if (dt) dates.add(dt);
+  });
+  keepSet('tfExam', Array.from(exams.entries()), 'அனைத்து தேர்வுகளும்');
+  keepSet('tfBlock', Array.from(blocks).sort().map(b => [b, b]), 'அனைத்து ஒன்றியங்களும்');
+  keepSet('tfSchool', Array.from(schools.entries()).sort((a, b) => a[1].localeCompare(b[1])), 'அனைத்து பள்ளிகளும்');
+  keepSet('tfDate', Array.from(dates).map(d => [d, d]), 'அனைத்து தேதிகளும்');
+}
+
+function onTeacherBlockFilterChange() {
+  const blk = (document.getElementById('tfBlock')?.value || '').trim();
+  const schools = new Map();
+  (window._teacherAttemptsAll || []).forEach(a => {
+    const ab = String(a.resolved_block || a.block_name || '').trim();
+    if (blk && ab !== blk) return;
+    const sk = String(a.school_name || a.school_udise || '').trim();
+    if (sk) schools.set(sk, sk);
+  });
+  const el = document.getElementById('tfSchool');
+  if (el) {
+    const prev = el.value;
+    el.innerHTML = '<option value="">அனைத்து பள்ளிகளும்</option>' + Array.from(schools.entries()).sort((a, b) => a[1].localeCompare(b[1])).map(([v, l]) => `<option value="${String(v).replace(/"/g, '&quot;')}">${String(l).replace(/</g, '&lt;')}</option>`).join('');
+    if (prev && schools.has(prev)) el.value = prev;
+  }
+  applyTeacherAttemptsFilter();
+}
+
+function clearTeacherAttemptsFilter() {
+  ['tfSearch', 'tfExam', 'tfBlock', 'tfSchool', 'tfStatus', 'tfDate'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  populateTeacherFilterDropdowns(window._teacherAttemptsAll || []);
+  applyTeacherAttemptsFilter();
+}
+
+function applyTeacherAttemptsFilter() {
+  const all = window._teacherAttemptsAll || [];
+  const q = (document.getElementById('tfSearch')?.value || '').trim().toLowerCase();
+  const fExam = (document.getElementById('tfExam')?.value || '').trim();
+  const fBlk = (document.getElementById('tfBlock')?.value || '').trim();
+  const fSch = (document.getElementById('tfSchool')?.value || '').trim();
+  const fSt = (document.getElementById('tfStatus')?.value || '').trim();
+  const fDt = (document.getElementById('tfDate')?.value || '').trim();
+
+  const filtered = all.filter(a => {
+    if (fExam && a.exam_id !== fExam) return false;
+    if (fBlk && String(a.resolved_block || a.block_name || '').trim() !== fBlk) return false;
+    if (fSch && String(a.school_name || a.school_udise || '').trim() !== fSch) return false;
+    if (fSt && a.status !== fSt) return false;
+    if (fDt && _attIstDateKey(a) !== fDt) return false;
+    if (q) {
+      const hay = [a.student_name, a.student_emis, a.school_name, a.school_udise, a.resolved_block, a.block_name, a.status, a.exam_id]
+        .map(v => String(v || '').toLowerCase()).join(' ');
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const pill = document.getElementById('tfCountPill');
+  if (pill) pill.textContent = `${filtered.length} / ${all.length}`;
+  renderTeacherAttemptsTable(filtered, window._teacherAttemptsSummary, true);
+}
+
+async function openTeacherPaperReview(attemptId) {
+  if (!attemptId) return;
+  const listView = document.getElementById('teacherAttemptsListView');
+  const revView = document.getElementById('teacherPaperReviewView');
+  if (listView) listView.style.display = 'none';
+  if (revView) revView.style.display = 'block';
+  const selR = document.getElementById('d1AttemptSelectReview');
+  if (selR) selR.value = attemptId;
+  const selL = document.getElementById('d1AttemptSelect');
+  if (selL) selL.value = attemptId;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  await loadAttemptFromD1(attemptId);
+}
+
+function closeTeacherPaperReview() {
+  const listView = document.getElementById('teacherAttemptsListView');
+  const revView = document.getElementById('teacherPaperReviewView');
+  if (revView) revView.style.display = 'none';
+  if (listView) listView.style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderTeacherAttemptsTable(list, summary, _isFilteredCall) {
   const s = summary || {
     live_writing: list.filter(x => x.status === 'IN_PROGRESS').length,
     submitted_total: list.filter(x => x.status !== 'IN_PROGRESS').length,
@@ -3758,7 +3931,7 @@ function renderTeacherAttemptsTable(list, summary) {
       <td style="font-weight:900;color:#1e3a8a;">${tot} / ${aMeta.total_marks} <span style="font-size:0.74rem;color:${pct>=60?'#059669':'#d97706'};">(${pct}%)</span></td>
       <td>${stHtml}</td>
       <td style="white-space:nowrap;">
-        <button type="button" class="btn btn-outline btn-sm" onclick="loadAttemptFromD1('${a.attempt_id}')">👁️ சரிபார்</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="openTeacherPaperReview('${a.attempt_id}')">👁️ சரிபார்</button>
         ${(needsAi && activeUserRole !== 'CEO') ? `<button type="button" class="btn btn-primary btn-sm" style="margin-left:4px;" onclick="triggerTeacherAiForAttempt('${a.attempt_id}')">🤖 AI திருத்து</button>` : ''}
         ${canPublish ? `<button type="button" class="btn btn-accent btn-sm" style="margin-left:4px;" onclick="approveAndPublish('${a.attempt_id}')">✅ ஒப்புதல்</button>` : ''}
         ${retakeBtns}
@@ -3921,14 +4094,15 @@ async function refreshD1Attempts(autoLoadFirst = false) {
     const list = (data && data.ok && Array.isArray(data.attempts)) ? data.attempts : [];
     const optsHtml = (list.length ? '' : `<option value="">— சமர்ப்பித்த விடைத்தாள்கள் இல்லை —</option>`) +
       list.map(a => `<option value="${a.attempt_id}">${a.student_name || a.student_emis} (${a.student_emis || ''}) • ${a.file_count ? (a.file_count + ' தாள்கள் • ') : ''}[${a.status}] • ${a.total_score || a.mcq_score || 0}/${['SVG_10_MATH_TEST_02','SVG_10_MATH_PRE_HY_01','SVG_10_SOC_PRE_HY_01'].includes(a.exam_id) ? 100 : 25}</option>`).join('');
-    ['d1AttemptSelect', 'aiD1AttemptSelect'].forEach(id => {
+    ['d1AttemptSelect', 'd1AttemptSelectReview', 'aiD1AttemptSelect'].forEach(id => {
       const el = document.getElementById(id);
       if (el) el.innerHTML = optsHtml;
     });
-    renderTeacherAttemptsTable(list, data && data.summary);
-    if (autoLoadFirst && list.length > 0) {
-      await loadAttemptFromD1(list[0].attempt_id);
-    } else if (data && !data.ok && data.error) {
+    window._teacherAttemptsAll = list;
+    window._teacherAttemptsSummary = (data && data.summary) || null;
+    populateTeacherFilterDropdowns(list);
+    applyTeacherAttemptsFilter();
+    if (data && !data.ok && data.error) {
       showToast('⚠️ D1 பிழை: ' + data.error);
     }
   } catch (e) {
