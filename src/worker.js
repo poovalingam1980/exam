@@ -1219,6 +1219,110 @@ async function sendTeacherEscalationEmail(env, payload) {
   }
 }
 
+
+// =========================================================================
+// v1.81-live: Accurate Wall-Clock Duration + Auto-Expire (60m Zero-Progress)
+//             + Auto-Submit Partial Attempts on Timeout
+// =========================================================================
+function parseUtcSqlDateMs(ts) {
+  if (!ts) return 0;
+  const s = String(ts).trim();
+  if (!s) return 0;
+  const iso = s.includes("T") ? (s.endsWith("Z") || /[+-]\d\d:\d\d$/.test(s) ? s : s + "Z") : s.replace(" ", "T") + "Z";
+  const ms = Date.parse(iso);
+  return isNaN(ms) ? 0 : ms;
+}
+
+function getExamLimitMinsV181(examId) {
+  const id = String(examId || "");
+  return (id.includes("TEST_02") || id.includes("PRE_HY_01")) ? 195 : 105;
+}
+
+function computeRealDurationSecV181(row) {
+  const storedSec = Math.max(0, Number(row?.time_taken_sec || 0));
+  const tStart = parseUtcSqlDateMs(row?.started_at);
+  const tEnd = parseUtcSqlDateMs(row?.submitted_at);
+  let wallSec = 0;
+  if (tStart > 0 && tEnd > tStart) {
+    wallSec = Math.floor((tEnd - tStart) / 1000);
+    // Sanity cap: ignore impossible multi-day glitches (> 24h)
+    if (wallSec > 86400) wallSec = 0;
+  }
+  if (wallSec > 0) return Math.max(storedSec, wallSec);
+  return storedSec;
+}
+
+async function sweepStaleInProgressAttempts(env, opts = {}) {
+  try {
+    let sql = `SELECT a.attempt_id, a.exam_id, a.student_emis, a.started_at, a.status, a.mcq_score,
+      (SELECT COUNT(*) FROM edesc_answer_files f WHERE f.attempt_id = a.attempt_id) AS file_count,
+      (SELECT COUNT(*) FROM edesc_responses r WHERE r.attempt_id = a.attempt_id AND COALESCE(r.selected_option, '') != '') AS mcq_count,
+      (SELECT COALESCE(SUM(r.mcq_marks), 0) FROM edesc_responses r WHERE r.attempt_id = a.attempt_id) AS saved_mcq_marks
+      FROM edesc_attempts a
+      WHERE a.status IN ('IN_PROGRESS', 'PAUSED')`;
+    const binds = [];
+    if (opts.examId) { sql += ` AND a.exam_id = ?`; binds.push(opts.examId); }
+    if (opts.emis) { sql += ` AND TRIM(a.student_emis) = ?`; binds.push(opts.emis); }
+    sql += ` ORDER BY a.rowid DESC LIMIT 120`;
+    const rows = (binds.length ? await env.DB.prepare(sql).bind(...binds).all() : await env.DB.prepare(sql).all()).results || [];
+    const nowMs = Date.now();
+    let expiredZeroCount = 0;
+    let autoSubmittedCount = 0;
+
+    for (const r of rows) {
+      const startedMs = parseUtcSqlDateMs(r.started_at);
+      if (!startedMs) continue;
+      const elapsedSec = Math.max(0, Math.floor((nowMs - startedMs) / 1000));
+      const elapsedMins = elapsedSec / 60;
+      const limitMins = getExamLimitMinsV181(r.exam_id);
+      const fc = Number(r.file_count || 0);
+      const mc = Number(r.mcq_count || 0);
+      const hasProgress = fc > 0 || mc > 0;
+
+      // Rule #2: Zero-progress inactive >= 60 mins -> Auto-Expire so student can start fresh cleanly
+      if (!hasProgress && elapsedMins >= 60) {
+        for (const delSql of [
+          `DELETE FROM edesc_answer_files WHERE attempt_id = ?`,
+          `DELETE FROM edesc_responses WHERE attempt_id = ?`,
+          `DELETE FROM edesc_attempts WHERE attempt_id = ? AND status IN ('IN_PROGRESS', 'PAUSED')`
+        ]) {
+          await env.DB.prepare(delSql).bind(r.attempt_id).run().catch(() => {});
+        }
+        await env.DB.prepare(
+          `INSERT INTO edesc_audit_logs (actor_role, actor_id, action, target_type, target_id, new_val_json, created_at)
+           VALUES ('SYSTEM', ?, 'AUTO_EXPIRED_ZERO_PROGRESS', 'ATTEMPT', ?, ?, datetime('now'))`
+        ).bind(String(r.student_emis || ''), r.attempt_id, JSON.stringify({ exam_id: r.exam_id, elapsed_mins: Math.round(elapsedMins), reason: "ZERO_PROGRESS_60M" })).run().catch(() => {});
+        expiredZeroCount++;
+        continue;
+      }
+
+      // Rule #3: Partial attempt (has saved MCQ or uploaded files) past exam limitMins -> Auto-Submit instead of deleting!
+      if (hasProgress && elapsedMins > limitMins) {
+        const calcMcq = Math.max(Number(r.mcq_score || 0), Number(r.saved_mcq_marks || 0));
+        const cappedSec = Math.min(limitMins * 60, Math.max(60, elapsedSec));
+        await env.DB.prepare(
+          `UPDATE edesc_attempts
+           SET status = 'SUBMITTED',
+               mcq_score = ?,
+               total_score = ? + COALESCE(descriptive_ai_score, 0),
+               submitted_at = datetime('now'),
+               time_taken_sec = CASE WHEN COALESCE(time_taken_sec, 0) > ? THEN time_taken_sec ELSE ? END,
+               escalation_reason = CASE WHEN COALESCE(escalation_reason, '') = '' THEN '⏰ தேர்வு நேரம் நிறைவடைந்ததால் சேமித்த பதில்கள் தானாக சமர்ப்பிக்கப்பட்டன (Auto-Submitted)' ELSE escalation_reason END
+           WHERE attempt_id = ? AND status IN ('IN_PROGRESS', 'PAUSED')`
+        ).bind(calcMcq, calcMcq, cappedSec, cappedSec, r.attempt_id).run().catch(() => {});
+        await env.DB.prepare(
+          `INSERT INTO edesc_audit_logs (actor_role, actor_id, action, target_type, target_id, new_val_json, created_at)
+           VALUES ('SYSTEM', ?, 'AUTO_SUBMITTED_PARTIAL', 'ATTEMPT', ?, ?, datetime('now'))`
+        ).bind(String(r.student_emis || ''), r.attempt_id, JSON.stringify({ exam_id: r.exam_id, elapsed_mins: Math.round(elapsedMins), mcq_count: mc, file_count: fc, mcq_score: calcMcq })).run().catch(() => {});
+        autoSubmittedCount++;
+      }
+    }
+    return { expiredZeroCount, autoSubmittedCount };
+  } catch (e) {
+    return { expiredZeroCount: 0, autoSubmittedCount: 0 };
+  }
+}
+
 async function handleEdescApi(request, env, path, ctx) {
   if (request.method === "OPTIONS") return new Response(null, { status: 204 });
   await ensureEdescSchema(env.DB);
@@ -1233,7 +1337,7 @@ async function handleEdescApi(request, env, path, ctx) {
     } catch (e) {}
     return jsonResponse({
       ok: true,
-      version: "v1.80-live",
+      version: "v1.81-live",
       email_sending_configured: Boolean(env.EMAIL && typeof env.EMAIL.send === "function"),
       email_from: String(env.EMAIL_FROM || "alerts@exam.ceosvg.in"),
       r2_connected: Boolean(env.EDESC_R2),
@@ -1418,48 +1522,191 @@ async function handleEdescApi(request, env, path, ctx) {
         }, 409);
       }
     }
+    // v1.81-live: Sweep stale zero-progress (>=60m) & timed-out partial attempts for this student+exam first
+    const sweepRes = await sweepStaleInProgressAttempts(env, { examId, emis });
+    const autoExpiredPrev = sweepRes.expiredZeroCount > 0;
+    if (sweepRes.autoSubmittedCount > 0) {
+      return jsonResponse({
+        ok: false,
+        already_submitted: true,
+        auto_submitted: true,
+        error: "உங்கள் முந்தைய தேர்வின் நேரம் நிறைவடைந்ததால் சேமித்த பதில்கள் தானாக சமர்ப்பிக்கப்பட்டுவிட்டன. ஆசிரியர் ஒப்புதல் அளித்தவுடன் முடிவு தோன்றும்."
+      }, 409);
+    }
+
+    const graceLog = await env.DB.prepare(
+      `SELECT id FROM edesc_audit_logs WHERE action = 'STUDENT_GRACE_RESTART' AND actor_id = ? AND new_val_json LIKE ? LIMIT 1`
+    ).bind(emis, `%"exam_id":"${examId}"%`).first().catch(() => null);
+    const graceRestartUsed = Boolean(graceLog && graceLog.id);
+
     const existingOpen = await env.DB.prepare(
       `SELECT attempt_id, attempt_no, started_at, status FROM edesc_attempts
        WHERE exam_id = ? AND TRIM(student_emis) = ? AND status IN ('IN_PROGRESS', 'PAUSED') ORDER BY rowid DESC LIMIT 1`
     ).bind(examId, emis).first().catch(() => null);
-    let autoExpiredPrev = false;
+
     if (existingOpen && existingOpen.attempt_id) {
-      const limitMins = (examId.includes("TEST_02") || examId.includes("PRE_HY_01")) ? 195 : 105;
-      const startedMs = existingOpen.started_at ? Date.parse(String(existingOpen.started_at).replace(" ", "T") + "Z") : 0;
-      const elapsedMins = startedMs > 0 ? (Date.now() - startedMs) / 60000 : 0;
-      if (startedMs > 0 && elapsedMins > limitMins) {
-        // Auto-cancel expired incomplete attempt so student can start fresh
-        for (const delSql of [
-          `DELETE FROM edesc_answer_files WHERE attempt_id = ?`,
-          `DELETE FROM edesc_responses WHERE attempt_id = ?`,
-          `DELETE FROM edesc_attempts WHERE attempt_id = ? AND status IN ('IN_PROGRESS', 'PAUSED')`
-        ]) {
-          await env.DB.prepare(delSql).bind(existingOpen.attempt_id).run().catch(() => {});
-        }
-        await env.DB.prepare(
-          `INSERT INTO edesc_audit_logs (actor_role, actor_id, action, target_type, target_id, new_val_json, created_at)
-           VALUES ('SYSTEM', ?, 'AUTO_EXPIRED_ATTEMPT', 'ATTEMPT', ?, ?, datetime('now'))`
-        ).bind(emis, existingOpen.attempt_id, JSON.stringify({ exam_id: examId, elapsed_mins: Math.round(elapsedMins), limit_mins: limitMins })).run().catch(() => {});
-        autoExpiredPrev = true;
-      } else {
-        attemptId = existingOpen.attempt_id;
-        await env.DB.prepare(
-          `UPDATE edesc_attempts SET status = 'IN_PROGRESS', attempt_no = ? WHERE attempt_id = ?`
-        ).bind(attemptNo, attemptId).run().catch(() => {});
-        return jsonResponse({ ok: true, attempt_id: attemptId, attempt_no: attemptNo, status: "IN_PROGRESS", resumed: true });
+      attemptId = existingOpen.attempt_id;
+      await env.DB.prepare(
+        `UPDATE edesc_attempts SET status = 'IN_PROGRESS', attempt_no = ? WHERE attempt_id = ?`
+      ).bind(attemptNo, attemptId).run().catch(() => {});
+      // Rule #1 Auto-Resume: Fetch saved MCQ responses & uploaded descriptive files from D1
+      const savedMcqRows = (await env.DB.prepare(
+        `SELECT question_id, selected_option FROM edesc_responses WHERE attempt_id = ? AND COALESCE(selected_option, '') != ''`
+      ).bind(attemptId).all().catch(() => ({ results: [] }))).results || [];
+      const savedMcq = {};
+      for (const mr of savedMcqRows) {
+        if (mr.question_id && mr.selected_option) savedMcq[mr.question_id] = mr.selected_option;
       }
+      const savedFiles = (await env.DB.prepare(
+        `SELECT question_id, page_no, r2_key, mime_type, file_size FROM edesc_answer_files WHERE attempt_id = ? ORDER BY question_id ASC, page_no ASC`
+      ).bind(attemptId).all().catch(() => ({ results: [] }))).results || [];
+      const startedMs = parseUtcSqlDateMs(existingOpen.started_at);
+      const elapsedSec = startedMs > 0 ? Math.max(0, Math.floor((Date.now() - startedMs) / 1000)) : 0;
+      return jsonResponse({
+        ok: true,
+        attempt_id: attemptId,
+        attempt_no: attemptNo,
+        status: "IN_PROGRESS",
+        resumed: true,
+        started_at: existingOpen.started_at || "",
+        server_now: new Date().toISOString(),
+        elapsed_sec: elapsedSec,
+        saved_mcq: savedMcq,
+        saved_files: savedFiles,
+        grace_restart_used: graceRestartUsed
+      });
     }
+
+    const nowSqlRes = await env.DB.prepare(`SELECT datetime('now') AS now_sql`).first().catch(() => ({ now_sql: "" }));
+    const startedSql = (nowSqlRes && nowSqlRes.now_sql) ? nowSqlRes.now_sql : new Date().toISOString().slice(0, 19).replace("T", " ");
     await env.DB.prepare(
       `INSERT OR IGNORE INTO edesc_attempts (attempt_id, exam_id, student_emis, student_name, school_udise, block_name, status, attempt_no, started_at)
-       VALUES (?, ?, ?, ?, ?, ?, 'IN_PROGRESS', ?, datetime('now'))`
+       VALUES (?, ?, ?, ?, ?, ?, 'IN_PROGRESS', ?, ?)`
     ).bind(
       attemptId, examId, emis,
       String(body.student_name || "").trim(),
       String(body.school_udise || "").trim(),
       String(body.block_name || "").trim(),
-      attemptNo
+      attemptNo, startedSql
     ).run().catch(() => {});
-    return jsonResponse({ ok: true, attempt_id: attemptId, attempt_no: attemptNo, status: "IN_PROGRESS", resumed: false, is_fresh_attempt: true, auto_expired_prev: autoExpiredPrev });
+    return jsonResponse({
+      ok: true,
+      attempt_id: attemptId,
+      attempt_no: attemptNo,
+      status: "IN_PROGRESS",
+      resumed: false,
+      is_fresh_attempt: true,
+      auto_expired_prev: autoExpiredPrev,
+      started_at: startedSql,
+      server_now: new Date().toISOString(),
+      elapsed_sec: 0,
+      saved_mcq: {},
+      saved_files: [],
+      grace_restart_used: graceRestartUsed
+    });
+  }
+
+
+  // 2b) POST /api/edesc/save-progress — v1.81-live: Incremental Auto-Save of MCQ progress for seamless Auto-Resume
+  if (path === "/api/edesc/save-progress" && request.method === "POST") {
+    let body = {};
+    try { body = await request.json(); } catch (e) { return jsonResponse({ ok: false, error: "Invalid JSON" }, 400); }
+    const attemptId = String(body.attempt_id || "").trim();
+    if (!attemptId) return jsonResponse({ ok: false, error: "attempt_id required" }, 400);
+    const att = await env.DB.prepare(
+      `SELECT attempt_id, status FROM edesc_attempts WHERE attempt_id = ? LIMIT 1`
+    ).bind(attemptId).first().catch(() => null);
+    if (!att || !["IN_PROGRESS", "PAUSED"].includes(att.status)) {
+      return jsonResponse({ ok: false, ignored: true });
+    }
+    const mcqMap = body.mcq && typeof body.mcq === "object" ? body.mcq : {};
+    const mcqKey = body.mcq_key && typeof body.mcq_key === "object" ? body.mcq_key : {};
+    let savedCount = 0;
+    let totalMarks = 0;
+    for (const [qId, opt] of Object.entries(mcqMap)) {
+      const optStr = String(opt || "").trim();
+      if (!qId || !optStr) continue;
+      const isCorrect = mcqKey[qId] && mcqKey[qId] === optStr ? 1 : 0;
+      totalMarks += isCorrect;
+      await env.DB.prepare(
+        `INSERT INTO edesc_responses (attempt_id, question_id, selected_option, is_mcq_correct, mcq_marks, updated_at)
+         VALUES (?, ?, ?, ?, ?, datetime('now'))
+         ON CONFLICT(attempt_id, question_id) DO UPDATE SET
+           selected_option=excluded.selected_option,
+           is_mcq_correct=excluded.is_mcq_correct,
+           mcq_marks=excluded.mcq_marks,
+           updated_at=datetime('now')`
+      ).bind(attemptId, qId, optStr, isCorrect, isCorrect).run().catch(() => {});
+      savedCount++;
+    }
+    if (savedCount > 0) {
+      await env.DB.prepare(
+        `UPDATE edesc_attempts SET mcq_score = ? WHERE attempt_id = ? AND status IN ('IN_PROGRESS', 'PAUSED')`
+      ).bind(totalMarks, attemptId).run().catch(() => {});
+    }
+    return jsonResponse({ ok: true, saved: savedCount, mcq_score: totalMarks });
+  }
+
+  // 2c) POST /api/edesc/student/grace-restart — v1.81-live: Rule #4 Controlled 1-Time Grace Self-Restart (first 10 mins, 0 uploaded files)
+  if (path === "/api/edesc/student/grace-restart" && request.method === "POST") {
+    let body = {};
+    try { body = await request.json(); } catch (e) { return jsonResponse({ ok: false, error: "Invalid JSON" }, 400); }
+    const attemptId = String(body.attempt_id || "").trim();
+    const examId = String(body.exam_id || "SVG_10_MATH_PRE_HY_01").trim();
+    const emis = String(body.student_emis || "").trim();
+    if (!attemptId || !emis) return jsonResponse({ ok: false, error: "attempt_id மற்றும் student_emis அவசியம்." }, 400);
+
+    const att = await env.DB.prepare(
+      `SELECT attempt_id, exam_id, student_emis, student_name, school_udise, block_name, status, attempt_no, started_at
+       FROM edesc_attempts WHERE attempt_id = ? AND TRIM(student_emis) = ? LIMIT 1`
+    ).bind(attemptId, emis).first().catch(() => null);
+    if (!att || !["IN_PROGRESS", "PAUSED"].includes(att.status)) {
+      return jsonResponse({ ok: false, error: "செயலில் உள்ள முயற்சி இல்லை அல்லது ஏற்கனவே சமர்ப்பிக்கப்பட்டது." }, 400);
+    }
+    const startedMs = parseUtcSqlDateMs(att.started_at);
+    const elapsedMins = startedMs > 0 ? (Date.now() - startedMs) / 60000 : 0;
+    if (elapsedMins > 10.5) {
+      return jsonResponse({ ok: false, error: "முதல் 10 நிமிட சலுகை நேரம் முடிந்துவிட்டது. தொடர முடியாவிட்டால் ஆசிரியரைத் தொடர்பு கொள்ளவும்." }, 403);
+    }
+    const fc = await env.DB.prepare(`SELECT COUNT(*) AS c FROM edesc_answer_files WHERE attempt_id = ?`).bind(attemptId).first().catch(() => ({ c: 0 }));
+    if (Number(fc?.c || 0) > 0) {
+      return jsonResponse({ ok: false, error: "விடைத்தாள் படங்கள் பதிவேற்றப்பட்டுவிட்டதால் சுய-மறுதொடக்கம் அனுமதிக்கப்படாது." }, 403);
+    }
+    const prevGrace = await env.DB.prepare(
+      `SELECT id FROM edesc_audit_logs WHERE action = 'STUDENT_GRACE_RESTART' AND actor_id = ? AND new_val_json LIKE ? LIMIT 1`
+    ).bind(emis, `%"exam_id":"${att.exam_id || examId}"%`).first().catch(() => null);
+    if (prevGrace && prevGrace.id) {
+      return jsonResponse({ ok: false, error: "இந்தத் தேர்விற்கான 1 முறை சுய-மறுதொடக்க சலுகையை நீங்கள் ஏற்கனவே பயன்படுத்திவிட்டீர்கள்." }, 403);
+    }
+
+    for (const delSql of [
+      `DELETE FROM edesc_answer_files WHERE attempt_id = ?`,
+      `DELETE FROM edesc_responses WHERE attempt_id = ?`,
+      `DELETE FROM edesc_attempts WHERE attempt_id = ? AND status IN ('IN_PROGRESS', 'PAUSED')`
+    ]) {
+      await env.DB.prepare(delSql).bind(attemptId).run().catch(() => {});
+    }
+    const newAttemptId = "ATT_" + Date.now().toString(36).toUpperCase() + "_" + Math.random().toString(36).slice(2, 6).toUpperCase();
+    const nowSqlRes = await env.DB.prepare(`SELECT datetime('now') AS now_sql`).first().catch(() => ({ now_sql: "" }));
+    const startedSql = (nowSqlRes && nowSqlRes.now_sql) ? nowSqlRes.now_sql : new Date().toISOString().slice(0, 19).replace("T", " ");
+    await env.DB.prepare(
+      `INSERT INTO edesc_attempts (attempt_id, exam_id, student_emis, student_name, school_udise, block_name, status, attempt_no, started_at)
+       VALUES (?, ?, ?, ?, ?, ?, 'IN_PROGRESS', ?, ?)`
+    ).bind(newAttemptId, att.exam_id || examId, emis, att.student_name || "", att.school_udise || "", att.block_name || "", Number(att.attempt_no || 1), startedSql).run();
+
+    await env.DB.prepare(
+      `INSERT INTO edesc_audit_logs (actor_role, actor_id, action, target_type, target_id, new_val_json, created_at)
+       VALUES ('STUDENT', ?, 'STUDENT_GRACE_RESTART', 'ATTEMPT', ?, ?, datetime('now'))`
+    ).bind(emis, newAttemptId, JSON.stringify({ exam_id: att.exam_id || examId, prev_attempt_id: attemptId, elapsed_mins: Math.round(elapsedMins * 10) / 10 })).run().catch(() => {});
+
+    return jsonResponse({
+      ok: true,
+      attempt_id: newAttemptId,
+      started_at: startedSql,
+      server_now: new Date().toISOString(),
+      elapsed_sec: 0,
+      grace_restart_used: true
+    });
   }
 
   // 3) POST /api/edesc/submit — Save student attempt & auto-graded MCQ responses in D1
@@ -1504,7 +1751,18 @@ async function handleEdescApi(request, env, path, ctx) {
     const udise = String(body.school_udise || "").trim();
     const block = String(body.block_name || "").trim();
     const mcqScore = Number(body.mcq_score || 0);
-    const timeTakenSec = Math.max(0, Number(body.time_taken_sec || 0));
+    const clientTimeSec = Math.max(0, Number(body.time_taken_sec || 0));
+    // v1.81-live: Compute true server wall-clock duration from started_at (prevents mobile sleep/camera setInterval freeze)
+    const prevStartRow = await env.DB.prepare(
+      `SELECT started_at FROM edesc_attempts WHERE attempt_id = ? LIMIT 1`
+    ).bind(attemptId).first().catch(() => null);
+    const startedMsSub = parseUtcSqlDateMs(prevStartRow?.started_at);
+    let serverWallSec = 0;
+    if (startedMsSub > 0) {
+      const diff = Math.floor((Date.now() - startedMsSub) / 1000);
+      if (diff > 0 && diff <= 86400) serverWallSec = diff;
+    }
+    const timeTakenSec = Math.max(serverWallSec, clientTimeSec, 1);
     const mcqMap = body.mcq && typeof body.mcq === "object" ? body.mcq : {};
     const mcqKey = body.mcq_key && typeof body.mcq_key === "object" ? body.mcq_key : {};
 
@@ -1560,6 +1818,31 @@ async function handleEdescApi(request, env, path, ctx) {
         const att = await env.DB.prepare(`SELECT attempt_id, status FROM edesc_attempts WHERE attempt_id = ? LIMIT 1`).bind(attemptId).first();
         if (att && (att.status === "IN_PROGRESS" || att.status === "PAUSED")) {
           if (body.expired === true) {
+            const fcEx = await env.DB.prepare(`SELECT COUNT(*) AS c FROM edesc_answer_files WHERE attempt_id = ?`).bind(attemptId).first().catch(() => ({ c: 0 }));
+            const rcEx = await env.DB.prepare(`SELECT COUNT(*) AS c, COALESCE(SUM(mcq_marks), 0) AS m FROM edesc_responses WHERE attempt_id = ? AND COALESCE(selected_option, '') != ''`).bind(attemptId).first().catch(() => ({ c: 0, m: 0 }));
+            const hasWork = Number(fcEx?.c || 0) > 0 || Number(rcEx?.c || 0) > 0;
+            if (hasWork) {
+              // Rule #3: Preserve & Auto-Submit partial work instead of deleting!
+              const attFull = await env.DB.prepare(`SELECT exam_id, student_emis, started_at, mcq_score FROM edesc_attempts WHERE attempt_id = ? LIMIT 1`).bind(attemptId).first().catch(() => null);
+              const startedMsEx = parseUtcSqlDateMs(attFull?.started_at);
+              const wallEx = startedMsEx > 0 ? Math.min(getExamLimitMinsV181(attFull?.exam_id) * 60, Math.max(60, Math.floor((Date.now() - startedMsEx) / 1000))) : getExamLimitMinsV181(attFull?.exam_id) * 60;
+              const calcMcqEx = Math.max(Number(attFull?.mcq_score || 0), Number(rcEx?.m || 0));
+              await env.DB.prepare(
+                `UPDATE edesc_attempts
+                 SET status = 'SUBMITTED',
+                     mcq_score = ?,
+                     total_score = ? + COALESCE(descriptive_ai_score, 0),
+                     submitted_at = datetime('now'),
+                     time_taken_sec = ?,
+                     escalation_reason = '⏰ தேர்வு நேரம் நிறைவடைந்ததால் சேமித்த பதில்கள் தானாக சமர்ப்பிக்கப்பட்டன (Auto-Submitted)'
+                 WHERE attempt_id = ? AND status IN ('IN_PROGRESS', 'PAUSED')`
+              ).bind(calcMcqEx, calcMcqEx, wallEx, attemptId).run().catch(() => {});
+              await env.DB.prepare(
+                `INSERT INTO edesc_audit_logs (actor_role, actor_id, action, target_type, target_id, new_val_json, created_at)
+                 VALUES ('SYSTEM', ?, 'AUTO_SUBMITTED_PARTIAL', 'ATTEMPT', ?, ?, datetime('now'))`
+              ).bind(String(attFull?.student_emis || ''), attemptId, JSON.stringify({ exam_id: attFull?.exam_id || '', mcq_count: Number(rcEx?.c || 0), file_count: Number(fcEx?.c || 0), mcq_score: calcMcqEx })).run().catch(() => {});
+              return jsonResponse({ ok: true, expired: true, auto_submitted: true, cancelled: false });
+            }
             for (const delSql of [
               `DELETE FROM edesc_answer_files WHERE attempt_id = ?`,
               `DELETE FROM edesc_responses WHERE attempt_id = ?`,
@@ -1567,7 +1850,7 @@ async function handleEdescApi(request, env, path, ctx) {
             ]) {
               await env.DB.prepare(delSql).bind(attemptId).run().catch(() => {});
             }
-            return jsonResponse({ ok: true, expired: true, cancelled: true });
+            return jsonResponse({ ok: true, expired: true, auto_submitted: false, cancelled: true });
           }
           if (att.status === "IN_PROGRESS") {
             const fc = await env.DB.prepare(`SELECT COUNT(*) AS c FROM edesc_answer_files WHERE attempt_id = ?`).bind(attemptId).first();
@@ -2635,6 +2918,7 @@ async function handleEdescApi(request, env, path, ctx) {
 
   // 6) GET /api/edesc/attempts — Filtered by school_udise (Teacher) or published_only (CEO)
   if (path === "/api/edesc/attempts" && request.method === "GET") {
+    await sweepStaleInProgressAttempts(env);
     await autoAcceptStaleAiAttempts(env);
     const schoolUdise = String(url.searchParams.get("school_udise") || "").trim();
     const teacherNameQ = String(url.searchParams.get("teacher_name") || "").trim();
@@ -2719,16 +3003,11 @@ async function handleEdescApi(request, env, path, ctx) {
         return true;
       })
       .map(row => {
-        let sec = Number(row.time_taken_sec || 0);
-        if (!sec && row.submitted_at && row.started_at) {
-          const t1 = Date.parse(String(row.started_at).replace(' ', 'T') + 'Z');
-          const t2 = Date.parse(String(row.submitted_at).replace(' ', 'T') + 'Z');
-          if (!isNaN(t1) && !isNaN(t2) && t2 > t1) sec = Math.floor((t2 - t1) / 1000);
-        }
+        const sec = computeRealDurationSecV181(row);
         let effStatus = row.status;
         if (effStatus === 'IN_PROGRESS' && row.started_at) {
-          const tStart = Date.parse(String(row.started_at).replace(' ', 'T') + 'Z');
-          if (!isNaN(tStart) && (nowMs - tStart) > 60 * 60 * 1000) {
+          const tStart = parseUtcSqlDateMs(row.started_at);
+          if (tStart > 0 && (nowMs - tStart) > 60 * 60 * 1000) {
             effStatus = 'PAUSED';
           }
         }
