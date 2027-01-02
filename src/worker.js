@@ -1337,7 +1337,7 @@ async function handleEdescApi(request, env, path, ctx) {
     } catch (e) {}
     return jsonResponse({
       ok: true,
-      version: "v1.81-live",
+      version: "v1.82-live",
       email_sending_configured: Boolean(env.EMAIL && typeof env.EMAIL.send === "function"),
       email_from: String(env.EMAIL_FROM || "alerts@exam.ceosvg.in"),
       r2_connected: Boolean(env.EDESC_R2),

@@ -4471,9 +4471,9 @@ function applyRolePermissions() {
   const badge = document.getElementById('activeRoleBadge');
   const qbBtn = document.getElementById('qbOpenBtn');
   const tabs = document.querySelectorAll('.role-tab');
-  const icon = activeUserRole === 'STUDENT' ? '👨‍🎓' : (activeUserRole === 'TEACHER' ? '👩‍🏫' : (activeUserRole === 'SCHOOL' ? '🏫' : (activeUserRole === 'CEO' ? '🏛️' : '🔒')));
+  const icon = activeUserRole === 'STUDENT' ? '👨‍🎓' : (activeUserRole === 'TEACHER' ? '👩‍🏫' : (activeUserRole === 'SCHOOL' ? '🏫' : (activeUserRole === 'CEO' ? '🏛️' : (activeUserRole === 'ADMIN' ? '🛡️' : '🔒'))));
   if (badge) badge.textContent = activeUserRole === 'STUDENT' ? `👤 ${activeUserName}` : (activeUserRole ? `${icon} ${activeUserRole}: ${activeUserName}` : '🔒 Login');
-  if (qbBtn) qbBtn.style.display = 'none';
+  if (qbBtn) qbBtn.style.display = (activeUserRole === 'ADMIN') ? '' : 'none';
 
   if (activeUserSchoolUdise && document.getElementById('stuUdise')) document.getElementById('stuUdise').value = activeUserSchoolUdise;
   if (activeUserBlock && document.getElementById('stuBlock')) document.getElementById('stuBlock').value = activeUserBlock;
@@ -4610,6 +4610,9 @@ function applyRolePermissions() {
     refreshD1Attempts(true);
   } else if (activeUserRole === 'CEO') {
     switchRole('analytics', tabs[3]);
+    refreshD1Attempts(true);
+  } else if (activeUserRole === 'ADMIN') {
+    switchRole('teacher', tabs[2]);
     refreshD1Attempts(true);
   }
 }
