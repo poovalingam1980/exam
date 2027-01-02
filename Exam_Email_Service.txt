@@ -1,0 +1,45 @@
+Verify DNS records
+Review the records that will be added to your domain. Conflicting records can be removed in place.
+
+Type:MX
+
+Hostname
+cf-bounce.exam.ceosvg.in
+Priority
+96
+Value
+route1.mx.cloudflare.net.
+Type:MX
+
+Hostname
+cf-bounce.exam.ceosvg.in
+Priority
+38
+Value
+route2.mx.cloudflare.net.
+Type:MX
+
+Hostname
+cf-bounce.exam.ceosvg.in
+Priority
+67
+Value
+route3.mx.cloudflare.net.
+Type:TXT
+
+Hostname
+cf-bounce.exam.ceosvg.in
+Value
+"v=spf1 include:_spf.mx.cloudflare.net ~all"
+Type:TXT
+
+Hostname
+cf-bounce._domainkey.exam.ceosvg.in
+Value
+"v=DKIM1; h=sha256; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAiweykoi+o48IOGuP7GR3X0MOExCUDY/BCRHoWBnh3rChl7WhdyCxW3jgq1daEjPPqoi7sJvdg5hEQVsgVRQP4DcnQDVjGMbASQtrY4WmB1VebF+RPJB2ECPsEDTpeiI5ZyUAwJaVX7r6bznU67g7LvFq35yIo4sdlmtZGV+i0H4cpYH9+3JJ78km4KXwaf9xUJCWF6nxeD+qG6Fyruw1Qlbds2r85U9dkNDVAS3gioCvELryh1TxKGiVTkg4wqHTyHfWsp7KD3WQHYJn0RyfJJu6YEmL77zonn7p2SRMvTMP3ZEXibnC9gz3nnhR6wcYL8Q7zXypKTMD58bTixDSJwIDAQAB"
+Type:TXT
+
+Hostname
+_dmarc.exam.ceosvg.in
+Value
+"v=DMARC1; p=reject;"

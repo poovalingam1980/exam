@@ -26,5 +26,10 @@
       "binding": "EDESC_R2",
       "bucket_name": "edesc-scripts"
     }
+  ],
+  "send_email": [
+    {
+      "name": "EMAIL"
+    }
   ]
 }

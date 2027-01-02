@@ -474,6 +474,8 @@ async function ensureEdescSchema(db) {
     )`,
     `ALTER TABLE edesc_attempts ADD COLUMN student_review_status TEXT DEFAULT ''`,
     `ALTER TABLE edesc_attempts ADD COLUMN escalation_reason TEXT DEFAULT ''`,
+    `ALTER TABLE section_subject_teachers ADD COLUMN teacher_email TEXT DEFAULT ''`,
+    `ALTER TABLE schools ADD COLUMN school_email TEXT DEFAULT ''`,
     `CREATE TABLE IF NOT EXISTS section_subject_teachers (
       school_udise TEXT NOT NULL,
       std TEXT NOT NULL DEFAULT '10',
@@ -911,7 +913,313 @@ function extractSecKeyFromClassGroup(classGroup) {
   return "";
 }
 
-async function handleEdescApi(request, env, path) {
+
+// ============================================================================
+// v1.80-live: Cloudflare Email Service (env.EMAIL.send) — AI Escalation Alerts
+// Sends non-blocking Tamil+English notification to Subject Teacher (To) & School (CC)
+// ============================================================================
+function extractValidEmail(val) {
+  const s = String(val || "").trim().toLowerCase();
+  if (!s || s.length > 160) return "";
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s) ? s : "";
+}
+
+function escapeHtmlEmail(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function findEmailInObj(obj, depth = 0) {
+  if (!obj || typeof obj !== "object" || depth > 3) return "";
+  const priorityKeys = [
+    "email", "emailId", "email_id", "schoolEmail", "school_email",
+    "schoolGmail", "school_gmail", "gmail", "officialEmail", "official_email",
+    "hmEmail", "hm_email", "teacherEmail", "teacher_email", "mail", "eMail"
+  ];
+  for (const k of priorityKeys) {
+    if (k in obj) {
+      const e = extractValidEmail(obj[k]);
+      if (e) return e;
+    }
+  }
+  for (const [k, v] of Object.entries(obj)) {
+    if (/mail/i.test(k) && typeof v === "string") {
+      const e = extractValidEmail(v);
+      if (e) return e;
+    }
+  }
+  for (const sub of ["profile", "basic", "schoolInfo", "contact", "hm"]) {
+    if (obj[sub] && typeof obj[sub] === "object") {
+      const e = findEmailInObj(obj[sub], depth + 1);
+      if (e) return e;
+    }
+  }
+  return "";
+}
+
+async function resolveEscalationEmails(env, opts) {
+  const schoolUdise = String(opts.schoolUdise || "").trim();
+  const std = String(opts.std || "10").trim();
+  const section = String(opts.section || "").trim().toUpperCase();
+  const subjectCode = String(opts.subjectCode || "").trim().toUpperCase();
+  const staffId = String(opts.staffId || "").trim();
+  const teacherMobile = String(opts.teacherMobile || "").replace(/\D+/g, "").slice(-10);
+  const teacherNameNorm = String(opts.teacherName || "").trim().toLowerCase();
+
+  let schoolEmail = "";
+  let teacherEmail = extractValidEmail(opts.teacherEmail || "");
+  let uNo = "";
+  let schoolName = String(opts.schoolName || "").trim();
+
+  // 1) Resolve school metadata & school_email from DB (cg_ceosvg_db)
+  if (env.DB && schoolUdise) {
+    const schRow = await env.DB.prepare(
+      "SELECT uno, school_name_en, school_email FROM schools WHERE udise = ? LIMIT 1"
+    ).bind(schoolUdise).first().catch(() => null);
+    if (schRow) {
+      uNo = String(schRow.uno || "").trim();
+      if (!schoolName && schRow.school_name_en) schoolName = String(schRow.school_name_en).trim();
+      if (schRow.school_email) schoolEmail = extractValidEmail(schRow.school_email);
+    }
+  }
+
+  // 2) Fallback teacher_email from section_subject_teachers if not passed
+  if (!teacherEmail && env.DB && schoolUdise && section && subjectCode) {
+    const sst = await env.DB.prepare(
+      "SELECT teacher_email FROM section_subject_teachers WHERE school_udise = ? AND std = ? AND UPPER(section) = ? AND subject_code = ? LIMIT 1"
+    ).bind(schoolUdise, std, section, subjectCode).first().catch(() => null);
+    if (sst && sst.teacher_email) teacherEmail = extractValidEmail(sst.teacher_email);
+  }
+
+  // 3) Lookup from PORTAL_DB (ceosvg-portal-db) for school & teacher email
+  if (env.PORTAL_DB) {
+    // 3a) Class teacher auth by EMIS staffId
+    if (!teacherEmail && staffId) {
+      try {
+        const ctKey = "ceosvg_live/class_teacher_auth/" + staffId;
+        const ctRow = await env.PORTAL_DB.prepare("SELECT v FROM portal_kv_store WHERE k = ?").bind(ctKey).first().catch(() => null);
+        if (ctRow && ctRow.v) {
+          const ctObj = JSON.parse(await resolvePortalChunkedVal(env.PORTAL_DB, ctKey, ctRow.v));
+          teacherEmail = findEmailInObj(ctObj);
+          if (!uNo && ctObj && ctObj.uNo) uNo = String(ctObj.uNo).trim();
+        }
+      } catch {}
+    }
+
+    // 3b) School extra / master / auth by uNo
+    if (uNo) {
+      try {
+        const exKey = "ceosvg_live/school_extra/" + uNo;
+        const exRow = await env.PORTAL_DB.prepare("SELECT v FROM portal_kv_store WHERE k = ?").bind(exKey).first().catch(() => null);
+        if (exRow && exRow.v) {
+          const exObj = JSON.parse(await resolvePortalChunkedVal(env.PORTAL_DB, exKey, exRow.v));
+          if (!schoolEmail) schoolEmail = findEmailInObj(exObj);
+          if (!teacherEmail && exObj && exObj.ebs2026 && exObj.ebs2026.staffProfiles) {
+            const profs = exObj.ebs2026.staffProfiles;
+            if (staffId && profs[staffId]) {
+              teacherEmail = findEmailInObj(profs[staffId]);
+            }
+            if (!teacherEmail && (teacherMobile || teacherNameNorm)) {
+              for (const p of Object.values(profs)) {
+                if (!p || typeof p !== "object") continue;
+                const pm = String(p.mobile || p.phone || p.wa || "").replace(/\D+/g, "").slice(-10);
+                const pn = String(p.name || p.nameEn || p.staffName || "").trim().toLowerCase();
+                if ((teacherMobile && pm === teacherMobile) || (teacherNameNorm && pn && pn === teacherNameNorm)) {
+                  const found = findEmailInObj(p);
+                  if (found) { teacherEmail = found; break; }
+                }
+              }
+            }
+          }
+        }
+      } catch {}
+
+      if (!schoolEmail) {
+        for (const k of ["ceosvg_live/master_schools_by_uno/" + uNo, "ceosvg_live/school_auth/" + uNo]) {
+          try {
+            const r = await env.PORTAL_DB.prepare("SELECT v FROM portal_kv_store WHERE k = ?").bind(k).first().catch(() => null);
+            if (r && r.v) {
+              const obj = JSON.parse(r.v);
+              schoolEmail = findEmailInObj(obj);
+              if (schoolEmail) break;
+            }
+          } catch {}
+        }
+      }
+
+      // 3c) Teacher email from emis_staff_by_uno/{uNo}
+      if (!teacherEmail && (staffId || teacherMobile || teacherNameNorm)) {
+        try {
+          const stKey = "ceosvg_live/emis_staff_by_uno/" + uNo;
+          const stRow = await env.PORTAL_DB.prepare("SELECT v FROM portal_kv_store WHERE k = ?").bind(stKey).first().catch(() => null);
+          if (stRow && stRow.v) {
+            const stParsed = JSON.parse(await resolvePortalChunkedVal(env.PORTAL_DB, stKey, stRow.v));
+            const staffList = Array.isArray(stParsed) ? stParsed : (Array.isArray(stParsed && stParsed.rows) ? stParsed.rows : (stParsed && typeof stParsed === "object" ? Object.values(stParsed) : []));
+            for (const s of staffList) {
+              if (!s || typeof s !== "object") continue;
+              const sid = String(s.emisId || s.staffId || s.id || "").trim();
+              const sm = String(s.mobile || s.phone || s.mobileNo || "").replace(/\D+/g, "").slice(-10);
+              const sn = String(s.name || s.staffName || s.nameEn || "").trim().toLowerCase();
+              const match = (staffId && sid === staffId) || (teacherMobile && sm === teacherMobile) || (teacherNameNorm && sn && sn === teacherNameNorm);
+              if (match) {
+                const found = findEmailInObj(s);
+                if (found) { teacherEmail = found; break; }
+              }
+            }
+          }
+        } catch {}
+      }
+    }
+  }
+
+  return { schoolEmail, teacherEmail, uNo, schoolName };
+}
+
+async function sendTeacherEscalationEmail(env, payload) {
+  if (!env.EMAIL || typeof env.EMAIL.send !== "function") {
+    return { sent: false, skipped: true, reason: "EMAIL binding not configured" };
+  }
+  const attemptId = String(payload.attemptId || "");
+  try {
+    // 10-minute duplicate suppression guard per attempt_id
+    if (env.DB && attemptId) {
+      const recent = await env.DB.prepare(
+        `SELECT log_id FROM edesc_audit_logs
+         WHERE target_id = ? AND action = 'ESCALATION_EMAIL_SENT'
+           AND created_at >= datetime('now', '-10 minutes')
+         LIMIT 1`
+      ).bind(attemptId).first().catch(() => null);
+      if (recent) {
+        return { sent: false, skipped: true, reason: "rate_limited_10m" };
+      }
+    }
+
+    const resolved = await resolveEscalationEmails(env, payload);
+    const tMail = resolved.teacherEmail;
+    const sMail = resolved.schoolEmail;
+
+    let toAddr = "";
+    let ccAddr = "";
+    if (tMail && sMail && tMail !== sMail) {
+      toAddr = tMail;
+      ccAddr = sMail;
+    } else if (tMail) {
+      toAddr = tMail;
+    } else if (sMail) {
+      toAddr = sMail;
+    }
+
+    if (!toAddr) {
+      if (env.DB && attemptId) {
+        await env.DB.prepare(
+          `INSERT INTO edesc_audit_logs (actor_role, actor_id, action, target_type, target_id, old_val_json, new_val_json, created_at)
+           VALUES ('SYSTEM', 'EMAIL_SERVICE', 'ESCALATION_EMAIL_SKIPPED_NO_ADDR', 'ATTEMPT', ?, '{}', ?, datetime('now'))`
+        ).bind(attemptId, JSON.stringify({ school_udise: payload.schoolUdise, uNo: resolved.uNo, teacher_name: payload.teacherName })).run().catch(() => {});
+      }
+      return { sent: false, skipped: true, reason: "no_recipient_email_found" };
+    }
+
+    const fromAddr = String(env.EMAIL_FROM || "alerts@exam.ceosvg.in").trim();
+    const stuName = payload.studentName || payload.studentEmis || "மாணவர்";
+    const stuEmis = payload.studentEmis || "-";
+    const clsLabel = `Class ${payload.std || "10"}${payload.section ? " - " + payload.section : ""}`;
+    const schName = resolved.schoolName || payload.schoolUdise || "பள்ளி";
+    const subjTa = payload.subjectTa || payload.subjectCode || "பாடம்";
+    const examTitle = payload.examTitle || payload.examId || "E-Descriptive Exam";
+    const aiScore = `${Number(payload.totalScore || 0)} / ${Number(payload.maxMarks || 100)}`;
+    const reasonText = payload.reason || "AI மதிப்பீட்டில் கூடுதல் தெளிவுக்காக ஆசிரியர் மறுஆய்வு கோரப்பட்டது.";
+    const tchDisplay = payload.teacherName || `${subjTa} ஆசிரியர்`;
+
+    const disputedRowsHtml = (Array.isArray(payload.disputed) && payload.disputed.length)
+      ? payload.disputed.map(dq => {
+          const qLbl = escapeHtmlEmail(dq.q_no ? `Q.${dq.q_no}` : (dq.question_id || "வினா"));
+          const scLbl = (dq.ai_marks !== undefined && dq.max_marks !== undefined) ? `${dq.ai_marks} / ${dq.max_marks}` : "-";
+          const rTxt = escapeHtmlEmail(dq.reason || "மறுஆய்வு கோரிக்கை");
+          return `<tr><td style="padding:8px;border:1px solid #e2e8f0;font-weight:600;">${qLbl}</td><td style="padding:8px;border:1px solid #e2e8f0;text-align:center;">${escapeHtmlEmail(scLbl)}</td><td style="padding:8px;border:1px solid #e2e8f0;">${rTxt}</td></tr>`;
+        }).join("")
+      : `<tr><td colspan="3" style="padding:8px;border:1px solid #e2e8f0;">${escapeHtmlEmail(reasonText)}</td></tr>`;
+
+    const subjectLine = `[exam.ceosvg.in] AI மறுமதிப்பீட்டுக் கோரிக்கை • ${stuName} (${subjTa} - ${clsLabel})`;
+    const htmlBody = `<!DOCTYPE html>
+<html lang="ta"><head><meta charset="utf-8"></head>
+<body style="margin:0;padding:16px;background:#f1f5f9;font-family:Segoe UI,Arial,sans-serif;color:#0f172a;">
+  <div style="max-width:640px;margin:0 auto;background:#ffffff;border-radius:12px;overflow:hidden;border:1px solid #cbd5e1;">
+    <div style="background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#ffffff;padding:18px 22px;">
+      <div style="font-size:12px;opacity:0.85;letter-spacing:0.4px;">முதன்மைக் கல்வி அலுவலகம், சிவகங்கை • CEO Office Sivagangai</div>
+      <h2 style="margin:6px 0 0;font-size:18px;">📝 மாணவர் AI மதிப்பீட்டு மறுஆய்வு கோரிக்கை</h2>
+    </div>
+    <div style="padding:20px 22px;font-size:14px;line-height:1.6;">
+      <p style="margin-top:0;">வணக்கம் <strong>${escapeHtmlEmail(tchDisplay)}</strong> அவர்களே,</p>
+      <p><strong>${escapeHtmlEmail(schName)}</strong> பள்ளியின் கீழ்க்காணும் மாணவர், AI மதிப்பீட்டில் கூடுதல் தெளிவு / மறுஆய்வு கோரி உங்களுக்கு விடைத்தாளை அனுப்பியுள்ளார்:</p>
+      <table style="width:100%;border-collapse:collapse;margin:14px 0;font-size:13px;">
+        <tr><td style="padding:7px 10px;background:#f8fafc;border:1px solid #e2e8f0;width:36%;font-weight:600;">மாணவர் பெயர் / EMIS</td><td style="padding:7px 10px;border:1px solid #e2e8f0;">${escapeHtmlEmail(stuName)} (${escapeHtmlEmail(stuEmis)})</td></tr>
+        <tr><td style="padding:7px 10px;background:#f8fafc;border:1px solid #e2e8f0;font-weight:600;">வகுப்பு &amp; பிரிவு</td><td style="padding:7px 10px;border:1px solid #e2e8f0;">${escapeHtmlEmail(clsLabel)}</td></tr>
+        <tr><td style="padding:7px 10px;background:#f8fafc;border:1px solid #e2e8f0;font-weight:600;">பாடம் &amp; தேர்வு</td><td style="padding:7px 10px;border:1px solid #e2e8f0;">${escapeHtmlEmail(subjTa)} — ${escapeHtmlEmail(examTitle)}</td></tr>
+        <tr><td style="padding:7px 10px;background:#f8fafc;border:1px solid #e2e8f0;font-weight:600;">AI வழங்கிய மதிப்பெண்</td><td style="padding:7px 10px;border:1px solid #e2e8f0;font-weight:700;color:#1d4ed8;">${escapeHtmlEmail(aiScore)}</td></tr>
+        <tr><td style="padding:7px 10px;background:#f8fafc;border:1px solid #e2e8f0;font-weight:600;">பள்ளி / UDISE</td><td style="padding:7px 10px;border:1px solid #e2e8f0;">${escapeHtmlEmail(schName)} (${escapeHtmlEmail(payload.schoolUdise || "-")})</td></tr>
+      </table>
+      <div style="font-weight:700;margin:14px 0 6px;color:#b91c1c;">மறுஆய்வு கோரப்பட்ட வினாக்கள் &amp; காரணம்:</div>
+      <table style="width:100%;border-collapse:collapse;font-size:13px;">
+        <thead><tr style="background:#fef2f2;color:#991b1b;"><th style="padding:8px;border:1px solid #e2e8f0;text-align:left;">வினா</th><th style="padding:8px;border:1px solid #e2e8f0;">AI மதிப்பெண்</th><th style="padding:8px;border:1px solid #e2e8f0;text-align:left;">மாணவர் குறிப்பு</th></tr></thead>
+        <tbody>${disputedRowsHtml}</tbody>
+      </table>
+      <div style="margin:20px 0 8px;text-align:center;">
+        <a href="https://cg.ceosvg.in/teacher-dashboard.html" style="display:inline-block;background:#1d4ed8;color:#ffffff;text-decoration:none;padding:11px 22px;border-radius:8px;font-weight:700;">ஆசிரியர் முகப்பில் மறுஆய்வு செய்க →</a>
+      </div>
+      <p style="font-size:12px;color:#64748b;margin-top:18px;border-top:1px solid #e2e8f0;padding-top:10px;">
+        இது சிவகங்கை மின்-விளக்கவுரைத் தேர்வுத் தளத்திலிருந்து (exam.ceosvg.in) தானாக அனுப்பப்பட்ட அறிவிப்பு மின்னஞ்சல் ஆகும்.
+      </p>
+    </div>
+  </div>
+</body></html>`;
+
+    const textBody = [
+      `CEO Office Sivagangai - exam.ceosvg.in`,
+      `AI Re-Evaluation Request`,
+      `Student: ${stuName} (EMIS: ${stuEmis}) | ${clsLabel}`,
+      `School: ${schName} (UDISE: ${payload.schoolUdise || "-"})`,
+      `Subject/Exam: ${subjTa} - ${examTitle}`,
+      `AI Score: ${aiScore}`,
+      `Reason: ${reasonText}`,
+      `Review Link: https://cg.ceosvg.in/teacher-dashboard.html`
+    ].join("\n");
+
+    const emailOpts = {
+      from: { name: "Sivagangai Exam Portal", email: fromAddr },
+      to: toAddr,
+      subject: subjectLine,
+      html: htmlBody,
+      text: textBody
+    };
+    if (ccAddr) emailOpts.cc = ccAddr;
+
+    const sendRes = await env.EMAIL.send(emailOpts);
+    const msgId = (sendRes && sendRes.messageId) ? String(sendRes.messageId) : "";
+
+    if (env.DB && attemptId) {
+      await env.DB.prepare(
+        `INSERT INTO edesc_audit_logs (actor_role, actor_id, action, target_type, target_id, old_val_json, new_val_json, created_at)
+         VALUES ('SYSTEM', 'EMAIL_SERVICE', 'ESCALATION_EMAIL_SENT', 'ATTEMPT', ?, '{}', ?, datetime('now'))`
+      ).bind(attemptId, JSON.stringify({ to: toAddr, cc: ccAddr || null, messageId: msgId })).run().catch(() => {});
+    }
+    return { sent: true, to: toAddr, cc: ccAddr || null, messageId: msgId };
+  } catch (err) {
+    const errMsg = err && err.message ? err.message : String(err);
+    if (env.DB && attemptId) {
+      await env.DB.prepare(
+        `INSERT INTO edesc_audit_logs (actor_role, actor_id, action, target_type, target_id, old_val_json, new_val_json, created_at)
+         VALUES ('SYSTEM', 'EMAIL_SERVICE', 'ESCALATION_EMAIL_FAILED', 'ATTEMPT', ?, '{}', ?, datetime('now'))`
+      ).bind(attemptId, JSON.stringify({ error: errMsg.slice(0, 400) })).run().catch(() => {});
+    }
+    return { sent: false, error: errMsg };
+  }
+}
+
+async function handleEdescApi(request, env, path, ctx) {
   if (request.method === "OPTIONS") return new Response(null, { status: 204 });
   await ensureEdescSchema(env.DB);
   const url = new URL(request.url);
@@ -925,7 +1233,9 @@ async function handleEdescApi(request, env, path) {
     } catch (e) {}
     return jsonResponse({
       ok: true,
-      version: "v1.79-live",
+      version: "v1.80-live",
+      email_sending_configured: Boolean(env.EMAIL && typeof env.EMAIL.send === "function"),
+      email_from: String(env.EMAIL_FROM || "alerts@exam.ceosvg.in"),
       r2_connected: Boolean(env.EDESC_R2),
       d1_connected: Boolean(env.DB),
       gemini_configured: Boolean(env.GEMINI_FREE_API_KEY || env.GEMINI_FREE_API_KEY_2 || env.GEMINI_FREE_API_KEY_3 || env.GEMINI_API_KEY || env.GEMINI_PAID_API_KEY || env.GEMINI_KEY_TAMIL || env.GEMINI_KEY_ENGLISH || env.GEMINI_KEY_MATHS || env.GEMINI_KEY_SCIENCE || env.GEMINI_KEY_SOCIAL),
@@ -938,6 +1248,38 @@ async function handleEdescApi(request, env, path) {
   }
 
   // 1) POST /api/edesc/upload-file — Store anonymized compressed WebP in Private R2 (edesc-scripts) + D1 metadata
+
+  // 0b) POST /api/edesc/admin/test-email — Admin 1-Click Test for Cloudflare Email Service
+  if (path === "/api/edesc/admin/test-email" && request.method === "POST") {
+    let body = {};
+    try { body = await request.json(); } catch {}
+    const adminKey = String(request.headers.get("x-admin-key") || body.admin_key || "").trim();
+    const expectedKey = String(env.ADMIN_KEY || "").trim();
+    if (!expectedKey || !adminKey || !safeEqual(adminKey, expectedKey)) {
+      return jsonResponse({ ok: false, error: "Unauthorized: valid ADMIN_KEY required." }, 403);
+    }
+    if (!env.EMAIL || typeof env.EMAIL.send !== "function") {
+      return jsonResponse({ ok: false, error: "EMAIL send_email binding is not configured on this Worker." }, 500);
+    }
+    const toAddr = extractValidEmail(body.to || "");
+    if (!toAddr) {
+      return jsonResponse({ ok: false, error: "Valid recipient 'to' email address is required." }, 400);
+    }
+    const fromAddr = String(env.EMAIL_FROM || "alerts@exam.ceosvg.in").trim();
+    try {
+      const res = await env.EMAIL.send({
+        from: { name: "Sivagangai Exam Portal", email: fromAddr },
+        to: toAddr,
+        subject: "[exam.ceosvg.in] Cloudflare Email Service Test — Success",
+        html: `<div style="font-family:Segoe UI,Arial,sans-serif;padding:16px;"><h3>✅ Cloudflare Email Service Active (exam.ceosvg.in v1.80-live)</h3><p>இந்த சோதனை மின்னஞ்சல் <strong>${escapeHtmlEmail(fromAddr)}</strong> முகவரியிலிருந்து வெற்றிகரமாக அனுப்பப்பட்டது.</p><p>இனி மாணவர்கள் AI மதிப்பீட்டில் மறுஆய்வு கோரும்போது சம்பந்தப்பட்ட ஆசிரியர் மற்றும் பள்ளி மின்னஞ்சல்களுக்குத் தானாகவே அறிவிப்பு செல்லும்.</p></div>`,
+        text: `Cloudflare Email Service Active (exam.ceosvg.in v1.80-live). Test email sent from ${fromAddr}.`
+      });
+      return jsonResponse({ ok: true, from: fromAddr, to: toAddr, messageId: res && res.messageId ? res.messageId : null });
+    } catch (err) {
+      return jsonResponse({ ok: false, error: err && err.message ? err.message : String(err) }, 500);
+    }
+  }
+
   if (path === "/api/edesc/upload-file" && request.method === "POST") {
     let body = {};
     try { body = await request.json(); } catch (e) {
@@ -2053,15 +2395,58 @@ async function handleEdescApi(request, env, path) {
     const stuSecKey = extractSecKeyFromClassGroup((stuInfo && stuInfo.class_group) || "");
     const escUdise = String(attRow.school_udise || (stuInfo && stuInfo.school_udise) || "").trim();
     let assignedTchName = "";
+    let assignedTchMobile = "";
+    let assignedStaffId = "";
+    let assignedTchEmail = "";
     if (escUdise && stuSecKey) {
       const sstRow = await env.DB.prepare(
-        "SELECT teacher_name FROM section_subject_teachers WHERE school_udise = ? AND std = '10' AND UPPER(section) = ? AND subject_code = ? LIMIT 1"
+        "SELECT teacher_name, teacher_mobile, staff_id, teacher_email FROM section_subject_teachers WHERE school_udise = ? AND std = '10' AND UPPER(section) = ? AND subject_code = ? LIMIT 1"
       ).bind(escUdise, stuSecKey, escSubjProf.code).first().catch(() => null);
-      if (sstRow && sstRow.teacher_name) assignedTchName = String(sstRow.teacher_name).trim();
+      if (sstRow) {
+        if (sstRow.teacher_name) assignedTchName = String(sstRow.teacher_name).trim();
+        if (sstRow.teacher_mobile) assignedTchMobile = String(sstRow.teacher_mobile).trim();
+        if (sstRow.staff_id) assignedStaffId = String(sstRow.staff_id).trim();
+        if (sstRow.teacher_email) assignedTchEmail = String(sstRow.teacher_email).trim();
+      }
     }
     if (!assignedTchName && escSubjProf.code === "MAT") {
       assignedTchName = String((stuInfo && stuInfo.assigned_teacher_name) || "").trim();
+      assignedTchMobile = assignedTchMobile || String((stuInfo && stuInfo.assigned_teacher_mobile) || "").trim();
     }
+
+    // v1.80-live: Non-blocking Cloudflare Email Service notification to Teacher (To) & School (CC)
+    const emailReady = Boolean(env.EMAIL && typeof env.EMAIL.send === "function");
+    if (emailReady) {
+      const examMeta = await env.DB.prepare("SELECT title, max_marks FROM edesc_exams WHERE exam_id = ? LIMIT 1").bind(attRow.exam_id || "").first().catch(() => null);
+      const emailPayload = {
+        attemptId,
+        schoolUdise: escUdise,
+        schoolName: attRow.school_name || "",
+        studentName: attRow.student_name || "",
+        studentEmis: attRow.student_emis || "",
+        std: "10",
+        section: stuSecKey,
+        subjectCode: escSubjProf.code,
+        subjectTa: escSubjProf.nameTa,
+        examId: attRow.exam_id || "",
+        examTitle: (examMeta && examMeta.title) || attRow.exam_id || "",
+        maxMarks: (examMeta && examMeta.max_marks) || 100,
+        totalScore: attRow.total_score || attRow.descriptive_ai_score || 0,
+        teacherName: assignedTchName,
+        teacherMobile: assignedTchMobile,
+        staffId: assignedStaffId,
+        teacherEmail: assignedTchEmail,
+        disputed,
+        reason: reason || "AI மதிப்பீட்டில் கூடுதல் தெளிவுக்காக ஆசிரியர் மறுஆய்வு கோரப்பட்டது."
+      };
+      const emailPromise = sendTeacherEscalationEmail(env, emailPayload);
+      if (ctx && typeof ctx.waitUntil === "function") {
+        ctx.waitUntil(emailPromise);
+      } else {
+        await emailPromise.catch(() => {});
+      }
+    }
+
     const tchMsg = assignedTchName
       ? `உங்கள் விடைத்தாள் மற்றும் AI உரையாடல் பதிவு உங்கள் ${escSubjProf.nameTa} ஆசிரியர் ${assignedTchName} அவர்களின் மறுஆய்விற்கு மட்டும் அனுப்பப்பட்டுள்ளது.`
       : `உங்கள் விடைத்தாள் மற்றும் AI உரையாடல் பதிவு உங்கள் ${escSubjProf.nameTa} ஆசிரியரின் மறுஆய்விற்கு அனுப்பப்பட்டுள்ளது.`;
@@ -2070,6 +2455,7 @@ async function handleEdescApi(request, env, path) {
       attempt_id: attemptId,
       status: "ESCALATED_TO_TEACHER",
       assigned_teacher_name: assignedTchName,
+      email_notification_queued: emailReady,
       message: tchMsg
     });
   }
@@ -2830,7 +3216,7 @@ async function autoAcceptStaleAiAttempts(env) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const p = url.pathname;
     const corsHdrs = buildDynamicCeosvgCors(request);
@@ -2844,7 +3230,7 @@ export default {
         try {
           if (p === "/api/sso/exam-handoff") return await handleExamSsoHandoff(request, env);
           if (p === "/api/sso/exam-exchange") return await handleExamSsoExchange(request, env);
-          if (p.startsWith("/api/edesc/")) return await handleEdescApi(request, env, p);
+          if (p.startsWith("/api/edesc/")) return await handleEdescApi(request, env, p, ctx);
           return jsonResponse({ ok: false, error: "Exam API endpoint not found: " + p }, 404);
         } catch (err) {
           return jsonResponse({ ok: false, error: "Exam Worker error (" + p + "): " + (err && err.message ? err.message : String(err)) }, 500);
