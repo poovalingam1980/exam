@@ -846,6 +846,13 @@
 
     <!-- ACTUAL EXAM ARENA (opens ONLY when student clicks an Exam Card) -->
     <div id="studentExamArena">
+    <div id="ceoTestModeBanner" style="display:none;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;background:linear-gradient(135deg,#1e3a8a 0%,#0f766e 100%);color:#fff;border-radius:12px;padding:10px 14px;margin-bottom:10px;box-shadow:0 4px 14px rgba(15,23,42,0.18);">
+      <div style="font-size:0.84rem;font-weight:800;line-height:1.4;">🧪 CEO சோதனைத் தேர்வு முறை (Student Exam Simulation) <span style="font-weight:500;opacity:0.92;display:block;font-size:0.75rem;">மாணவர்கள் தேர்வெழுதுவது போலவே MCQ &amp; விடைத்தாள் பதிவேற்றத்தைச் சோதிக்கலாம் • மாவட்டப் புள்ளிவிவரத்தில் சேர்க்கப்படாது</span></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-sm" style="background:rgba(255,255,255,0.18);color:#fff;border:1px solid rgba(255,255,255,0.4);font-weight:800;" onclick="resetCeoTestExam()">🔄 மீட்டமை (Reset)</button>
+        <button type="button" class="btn btn-sm" style="background:#fff;color:#0f172a;border:none;font-weight:800;" onclick="returnToStudentDash()">✕ CEO முகப்புக்குத் திரும்பு</button>
+      </div>
+    </div>
     <div class="card" style="padding:14px 16px;">
       <!-- Hidden metadata fields preserved for API & SSO compatibility -->
       <div style="display:none;" aria-hidden="true">
@@ -957,7 +964,7 @@
             <button class="btn btn-outline btn-sm" onclick="refreshD1Attempts(false)">🔄 புதுப்பி</button>
           </div>
         </div>
-        <!-- v1.83-live: Teacher Review Table Filter Bar -->
+        <!-- v1.84-live: Teacher Review Table Filter Bar -->
         <div id="teacherFilterBar" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;background:#f1f5f9;border-bottom:1px solid var(--border);">
           <input id="tfSearch" type="text" class="input-sm" placeholder="🔍 மாணவர் / EMIS / பள்ளி தேடு..." oninput="applyTeacherAttemptsFilter()" style="min-width:190px;flex:1 1 190px;" />
           <select id="tfExam" class="input-sm" onchange="applyTeacherAttemptsFilter()" style="min-width:140px;">
@@ -1967,6 +1974,8 @@ const EXAM_CATALOG = {
   }
 };
 const _initUrlParams = new URLSearchParams(window.location.search);
+const IS_CEO_TEST_MODE = (_initUrlParams.get('ceo_test') === '1');
+function isCeoTestSession() { return IS_CEO_TEST_MODE && (activeUserRole === 'CEO' || activeUserRole === 'ADMIN'); }
 let ACTIVE_EXAM_ID = EXAM_CATALOG[_initUrlParams.get('exam_id')] ? _initUrlParams.get('exam_id') : 'SVG_10_MATH_PRE_HY_01';
 const _EXAM_BANK_CACHE = {};
 function getActiveExamMeta(eid) {
@@ -3213,6 +3222,18 @@ async function submitStudentAttempt() {
     if (state.mcq[q.id] === q.ans) mcqScore += q.marks;
   });
 
+  // v1.84-live: CEO Test Simulation Mode — instant MCQ evaluation & upload check without writing to R2/D1
+  if (isCeoTestSession()) {
+    examTimerRunning = false;
+    const mcqs = PILOT_QUESTIONS.filter(q => q.type === 'MCQ');
+    const mcqMax = mcqs.reduce((s, q) => s + (Number(q.marks) || 1), 0);
+    const answeredMcq = mcqs.filter(q => state.mcq[q.id] !== undefined).length;
+    const descPagesCount = (state.bulkPages.ALL || []).length + (state.bulkPages.B || []).length + (state.bulkPages.C || []).length + Object.values(state.uploads || {}).reduce((a, p) => a + (p ? p.length : 0), 0);
+    const hasDirectPdf = Boolean((state.bulkDirectPdf && (state.bulkDirectPdf.ALL || state.bulkDirectPdf.B || state.bulkDirectPdf.C)));
+    openCeoTestResultModal({ mcqScore, mcqMax, answeredMcq, totalMcq: mcqs.length, descPagesCount, hasDirectPdf, mcqs });
+    return;
+  }
+
   // Upload Direct PDFs and/or Bulk Auto-Enhance pages + auto-compiled multi-page PDF to R2 (Single Combined ALL + Legacy B/C)
   for (const sec of ['ALL', 'B', 'C']) {
     const secLabel = sec === 'ALL' ? `முழு விரிவான விடைத்தாள் (${getActiveExamMeta().desc_range || 'Q.15–Q.18'})` : `பிரிவு ${sec}`;
@@ -3738,7 +3759,7 @@ async function triggerTeacherAiForAttempt(attemptId) {
 
 
 // =========================================================================
-// v1.83-live: Teacher Review Table Filters + Dedicated Full-Width Sub-Tab
+// v1.84-live: Teacher Review Table Filters + Dedicated Full-Width Sub-Tab
 // =========================================================================
 window._teacherAttemptsAll = [];
 window._teacherAttemptsSummary = null;
@@ -4669,19 +4690,22 @@ function applyRolePermissions() {
     t.style.pointerEvents = locked ? 'none' : 'auto';
   });
   const isStu = activeUserRole === 'STUDENT';
+  const isCeoTest = isCeoTestSession();
   const hb = document.getElementById('systemHealthBar');
   const rtb = document.getElementById('roleTabsBar');
   const srBtn = document.getElementById('btnSwitchRoleTop');
   const cgHome = document.getElementById('topCgHomeLink');
   const embClose = document.getElementById('topEmbedCloseBtn');
   const tbTimer = document.getElementById('timerBadge');
-  if (hb) hb.style.display = (isStu || isTchOrSch) ? 'none' : '';
-  if (rtb) rtb.style.display = isStu ? 'none' : '';
-  if (srBtn) srBtn.style.display = (isStu || isEmbeddedInCg()) ? 'none' : '';
-  if (tbTimer) tbTimer.style.display = isStu ? '' : 'none';
+  const ceoBanner = document.getElementById('ceoTestModeBanner');
+  if (ceoBanner) ceoBanner.style.display = isCeoTest ? 'flex' : 'none';
+  if (hb) hb.style.display = (isStu || isTchOrSch || isCeoTest) ? 'none' : '';
+  if (rtb) rtb.style.display = (isStu || isCeoTest) ? 'none' : '';
+  if (srBtn) srBtn.style.display = (isStu || isCeoTest || isEmbeddedInCg()) ? 'none' : '';
+  if (tbTimer) tbTimer.style.display = (isStu || isCeoTest) ? '' : 'none';
   if (isEmbeddedInCg()) {
     if (cgHome) cgHome.style.display = 'none';
-    if (embClose && !isStu) embClose.style.display = '';
+    if (embClose && (!isStu || isCeoTest)) embClose.style.display = '';
   }
 
   if (isStu) {
@@ -4782,6 +4806,16 @@ function applyRolePermissions() {
   } else if (activeUserRole === 'TEACHER' || activeUserRole === 'SCHOOL') {
     switchRole('teacher', tabs[2]);
     refreshD1Attempts(true);
+  } else if (isCeoTest) {
+    resetStudentExamState(false);
+    switchRole('student', tabs[0]);
+    const dv = document.getElementById('studentDashView');
+    const ea = document.getElementById('studentExamArena');
+    if (dv) dv.style.display = 'none';
+    if (ea) ea.style.display = 'block';
+    renderQuestions();
+    examTimerRunning = true;
+    showToast('🧪 CEO சோதனைத் தேர்வு முறை தயார் — மாணவர் போலவே எழுதி சோதிக்கலாம்!');
   } else if (activeUserRole === 'CEO') {
     switchRole('analytics', tabs[3]);
     refreshD1Attempts(true);
@@ -4878,6 +4912,16 @@ window.addEventListener('pagehide', () => notifyLeaveAttempt('pagehide'));
 window.addEventListener('beforeunload', () => notifyLeaveAttempt('beforeunload'));
 
 function pauseStudentExam() {
+  if (isCeoTestSession()) {
+    examTimerRunning = false;
+    showToast('🧪 CEO சோதனைத் தேர்வு நிறுத்தப்பட்டது.');
+    if (isEmbeddedInCg()) {
+      try { window.parent.postMessage({ type: 'EDESC_EMBED_ACTION', action: 'back' }, '*'); } catch (e) {}
+      return;
+    }
+    window.location.href = 'https://cg.ceosvg.in/ceo-dashboard.html';
+    return;
+  }
   examTimerRunning = false;
   notifyLeaveAttempt('pause');
   try {
@@ -4902,6 +4946,15 @@ function pauseStudentExam() {
 }
 
 function returnToStudentDash() {
+  if (isCeoTestSession()) {
+    examTimerRunning = false;
+    if (isEmbeddedInCg()) {
+      try { window.parent.postMessage({ type: 'EDESC_EMBED_ACTION', action: 'back' }, '*'); } catch (e) {}
+      return;
+    }
+    window.location.href = 'https://cg.ceosvg.in/ceo-dashboard.html';
+    return;
+  }
   notifyLeaveAttempt('back');
   if (isEmbeddedInCg()) {
     try { window.parent.postMessage({ type: 'EDESC_EMBED_ACTION', action: 'back' }, '*'); } catch (e) {}
@@ -6274,5 +6327,91 @@ async function submitStructuredEscalation() {
   if (b2) { b2.disabled = false; b2.textContent = '👩‍🏫 திருப்தி இல்லை — ஆசிரியருக்கு அனுப்பு (Forward)'; }
 }
 </script>
+
+<!-- CEO TEST EXAM RESULT MODAL (v1.84-live) -->
+<div id="ceoTestResultModal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,0.78);z-index:10020;align-items:center;justify-content:center;padding:14px;">
+  <div style="background:#fff;border-radius:16px;max-width:760px;width:100%;max-height:90vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,0.35);">
+    <div style="background:linear-gradient(135deg,#1e3a8a,#0f766e);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
+      <div style="font-weight:900;font-size:1rem;">🧪 CEO சோதனைத் தேர்வு முடிவு (Test Exam Summary)</div>
+      <button type="button" class="btn btn-sm" style="background:rgba(255,255,255,0.2);color:#fff;border:none;" onclick="document.getElementById('ceoTestResultModal').style.display='none'">✕</button>
+    </div>
+    <div id="ceoTestResultBody" style="padding:16px 18px;overflow-y:auto;flex:1;"></div>
+    <div style="padding:12px 18px;background:#f8fafc;border-top:1px solid #e2e8f0;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;">
+      <button type="button" class="btn btn-outline btn-sm" onclick="resetCeoTestExam()">🔄 மீண்டும் சோதி (Retake)</button>
+      <button type="button" class="btn btn-primary btn-sm" onclick="returnToStudentDash()">✕ CEO முகப்புக்குத் திரும்பு</button>
+    </div>
+  </div>
+</div>
+<script>
+function resetCeoTestExam() {
+  const m = document.getElementById('ceoTestResultModal');
+  if (m) m.style.display = 'none';
+  resetStudentExamState(false);
+  renderQuestions();
+  examTimerRunning = true;
+  showToast('🔄 சோதனைத் தேர்வு புதிதாக மீட்டமைக்கப்பட்டது.');
+}
+function openCeoTestResultModal(res) {
+  const m = document.getElementById('ceoTestResultModal');
+  const b = document.getElementById('ceoTestResultBody');
+  if (!m || !b) return;
+  const pct = res.mcqMax ? Math.round((res.mcqScore / res.mcqMax) * 1000) / 10 : 0;
+  const letters = ['a', 'b', 'c', 'd'];
+  const escT = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const uploadStatus = res.hasDirectPdf
+    ? '✅ நேரடி PDF விடைத்தாள் பதிவேற்றம் சரிபார்க்கப்பட்டது'
+    : (res.descPagesCount > 0 ? `✅ ${res.descPagesCount} விடைத்தாள் பக்கங்கள் சரிபார்க்கப்பட்டன` : '— விரிவான விடைத்தாள் பதிவேற்றப்படவில்லை');
+
+  const rowsHtml = (res.mcqs || []).map(q => {
+    const sel = state.mcq[q.id];
+    const corr = Number(q.ans);
+    const isOk = sel === corr;
+    const selTxt = sel !== undefined ? `(${letters[sel]}) ${escT((q.opts[sel] && (q.opts[sel].ta || q.opts[sel].en)) || '')}` : '— பதிலளிக்கவில்லை';
+    const corrTxt = `(${letters[corr]}) ${escT((q.opts[corr] && (q.opts[corr].ta || q.opts[corr].en)) || '')}`;
+    const badge = sel === undefined
+      ? '<span style="color:#64748b;font-weight:700;">⚪ இல்லை</span>'
+      : (isOk ? '<span style="color:#15803d;font-weight:800;">✅ சரி</span>' : '<span style="color:#dc2626;font-weight:800;">❌ தவறு</span>');
+    return `<tr>
+      <td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;font-weight:800;">Q.${q.qNo}</td>
+      <td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:0.8rem;">${selTxt}</td>
+      <td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:0.8rem;color:#166534;font-weight:700;">${corrTxt}</td>
+      <td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;white-space:nowrap;">${badge}</td>
+    </tr>`;
+  }).join('');
+
+  b.innerHTML = `
+    <div style="background:#eff6ff;border:1.5px solid #93c5fd;border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:0.82rem;color:#1e3a8a;font-weight:700;">
+      ℹ️ இது CEO சோதனைத் தேர்வு முடிவு மட்டுமே — மாணவர் தரவுத்தளத்திலோ மாவட்ட அறிக்கையிலோ சேமிக்கப்படவில்லை.
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:14px;">
+      <div style="background:#f0fdf4;border:1.5px solid #86efac;border-radius:12px;padding:12px;text-align:center;">
+        <div style="font-size:1.35rem;font-weight:900;color:#15803d;">${res.mcqScore} / ${res.mcqMax}</div>
+        <div style="font-size:0.76rem;color:#166534;font-weight:700;">Part I MCQ மதிப்பெண் (${pct}%)</div>
+      </div>
+      <div style="background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:12px;padding:12px;text-align:center;">
+        <div style="font-size:1.35rem;font-weight:900;color:#1e3a8a;">${res.answeredMcq} / ${res.totalMcq}</div>
+        <div style="font-size:0.76rem;color:#475569;font-weight:700;">பதிலளித்த MCQ வினாக்கள்</div>
+      </div>
+      <div style="background:#fffbeb;border:1.5px solid #fcd34d;border-radius:12px;padding:12px;text-align:center;display:flex;align-items:center;justify-content:center;">
+        <div style="font-size:0.78rem;color:#92400e;font-weight:800;line-height:1.4;">${uploadStatus}</div>
+      </div>
+    </div>
+    <div style="font-weight:800;color:#0f172a;margin-bottom:6px;font-size:0.88rem;">📋 Part I (MCQ) வினா வாரியான சரிபார்ப்பு</div>
+    <div style="overflow-x:auto;border:1px solid #e2e8f0;border-radius:10px;">
+      <table style="width:100%;border-collapse:collapse;font-size:0.82rem;">
+        <thead><tr style="background:#f1f5f9;text-align:left;">
+          <th style="padding:7px 8px;">வினா</th>
+          <th style="padding:7px 8px;">தேர்ந்தெடுத்த விடை</th>
+          <th style="padding:7px 8px;">சரியான விடை</th>
+          <th style="padding:7px 8px;">நிலை</th>
+        </tr></thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>
+    </div>
+  `;
+  m.style.display = 'flex';
+}
+</script>
+
 </body>
 </html>
